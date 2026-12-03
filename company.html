@@ -39,6 +39,9 @@ img,video{display:block;max-width:100%}
 .ch .eye{display:block;margin-bottom:14px;font:500 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .vctl{position:absolute;z-index:3;left:var(--g);bottom:clamp(48px,9vh,96px);width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.25);color:#fff;font:600 11px/1 var(--f-body);cursor:pointer;transition:background .25s}
 .vctl:hover{background:rgba(255,255,255,.16)}
+/* 영상 끝에 오른쪽 위 로고가 나오는 장은 글을 왼쪽에 */
+.ch-left .cap{margin:auto auto clamp(48px,9vh,96px) var(--g)}
+.ch-left .vctl{left:auto;right:var(--g)}
 
 /* 서비스 화면 장 — 밝은 화면 녹화라 어두운 무대 안 액자로 */
 .stage{background:var(--night);color:#fff;padding:clamp(96px,14vh,160px) var(--g);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:end}
@@ -165,7 +168,7 @@ img,video{display:block;max-width:100%}
   </section>
 
   <!-- 05 제품 영상 -->
-  <section class="ch" aria-labelledby="c5">
+  <section class="ch ch-left" aria-labelledby="c5">
     <video src="assets/dotpad-render.mp4" poster="assets/dotpad-render-poster.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
     <div class="cap">
       <h2 id="c5">Feel the dots</h2>
