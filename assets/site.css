@@ -253,3 +253,60 @@ footer .inner { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content:
    글자 그라데이션은 fx-grad(#f08a63 → #c48af0)와 같은 두 색. */
 :root{--peach:#f6d3c2;--lilac:#e3dcf7;--grad-soft:radial-gradient(70% 90% at 0% 100%,var(--peach) 0%,rgba(246,211,194,0) 60%),radial-gradient(60% 80% at 100% 0%,var(--lilac) 0%,rgba(227,220,247,0) 60%),#f7f4f1;--grad-text:linear-gradient(90deg,#f08a63,#c48af0)}
 .bg-soft{background:var(--grad-soft)}
+
+/* ═════════ 디자인 기준 v2 (12/04) — Figure × TwelveLabs × 메인 ═════════
+   자리 나눔: 회사·브랜드 = Figure(화면 가득 영상 장 · 큰 대문자 · 번호 줄 · 테두리 단추)
+             제품·솔루션 = TwelveLabs(세로선 틀 나뉜 머리 · 배경 그라데이션 띠 · 유리 카드 · 사진 흐름 · 큰 숫자)
+   글자 움직임(메인과 같은 것만): ① fx-reveal 단어 리빌(.hrv.hrv-auto, data-words 로 자동 나눔) — 모든 구역 제목
+     ② fx-sweep 빛 띠 — 페이지에 하나(행동을 부르는 제목) ③ fx-grad 낱말 그라데이션 — 숫자·핵심어 한두 곳
+     영상 장 위 글자 = 효과 없음 · 본문·카드 = .up(0.6s 떠오름) · 움직임 줄이기 = 모두 정지 */
+.hrv-auto .hw { clip-path: inset(-10% 100% -20% 0px); opacity: 0; filter: blur(10px); transform: translateY(0.18em); }
+.hrv-auto.rv-in .hw { animation-duration: 0.95s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: hwin; animation-timeline: auto; animation-range: normal; animation-delay: calc(var(--i) * 90ms); }
+@media (prefers-reduced-motion: reduce){.hrv-auto .hw, .reveal .w { clip-path: none !important; opacity: 1 !important; filter: none !important; transform: none !important; animation: auto ease 0s 1 normal none running none !important; transition: none !important; }}
+.fx-sweep { display: inline-block; max-width: 100%; }
+.fx-sweep.lit{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 39%,#f08a63 44%,#c48af0 50%,#f6a27f 56%,var(--ink) 61%,var(--ink) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;animation:sweep2 5s cubic-bezier(.45,0,.25,1) infinite}
+.fx-sweep.lit .hw { color: transparent; clip-path: none; opacity: 1; filter: none; transform: none; will-change: auto; animation: auto ease 0s 1 normal none running none !important; }
+@media (prefers-reduced-motion: reduce){.fx-sweep.lit { animation: auto ease 0s 1 normal none running none; background: none; }
+.fx-sweep.lit .hw { color: inherit; }}
+.hrv .hw.fx-grad { color: transparent; -webkit-background-clip: text; background-image: linear-gradient(90deg, rgb(240, 138, 99) 0%, rgb(196, 138, 240) 35%, rgb(246, 162, 127) 65%, rgb(196, 138, 240) 100%); background-size: 250% 100%; background-position: 0% 50%; background-clip: text; }
+.hrv-auto.rv-in .hw.fx-grad { animation: hwin .95s cubic-bezier(.22,1,.36,1) calc(var(--i) * 90ms) both,gtflow 6s ease-in-out 1.4s infinite alternate; }
+@media (prefers-reduced-motion: reduce){.hrv .hw.fx-grad { clip-path: none; opacity: 1; filter: none; transform: none; animation: auto ease 0s 1 normal none running none !important; }}
+@keyframes gtflow { 
+  100% { background-position: 100% 50%; }
+}
+@keyframes sweep2 { 
+  0% { background-position: 100% 0px; }
+  60%, 100% { background-position: 0% 0px; }
+}
+@keyframes hwin { 
+  100% { clip-path: inset(-10% -5% -20% 0px); opacity: 1; filter: none; transform: none; }
+}
+/* 구역 머리(TwelveLabs): 가는 세로선 틀 + 왼쪽 칩·큰 제목 | 오른쪽 설명·단추 */
+.frame{max-width:1408px;margin:0 auto;border-left:1px solid rgba(14,17,19,.1);border-right:1px solid rgba(14,17,19,.1)}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--gut);padding:0 var(--gut)}
+.split > :last-child{align-self:end;max-width:460px;color:var(--ink-2);word-break:keep-all}
+.split h1,.split h2{margin:16px 0 0;font:400 clamp(34px,3.8vw,56px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance;color:var(--ink)}
+.split h1{font-size:clamp(36px,4.4vw,64px)}
+.chip-o{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid currentColor;border-radius:6px;font:500 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+/* 테두리 단추(Figure) — 밝은 면·어두운 면 모두 currentColor */
+.obtn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 20px 0 24px;border:1px solid currentColor;border-radius:14px;text-decoration:none;color:inherit;font:500 16px/1 var(--f-body);transition:background-color .25s ease,color .25s ease}
+.obtn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.on-dark .obtn:hover,.ch .obtn:hover,.duo-i:hover .obtn{background:#fff;color:var(--ink);border-color:#fff}
+/* 배경 그라데이션 띠(TwelveLabs 방식, 우리 색) — 카드가 아니라 구역 배경에. 위·아래는 바탕색으로 녹는다 */
+:root{--aura:linear-gradient(186deg,var(--paper) -6%,var(--paper) 22%,rgba(246,246,244,0) 50%,var(--paper) 78%,var(--paper) 106%),linear-gradient(270deg,rgba(196,138,240,.46) 1%,rgba(246,162,127,.46) 16%,rgba(240,138,99,.30) 34%,rgba(250,206,160,.34) 62%,rgba(236,226,206,.5) 100%)}
+.aura{background:var(--aura);background-color:var(--paper)}
+/* 유리 카드(TwelveLabs .ind-box: 흰 50% + 흐림 2px + 아주 큰 둥글기) — .aura 위에서만 */
+.glass{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);border-radius:clamp(36px,7vw,140px)}
+/* 사진 흐름(TwelveLabs careers .ticker): 크기 다른 사진이 왼쪽으로 천천히(약 45px/초). 마우스·초점이 오면 멈춤 */
+.ticker{overflow:hidden;padding-block:clamp(24px,4vh,48px)}
+.ticker-track{display:flex;align-items:center;gap:clamp(16px,2vw,28px);width:max-content;animation:tick var(--dur,90s) linear infinite}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+.ticker-item{flex:none;width:var(--w,360px);height:var(--h,400px);border-radius:clamp(40px,5vw,80px);overflow:hidden;background:#e4e2de}
+.ticker-item.big{border-radius:clamp(60px,8vw,124px)}
+.ticker-item img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (max-width:860px){.ticker-item{width:calc(var(--w,360px) * .6);height:calc(var(--h,400px) * .6)}.split{grid-template-columns:1fr}}
+/* 떠오름(fx-enter) */
+.up{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease-out,cubic-bezier(.22,1,.36,1)),transform .6s var(--ease-out,cubic-bezier(.22,1,.36,1))}
+.up.rv-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.ticker{overflow-x:auto}.up{opacity:1;transform:none;transition:none}}
