@@ -1105,6 +1105,36 @@ html,body{background:#d9dcdf}
 /* 시작하기 제목 — 나타난 뒤 「손끝으로」에 코랄→보라 그라데이션이 은은히 흐름 */
 .start-h.lit .hw.gt{background:linear-gradient(90deg,#f08a63 0%,#c48af0 50%,#f08a63 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:iaiflow 6s linear infinite!important}
 @media (prefers-reduced-motion:reduce){.iai-head h2.ifx .hw{clip-path:none;opacity:1;filter:none;transform:none;animation:none!important}.iai-head h2.ifx.lit,.start-h.lit .hw.gt{animation:none!important}}
+
+/* ===== 12/03 · 영훈 님 요청 — 제목 움직임 통일 · 탭 · 파트너 띠 =====
+   ① 단어별 텍스트 리빌(staggered word reveal · blur-in): 「로봇의 손끝을」 제목과 같은 움직임(왼쪽부터 닦이듯 · 흐림 → 선명 · 살짝 올라옴, 단어마다 90ms).
+      색 변화(주황 → 먹)·그라데이션 없이 «효과만». Dot Pad · 손끝을 위해 · 모두를 위한 AI · 모두에게 · 하나의 기기에 적용. */
+.hrv-auto .hw{clip-path:inset(-10% 100% -20% 0);opacity:0;filter:blur(10px);transform:translateY(.18em)}
+.hrv-auto.rv-in .hw{animation:hwin .95s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i) * 90ms)}
+.reveal .w,.night .reveal .w{color:inherit;opacity:0;filter:blur(10px);transform:translateY(.18em);clip-path:inset(-10% 100% -20% 0);transition:clip-path .95s cubic-bezier(.22,1,.36,1) calc(var(--rd,0s) * .75),opacity .95s cubic-bezier(.22,1,.36,1) calc(var(--rd,0s) * .75),filter .95s cubic-bezier(.22,1,.36,1) calc(var(--rd,0s) * .75),transform .95s cubic-bezier(.22,1,.36,1) calc(var(--rd,0s) * .75)}
+.reveal .w.on,.night .reveal .w.on{opacity:1;filter:none;transform:none;clip-path:inset(-10% -5% -20% 0);color:inherit}
+.reveal{color:var(--ink)}.night .reveal{color:var(--on-night)}
+@media (prefers-reduced-motion:reduce){.hrv-auto .hw,.reveal .w{clip-path:none!important;opacity:1!important;filter:none!important;transform:none!important;animation:none!important;transition:none!important}}
+/* ② 「찾고, 만들고, 손끝으로 나누세요」 — 움직임은 그대로, 「손끝으로」의 그라데이션만 뺀다(다른 단어와 같은 색) */
+.start-h.lit .hw.gt{background:none!important;animation:none!important;color:transparent!important}
+.start-h:not(.lit) .hw.gt{color:var(--ink)}
+/* ③ 미끄러지는 탭 표시(sliding pill · segmented control) — TwelveLabs 모델 탭과 같은 곡선: 위치·폭 0.5초 cubic-bezier(.65,0,.25,1), 글자색 0.3초.
+      고른 탭 뒤의 판 하나가 미끄러져 간다(탭마다 따로 켜지던 배경 대신). */
+.has-pill{position:relative;isolation:isolate}
+.has-pill > .slide-pill{position:absolute;left:0;top:0;z-index:0;width:var(--pw,0);height:var(--ph,0);transform:translate(var(--px,0),var(--py,0));border-radius:12px;background:rgba(255,255,255,.1);pointer-events:none;opacity:0}
+.has-pill > .slide-pill.ready{opacity:1;transition:transform .5s cubic-bezier(.65,0,.25,1),width .5s cubic-bezier(.65,0,.25,1),height .5s cubic-bezier(.65,0,.25,1)}
+.has-pill > button{position:relative;z-index:1;transition:color .3s}
+.has-pill > button[aria-selected="true"],.has-pill > button[aria-pressed="true"]{background:transparent!important}
+.seg2.has-pill > .slide-pill{border-radius:7px;background:rgba(255,255,255,.12)}
+@media (prefers-reduced-motion:reduce){.has-pill > .slide-pill.ready{transition:none}}
+
+/* ④ 함께하는 곳 — TwelveLabs 고객 띠처럼: 검정 로고(SVG 원본, 흐림 없음) · 넓은 간격 · 느린 흐름 · 양 끝 흐리게.
+      로고마다 모양이 달라(가로로 긴 글자 · 정사각 마크) 높이를 비율로 맞춰 같은 무게로 보이게(--h). 마우스를 올리면 멈춤. */
+.marquee{margin-top:36px;padding:18px 0}
+.track{gap:clamp(48px,6vw,88px);padding-right:clamp(48px,6vw,88px);align-items:center;animation-duration:70s}
+.track .logo{flex:none;display:flex;align-items:center;height:48px;padding:0;border-right:0}
+.track .logo img{display:block;height:var(--h,30px);width:auto;max-width:none;filter:none;opacity:.88}
+@media (max-width:860px){.track .logo img{height:calc(var(--h,30px) * .8)}}
 </style>
 
 <style>[hidden]{display:none!important}</style>
@@ -1144,7 +1174,7 @@ html,body{background:#d9dcdf}
   <div class="in">
     <figure><span class="padshot"><img src="assets/pad-front-pro.webp" alt="닷패드 정면. 위쪽에 60×40 핀으로 된 촉각 그래픽 영역, 가운데 버튼 6개, 아래쪽에 20셀 점자 디스플레이가 있다."><span class="lit" aria-hidden="true"></span><span class="sheen" aria-hidden="true"></span></span></figure>
     <div>
-      <h1 id="specTitle">Dot Pad</h1>
+      <h1 id="specTitle" class="hrv hrv-auto"><span class="hw" style="--i:0">Dot</span> <span class="hw" style="--i:1">Pad</span></h1>
       <p class="sub">300셀 멀티라인 점자 그래픽 디스플레이와 20셀 점자 디스플레이를 한 기기에 담았습니다.</p>
       <dl>
         <div><dt>Graphic cells</dt><dd>300</dd></div>
@@ -1372,7 +1402,7 @@ html,body{background:#d9dcdf}
     <figure class="iai-fig iai-r" ><img src="assets/iai-desk-v4.webp" alt="밝은 책상 위 노트북에 닷 베로니카가 그린 그림이 보이고, 옆 닷패드에 같은 그림이 핀으로 올라와 손끝으로 읽는 모습" loading="lazy"></figure>
     <div class="iai-row">
       <div class="iai-lead iai-r">
-        <h3>모두를 위한<br>AI를 만듭니다. <span class="iai-spark"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"/></svg></span></h3>
+        <h3 class="hrv hrv-auto"><span class="hw" style="--i:0">모두를</span> <span class="hw" style="--i:1">위한</span><br><span class="hw" style="--i:2">AI를</span> <span class="hw" style="--i:3">만듭니다.</span> <span class="iai-spark"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"/></svg></span></h3>
         <p>닷은 정보의 장벽을 허물고, 시각장애인을 포함한 모든 사용자가 함께 쓰는 디지털 세상을 만듭니다.</p>
       </div>
       <ol class="iai-list">
@@ -1461,7 +1491,7 @@ html,body{background:#d9dcdf}
       </ul>
     </div>
     <div class="trust-head"><h2 id="trustTitle">함께하는 곳</h2><p>기업 · 대학 · 기관 파트너 <em>[계속 추가 예정]</em></p></div>
-    <div class="marquee"><ul class="track" aria-label="함께하는 곳"><li class="logo"><img src="assets/logo_google.png" alt="Google"></li><li class="logo"><img src="assets/logo_apple.png" alt="Apple"></li><li class="logo"><img src="assets/logo_microsoft.png" alt="Microsoft"></li><li class="logo"><img src="assets/logo_aph.png" alt="APH (American Printing House)"></li><li class="logo"><img src="assets/logo_jhu.png" alt="Johns Hopkins University"></li><li class="logo"><img src="assets/logo_columbia.png" alt="Columbia University"></li><li class="logo"><img src="assets/logo_google.png" alt=""></li><li class="logo"><img src="assets/logo_apple.png" alt=""></li><li class="logo"><img src="assets/logo_microsoft.png" alt=""></li><li class="logo"><img src="assets/logo_aph.png" alt=""></li><li class="logo"><img src="assets/logo_jhu.png" alt=""></li><li class="logo"><img src="assets/logo_columbia.png" alt=""></li></ul><ul class="track" aria-hidden="true"><li class="logo"><img src="assets/logo_google.png" alt=""></li><li class="logo"><img src="assets/logo_apple.png" alt=""></li><li class="logo"><img src="assets/logo_microsoft.png" alt=""></li><li class="logo"><img src="assets/logo_aph.png" alt=""></li><li class="logo"><img src="assets/logo_jhu.png" alt=""></li><li class="logo"><img src="assets/logo_columbia.png" alt=""></li><li class="logo"><img src="assets/logo_google.png" alt=""></li><li class="logo"><img src="assets/logo_apple.png" alt=""></li><li class="logo"><img src="assets/logo_microsoft.png" alt=""></li><li class="logo"><img src="assets/logo_aph.png" alt=""></li><li class="logo"><img src="assets/logo_jhu.png" alt=""></li><li class="logo"><img src="assets/logo_columbia.png" alt=""></li></ul></div>
+    <div class="marquee"><ul class="track" aria-label="함께하는 곳"><li class="logo"><img src="assets/partners/google.svg" alt="Google" style="--h:38px" loading="lazy"></li><li class="logo"><img src="assets/partners/apple.svg" alt="Apple" style="--h:38px" loading="lazy"></li><li class="logo"><img src="assets/partners/microsoft.svg" alt="Microsoft" style="--h:28px" loading="lazy"></li><li class="logo"><img src="assets/partners/aph.svg" alt="APH (American Printing House)" style="--h:38px" loading="lazy"></li><li class="logo"><img src="assets/partners/johns_hopkins.svg" alt="Johns Hopkins University" style="--h:30px" loading="lazy"></li><li class="logo"><img src="assets/partners/columbia.svg" alt="Columbia University" style="--h:29px" loading="lazy"></li><li class="logo"><img src="assets/partners/hanyang_erica.svg" alt="한양대학교 ERICA" style="--h:28px" loading="lazy"></li><li class="logo"><img src="assets/partners/dongascience.svg" alt="동아사이언스" style="--h:38px" loading="lazy"></li><li class="logo"><img src="assets/partners/motrex.svg" alt="모트렉스" style="--h:35px" loading="lazy"></li><li class="logo"><img src="assets/partners/mangoslab.svg" alt="망고슬래브" style="--h:26px" loading="lazy"></li><li class="logo"><img src="assets/partners/nmk.svg" alt="NMK" style="--h:36px" loading="lazy"></li><li class="logo"><img src="assets/partners/pps.svg" alt="조달청" style="--h:38px" loading="lazy"></li></ul><ul class="track" aria-hidden="true"><li class="logo"><img src="assets/partners/google.svg" alt="" style="--h:38px" loading="lazy"></li><li class="logo"><img src="assets/partners/apple.svg" alt="" style="--h:38px" loading="lazy"></li><li class="logo"><img src="assets/partners/microsoft.svg" alt="" style="--h:28px" loading="lazy"></li><li class="logo"><img src="assets/partners/aph.svg" alt="" style="--h:38px" loading="lazy"></li><li class="logo"><img src="assets/partners/johns_hopkins.svg" alt="" style="--h:30px" loading="lazy"></li><li class="logo"><img src="assets/partners/columbia.svg" alt="" style="--h:29px" loading="lazy"></li><li class="logo"><img src="assets/partners/hanyang_erica.svg" alt="" style="--h:28px" loading="lazy"></li><li class="logo"><img src="assets/partners/dongascience.svg" alt="" style="--h:38px" loading="lazy"></li><li class="logo"><img src="assets/partners/motrex.svg" alt="" style="--h:35px" loading="lazy"></li><li class="logo"><img src="assets/partners/mangoslab.svg" alt="" style="--h:26px" loading="lazy"></li><li class="logo"><img src="assets/partners/nmk.svg" alt="" style="--h:36px" loading="lazy"></li><li class="logo"><img src="assets/partners/pps.svg" alt="" style="--h:38px" loading="lazy"></li></ul></div>
   </div>
 </section>
 
@@ -1919,5 +1949,24 @@ return {
 }
 }
 
+</script>
+<script>
+/* 12/03 — 단어별 텍스트 리빌(.hrv-auto → .rv-in · «in» 은 .spec .in 격자와 겹쳐 쓰지 않는다) · 미끄러지는 탭 표시(.tabs · .seg2). 화면 틀(runtime)이 그린 뒤에 붙는다. */
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function reveal(){var els=[].slice.call(document.querySelectorAll('.hrv-auto:not(.rv-in)'));if(!els.length)return;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('rv-in');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{threshold:.35,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){if(!e.__rv){e.__rv=1;io.observe(e);}});}
+function place(g){var p=g.querySelector(':scope > .slide-pill');var on=g.querySelector(':scope > [aria-selected="true"],:scope > [aria-pressed="true"]');if(!p||!on)return;
+  p.style.setProperty('--px',on.offsetLeft+'px');p.style.setProperty('--py',on.offsetTop+'px');p.style.setProperty('--pw',on.offsetWidth+'px');p.style.setProperty('--ph',on.offsetHeight+'px');
+  if(!p.classList.contains('ready'))requestAnimationFrame(function(){p.classList.add('ready');});}
+function pills(){[].slice.call(document.querySelectorAll('.tabs,.seg2')).forEach(function(g){if(g.__pill)return;g.__pill=1;g.classList.add('has-pill');
+  var p=document.createElement('span');p.className='slide-pill';p.setAttribute('aria-hidden','true');g.insertBefore(p,g.firstChild);place(g);
+  new MutationObserver(function(){place(g);}).observe(g,{subtree:true,attributes:true,attributeFilter:['aria-selected','aria-pressed']});
+  if('ResizeObserver' in window)new ResizeObserver(function(){place(g);}).observe(g);});}
+function run(){reveal();pills();}
+window.addEventListener('load',function(){run();var root=document.getElementById('dc-root')||document.body;new MutationObserver(function(){run();}).observe(root,{childList:true,subtree:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){[].slice.call(document.querySelectorAll('.has-pill')).forEach(place);});});
+})();
 </script>
 </body></html>
