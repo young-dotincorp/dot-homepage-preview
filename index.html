@@ -1137,7 +1137,15 @@ html,body{background:#d9dcdf}
 @media (max-width:860px){.track .logo img{height:calc(var(--h,30px) * .8)}}
 </style>
 
-<style>[hidden]{display:none!important}</style>
+<style>[hidden]{display:none!important}
+/* 12/03 — 카드 테두리 선 그리기(TwelveLabs 카드: 화면에 들어오면 카드가 놓인 바탕의 글자색으로 테두리가 한 바퀴 그려진 뒤 사라짐). 길이 1(pathLength) · 점선 오프셋 1 → 0(1.05초) → 0.8초 동안 흐려짐 */
+.dk-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;overflow:visible}
+.dk-frame rect{fill:none;stroke:currentColor;stroke-opacity:.85;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.dk-on>.dk-frame rect{animation:dkDraw 1.05s cubic-bezier(.55,0,.2,1) var(--dk-d,0s) forwards,dkFade .8s ease calc(var(--dk-d,0s) + 1.3s) forwards}
+@keyframes dkDraw{to{stroke-dashoffset:0}}
+@keyframes dkFade{to{stroke-opacity:0}}
+@media (prefers-reduced-motion:reduce){.dk-frame{display:none}}
+</style>
 </head><body>
 <template id="dc-template">
 <div class="ac-root">
@@ -1951,7 +1959,7 @@ return {
 
 </script>
 <script>
-/* 12/03 — 단어별 텍스트 리빌(.hrv-auto → .rv-in) · 미끄러지는 탭(.slide-pill.pill-on). «in»·«ready» 는 이 페이지에서 이미 다른 뜻(.spec .in 격자 · .ready 로봇 구역)이라 쓰지 않는다 · 미끄러지는 탭 표시(.tabs · .seg2). 화면 틀(runtime)이 그린 뒤에 붙는다. */
+/* 12/03 — 단어별 텍스트 리빌(.hrv-auto → .rv-in) · 미끄러지는 탭(.slide-pill.pill-on). «in»·«ready» 는 이 페이지에서 이미 다른 뜻(.spec .in 격자 · .ready 로봇 구역)이라 쓰지 않는다 · 미끄러지는 탭 표시(.tabs · .seg2) · 카드 테두리 선 그리기(.dk-frame → .dk-on). 화면 틀(runtime)이 그린 뒤에 붙는다. */
 (function(){
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function reveal(){var els=[].slice.call(document.querySelectorAll('.hrv-auto:not(.rv-in)'));if(!els.length)return;
@@ -1965,7 +1973,18 @@ function pills(){[].slice.call(document.querySelectorAll('.tabs,.seg2')).forEach
   var p=document.createElement('span');p.className='slide-pill';p.setAttribute('aria-hidden','true');g.insertBefore(p,g.firstChild);place(g);
   new MutationObserver(function(){place(g);}).observe(g,{subtree:true,attributes:true,attributeFilter:['aria-selected','aria-pressed']});
   if('ResizeObserver' in window)new ResizeObserver(function(){place(g);}).observe(g);});}
-function run(){reveal();pills();}
+function frames(){if(reduce||!('IntersectionObserver' in window))return;var NS='http://www.w3.org/2000/svg';
+  var els=[].slice.call(document.querySelectorAll('.card,.num,.win,.stage,.cmp-stage,.tour-stage,.lab-stage'));
+  if(!frames.io)frames.io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,sib=[].slice.call(el.parentNode.children).filter(function(c){return c.__dk;});el.style.setProperty('--dk-d',(Math.max(0,sib.indexOf(el))%4)*.12+'s');el.classList.add('dk-on');frames.io.unobserve(el);}});},{threshold:.3,rootMargin:'0px 0px -6% 0px'});
+  if(!frames.ro&&'ResizeObserver' in window)frames.ro=new ResizeObserver(function(es){es.forEach(function(e){size(e.target);});});
+  els.forEach(function(el){if(el.querySelector(':scope > .dk-frame'))return;
+    if(getComputedStyle(el).position==='static')el.style.position='relative';
+    var sv=document.createElementNS(NS,'svg');sv.setAttribute('class','dk-frame');sv.setAttribute('aria-hidden','true');sv.setAttribute('focusable','false');sv.style.color=getComputedStyle(el.parentNode).color;
+    var r=document.createElementNS(NS,'rect');r.setAttribute('pathLength','1');sv.appendChild(r);el.appendChild(sv);size(el);
+    if(!el.__dk){el.__dk=1;frames.io.observe(el);if(frames.ro)frames.ro.observe(el);}});}
+function size(el){var sv=el.querySelector(':scope > .dk-frame');if(!sv)return;var r=sv.firstChild,w=el.clientWidth,h=el.clientHeight,rad=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
+  sv.setAttribute('viewBox','0 0 '+w+' '+h);r.setAttribute('x',.75);r.setAttribute('y',.75);r.setAttribute('width',Math.max(0,w-1.5));r.setAttribute('height',Math.max(0,h-1.5));r.setAttribute('rx',Math.max(0,rad-.75));}
+function run(){reveal();pills();frames();}
 window.addEventListener('load',function(){run();var root=document.getElementById('dc-root')||document.body;new MutationObserver(function(){run();}).observe(root,{childList:true,subtree:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){[].slice.call(document.querySelectorAll('.has-pill')).forEach(place);});});
 })();
 </script>
