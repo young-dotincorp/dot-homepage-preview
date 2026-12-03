@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>회사 소개 · Dot Inc. (시안)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+/* 회사 소개 — Figure /company 식: 화면 가득 영상 장(챕터) + 큰 글자 + 번호 줄. 내용은 dotincorp.com/ko/company 그대로.
+   모션 기준 v1: 영상 장에는 글자 효과 없음 · 번호 줄과 이야기만 떠오름(0.6s, --ease-out) · 움직임 줄이기면 영상 정지. */
+@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url(assets/Pretendard-Regular.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url(assets/Pretendard-SemiBold.subset.woff2) format('woff2')}
+:root{--ink:#0d0e0f;--ink-2:#3d3f42;--muted:#76787c;--line:#d6d7d4;--paper:#fff;--night:#0b0c0d;--dot:#f15b2b;
+  --f-display:'Space Grotesk','Pretendard',system-ui,sans-serif;--f-body:'Inter','Pretendard',system-ui,sans-serif;
+  --ease-out:cubic-bezier(.22,1,.36,1);--g:clamp(16px,2.6vw,40px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid #2f7bff;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:50}
+.skip:focus{left:8px}
+
+/* 머리 — 영상 위 흰 글자 */
+.head{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:28px var(--g);color:#fff}
+.head .logo img{height:26px;width:auto;filter:brightness(0) invert(1)}
+.head nav{display:flex;gap:clamp(18px,3.4vw,56px)}
+.head nav a{font:500 15px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;opacity:.86;transition:opacity .25s}
+.head nav a:hover,.head nav a[aria-current]{opacity:1}
+.head nav a[aria-current]{font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+/* 영상 장 */
+.ch{position:relative;min-height:100vh;min-height:100svh;color:#fff;background:var(--night);overflow:hidden;display:flex}
+.ch video,.ch .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 52%,rgba(0,0,0,.62) 100%);pointer-events:none}
+.ch .mark{position:absolute;z-index:2;left:var(--g);top:clamp(84px,11vh,120px);margin:0;font:400 clamp(64px,10.5vw,176px)/.86 var(--f-display);letter-spacing:-.035em;text-transform:uppercase}
+.ch .cap{position:relative;z-index:2;margin:auto var(--g) clamp(48px,9vh,96px) auto;max-width:620px}
+.ch h2{margin:0 0 18px;font:400 clamp(30px,3.2vw,50px)/1.05 var(--f-display);letter-spacing:-.01em;text-transform:uppercase}
+.ch p{margin:0;font-size:clamp(17px,1.35vw,21px);line-height:1.62;color:rgba(255,255,255,.92)}
+.ch .eye{display:block;margin-bottom:14px;font:500 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.vctl{position:absolute;z-index:3;left:var(--g);bottom:clamp(48px,9vh,96px);width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.25);color:#fff;font:600 11px/1 var(--f-body);cursor:pointer;transition:background .25s}
+.vctl:hover{background:rgba(255,255,255,.16)}
+
+/* 서비스 화면 장 — 밝은 화면 녹화라 어두운 무대 안 액자로 */
+.stage{background:var(--night);color:#fff;padding:clamp(96px,14vh,160px) var(--g);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:end}
+.stage .frame{border-radius:18px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.55);background:#fbfaf7;aspect-ratio:16/9}
+.stage .frame video{width:100%;height:100%;object-fit:cover}
+.stage h2{margin:0 0 18px;font:400 clamp(30px,3.2vw,50px)/1.05 var(--f-display);text-transform:uppercase}
+.stage p{margin:0;color:rgba(255,255,255,.86);font-size:clamp(17px,1.35vw,21px)}
+.stage .eye{display:block;margin-bottom:14px;font:500 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.stage .go{display:inline-flex;margin-top:28px;font:500 15px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:6px}
+.stage .go:hover{border-color:#fff}
+.stage .vbox{position:relative}
+.stage .vctl{left:16px;bottom:16px;border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.8);color:#111}
+
+/* 큰 제목 + 번호 줄 (OUR VALUES 식) */
+.sec{padding:clamp(110px,16vh,190px) var(--g) clamp(60px,9vh,110px)}
+.sec h2.big{margin:0 0 clamp(40px,6vh,72px);font:400 clamp(52px,6.6vw,108px)/.95 var(--f-display);letter-spacing:-.03em;text-transform:uppercase}
+.lede{max-width:780px;margin:-28px 0 64px;font-size:clamp(18px,1.5vw,22px);color:var(--ink-2)}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);padding:clamp(40px,6vh,72px) 0;border-bottom:1px solid var(--line)}
+.rows .no{font:400 clamp(96px,11vw,190px)/.8 var(--f-display);letter-spacing:-.04em}
+.rows h3{margin:0 0 16px;font:400 clamp(30px,3.3vw,54px)/1.06 var(--f-display);letter-spacing:-.015em}
+.rows p{margin:0;max-width:600px;font-size:clamp(17px,1.4vw,21px);line-height:1.65;color:var(--ink-2)}
+.rows ul{margin:0;padding:0;list-style:none;font-size:clamp(17px,1.4vw,21px);line-height:1.9;color:var(--ink-2)}
+
+/* 이야기 — 사진 셋 */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin:0;padding:0;list-style:none}
+.stories figure{margin:0}
+.stories img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:#eee}
+.stories blockquote{margin:22px 0 0;font:400 clamp(20px,1.7vw,26px)/1.35 var(--f-display);letter-spacing:-.01em}
+.stories figcaption{margin-top:12px;font-size:15px;color:var(--muted);line-height:1.5}
+
+/* 연혁 */
+.hist{border-top:1px solid var(--line)}
+.hist .yr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);padding:clamp(36px,5vh,60px) 0;border-bottom:1px solid var(--line)}
+.hist .y{font:400 clamp(64px,7vw,120px)/.85 var(--f-display);letter-spacing:-.04em}
+.hist ol{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:10px 0;font-size:clamp(17px,1.35vw,20px);color:var(--ink-2)}
+.hist li b{font:500 15px/1.9 var(--f-display);color:var(--muted)}
+.hist .more{display:inline-flex;margin-top:36px;font:500 15px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:6px}
+
+/* 맺음 */
+.end{background:var(--night);color:#fff;padding:clamp(110px,18vh,200px) var(--g) 48px}
+.end p.t{margin:0 0 56px;font:400 clamp(44px,6vw,100px)/.98 var(--f-display);letter-spacing:-.03em}
+.end .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);padding-top:36px;border-top:1px solid rgba(255,255,255,.16);font-size:16px;color:rgba(255,255,255,.78)}
+.end .cols b{display:block;margin-bottom:10px;font:500 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.end .cols a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.end .cols a:hover{border-color:#fff}
+.end small{display:block;margin-top:96px;font-size:13px;color:rgba(255,255,255,.45)}
+
+/* 떠오름 (fx-enter) */
+.up{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:calc(var(--i,0) * 60ms)}
+.up.rv-in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .head nav{display:none}
+  .ch .cap{margin:auto var(--g) 56px var(--g)}
+  .vctl{bottom:auto;top:84px;left:auto;right:var(--g)}
+  .stage{grid-template-columns:1fr}
+  .rows li,.hist .yr{grid-template-columns:1fr;gap:18px}
+  .stories{grid-template-columns:1fr}
+  .end .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.up{opacity:1;transform:none;transition:none}}
+</style></head>
+<body>
+<a class="skip" href="#main">본문 바로 가기</a>
+<header class="head">
+  <a class="logo" href="index.html" aria-label="Dot Inc. 홈"><img src="assets/dot_logo_noaccent.svg" alt=""></a>
+  <nav aria-label="주 메뉴">
+    <a href="index.html#products">Products</a>
+    <a href="index.html#products">Software</a>
+    <a href="index.html#products">Tactile Worlds</a>
+    <a href="index.html#uses">Impact</a>
+    <a href="company.html" aria-current="page">Company</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 01 첫 장 -->
+  <section class="ch" aria-labelledby="c1">
+    <video src="assets/kv-clip.mp4" poster="assets/kv-poster.jpg" muted loop playsinline preload="auto" data-auto aria-hidden="true"></video>
+    <h1 class="mark">Dot Inc.</h1>
+    <div class="cap">
+      <h2 id="c1">Company</h2>
+      <p>닷은 세상의 모든 이가 동등하게 경험할 수 있는 미래를 꿈꿉니다.</p>
+    </div>
+    <button class="vctl" type="button" aria-label="배경 영상 멈춤">II</button>
+  </section>
+
+  <!-- 02 제품 -->
+  <section class="ch" aria-labelledby="c2">
+    <video src="assets/dotpad-showcase.mp4" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
+    <div class="cap">
+      <span class="eye">Dot Pad</span>
+      <h2 id="c2">Dot's Vision</h2>
+      <p>닷은 시각장애인을 위한 합리적인 가격의 기술을 개발하고자 끊임없이 노력해왔습니다. 장애인과 비장애인 누구나 쉽게 정보에 접근할 수 있는 기술을 만들어가고 있습니다.</p>
+    </div>
+    <button class="vctl" type="button" aria-label="배경 영상 멈춤">II</button>
+  </section>
+
+  <!-- 03 콘텐츠 — 실제 서비스 화면 -->
+  <section class="stage" aria-labelledby="c3">
+    <div class="vbox">
+      <div class="frame"><video src="assets/tw-bank-scene.mp4" muted loop playsinline preload="none" data-auto aria-label="택타일 이미지 뱅크에서 나비를 검색하고, 촉각 그래픽을 열어 핀 미리보기와 만져 보기 안내를 보는 실제 화면"></video></div>
+      <button class="vctl" type="button" aria-label="화면 영상 멈춤">II</button>
+    </div>
+    <div>
+      <span class="eye">Software</span>
+      <h2 id="c3">Tactile Worlds</h2>
+      <p>Tactile Worlds는 시각장애 학습자를 위한 촉각 학습 자료 플랫폼입니다. 촉각 그래픽, 점자 도서, 게임을 닷패드에서 무료로 이용할 수 있습니다.</p>
+      <a class="go" href="https://tactileworlds.com" target="_blank" rel="noopener">tactileworlds.com ↗</a>
+    </div>
+  </section>
+
+  <!-- 04 ESG -->
+  <section class="sec" aria-labelledby="esg">
+    <h2 class="big" id="esg">ESG</h2>
+    <p class="lede">시각과 시청각 장애를 가진 분들이 세상과 좀 더 연결될 수 있을 때까지, 모두가 장애의 유무에 상관없이 풍요로운 삶을 누릴 때까지, 조금 더 편리한 삶을 살 수 있도록 장애 친화적인 환경을 만들어 가겠습니다.</p>
+    <ol class="rows">
+      <li class="up"><span class="no" aria-hidden="true">01</span><div><h3>Environmental</h3><p>수십만 페이지의 두꺼운 점자책 인쇄물을 내 손안의 디지털 태블릿으로, 환경 인증까지 취득한 닷의 촉각 패드</p></div></li>
+      <li class="up"><span class="no" aria-hidden="true">02</span><div><h3>Social</h3><ul><li>제품에 대한 사회적 책임</li><li>포용적 인프라 구축</li><li>다양성 확보를 위한 노력</li></ul></div></li>
+      <li class="up"><span class="no" aria-hidden="true">03</span><div><h3>Governance</h3><ul><li>이사회의 다양성 구축</li><li>지속가능경영과 보상 체계 확립</li><li>모범적인 지배 구조</li></ul></div></li>
+    </ol>
+  </section>
+
+  <!-- 05 제품 영상 -->
+  <section class="ch" aria-labelledby="c5">
+    <video src="assets/dotpad-render.mp4" poster="assets/dotpad-render-poster.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
+    <div class="cap">
+      <h2 id="c5">Feel the dots</h2>
+      <p>Dot을 통해 누군가는 발표를 시작했고, 누군가는 수업을 듣고, 또 다른 누군가는 아이에게 책을 읽어주기 시작했습니다.</p>
+    </div>
+    <button class="vctl" type="button" aria-label="배경 영상 멈춤">II</button>
+  </section>
+
+  <!-- 06 이야기 -->
+  <section class="sec" aria-labelledby="st">
+    <h2 class="big" id="st">Impact Story</h2>
+    <ul class="stories">
+      <li class="up" style="--i:0"><figure><img src="assets/co-story-0.webp" alt="" loading="lazy"><blockquote>“슬라이드를 촉각으로 느끼는 순간, 발표가 쉬워졌어요.”</blockquote><figcaption>Dave Williams · 영국 시각장애인 협회(RNIB) Inclusive Design Specialist</figcaption></figure></li>
+      <li class="up" style="--i:1"><figure><img src="assets/co-story-1.webp" alt="" loading="lazy"><blockquote>“Dot Pad의 가능성은 훨씬 더 커질 것 같아요.”</blockquote><figcaption>시각장애인 고객</figcaption></figure></li>
+      <li class="up" style="--i:2"><figure><img src="assets/co-story-2.webp" alt="" loading="lazy"><blockquote>“이제는 혼자 시간을 확인할 수 있어요.”</blockquote><figcaption>시각장애인 학생</figcaption></figure></li>
+    </ul>
+  </section>
+
+  <!-- 07 연혁 -->
+  <section class="sec" aria-labelledby="hi" style="padding-top:clamp(40px,6vh,80px)">
+    <h2 class="big" id="hi">Our History</h2>
+    <div class="hist">
+      <div class="yr up"><span class="y">2024</span><ol>
+        <li><b>10</b>닷패드 웹툰 협업을 통한 웹코믹 서비스 런칭</li>
+        <li><b>03</b>제25회 사우스바이사우스웨스트(SXSW) 혁신상 부문 최우수상 수상</li>
+        <li><b>02</b>Apple 보조기기 부문 'Tactile Graphics Display'의 공식 서드파티 파트너사로 등록</li>
+        <li><b>01</b>CES 2024 혁신상 수상 (Dot Canvas - Accessibility, 접근성 분야)</li></ol></div>
+      <div class="yr up"><span class="y">2023</span><ol>
+        <li><b>09</b>제3회 조달의 날 유공 포상 대통령상 수상</li>
+        <li><b>06</b>도요타 모빌리티 재단(TMF) 프로젝트 선정 (시각장애인 관련 보조기술 분야)</li>
+        <li><b>02</b>Series B 134억 투자 유치 완료</li>
+        <li><b>01</b>LG 라이프즈 굿어워드(LG Life's Good Award) 우승</li></ol></div>
+    </div>
+    <a class="more" href="https://www.dotincorp.com/ko/company" target="_blank" rel="noopener">연혁 자세히 보기 ↗</a>
+  </section>
+</main>
+
+<footer class="end">
+  <p class="t">Making the world accessible,<br>dot by Dot.</p>
+  <div class="cols">
+    <div><b>구매 문의</b>다양한 문의에 대해 빠르게 답변드리겠습니다.<br><a href="index.html#contact">고객지원</a></div>
+    <div><b>프로젝트 문의</b>닷과 함께 다양한 프로젝트를 만들 수 있습니다.<br><a href="index.html#contact">고객지원</a></div>
+    <div><b>대표 전화</b>+82-2-864-1113<br>팩스 +82-2-864-1989</div>
+  </div>
+  <small>© Dotincorp. All Rights Reserved · 시안 페이지</small>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
+  function btnOf(v){var s=v.closest('.ch,.vbox');return s&&s.querySelector('.vctl');}
+  function setBtn(v){var b=btnOf(v);if(!b)return;var on=!v.paused;b.textContent=on?'II':'▶';b.setAttribute('aria-label',(on?'영상 멈춤':'영상 재생'));}
+  vids.forEach(function(v){
+    v.__user=false;
+    var b=btnOf(v);
+    if(b)b.addEventListener('click',function(){v.__user=true;if(v.paused){v.__held=false;v.play().catch(function(){});}else{v.__held=true;v.pause();}});
+    v.addEventListener('play',function(){setBtn(v)});v.addEventListener('pause',function(){setBtn(v)});
+    if(reduce){v.__held=true;v.removeAttribute('autoplay');setBtn(v);}
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+      if(e.isIntersecting){if(!v.__held){if(v.preload==='none')v.preload='auto';v.play().catch(function(){});}}
+      else if(!v.paused)v.pause();});},{threshold:.25});
+    vids.forEach(function(v){io.observe(v)});
+    var ups=document.querySelectorAll('.up');
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io2.unobserve(e.target);}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+    ups.forEach(function(u){io2.observe(u)});
+  } else {document.querySelectorAll('.up').forEach(function(u){u.classList.add('rv-in')});}
+  vids.forEach(setBtn);
+})();
+</script>
+</body></html>
