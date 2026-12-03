@@ -1147,6 +1147,30 @@ html,body{background:#d9dcdf}
 @keyframes dkDraw{to{stroke-dashoffset:0}}
 @keyframes dkFade{to{stroke-opacity:0}}
 @media (prefers-reduced-motion:reduce){.dk-frame{display:none}.lab-stage.dk-on{animation:none}}
+
+/* ===== 12/03 모션 기준 v1 — 효과는 이 다섯 가지만, 같은 토큰으로 다시 쓴다 =====
+   ① fx-reveal  단어별 리빌(.hrv-auto) · --ease-out 0.95s · 단어마다 90ms     — 큰 제목
+   ② fx-sweep   리빌이 끝나면 빛 띠 한 번씩(.fx-sweep.lit) · 5s 주기           — 섹션당 하나, 행동을 부르는 제목만(찾고·만들고 / 손끝을 위해)
+   ③ fx-pill    미끄러지는 탭 표시(.slide-pill) · --ease-io 0.5s · 글자색 0.3s  — 모든 탭·세그먼트(제품 탭 · 보기 전환 · News/IR · 로보틱스/햅틱)
+   ④ fx-enter   탭을 바꾸면 내용이 14px 아래에서 떠오름 · --ease-out 0.6s · 항목마다 60ms
+   ⑤ fx-frame   카드 둘레 선 그리기(.dk-frame) · --ease-draw 1.05s → 0.8s 흐려짐 — 로봇 연구소 판 하나만 */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.65,0,.25,1);--ease-draw:cubic-bezier(.55,0,.2,1);--dur-color:.3s;--dur-pill:.5s;--dur-enter:.6s}
+.fx-sweep{display:inline-block;max-width:100%}
+.fx-sweep.lit{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 39%,#f08a63 44%,#c48af0 50%,#f6a27f 56%,var(--ink) 61%,var(--ink) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;animation:sweep2 5s cubic-bezier(.45,0,.25,1) infinite}
+.fx-sweep.lit .hw{color:transparent;animation:none!important;clip-path:none;opacity:1;filter:none;transform:none;will-change:auto}
+.has-pill > .slide-pill.pill-on{transition:transform var(--dur-pill) var(--ease-io),width var(--dur-pill) var(--ease-io),height var(--dur-pill) var(--ease-io)}
+.has-pill > button{transition:color var(--dur-color) ease}
+.news-tabs.has-pill > .slide-pill{border-radius:999px;background:var(--ink)}
+.news-tabs.has-pill > button{transition:color var(--dur-color) ease}
+.lab-seg.has-pill > .slide-pill{border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(14,17,19,.12)}
+.lab-seg > i{display:none}
+@keyframes fxUp{from{opacity:0;transform:translateY(14px)}}
+.panel,.ncards > li,.irlist > li{animation:fxUp var(--dur-enter) var(--ease-out) both}
+.ncards > li:nth-child(2),.irlist > li:nth-child(2){animation-delay:60ms}
+.ncards > li:nth-child(3),.irlist > li:nth-child(3){animation-delay:120ms}
+.irlist > li:nth-child(4){animation-delay:180ms}
+.irlist > li:nth-child(5){animation-delay:240ms}
+@media (prefers-reduced-motion:reduce){.fx-sweep.lit{animation:none;background:none}.fx-sweep.lit .hw{color:inherit}.panel,.ncards > li,.irlist > li{animation:none}}
 </style>
 </head><body>
 <template id="dc-template">
@@ -1440,7 +1464,7 @@ html,body{background:#d9dcdf}
 
 <section class="scale wrap" aria-labelledby="numTitle">
   <div class="inner">
-    <p class="big-line reveal" id="numTitle" ref="{{ l2Ref }}"><sc-for list="{{ w2 }}" as="w" hint-placeholder-count="6"><span class="{{ w.cls }}">{{ w.t }}</span> </sc-for></p>
+    <p class="big-line hrv-auto" id="numTitle"><span class="fx-sweep"><span class="hw" style="--i:0">손끝을</span> <span class="hw" style="--i:1">위해,</span> <span class="hw" style="--i:2">정밀하게</span></span></p>
     <p class="scale-lead">그래픽은 복잡하고, 점자 한 줄로는 부족합니다. 닷패드는 300셀 멀티라인 그래픽과 20셀 점자를 한 기기에 담았습니다.</p>
     <div class="scale-panel">
       <div class="sc-col">
@@ -1473,7 +1497,7 @@ html,body{background:#d9dcdf}
       <div class="lab-side">
         <div class="lab-nav"><button type="button" onClick="{{ rbUp }}" aria-label="이전 항목" aria-disabled="{{ rbUpOff }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6 -6l6 6"/></svg></button><button type="button" onClick="{{ rbDn }}" aria-label="다음 항목" aria-disabled="{{ rbDnOff }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button></div>
         <div class="lab-col">
-          <div class="lab-seg" role="group" aria-label="연구 분야"><button type="button" onClick="{{ rbR }}" aria-pressed="{{ rbIsR }}">로보틱스</button><button type="button" onClick="{{ rbH }}" aria-pressed="{{ rbIsH }}">햅틱</button><i class="{{ rbSeg }}" aria-hidden="true"></i></div>
+          <div class="lab-seg" role="group" aria-label="연구 분야"><button type="button" onClick="{{ rbR }}" aria-pressed="{{ rbIsR }}">로보틱스</button><button type="button" onClick="{{ rbH }}" aria-pressed="{{ rbIsH }}">햅틱</button></div>
           <sc-if value="{{ rbIsR }}" hint-placeholder-val="{{ true }}"><ul class="lab-list"><li class="{{ rbc0 }}"><button type="button" class="lab-pill" onClick="{{ rbGo0 }}" aria-expanded="{{ rbx0 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12h6"/><path d="M12 9v6"/></svg><span>닷 액추에이터</span></button><div class="lab-d"><p><b>닷 액추에이터.</b> 초박형 점자 액추에이터를 촘촘히 배열해, 물체 표면의 굴곡을 읽고 그 모양 그대로 쥐는 면을 만듭니다.</p><small>핵심 기술</small></div></li><li class="{{ rbc1 }}"><button type="button" class="lab-pill" onClick="{{ rbGo1 }}" aria-expanded="{{ rbx1 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12h6"/><path d="M12 9v6"/></svg><span>로봇 손가락</span></button><div class="lab-d"><p><b>로봇 손가락.</b> 액추에이터와 엣지 AI를 손가락 끝에 담았습니다. 부드러움과 힘을 함께 갖춘 안정적인 그립을 만듭니다.</p><small>휴머노이드 손끝</small></div></li><li class="{{ rbc2 }}"><button type="button" class="lab-pill" onClick="{{ rbGo2 }}" aria-expanded="{{ rbx2 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12h6"/><path d="M12 9v6"/></svg><span>로봇 셀</span></button><div class="lab-d"><p><b>로봇 셀.</b> 닷패드 핀을 움직이는 바로 그 셀입니다. 손끝만 한 크기에 구동부를 모두 담아 어디에나 들어갑니다.</p><small>손끝만 한 구동부</small></div></li><li class="{{ rbc3 }}"><button type="button" class="lab-pill" onClick="{{ rbGo3 }}" aria-expanded="{{ rbx3 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12h6"/><path d="M12 9v6"/></svg><span>무전력 유지</span></button><div class="lab-d"><p><b>무전력 유지.</b> 전원을 끊어도 핀이 그 자리를 지킵니다. 쥔 상태를 유지하는 데 전력이 들지 않습니다.</p><small>전원 없이 유지</small></div></li></ul></sc-if>
           <sc-if value="{{ rbIsH }}" hint-placeholder-val="{{ false }}"><ul class="lab-list"><li class="{{ rbc4 }}"><button type="button" class="lab-pill" onClick="{{ rbGo4 }}" aria-expanded="{{ rbx4 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12h6"/><path d="M12 9v6"/></svg><span>햅틱 장갑</span></button><div class="lab-d"><p><b>햅틱 장갑.</b> 가상 공간의 질감·형태·움직임을 손끝에 전합니다. VR, 원격 로봇 제어, 접근성 기기에 쓰입니다.</p><small>VR · 원격 제어</small></div></li><li class="{{ rbc5 }}"><button type="button" class="lab-pill" onClick="{{ rbGo5 }}" aria-expanded="{{ rbx5 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12h6"/><path d="M12 9v6"/></svg><span>서비스 로봇</span></button><div class="lab-d"><p><b>서비스 로봇.</b> 보고 듣는 것 너머의 정보를 촉각으로 건넵니다. 집, 공공장소, 교육·의료 현장을 위해 설계했습니다.</p><small>촉각으로 소통하는 로봇</small></div></li><li class="{{ rbc6 }}"><button type="button" class="lab-pill" onClick="{{ rbGo6 }}" aria-expanded="{{ rbx6 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12h6"/><path d="M12 9v6"/></svg><span>두피 케어 헬멧</span></button><div class="lab-d"><p><b>두피 케어 헬멧.</b> 점자 액추에이터의 섬세한 진동과 LED 광 케어를 하나로 묶었습니다. 눈을 감고도 느껴지는 경험입니다.</p><small>두피 케어 헬멧</small></div></li><li class="{{ rbc7 }}"><button type="button" class="lab-pill" onClick="{{ rbGo7 }}" aria-expanded="{{ rbx7 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12h6"/><path d="M12 9v6"/></svg><span>닷 햅틱 연구소</span></button><div class="lab-d"><p><b>닷 햅틱 연구소.</b> 점자 디스플레이 기술에서 출발해, 손으로 느끼는 정보의 새로운 가능성을 산업과 함께 연구합니다.</p><small>연구</small></div></li></ul></sc-if>
         </div>
@@ -1966,12 +1990,12 @@ return {
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function reveal(){var els=[].slice.call(document.querySelectorAll('.hrv-auto:not(.rv-in)'));if(!els.length)return;
   if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('rv-in');});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{threshold:.35,rootMargin:'0px 0px -8% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('rv-in');io.unobserve(t);var sw=t.querySelector('.fx-sweep');if(sw){var n=t.querySelectorAll('.hw').length;setTimeout(function(){sw.classList.add('lit');},950+n*90);}}});},{threshold:.35,rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){if(!e.__rv){e.__rv=1;io.observe(e);}});}
 function place(g){var p=g.querySelector(':scope > .slide-pill');var on=g.querySelector(':scope > [aria-selected="true"],:scope > [aria-pressed="true"]');if(!p||!on)return;
   p.style.setProperty('--px',on.offsetLeft+'px');p.style.setProperty('--py',on.offsetTop+'px');p.style.setProperty('--pw',on.offsetWidth+'px');p.style.setProperty('--ph',on.offsetHeight+'px');
   if(!p.classList.contains('pill-on'))requestAnimationFrame(function(){p.classList.add('pill-on');});}
-function pills(){[].slice.call(document.querySelectorAll('.tabs,.seg2')).forEach(function(g){if(g.__pill)return;g.__pill=1;g.classList.add('has-pill');
+function pills(){[].slice.call(document.querySelectorAll('.tabs,.seg2,.news-tabs,.lab-seg')).forEach(function(g){if(g.__pill)return;g.__pill=1;g.classList.add('has-pill');
   var p=document.createElement('span');p.className='slide-pill';p.setAttribute('aria-hidden','true');g.insertBefore(p,g.firstChild);place(g);
   new MutationObserver(function(){place(g);}).observe(g,{subtree:true,attributes:true,attributeFilter:['aria-selected','aria-pressed']});
   if('ResizeObserver' in window)new ResizeObserver(function(){place(g);}).observe(g);});}
