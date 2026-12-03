@@ -21,7 +21,10 @@ img,video{display:block;max-width:100%}
 .skip:focus{left:8px}
 
 /* 머리 — 영상 위 흰 글자 */
-.head{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:28px var(--g);color:#fff}
+.head{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:24px var(--g);color:#fff;transition:transform .45s var(--ease-out),background-color .3s ease,padding .3s ease}
+/* Figure 식: 내려가면 숨고, 올리면 어두운 띠로 다시 나타남 */
+.head.solid{background:rgba(11,12,13,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-top:16px;padding-bottom:16px}
+.head.hide{transform:translateY(-100%)}
 .head .logo img{height:26px;width:auto;filter:brightness(0) invert(1)}
 .head nav{display:flex;gap:clamp(18px,3.4vw,56px)}
 .head nav a{font:500 15px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;opacity:.86;transition:opacity .25s}
@@ -31,9 +34,13 @@ img,video{display:block;max-width:100%}
 /* 영상 장 */
 .ch{position:relative;min-height:100vh;min-height:100svh;color:#fff;background:var(--night);overflow:hidden;display:flex}
 .ch video,.ch .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ch .poster{object-position:var(--pos,50% 50%);transform:scale(1.06);transition:transform 2.4s var(--ease-out)}
+.ch .poster.rv-in{transform:none}
+.ch .no{display:block;margin-bottom:14px;font:500 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:#ffb79a}
 .ch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 52%,rgba(0,0,0,.62) 100%);pointer-events:none}
 .ch .mark{position:absolute;z-index:2;left:var(--g);top:clamp(84px,11vh,120px);margin:0;font:400 clamp(64px,10.5vw,176px)/.86 var(--f-display);letter-spacing:-.035em;text-transform:uppercase}
 .ch .cap{position:relative;z-index:2;margin:auto var(--g) clamp(48px,9vh,96px) auto;max-width:620px}
+.ch .lead{position:relative;z-index:2;margin:auto auto clamp(56px,10vh,110px) var(--g);max-width:900px;font:400 clamp(34px,4.2vw,68px)/1.18 var(--f-display);letter-spacing:-.02em}
 .ch h2{margin:0 0 18px;font:400 clamp(30px,3.2vw,50px)/1.05 var(--f-display);letter-spacing:-.01em;text-transform:uppercase}
 .ch p{margin:0;font-size:clamp(17px,1.35vw,21px);line-height:1.62;color:rgba(255,255,255,.92)}
 .ch .eye{display:block;margin-bottom:14px;font:500 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
@@ -47,7 +54,10 @@ img,video{display:block;max-width:100%}
 .stage{background:var(--night);color:#fff;padding:clamp(96px,14vh,160px) var(--g);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:end}
 .stage .frame{border-radius:18px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.55);background:#fbfaf7;aspect-ratio:16/9}
 .stage .frame video{width:100%;height:100%;object-fit:cover}
-.stage h2{margin:0 0 18px;font:400 clamp(30px,3.2vw,50px)/1.05 var(--f-display);text-transform:uppercase}
+.stage h2{margin:0 0 22px;line-height:0}
+.stage h2 img{height:clamp(30px,2.6vw,42px);width:auto;filter:invert(1)}
+.stage h2.tw-word{font:400 clamp(30px,3.2vw,50px)/1.05 var(--f-display);text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .stage p{margin:0;color:rgba(255,255,255,.86);font-size:clamp(17px,1.35vw,21px)}
 .stage .eye{display:block;margin-bottom:14px;font:500 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .stage .go{display:inline-flex;margin-top:28px;font:500 15px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:6px}
@@ -104,11 +114,15 @@ img,video{display:block;max-width:100%}
   .stories{grid-template-columns:1fr}
   .end .cols{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.up{opacity:1;transform:none;transition:none}}
+/* 맨 위로 (메인과 같은 모양) */
+.to-top{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:60;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:rgba(255,255,255,.78);border:1px solid rgba(14,17,19,.12);box-shadow:0 8px 24px -12px rgba(14,17,19,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-decoration:none;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out),background-color .25s ease,color .25s ease}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.up{opacity:1;transform:none;transition:none}.head,.to-top,.ch .poster{transition:none}.ch .poster{transform:none}}
 </style></head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
-<header class="head">
+<header class="head" id="top">
   <a class="logo" href="index.html" aria-label="Dot Inc. 홈"><img src="assets/dot_logo_noaccent.svg" alt=""></a>
   <nav aria-label="주 메뉴">
     <a href="index.html#products">Products</a>
@@ -120,46 +134,56 @@ img,video{display:block;max-width:100%}
 </header>
 
 <main id="main">
-  <!-- 01 첫 장 -->
-  <section class="ch" aria-labelledby="c1">
+  <!-- 첫 장 -->
+  <section class="ch ch-left" aria-label="회사 소개">
     <video src="assets/kv-clip.mp4" poster="assets/kv-poster.jpg" muted loop playsinline preload="auto" data-auto aria-hidden="true"></video>
-    <h1 class="mark">Dot Inc.</h1>
-    <div class="cap">
-      <h2 id="c1">Company</h2>
-      <p>닷은 세상의 모든 이가 동등하게 경험할 수 있는 미래를 꿈꿉니다.</p>
-    </div>
+    <h1 class="sr">Dot Inc. 회사 소개</h1>
+    <p class="lead">닷은 세상의 모든 이가 동등하게 경험할 수 있는 미래를 꿈꿉니다.</p>
     <button class="vctl" type="button" aria-label="배경 영상 멈춤">II</button>
   </section>
 
-  <!-- 02 제품 -->
-  <section class="ch" aria-labelledby="c2">
-    <video src="assets/dotpad-showcase.mp4" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
-    <div class="cap">
-      <span class="eye">Dot Pad</span>
-      <h2 id="c2">Dot's Vision</h2>
-      <p>닷은 시각장애인을 위한 합리적인 가격의 기술을 개발하고자 끊임없이 노력해왔습니다. 장애인과 비장애인 누구나 쉽게 정보에 접근할 수 있는 기술을 만들어가고 있습니다.</p>
-    </div>
-    <button class="vctl" type="button" aria-label="배경 영상 멈춤">II</button>
+  <!-- 01 닷패드 -->
+  <section class="ch ch-left" aria-labelledby="c1">
+    <img class="poster" src="assets/co-surface.webp" alt="" loading="lazy" style="--pos:50% 40%">
+    <div class="cap"><span class="no">01 · Dot Pad</span><h2 id="c1">손끝으로 읽는 화면</h2><p>2,400개 핀으로 그래픽을, 20셀로 점자를 한 기기에서 읽습니다.</p></div>
   </section>
 
-  <!-- 03 콘텐츠 — 실제 서비스 화면 -->
-  <section class="stage" aria-labelledby="c3">
+  <!-- 02 사람 -->
+  <section class="ch ch-left" aria-labelledby="c2">
+    <img class="poster" src="assets/co-two-people.webp" alt="" loading="lazy" style="--pos:50% 30%">
+    <div class="cap"><span class="no">02 · 사람</span><h2 id="c2">교실에서, 일터에서</h2><p>누군가는 발표를 시작했고, 누군가는 수업을 듣고, 또 다른 누군가는 아이에게 책을 읽어 주기 시작했습니다.</p></div>
+  </section>
+
+  <!-- 03 Tactile Worlds -->
+  <section class="ch ch-left" aria-labelledby="c3">
+    <img class="poster" src="assets/co-tib.webp" alt="" loading="lazy" style="--pos:50% 50%">
+    <div class="cap"><span class="no">03 · Tactile Worlds</span><h2 id="c3">좋은 촉각 자료를 한곳에</h2><p>찾고, 만들고, 손끝으로 나누는 무료 촉각 학습 자료.</p></div>
+  </section>
+
+  <!-- 03 이어서 — 실제 서비스 화면 -->
+  <section class="stage" aria-labelledby="c3b">
     <div class="vbox">
       <div class="frame"><video src="assets/tw-bank-scene.mp4" muted loop playsinline preload="none" data-auto aria-label="택타일 이미지 뱅크에서 나비를 검색하고, 촉각 그래픽을 열어 핀 미리보기와 만져 보기 안내를 보는 실제 화면"></video></div>
       <button class="vctl" type="button" aria-label="화면 영상 멈춤">II</button>
     </div>
     <div>
       <span class="eye">Software</span>
-      <h2 id="c3">Tactile Worlds</h2>
+      <h2 id="c3b" class="tw-word">Tactile Worlds</h2>
       <p>Tactile Worlds는 시각장애 학습자를 위한 촉각 학습 자료 플랫폼입니다. 촉각 그래픽, 점자 도서, 게임을 닷패드에서 무료로 이용할 수 있습니다.</p>
       <a class="go" href="https://tactileworlds.com" target="_blank" rel="noopener">tactileworlds.com ↗</a>
     </div>
   </section>
 
+  <!-- 04 곳곳 -->
+  <section class="ch ch-left" aria-labelledby="c4">
+    <img class="poster" src="assets/co-demo.webp" alt="" loading="lazy" style="--pos:50% 30%">
+    <div class="cap"><span class="no">04 · 곳곳</span><h2 id="c4">더 많은 곳으로</h2><p>학교와 공공기관, 기업과 함께.</p></div>
+  </section>
+
   <!-- 04 ESG -->
   <section class="sec" aria-labelledby="esg">
     <h2 class="big" id="esg">ESG</h2>
-    <p class="lede">시각과 시청각 장애를 가진 분들이 세상과 좀 더 연결될 수 있을 때까지, 모두가 장애의 유무에 상관없이 풍요로운 삶을 누릴 때까지, 조금 더 편리한 삶을 살 수 있도록 장애 친화적인 환경을 만들어 가겠습니다.</p>
+    <p class="lede">닷은 시각장애인을 위한 합리적인 가격의 기술을 개발하고자 끊임없이 노력해왔습니다. 시각과 시청각 장애를 가진 분들이 세상과 좀 더 연결될 수 있을 때까지, 모두가 장애의 유무에 상관없이 풍요로운 삶을 누릴 때까지, 조금 더 편리한 삶을 살 수 있도록 장애 친화적인 환경을 만들어 가겠습니다.</p>
     <ol class="rows">
       <li class="up"><span class="no" aria-hidden="true">01</span><div><h3>Environmental</h3><p>수십만 페이지의 두꺼운 점자책 인쇄물을 내 손안의 디지털 태블릿으로, 환경 인증까지 취득한 닷의 촉각 패드</p></div></li>
       <li class="up"><span class="no" aria-hidden="true">02</span><div><h3>Social</h3><ul><li>제품에 대한 사회적 책임</li><li>포용적 인프라 구축</li><li>다양성 확보를 위한 노력</li></ul></div></li>
@@ -172,7 +196,7 @@ img,video{display:block;max-width:100%}
     <video src="assets/dotpad-render.mp4" poster="assets/dotpad-render-poster.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
     <div class="cap">
       <h2 id="c5">Feel the dots</h2>
-      <p>Dot을 통해 누군가는 발표를 시작했고, 누군가는 수업을 듣고, 또 다른 누군가는 아이에게 책을 읽어주기 시작했습니다.</p>
+      <p>이들의 삶에는 분명히 무언가가 달라졌습니다. 그리고 그 변화는 오늘도, 또 한 사람에게 시작되고 있습니다.</p>
     </div>
     <button class="vctl" type="button" aria-label="배경 영상 멈춤">II</button>
   </section>
@@ -215,6 +239,7 @@ img,video{display:block;max-width:100%}
   </div>
   <small>© Dotincorp. All Rights Reserved · 시안 페이지</small>
 </footer>
+<a href="#top" class="to-top" aria-label="맨 위로" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></a>
 
 <script>
 (function(){
@@ -234,10 +259,18 @@ img,video{display:block;max-width:100%}
       if(e.isIntersecting){if(!v.__held){if(v.preload==='none')v.preload='auto';v.play().catch(function(){});}}
       else if(!v.paused)v.pause();});},{threshold:.25});
     vids.forEach(function(v){io.observe(v)});
-    var ups=document.querySelectorAll('.up');
+    var ups=document.querySelectorAll('.up,.ch .poster');
     var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io2.unobserve(e.target);}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
     ups.forEach(function(u){io2.observe(u)});
-  } else {document.querySelectorAll('.up').forEach(function(u){u.classList.add('rv-in')});}
+  } else {document.querySelectorAll('.up,.ch .poster').forEach(function(u){u.classList.add('rv-in')});}
+  // 머리: 내려가면 숨기고 올리면 보이기
+  var head=document.querySelector('.head'),lastY=scrollY;
+  function onScroll(){var y=scrollY;head.classList.toggle('solid',y>80);if(y>lastY+4&&y>160&&!head.contains(document.activeElement))head.classList.add('hide');else if(y<lastY-4||y<=160)head.classList.remove('hide');lastY=y;
+    tt.classList.toggle('show',y>innerHeight*1.5);tt.tabIndex=y>innerHeight*1.5?0:-1;}
+  var tt=document.querySelector('.to-top');
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  head.addEventListener('focusin',function(){head.classList.remove('hide')});
+  tt.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});var f=head.querySelector('a');if(f)f.focus({preventScroll:true});});
   vids.forEach(setBtn);
 })();
 </script>
