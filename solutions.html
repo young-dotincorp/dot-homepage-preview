@@ -15,10 +15,6 @@ img,video{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:2px solid #2f7bff;outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{left:8px}
-.frame{max-width:1408px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
-.chip-o{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid var(--ink);border-radius:6px;font:500 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
-.obtn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 20px 0 24px;border:1px solid var(--ink);border-radius:14px;text-decoration:none;font:500 16px/1 var(--f-body);transition:background-color .25s ease,color .25s ease}
-.obtn:hover{background:var(--ink);color:#fff}
 /* 첫 화면 */
 .sh{padding-top:72px}
 .sh .frame{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--g);padding:clamp(56px,8vh,96px) var(--g) clamp(48px,7vh,80px)}
@@ -31,12 +27,10 @@ a{color:inherit}
 .sol-trust{padding:clamp(56px,8vh,96px) 0 0}
 .sol-trust .frame{padding:0 var(--g) clamp(40px,6vh,64px)}
 /* 단계 카드 */
-.wf{padding-top:clamp(80px,12vh,140px)}
-.wf-head .frame{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--g);padding:0 var(--g) clamp(48px,7vh,80px)}
-.wf-head h2{margin:16px 0 0;font:400 clamp(34px,3.8vw,56px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
-.wf-head p{align-self:end;margin:0;max-width:460px;color:var(--ink-2);word-break:keep-all}
+.wf{padding:clamp(80px,12vh,140px) 0 clamp(80px,12vh,140px)}
+.wf-head .split{padding-bottom:clamp(48px,7vh,80px)}
 .wf-list{list-style:none;margin:0 auto;padding:0 var(--g);max-width:1408px;display:grid;gap:clamp(20px,3vh,32px)}
-.wf-card{position:sticky;top:calc(96px + var(--k) * 18px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(72vh,640px);padding:clamp(32px,5vw,72px);border-radius:clamp(28px,3vw,44px);background:var(--grad-soft);box-shadow:0 -1px 0 rgba(14,17,19,.04),0 30px 60px -40px rgba(14,17,19,.25)}
+display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(72vh,640px);padding:clamp(32px,6vw,120px)}
 .wf-no{font:500 13px/1 var(--f-mono);letter-spacing:.08em;color:var(--muted)}
 .wf-card h3{margin:14px 0 18px;font:400 clamp(28px,2.8vw,42px)/1.15 var(--f-display);letter-spacing:-.015em;word-break:keep-all}
 .wf-card p{margin:0;max-width:46ch;color:var(--ink-2);word-break:keep-all}
@@ -54,34 +48,21 @@ a{color:inherit}
 .nums b em{font-style:normal;color:transparent;background:var(--grad-text);-webkit-background-clip:text;background-clip:text}
 .nums span{color:var(--ink-2);word-break:keep-all}
 /* 현장 */
-.gp{padding-top:clamp(96px,14vh,160px)}
-.gp-head .frame{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--g);padding:0 var(--g) clamp(40px,6vh,64px)}
-.gp-head h2{margin:16px 0 0;font:400 clamp(34px,3.8vw,56px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
-.gp-head p{align-self:end;margin:0;max-width:460px;color:var(--ink-2);word-break:keep-all}
-.g-wrap{position:relative}
-.g-row{list-style:none;margin:0;padding:0 var(--g);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.g-row::-webkit-scrollbar{display:none}
-.g-item{flex:0 0 clamp(260px,30vw,440px);scroll-snap-align:start;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#e8e6e3}
-.g-item img{width:100%;height:100%;object-fit:cover}
-.g-nav{display:flex;gap:8px;justify-content:flex-end;padding:20px var(--g) 0;max-width:1408px;margin:0 auto}
-.g-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background-color .25s,color .25s}
-.g-nav button:hover{background:var(--ink);color:#fff}
+.gp{padding:clamp(96px,14vh,160px) 0 clamp(64px,10vh,120px)}
+.gp-head .split{padding-bottom:clamp(24px,4vh,40px)}
 .story{max-width:1408px;margin:clamp(48px,7vh,80px) auto 0;padding:0 var(--g)}
-.story blockquote{margin:0;padding:clamp(32px,5vw,64px);border-radius:clamp(28px,3vw,44px);background:var(--grad-soft)}
+.story blockquote{margin:0;padding:clamp(36px,6vw,96px)}
 .story h3{margin:0 0 20px;font:400 clamp(26px,2.6vw,38px)/1.2 var(--f-display);letter-spacing:-.015em;word-break:keep-all}
 .story p{margin:0;max-width:72ch;color:var(--ink-2);word-break:keep-all}
 .story small{display:block;margin-top:28px;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.sol-end{padding-top:clamp(96px,14vh,160px)}
-/* 떠오름 */
-.up{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
-.up.rv-in{opacity:1;transform:none}
+.sol-end{padding-top:clamp(48px,8vh,96px)}
 @media (max-width:860px){
-  .sh .frame,.wf-head .frame,.gp-head .frame{grid-template-columns:1fr}
-  .wf-card{position:relative;top:auto;grid-template-columns:1fr;min-height:0}
+  .sh .frame{grid-template-columns:1fr}
+  .wf-card{grid-template-columns:1fr;min-height:0}
   .nums{grid-template-columns:1fr}.nums li+li{border-left:0;border-top:1px solid var(--line);padding-left:0}.nums li{min-height:0}
   .media{height:56vh}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.up{opacity:1;transform:none;transition:none}.wf-card{position:relative;top:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.up{opacity:1;transform:none;transition:none}}
 </style></head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
@@ -114,7 +95,7 @@ a{color:inherit}
 <main id="main">
   <section class="sh" aria-labelledby="shTitle">
     <div class="frame">
-      <div><span class="chip-o">B to G · 공공·교육 기관</span><h1 id="shTitle">기술로 구현하는 포용적인 스마트 교육 환경</h1></div>
+      <div><span class="chip-o">B to G · 공공·교육 기관</span><h1 id="shTitle" data-words>기술로 구현하는 포용적인 스마트 교육 환경</h1></div>
       <div class="r"><p>닷의 B2G는 단일 제품 공급을 넘어, 하드웨어, 소프트웨어, 현장 교육, 그리고 전문 컨설팅을 아우르는 맞춤형 통합 공급 모델입니다.</p><a class="obtn" href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener">도입 문의 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7L7 17M8 7h9v9"></path></svg></a></div>
     </div>
   </section>
@@ -131,22 +112,22 @@ a{color:inherit}
     </div>
   </section>
 
-  <section class="wf" aria-labelledby="wfTitle">
-    <div class="wf-head"><div class="frame"><div><span class="chip-o">Our approach</span><h2 id="wfTitle">각국 교육 환경에 맞춘 맞춤형 촉각 교육 컨설팅</h2></div><p>우리는 기술을 넘어, 스스로 성장하고 발전하는 지속 가능한 촉각 교육 생태계를 구축합니다.</p></div></div>
+  <section class="wf aura" aria-labelledby="wfTitle">
+    <div class="wf-head"><div class="frame"><div class="split"><div><span class="chip-o">Our approach</span><h2 id="wfTitle" data-words>각국 교육 환경에 맞춘 맞춤형 촉각 교육 컨설팅</h2></div><p>우리는 기술을 넘어, 스스로 성장하고 발전하는 지속 가능한 촉각 교육 생태계를 구축합니다.</p></div></div></div>
     <ol class="wf-list">
-      <li class="wf-card" style="--k:1">
+      <li class="wf-card glass up" style="--k:1">
         <div class="wf-txt"><span class="wf-no">01</span><h3>사전 진단</h3><p>각국의 특수교육 정책, 예산 구조, 디지털 격차, 기기 도입 현황과 교사 역량을 종합적으로 분석합니다. 공공기관 및 교육기관과 협력하여, 촉각 디바이스 도입의 필요성과 실행 가능성을 진단합니다.</p></div>
         <div class="wf-vis"><img src="assets/sol-teacher.webp" alt="교사가 학생에게 닷패드를 설명하는 장면" loading="lazy" style="object-position:50% 50%"></div>
       </li>
-      <li class="wf-card" style="--k:2">
+      <li class="wf-card glass up" style="--k:2">
         <div class="wf-txt"><span class="wf-no">02</span><h3>현지화 전략 수립</h3><p>각국의 교육 커리큘럼과 고유한 문화적 특성까지 존중하며, 현지에 최적화된 솔루션을 함께 설계합니다.</p></div>
         <div class="wf-vis"><img src="assets/sol-apps.webp" alt="태블릿과 노트북에 띄운 닷 앱 화면: 정육면체, 세계 지도, 점자 표" loading="lazy" style="object-position:50% 50%"></div>
       </li>
-      <li class="wf-card" style="--k:3">
+      <li class="wf-card glass up" style="--k:3">
         <div class="wf-txt"><span class="wf-no">03</span><h3>연수 및 실행</h3><p>시각장애 교육 현장의 교사와 실무자 대상 연수를 통해 촉각 디바이스의 실제 활용법과 교수 설계 역량을 강화합니다. 닷의 하드웨어와 소프트웨어가 수업 현장에 자연스럽게 연결되도록 현장 밀착형 지원을 제공합니다.</p></div>
         <div class="wf-vis"><img src="assets/sol-hand.webp" alt="손끝으로 닷패드의 촉각 그래픽을 읽는 장면" loading="lazy" style="object-position:50% 50%"></div>
       </li>
-      <li class="wf-card" style="--k:4">
+      <li class="wf-card glass up" style="--k:4">
         <div class="wf-txt"><span class="wf-no">04</span><h3>성과 관리 및 제도화</h3><p>교육 효과를 모니터링하고 데이터를 기반으로 정책 반영, 예산 편성, 제도화 전략을 수립합니다. 정부 및 교육부와 연계한 확산 모델을 통해 지속 가능한 촉각 교육 체계를 구축합니다.</p></div>
         <div class="wf-vis"><img src="assets/sol-pads.webp" alt="촉각 그래픽을 띄운 닷패드 세 대" loading="lazy" style="object-position:50% 50%"></div>
       </li>
@@ -155,7 +136,7 @@ a{color:inherit}
 
   <section class="stats" aria-labelledby="stTitle">
     <div class="frame">
-      <h2 id="stTitle" class="up">시각장애인을 위한 교육, 기술로 설계합니다.</h2>
+      <h2 id="stTitle" data-words>시각장애인을 위한 교육, 기술로 설계합니다.</h2>
       <p class="lead up">모두가 동등하게 배우는 교실을 위해, 기술이 교육의 문턱을 낮춥니다.</p>
       <ul class="nums">
         <li class="up"><b><em>5</em>개국</b><span>한국 · 미국 · 파라과이 · 캄보디아 · 우즈베키스탄의 교육 현장</span></li>
@@ -165,11 +146,10 @@ a{color:inherit}
     </div>
   </section>
 
-  <section class="gp" aria-labelledby="gpTitle">
-    <div class="gp-head"><div class="frame"><div><span class="chip-o">Global projects</span><h2 id="gpTitle">단순한 보급을 넘어, 교육 시스템을 바꾸는 혁신</h2></div><p>전 세계 공교육이 선택한 촉각 디바이스. 파라과이 교육부, 미국 VA 병원, 캄보디아 특수학교까지 시각장애인을 위한 교육 혁신이 시작되었습니다.</p></div></div>
-    <div class="g-wrap"><ul class="g-row" id="gRow" tabindex="0" aria-label="세계 교육 현장 사진"><li class="g-item"><img src="assets/sol-g1.webp" alt="" loading="lazy"></li><li class="g-item"><img src="assets/sol-us.webp" alt="" loading="lazy"></li><li class="g-item"><img src="assets/sol-g2.webp" alt="" loading="lazy"></li><li class="g-item"><img src="assets/sol-g4.webp" alt="" loading="lazy"></li><li class="g-item"><img src="assets/sol-g3.webp" alt="" loading="lazy"></li><li class="g-item"><img src="assets/sol-g5.webp" alt="" loading="lazy"></li></ul>
-      <div class="g-nav"><button type="button" data-d="-1" aria-label="이전 사진">←</button><button type="button" data-d="1" aria-label="다음 사진">→</button></div></div>
-    <div class="story up"><blockquote><h3>미국 공교육이 선택한 기준, 이제 세계의 표준으로.</h3><p>닷(Dot)의 혁신 기술과 Humanware, APH 등 글로벌 리더들의 파트너십으로 탄생한 ‘모나크 프로젝트’가 시각장애 교육의 새로운 국제 표준(Global Standard)을 제시합니다. 북미에서의 성공을 발판 삼아, 아시아를 비롯한 전 세계 공교육 현장으로 빠르게 확장되고 있습니다.</p><small>Monarch project · Humanware · APH</small></blockquote></div>
+  <section class="gp aura" aria-labelledby="gpTitle">
+    <div class="gp-head"><div class="frame"><div class="split"><div><span class="chip-o">Global projects</span><h2 id="gpTitle" data-words>단순한 보급을 넘어, 교육 시스템을 바꾸는 혁신</h2></div><p>전 세계 공교육이 선택한 촉각 디바이스. 파라과이 교육부, 미국 VA 병원, 캄보디아 특수학교까지 시각장애인을 위한 교육 혁신이 시작되었습니다.</p></div></div></div>
+    <div class="ticker" tabindex="0" aria-label="현장 사진 — 마우스를 올리거나 초점을 두면 멈춥니다"><div class="ticker-track"><figure class="ticker-item big" style="--w:505px;--h:526px;margin:0"><img src="assets/sol-g1.webp" alt="행사장에서 닷패드를 읽는 학생" loading="lazy"></figure><figure class="ticker-item" style="--w:280px;--h:420px;margin:0"><img src="assets/sol-us.webp" alt="점자책 더미 옆에서 닷패드를 든 학생" loading="lazy"></figure><figure class="ticker-item" style="--w:368px;--h:394px;margin:0"><img src="assets/sol-g2.webp" alt="교육 현장 사진" loading="lazy"></figure><figure class="ticker-item big" style="--w:557px;--h:614px;margin:0"><img src="assets/sol-hand.webp" alt="손끝으로 닷패드를 읽는 장면" loading="lazy"></figure><figure class="ticker-item" style="--w:387px;--h:339px;margin:0"><img src="assets/sol-g4.webp" alt="수업에서 닷패드를 쓰는 모습" loading="lazy"></figure><figure class="ticker-item" style="--w:362px;--h:411px;margin:0"><img src="assets/sol-g3.webp" alt="교육 현장 사진" loading="lazy"></figure><figure class="ticker-item big" style="--w:513px;--h:517px;margin:0"><img src="assets/sol-teacher.webp" alt="교사가 학생에게 닷패드를 설명하는 장면" loading="lazy"></figure><figure class="ticker-item" style="--w:420px;--h:470px;margin:0"><img src="assets/sol-g5.webp" alt="교육 현장 사진" loading="lazy"></figure></div></div>
+    <div class="story up"><blockquote class="glass"><h3>미국 공교육이 선택한 기준, 이제 세계의 표준으로.</h3><p>닷(Dot)의 혁신 기술과 Humanware, APH 등 글로벌 리더들의 파트너십으로 탄생한 ‘모나크 프로젝트’가 시각장애 교육의 새로운 국제 표준(Global Standard)을 제시합니다. 북미에서의 성공을 발판 삼아, 아시아를 비롯한 전 세계 공교육 현장으로 빠르게 확장되고 있습니다.</p><small>Monarch project · Humanware · APH</small></blockquote></div>
   </section>
 
   <section class="sol-end wrap" id="contact" aria-labelledby="endTitle">
@@ -230,51 +210,6 @@ a{color:inherit}
 </footer>
 <a href="#main" class="to-top" aria-label="맨 위로" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></a>
 
-<script>
-(function(){
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
-  function btnOf(v){var s=v.closest('.ch,.vbox,.media');return s&&s.querySelector('.vctl');}
-  function setBtn(v){var b=btnOf(v);if(!b)return;var on=!v.paused;b.textContent=on?'II':'▶';b.setAttribute('aria-label',(on?'영상 멈춤':'영상 재생'));}
-  vids.forEach(function(v){
-    v.__user=false;
-    var b=btnOf(v);
-    if(b)b.addEventListener('click',function(){v.__user=true;if(v.paused){v.__held=false;v.play().catch(function(){});}else{v.__held=true;v.pause();}});
-    v.addEventListener('play',function(){setBtn(v)});v.addEventListener('pause',function(){setBtn(v)});
-    if(reduce){v.__held=true;v.removeAttribute('autoplay');setBtn(v);}
-  });
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
-      if(e.isIntersecting){if(!v.__held){if(v.preload==='none')v.preload='auto';v.play().catch(function(){});}}
-      else if(!v.paused)v.pause();});},{threshold:.25});
-    vids.forEach(function(v){io.observe(v)});
-    var ups=document.querySelectorAll('.up,.ch .poster');
-    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io2.unobserve(e.target);}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
-    ups.forEach(function(u){io2.observe(u)});
-  } else {document.querySelectorAll('.up,.ch .poster').forEach(function(u){u.classList.add('rv-in')});}
-  // 머리(메인과 같은 .fhead): 어두운 장 위에선 dark, 내려가면 숨고 올리면 보임
-  var head=document.querySelector('.fhead'),lastY=scrollY,tt=document.querySelector('.to-top');
-  function tone(){var x=innerWidth/2,y=Math.min(40,head.offsetHeight/2);head.style.visibility='hidden';var el=document.elementFromPoint(x,y);head.style.visibility='';var d=el&&el.closest('.media,.end');head.classList.toggle('dark',!!d);}
-  function onScroll(){var y=scrollY;if(y>lastY+4&&y>160&&!head.contains(document.activeElement)&&menu.hidden)head.classList.add('hide');else if(y<lastY-4||y<=160)head.classList.remove('hide');lastY=y;tone();
-    var on=y>innerHeight*1.5;tt.classList.toggle('show',on);tt.tabIndex=on?0:-1;}
-  // 전체 메뉴(메인과 같은 .fmenu · .in/.out)
-  var menu=document.getElementById('fmenu'),burger=head.querySelector('.fburger'),bl=burger.querySelector('.bl'),mT;
-  function openM(){clearTimeout(mT);menu.hidden=false;menu.className='fmenu';requestAnimationFrame(function(){requestAnimationFrame(function(){menu.classList.add('in');bl.classList.add('in');})});burger.setAttribute('aria-expanded','true');burger.setAttribute('aria-label','전체 메뉴 닫기');document.documentElement.style.overflow='hidden';setTimeout(function(){var x=menu.querySelector('.fm-x');if(x)x.focus();},50);}
-  function closeM(){if(menu.hidden)return;menu.classList.remove('in');menu.classList.add('out');bl.classList.remove('in');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','전체 메뉴 열기');document.documentElement.style.overflow='';mT=setTimeout(function(){menu.hidden=true;menu.className='fmenu';burger.focus();},reduce?0:800);}
-  burger.addEventListener('click',function(){menu.hidden?openM():closeM();});
-  menu.addEventListener('click',function(e){if(e.target.closest('a,.fm-x'))closeM();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
-  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',tone);onScroll();
-  head.addEventListener('focusin',function(){head.classList.remove('hide')});
-  tt.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});var f=head.querySelector('a');if(f)f.focus({preventScroll:true});});
-  // 구독 칸(시안 — 저장하지 않음, 메인과 같은 안내)
-  var sf=document.querySelector('.sub-form'),sm=document.querySelector('.sub-msg');
-  if(sf)sf.addEventListener('submit',function(e){e.preventDefault();var inp=sf.querySelector('input');if(!inp.value||!inp.checkValidity()){sm.textContent='이메일 주소를 확인해 주세요. 예: name@example.com';inp.focus();return;}sm.textContent='시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.';});
-  vids.forEach(setBtn);
-})();
-</script>
-<script>
-(function(){var r=document.getElementById('gRow');document.querySelectorAll('.g-nav button').forEach(function(b){b.addEventListener('click',function(){var w=r.querySelector('.g-item').offsetWidth+16;r.scrollBy({left:w*(+b.dataset.d),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});
-r.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(r.querySelector('.g-item').offsetWidth+16),behavior:'smooth'});}});})();
-</script>
+<script src="assets/site.js" defer></script>
+
 </body></html>

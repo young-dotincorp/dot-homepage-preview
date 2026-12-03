@@ -78,9 +78,6 @@ img,video{display:block;max-width:100%}
 .hist li b{font:500 15px/1.9 var(--f-display);color:var(--muted)}
 .hist .more{display:inline-flex;margin-top:36px;font:500 15px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:6px}
 
-/* 떠오름 (fx-enter) */
-.up{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:calc(var(--i,0) * 60ms)}
-.up.rv-in{opacity:1;transform:none}
 
 @media (max-width:860px){
   .ch .cap{margin:auto var(--g) 56px var(--g)}
@@ -90,8 +87,6 @@ img,video{display:block;max-width:100%}
   .stories{grid-template-columns:1fr}
 }
 /* Figure 식 테두리 단추 · 가운데 왼쪽 글 */
-.obtn{display:inline-flex;align-items:center;gap:22px;height:56px;padding:0 24px 0 28px;border:1px solid rgba(255,255,255,.9);border-radius:14px;color:#fff;text-decoration:none;font:500 17px/1 var(--f-body);transition:background-color .25s ease,color .25s ease}
-a.obtn:hover,.duo-i:hover .obtn{background:#fff;color:var(--ink)}
 .ch .cap.mid{margin-top:auto;margin-bottom:auto}
 .ch .cap.mid .obtn{margin-top:32px}
 /* 두 갈래 */
@@ -104,7 +99,7 @@ a.obtn:hover,.duo-i:hover .obtn{background:#fff;color:var(--ink)}
 .duo-i .t{font:400 clamp(44px,5.4vw,92px)/.9 var(--f-display);letter-spacing:-.03em;text-transform:uppercase}
 .duo-i .obtn{flex:none}
 @media (max-width:860px){.duo{grid-template-columns:1fr}.duo-i{min-height:70vh;flex-direction:column;align-items:flex-start;justify-content:flex-end}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.up{opacity:1;transform:none;transition:none}.ch .poster{transition:none}.ch .poster{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ch .poster{transition:none;transform:none}}
 </style></head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
@@ -177,7 +172,7 @@ a.obtn:hover,.duo-i:hover .obtn{background:#fff;color:var(--ink)}
 
   <!-- 04 ESG -->
   <section class="sec" aria-labelledby="esg">
-    <h2 class="big" id="esg">ESG</h2>
+    <h2 class="big" id="esg" data-words>ESG</h2>
     <p class="lede">닷은 시각장애인을 위한 합리적인 가격의 기술을 개발하고자 끊임없이 노력해왔습니다. 시각과 시청각 장애를 가진 분들이 세상과 좀 더 연결될 수 있을 때까지, 모두가 장애의 유무에 상관없이 풍요로운 삶을 누릴 때까지, 조금 더 편리한 삶을 살 수 있도록 장애 친화적인 환경을 만들어 가겠습니다.</p>
     <ol class="rows">
       <li class="up"><span class="no" aria-hidden="true">01</span><div><h3>Environmental</h3><p>수십만 페이지의 두꺼운 점자책 인쇄물을 내 손안의 디지털 태블릿으로, 환경 인증까지 취득한 닷의 촉각 패드</p></div></li>
@@ -198,9 +193,10 @@ a.obtn:hover,.duo-i:hover .obtn{background:#fff;color:var(--ink)}
   </section>
 
   <!-- 06 이야기 -->
-  <section class="sec" aria-labelledby="st">
-    <h2 class="big" id="st">Impact Story</h2>
-    <ul class="stories">
+  <section class="sec aura" aria-labelledby="st" style="padding-inline:0">
+    <div class="frame"><div class="split" style="padding-bottom:clamp(32px,5vh,56px)"><div><span class="chip-o">Impact story</span><h2 id="st" data-words>당신의 그 가능성을 응원합니다.</h2></div><p>세상을 바꾸는 당신의 시작점, Dot. Dot을 통해 누군가는 발표를 시작했고, 누군가는 수업을 듣고, 또 다른 누군가는 아이에게 책을 읽어주기 시작했습니다.</p></div></div>
+    <div class="ticker" tabindex="0" aria-label="현장 사진 — 마우스를 올리거나 초점을 두면 멈춥니다"><div class="ticker-track"><figure class="ticker-item" style="--w:368px;--h:394px;margin:0"><img src="assets/co-story-0.webp" alt="닷워치를 든 학생" loading="lazy"></figure><figure class="ticker-item big" style="--w:505px;--h:526px;margin:0"><img src="assets/sol-g1.webp" alt="행사장에서 닷패드를 읽는 학생" loading="lazy"></figure><figure class="ticker-item big" style="--w:557px;--h:614px;margin:0"><img src="assets/co-two-people.webp" alt="두 사람이 닷패드를 함께 읽는 장면" loading="lazy"></figure><figure class="ticker-item" style="--w:280px;--h:420px;margin:0"><img src="assets/sol-us.webp" alt="점자책 더미 옆에서 닷패드를 든 학생" loading="lazy"></figure><figure class="ticker-item" style="--w:362px;--h:411px;margin:0"><img src="assets/co-story-2.webp" alt="닷패드를 읽는 고객" loading="lazy"></figure><figure class="ticker-item big" style="--w:513px;--h:517px;margin:0"><img src="assets/sol-hand.webp" alt="손끝으로 닷패드를 읽는 장면" loading="lazy"></figure><figure class="ticker-item" style="--w:387px;--h:339px;margin:0"><img src="assets/sol-g4.webp" alt="수업에서 닷패드를 쓰는 모습" loading="lazy"></figure><figure class="ticker-item" style="--w:420px;--h:470px;margin:0"><img src="assets/co-story-1.webp" alt="노트북과 닷패드로 발표를 준비하는 모습" loading="lazy"></figure></div></div>
+    <ul class="stories" style="padding-inline:var(--g)">
       <li class="up" style="--i:0"><figure><img src="assets/co-story-0.webp" alt="" loading="lazy"><blockquote>“슬라이드를 촉각으로 느끼는 순간, 발표가 쉬워졌어요.”</blockquote><figcaption>Dave Williams · 영국 시각장애인 협회(RNIB) Inclusive Design Specialist</figcaption></figure></li>
       <li class="up" style="--i:1"><figure><img src="assets/co-story-1.webp" alt="" loading="lazy"><blockquote>“Dot Pad의 가능성은 훨씬 더 커질 것 같아요.”</blockquote><figcaption>시각장애인 고객</figcaption></figure></li>
       <li class="up" style="--i:2"><figure><img src="assets/co-story-2.webp" alt="" loading="lazy"><blockquote>“이제는 혼자 시간을 확인할 수 있어요.”</blockquote><figcaption>시각장애인 학생</figcaption></figure></li>
@@ -209,7 +205,7 @@ a.obtn:hover,.duo-i:hover .obtn{background:#fff;color:var(--ink)}
 
   <!-- 07 연혁 -->
   <section class="sec" aria-labelledby="hi" style="padding-top:clamp(40px,6vh,80px)">
-    <h2 class="big" id="hi">Our History</h2>
+    <h2 class="big" id="hi" data-words>Our History</h2>
     <div class="hist">
       <div class="yr up"><span class="y">2024</span><ol>
         <li><b>10</b>닷패드 웹툰 협업을 통한 웹코믹 서비스 런칭</li>
@@ -273,47 +269,5 @@ a.obtn:hover,.duo-i:hover .obtn{background:#fff;color:var(--ink)}
 </footer>
 <a href="#main" class="to-top" aria-label="맨 위로" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></a>
 
-<script>
-(function(){
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
-  function btnOf(v){var s=v.closest('.ch,.vbox');return s&&s.querySelector('.vctl');}
-  function setBtn(v){var b=btnOf(v);if(!b)return;var on=!v.paused;b.textContent=on?'II':'▶';b.setAttribute('aria-label',(on?'영상 멈춤':'영상 재생'));}
-  vids.forEach(function(v){
-    v.__user=false;
-    var b=btnOf(v);
-    if(b)b.addEventListener('click',function(){v.__user=true;if(v.paused){v.__held=false;v.play().catch(function(){});}else{v.__held=true;v.pause();}});
-    v.addEventListener('play',function(){setBtn(v)});v.addEventListener('pause',function(){setBtn(v)});
-    if(reduce){v.__held=true;v.removeAttribute('autoplay');setBtn(v);}
-  });
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
-      if(e.isIntersecting){if(!v.__held){if(v.preload==='none')v.preload='auto';v.play().catch(function(){});}}
-      else if(!v.paused)v.pause();});},{threshold:.25});
-    vids.forEach(function(v){io.observe(v)});
-    var ups=document.querySelectorAll('.up,.ch .poster');
-    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io2.unobserve(e.target);}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
-    ups.forEach(function(u){io2.observe(u)});
-  } else {document.querySelectorAll('.up,.ch .poster').forEach(function(u){u.classList.add('rv-in')});}
-  // 머리(메인과 같은 .fhead): 어두운 장 위에선 dark, 내려가면 숨고 올리면 보임
-  var head=document.querySelector('.fhead'),lastY=scrollY,tt=document.querySelector('.to-top');
-  function tone(){var x=innerWidth/2,y=Math.min(40,head.offsetHeight/2);head.style.visibility='hidden';var el=document.elementFromPoint(x,y);head.style.visibility='';var d=el&&el.closest('.ch,.stage,.duo');head.classList.toggle('dark',!!d);}
-  function onScroll(){var y=scrollY;if(y>lastY+4&&y>160&&!head.contains(document.activeElement)&&menu.hidden)head.classList.add('hide');else if(y<lastY-4||y<=160)head.classList.remove('hide');lastY=y;tone();
-    var on=y>innerHeight*1.5;tt.classList.toggle('show',on);tt.tabIndex=on?0:-1;}
-  // 전체 메뉴(메인과 같은 .fmenu · .in/.out)
-  var menu=document.getElementById('fmenu'),burger=head.querySelector('.fburger'),bl=burger.querySelector('.bl'),mT;
-  function openM(){clearTimeout(mT);menu.hidden=false;menu.className='fmenu';requestAnimationFrame(function(){requestAnimationFrame(function(){menu.classList.add('in');bl.classList.add('in');})});burger.setAttribute('aria-expanded','true');burger.setAttribute('aria-label','전체 메뉴 닫기');document.documentElement.style.overflow='hidden';setTimeout(function(){var x=menu.querySelector('.fm-x');if(x)x.focus();},50);}
-  function closeM(){if(menu.hidden)return;menu.classList.remove('in');menu.classList.add('out');bl.classList.remove('in');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','전체 메뉴 열기');document.documentElement.style.overflow='';mT=setTimeout(function(){menu.hidden=true;menu.className='fmenu';burger.focus();},reduce?0:800);}
-  burger.addEventListener('click',function(){menu.hidden?openM():closeM();});
-  menu.addEventListener('click',function(e){if(e.target.closest('a,.fm-x'))closeM();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
-  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',tone);onScroll();
-  head.addEventListener('focusin',function(){head.classList.remove('hide')});
-  tt.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});var f=head.querySelector('a');if(f)f.focus({preventScroll:true});});
-  // 구독 칸(시안 — 저장하지 않음, 메인과 같은 안내)
-  var sf=document.querySelector('.sub-form'),sm=document.querySelector('.sub-msg');
-  if(sf)sf.addEventListener('submit',function(e){e.preventDefault();var inp=sf.querySelector('input');if(!inp.value||!inp.checkValidity()){sm.textContent='이메일 주소를 확인해 주세요. 예: name@example.com';inp.focus();return;}sm.textContent='시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.';});
-  vids.forEach(setBtn);
-})();
-</script>
+<script src="assets/site.js" defer></script>
 </body></html>
