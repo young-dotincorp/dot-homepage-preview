@@ -1122,11 +1122,11 @@ html,body{background:#d9dcdf}
       고른 탭 뒤의 판 하나가 미끄러져 간다(탭마다 따로 켜지던 배경 대신). */
 .has-pill{position:relative;isolation:isolate}
 .has-pill > .slide-pill{position:absolute;left:0;top:0;z-index:0;width:var(--pw,0);height:var(--ph,0);transform:translate(var(--px,0),var(--py,0));border-radius:12px;background:rgba(255,255,255,.1);pointer-events:none;opacity:0}
-.has-pill > .slide-pill.ready{opacity:1;transition:transform .5s cubic-bezier(.65,0,.25,1),width .5s cubic-bezier(.65,0,.25,1),height .5s cubic-bezier(.65,0,.25,1)}
+.has-pill > .slide-pill.pill-on{opacity:1;transition:transform .5s cubic-bezier(.65,0,.25,1),width .5s cubic-bezier(.65,0,.25,1),height .5s cubic-bezier(.65,0,.25,1)}
 .has-pill > button{position:relative;z-index:1;transition:color .3s}
 .has-pill > button[aria-selected="true"],.has-pill > button[aria-pressed="true"]{background:transparent!important}
 .seg2.has-pill > .slide-pill{border-radius:7px;background:rgba(255,255,255,.12)}
-@media (prefers-reduced-motion:reduce){.has-pill > .slide-pill.ready{transition:none}}
+@media (prefers-reduced-motion:reduce){.has-pill > .slide-pill.pill-on{transition:none}}
 
 /* ④ 함께하는 곳 — TwelveLabs 고객 띠처럼: 검정 로고(SVG 원본, 흐림 없음) · 넓은 간격 · 느린 흐름 · 양 끝 흐리게.
       로고마다 모양이 달라(가로로 긴 글자 · 정사각 마크) 높이를 비율로 맞춰 같은 무게로 보이게(--h). 마우스를 올리면 멈춤. */
@@ -1951,7 +1951,7 @@ return {
 
 </script>
 <script>
-/* 12/03 — 단어별 텍스트 리빌(.hrv-auto → .rv-in · «in» 은 .spec .in 격자와 겹쳐 쓰지 않는다) · 미끄러지는 탭 표시(.tabs · .seg2). 화면 틀(runtime)이 그린 뒤에 붙는다. */
+/* 12/03 — 단어별 텍스트 리빌(.hrv-auto → .rv-in) · 미끄러지는 탭(.slide-pill.pill-on). «in»·«ready» 는 이 페이지에서 이미 다른 뜻(.spec .in 격자 · .ready 로봇 구역)이라 쓰지 않는다 · 미끄러지는 탭 표시(.tabs · .seg2). 화면 틀(runtime)이 그린 뒤에 붙는다. */
 (function(){
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function reveal(){var els=[].slice.call(document.querySelectorAll('.hrv-auto:not(.rv-in)'));if(!els.length)return;
@@ -1960,7 +1960,7 @@ function reveal(){var els=[].slice.call(document.querySelectorAll('.hrv-auto:not
   els.forEach(function(e){if(!e.__rv){e.__rv=1;io.observe(e);}});}
 function place(g){var p=g.querySelector(':scope > .slide-pill');var on=g.querySelector(':scope > [aria-selected="true"],:scope > [aria-pressed="true"]');if(!p||!on)return;
   p.style.setProperty('--px',on.offsetLeft+'px');p.style.setProperty('--py',on.offsetTop+'px');p.style.setProperty('--pw',on.offsetWidth+'px');p.style.setProperty('--ph',on.offsetHeight+'px');
-  if(!p.classList.contains('ready'))requestAnimationFrame(function(){p.classList.add('ready');});}
+  if(!p.classList.contains('pill-on'))requestAnimationFrame(function(){p.classList.add('pill-on');});}
 function pills(){[].slice.call(document.querySelectorAll('.tabs,.seg2')).forEach(function(g){if(g.__pill)return;g.__pill=1;g.classList.add('has-pill');
   var p=document.createElement('span');p.className='slide-pill';p.setAttribute('aria-hidden','true');g.insertBefore(p,g.firstChild);place(g);
   new MutationObserver(function(){place(g);}).observe(g,{subtree:true,attributes:true,attributeFilter:['aria-selected','aria-pressed']});
