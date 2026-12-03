@@ -1183,6 +1183,13 @@ html,body{background:#d9dcdf}
 .hrv .hw.fx-grad{color:transparent;background-image:linear-gradient(90deg,#f08a63 0%,#c48af0 35%,#f6a27f 65%,#c48af0 100%);background-size:250% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text}
 .hrv-auto.rv-in .hw.fx-grad{animation:hwin .95s cubic-bezier(.22,1,.36,1) calc(var(--i) * 90ms) both,gtflow 6s ease-in-out 1.4s infinite alternate}
 @media (prefers-reduced-motion:reduce){.hrv .hw.fx-grad{animation:none!important;clip-path:none;opacity:1;filter:none;transform:none}}
+
+/* 12/03 — 맨 위로 버튼(back to top): 한 화면 반쯤 내려가면 오른쪽 아래에 나타남. 44px 원, 반투명 흐림 바탕, 나타남 0.3s · 마우스 반응 0.25s(모션 기준 v1) */
+.to-top{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:60;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:rgba(255,255,255,.78);border:1px solid rgba(14,17,19,.12);box-shadow:0 8px 24px -12px rgba(14,17,19,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-decoration:none;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out),background-color .25s ease,color .25s ease}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:var(--ink);color:#fff}
+.to-top:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none}}
 </style>
 </head><body>
 <template id="dc-template">
@@ -1624,6 +1631,7 @@ html,body{background:#d9dcdf}
     </div>
   </div>
 </footer>
+<a href="#top" class="to-top" aria-label="맨 위로" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></a>
 </div>
 
 
@@ -2029,7 +2037,11 @@ function size(el){var sv=el.__sv;if(!sv)return;var g=6,r=sv.querySelector('rect'
   sv.setAttribute('viewBox','0 0 '+w+' '+h);r.setAttribute('x',.75);r.setAttribute('y',.75);r.setAttribute('width',Math.max(0,w-1.5));r.setAttribute('height',Math.max(0,h-1.5));r.setAttribute('rx',Math.max(0,rad-.75));}
 function play(el,tab){var now=Date.now();if(el.__rp&&now-el.__rp<350&&!tab)return;el.__rp=now;el.__played=1;var sv=el.__sv;size(el);
   el.classList.remove('dk-on');if(sv)sv.classList.remove('on');void el.offsetWidth;el.classList.add('dk-on');if(sv){sv.style.color=getComputedStyle(el.parentNode).color;sv.classList.add('on');}}
-function run(){reveal();pills();frames();}
+function toTop(){var b=document.querySelector('.to-top');if(!b||b.__tt)return;b.__tt=1;
+  var on=function(){var v=window.scrollY>window.innerHeight*1.5;b.classList.toggle('show',v);b.tabIndex=v?0:-1;};
+  window.addEventListener('scroll',on,{passive:true});on();
+  b.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});var t=document.querySelector('header a, a, button');if(t)t.focus({preventScroll:true});});}
+function run(){reveal();pills();frames();toTop();}
 window.addEventListener('load',function(){run();var root=document.getElementById('dc-root')||document.body;new MutationObserver(function(){run();}).observe(root,{childList:true,subtree:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){[].slice.call(document.querySelectorAll('.has-pill')).forEach(place);});});
 })();
 </script>
