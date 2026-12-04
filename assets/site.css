@@ -384,3 +384,8 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 @keyframes fmpulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
 @media (max-width:520px){.flowmap{aspect-ratio:1/1}.fm-chip{font-size:12px;padding:6px 10px 6px 8px;gap:6px}.fm-chip .ti{width:15px;height:15px}.fm-core{padding:10px 14px 8px;gap:6px}.fm-core .ti{width:24px;height:24px}.fm-core b{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.fm-lines path,.fm-core::after{animation:none}}
+
+/* 【12/04】 아이콘은 Tabler 로 통일 — 글 링크 뒤 바깥 이동 표시(arrow-up-right) · 영상 멈춤/재생(player-pause/play) */
+.i-ext{display:inline-block;vertical-align:-2px;margin-left:2px;flex:none}
+.vctl{display:inline-grid;place-items:center}
+.vctl svg{display:block}
