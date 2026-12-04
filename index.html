@@ -696,7 +696,7 @@ html,body{background:#d9dcdf}
 /* 머리(header) — Apple·Figure 방식: 흐린 유리 막대 + 아래 섹션 색에 따라 밝게/어둡게 전환(1,946)
    · 유리: 반투명 + backdrop-filter saturate(180%) blur(20px) + 머리카락 두께 선(Apple 글로벌 내비 실측 방식)
    · 아래가 어두운 구역(영상·제품 탭·자세히 보기·문의)이면 어두운 유리 + 흰 글자로 0.4s 전환 */
-.fhead{height:72px;padding-bottom:0;background:rgba(246,246,244,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 -1px 0 rgba(14,17,19,.08);transition:background-color .4s ease,box-shadow .4s ease,color .4s ease}
+.fhead{height:72px;padding-bottom:0;background:rgba(246,246,244,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:inset 0 -1px 0 rgba(14,17,19,.08);transition:transform .45s cubic-bezier(.22,1,.36,1),background-color .4s ease,box-shadow .4s ease,color .4s ease}
 .fhead .flogo img{transition:filter .4s ease}
 .fhead.dark{background:rgba(18,22,24,.68);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
 .fhead.dark .flogo img{filter:invert(1) brightness(1.4)}
@@ -1224,7 +1224,7 @@ html,body{background:#d9dcdf}
 </head><body>
 <template id="dc-template">
 <div class="ac-root">
-<header class="fhead {{ hdrTone }}">
+<header class="fhead {{ hdrTone }} {{ hdrHide }}">
   <a class="flogo" href="#top" aria-label="Dot Inc. 홈"><img src="assets/dot_logo_noaccent.svg" alt=""></a>
   <nav class="flinks" aria-label="주 메뉴">
     <a href="#products" aria-current="page">Products</a>
@@ -1860,7 +1860,12 @@ this.onSub = function (e) {
   if (!v || (self.subEl && !self.subEl.checkValidity())) { self.setState({ subMsg: '이메일 주소를 확인해 주세요. 예: name@example.com' }); if (self.subEl) self.subEl.focus(); return; }
   self.setState({ subMsg: '시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.' });
 };
+document.addEventListener('focusin', function (e) { if (self.state.hdrHidden && e.target && e.target.closest && e.target.closest('.fhead')) self.setState({ hdrHidden: false }); });
 this.onScroll = function () {
+  /* 12/04 회사 소개·임팩트와 같은 머리: 내려가면 숨고 올리면 나타난다(site.js 와 같은 규칙 — 160px 아래 · 4px 문턱 · 메뉴 열림/머리 안 초점이면 숨기지 않음) */
+  var sy = window.scrollY, ly = self.lastY == null ? sy : self.lastY, hd = document.querySelector('.fhead'); var hide = !!self.state.hdrHidden;
+  if (sy > ly + 4 && sy > 160 && !self.state.menuOpen && !(hd && hd.contains(document.activeElement))) hide = true; else if (sy < ly - 4 || sy <= 160) hide = false;
+  self.lastY = sy; if (hide !== !!self.state.hdrHidden) self.setState({ hdrHidden: hide });
   var hy = (window.innerWidth <= 860 ? 60 : 72) - 1, dark = false; try { var els = document.elementsFromPoint(window.innerWidth / 2, hy); for (var q = 0; q < els.length; q++) { var sec = els[q].closest && els[q].closest('section,footer'); if (sec && !els[q].closest('.fhead')) { dark = /(^| )(hero|night|tour)( |$)/.test(sec.className) || sec.id === 'contact'; break; } } } catch (e) {} if (dark !== !!self.state.hdrDark) self.setState({ hdrDark: dark });
   var vh = window.innerHeight, seen = self.state.seen.slice(), changed = false;
   self.lineEls.forEach(function (el, i) { if (seen[i] || !el) return; var r = el.getBoundingClientRect(); if (r.top < vh * 0.88 && r.bottom > 0) { seen[i] = true; changed = true; } });
@@ -2026,6 +2031,7 @@ return {
   tSideC: st.tstep === 3 ? 'side' : '',
   tGo0: this.tGo0, tGo1: this.tGo1, tGo2: this.tGo2, tGo3: this.tGo3, tToggle: this.tToggle, tPlaying: st.tplay, tPaused: !st.tplay, tPlayLabel: st.tplay ? '자동 넘기기 멈춤' : '자동 넘기기 시작',
   hdrTone: st.hdrDark ? 'dark' : '',
+  hdrHide: st.hdrHidden && !st.menuOpen ? 'hide' : '',
   cmpStageRef: this.cmpStageRef, cmpOrigRef: this.cmpOrigRef, cmpPinRef: this.cmpPinRef, cmpRangeRef: this.cmpRangeRef, cmpInput: this.cmpInput, cmpCell: this.cmpCell, cmpGraph: this.cmpGraph, cmpHouse: this.cmpHouse,
   cmpP0: (st.cmpK || 'cell') === 'cell' ? 'true' : 'false', cmpP1: st.cmpK === 'graph' ? 'true' : 'false', cmpP2: st.cmpK === 'house' ? 'true' : 'false',
   mStripRef: this.mStripRef, mLabel: '원본 → 60 × 40 핀',
