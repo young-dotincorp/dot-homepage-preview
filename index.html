@@ -4,7 +4,7 @@
 <title>Dot 홈페이지 리뉴얼 · 시안 A+C (1차 취합)</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1205c">
+<link rel="stylesheet" href="assets/site.css?v=1205d">
 <style>
 
 /* Layout: twelvelabs식 — 둥근 프레임 안 영상 히어로 + 핀 격자 오버레이, 가운데 큰 문장(단어별 리빌), 세로 카드 3장, 어두운 탭 섹션(실제 핀 변환 데모), 큰 수치, 어두운 CTA */
@@ -1128,6 +1128,12 @@ html,body{background:#d9dcdf}
 .has-pill > button[aria-selected="true"],.has-pill > button[aria-pressed="true"]{background:transparent!important}
 .seg2.has-pill > .slide-pill{border-radius:7px;background:rgba(255,255,255,.12)}
 @media (prefers-reduced-motion:reduce){.has-pill > .slide-pill.pill-on{transition:none}}
+/* 12/04 — 자동으로 넘어가는 세그먼트(auto-rotating tabs, TwelveLabs 식): 6초마다 다음으로, 알약 안 가는 진행선.
+   화면에 보일 때만 · 마우스를 올린 동안·키보드 초점·탭이 뒤에 있으면 멈춤 · 직접 고르면 그 뒤로 자동 넘김 끝 · 동작 줄이기면 안 함 */
+.seg-auto > .slide-pill::after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:2px;border-radius:2px;background:currentColor;opacity:.5;transform:scaleX(var(--pp,0));transform-origin:0 50%}
+.seg2.seg-auto > .slide-pill{color:rgba(255,255,255,.7)}
+.lab-seg.seg-auto > .slide-pill{color:rgba(14,17,19,.45)}
+
 
 /* ④ 함께하는 곳 — TwelveLabs 고객 띠처럼: 검정 로고(SVG 원본, 흐림 없음) · 넓은 간격 · 느린 흐름 · 양 끝 흐리게.
       로고마다 모양이 달라(가로로 긴 글자 · 정사각 마크) 높이를 비율로 맞춰 같은 무게로 보이게(--h). 마우스를 올리면 멈춤. */
@@ -2045,7 +2051,18 @@ function toTop(){var b=document.querySelector('.to-top');if(!b||b.__tt)return;b.
   var on=function(){var v=window.scrollY>window.innerHeight*1.5;b.classList.toggle('show',v);b.tabIndex=v?0:-1;};
   window.addEventListener('scroll',on,{passive:true});on();
   b.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});var t=document.querySelector('header a, a, button');if(t)t.focus({preventScroll:true});});}
-function run(){reveal();pills();frames();toTop();}
+function autos(){if(reduce)return;var DUR=6000;[].slice.call(document.querySelectorAll('.seg2,.lab-seg')).forEach(function(g){if(g.__auto)return;var bs=g.querySelectorAll(':scope > button');if(bs.length<2)return;g.__auto=1;g.classList.add('seg-auto');
+  var host=g.closest('.panel,section')||g,el=0,last=0,vis=false,hover=false,stopped=false;
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;},{threshold:.9}).observe(g);else vis=true;
+  host.addEventListener('mouseenter',function(){hover=true;});host.addEventListener('mouseleave',function(){hover=false;});
+  function stop(e){if(e&&e.isTrusted===false)return;stopped=true;set(0);}
+  g.addEventListener('pointerdown',stop,true);g.addEventListener('keydown',stop,true);
+  function set(v){var p=g.querySelector(':scope > .slide-pill');if(p)p.style.setProperty('--pp',v);}
+  function tick(now){if(!g.isConnected)return;var dt=last?now-last:0;last=now;
+    if(!stopped&&vis&&!hover&&!document.hidden&&!g.contains(document.activeElement)){el+=dt;if(el>=DUR){el=0;var b=[].slice.call(g.querySelectorAll(':scope > button'));var i=b.findIndex(function(x){return x.getAttribute('aria-pressed')==='true'||x.getAttribute('aria-selected')==='true';});b[(i+1)%b.length].click();}}
+    set(stopped?0:Math.min(1,el/DUR));if(!stopped)requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);});}
+function run(){reveal();pills();autos();frames();toTop();}
 window.addEventListener('load',function(){run();var root=document.getElementById('dc-root')||document.body;new MutationObserver(function(){run();}).observe(root,{childList:true,subtree:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){[].slice.call(document.querySelectorAll('.has-pill')).forEach(place);});});
 })();
 </script>
