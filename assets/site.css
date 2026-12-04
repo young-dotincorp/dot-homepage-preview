@@ -30,7 +30,7 @@
 .f-nav li:last-child { border-bottom: 0px; }
 .f-nav a { display: flex; align-items: baseline; gap: clamp(14px, 2vw, 28px); padding: clamp(14px, 1.6vw, 22px) 0px; text-decoration: none; }
 .f-nav .n { font-style: ; font-variant-ligatures: ; font-variant-caps: ; font-variant-east-asian: ; font-variant-alternates: ; font-variant-position: ; font-variant-emoji: ; font-weight: ; font-stretch: ; font-size: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 2ch; }
-.f-nav .t { font: 400 clamp(34px,4.4vw,64px)/1 var(--f-display); letter-spacing: -0.01em; text-transform: uppercase; background: linear-gradient(currentcolor, currentcolor) 0px 100% / 0px 3px no-repeat; padding-bottom: 6px; transition: background-size 0.3s ease-out; word-break: keep-all; }
+.f-nav .t { font: 400 calc(clamp(34px,4.4vw,64px) - 2pt)/1 var(--f-display); letter-spacing: -0.01em; text-transform: uppercase; background: linear-gradient(currentcolor, currentcolor) 0px 100% / 0px 3px no-repeat; padding-bottom: 6px; transition: background-size 0.3s ease-out; word-break: keep-all; }
 .f-nav .k { margin-left: auto; font-size: 14px; color: var(--ink-2); }
 .f-nav a:hover .t, .f-nav a:focus-visible .t { background-size: 100% 3px; }
 .f-legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 40px; font-size: 14px; color: var(--ink-2); }
@@ -301,7 +301,7 @@ footer .inner { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content:
 /* 사진 흐름(TwelveLabs careers .ticker): 크기 다른 사진이 왼쪽으로 천천히(약 45px/초). 마우스·초점이 오면 멈춤 */
 .ticker{overflow:hidden;padding-block:clamp(24px,4vh,48px)}
 .ticker-track{display:flex;align-items:center;gap:clamp(16px,2vw,28px);width:max-content;animation:tick var(--dur,90s) linear infinite}
-.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+.ticker:focus-within .ticker-track{animation-play-state:paused}
 .ticker-item{flex:none;width:var(--w,360px);height:var(--h,400px);border-radius:var(--r-media);overflow:hidden;background:#e4e2de}
 .ticker-item.big{border-radius:var(--r-media-lg)}
 .ticker-item img{width:100%;height:100%;object-fit:cover;display:block}
@@ -366,3 +366,21 @@ a.tile:hover{background:rgba(14,17,19,.07)}
   .idx-body{grid-template-columns:1fr}
   .qlinks ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* 흐름 그림(.flowmap) — TwelveLabs 제품 그림 식 가는 선 도해. Tabler 아이콘(MIT) 1.5px 선.
+   칩·중심 판은 % 위치, 선은 SVG(가는 선 유지), 점선이 아래로 흐름. 움직임 줄이기면 정지 */
+.flowmap{position:relative;margin:0;aspect-ratio:6/5;border-radius:var(--r-card);background:radial-gradient(70% 60% at 50% 50%,rgba(240,138,99,.10),rgba(196,138,240,.06) 55%,rgba(255,255,255,0) 80%),rgba(255,255,255,.55);border:1px solid rgba(14,17,19,.06);overflow:hidden}
+.fm-lines{position:absolute;inset:0;width:100%;height:100%}
+.fm-lines path{fill:none;stroke:rgba(14,17,19,.28);stroke-width:1.25;vector-effect:non-scaling-stroke;stroke-dasharray:4 6;animation:fmflow 1.6s linear infinite}
+.fm-lines path.out{stroke:rgba(241,91,43,.55)}
+@keyframes fmflow{to{stroke-dashoffset:-20}}
+.fm-chip{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:#fff;border:1px solid rgba(14,17,19,.12);font:500 14px/1 var(--f-display);color:var(--ink);white-space:nowrap;box-shadow:0 6px 16px -10px rgba(14,17,19,.25)}
+.fm-chip .ti{flex:none;color:var(--ink-2)}
+.fm-chip.is-dot .ti{color:var(--dot)}
+.fm-core{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 22px 12px;border-radius:var(--r-card);background:#fff;border:1px solid rgba(14,17,19,.12);box-shadow:0 18px 36px -20px rgba(14,17,19,.35)}
+.fm-core .ti{color:var(--ink)}
+.fm-core b{font:500 13px/1 var(--f-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.fm-core::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid var(--dot);opacity:0;animation:fmpulse 2.8s ease-out infinite}
+@keyframes fmpulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+@media (max-width:520px){.flowmap{aspect-ratio:1/1}.fm-chip{font-size:12px;padding:6px 10px 6px 8px;gap:6px}.fm-chip .ti{width:15px;height:15px}.fm-core{padding:10px 14px 8px;gap:6px}.fm-core .ti{width:24px;height:24px}.fm-core b{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.fm-lines path,.fm-core::after{animation:none}}
