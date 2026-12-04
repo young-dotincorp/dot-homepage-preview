@@ -62,12 +62,6 @@ img,video{display:block;max-width:100%}
 .rows p{margin:0;max-width:600px;font-size:clamp(17px,1.4vw,21px);line-height:1.65;color:var(--ink-2)}
 .rows ul{margin:0;padding:0;list-style:none;font-size:clamp(17px,1.4vw,21px);line-height:1.9;color:var(--ink-2)}
 
-/* 이야기 — 사진 셋 */
-.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin:0;padding:0;list-style:none}
-.stories figure{margin:0}
-.stories img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:4px;background:#eee}
-.stories blockquote{margin:22px 0 0;font:400 clamp(20px,1.7vw,26px)/1.35 var(--f-display);letter-spacing:-.01em}
-.stories figcaption{margin-top:12px;font-size:15px;color:var(--muted);line-height:1.5}
 
 /* 연혁 */
 .hist{border-top:1px solid var(--line)}
@@ -84,7 +78,6 @@ img,video{display:block;max-width:100%}
   .vctl{bottom:auto;top:84px;left:auto;right:var(--g)}
   .stage{grid-template-columns:1fr}
   .rows li,.hist .yr{grid-template-columns:1fr;gap:18px}
-  .stories{grid-template-columns:1fr}
 }
 /* Figure 식 테두리 단추 · 가운데 왼쪽 글 */
 .ch .cap.mid{margin-top:auto;margin-bottom:auto}
@@ -193,14 +186,12 @@ img,video{display:block;max-width:100%}
   </section>
 
   <!-- 06 이야기 -->
-  <section class="sec aura" aria-labelledby="st" style="padding-inline:0">
+  <section class="sec aura" aria-labelledby="st" style="padding-inline:0;padding-bottom:clamp(80px,12vh,140px)">
     <div class="rail"><div class="split" style="padding-bottom:clamp(32px,5vh,56px)"><div><span class="chip-o">Impact story</span><h2 id="st" data-words>당신의 그 가능성을 응원합니다.</h2></div><p>세상을 바꾸는 당신의 시작점, Dot. Dot을 통해 누군가는 발표를 시작했고, 누군가는 수업을 듣고, 또 다른 누군가는 아이에게 책을 읽어주기 시작했습니다.</p></div></div>
-    <div class="ticker" tabindex="0" aria-label="현장 사진 — 마우스를 올리거나 초점을 두면 멈춥니다"><div class="ticker-track"><figure class="ticker-item" style="--w:368px;--h:394px;margin:0"><img src="assets/co-story-0.webp" alt="닷워치를 든 학생" loading="lazy"></figure><figure class="ticker-item big" style="--w:505px;--h:526px;margin:0"><img src="assets/sol-g1.webp" alt="행사장에서 닷패드를 읽는 학생" loading="lazy"></figure><figure class="ticker-item big" style="--w:557px;--h:614px;margin:0"><img src="assets/co-two-people.webp" alt="두 사람이 닷패드를 함께 읽는 장면" loading="lazy"></figure><figure class="ticker-item" style="--w:280px;--h:420px;margin:0"><img src="assets/sol-us.webp" alt="점자책 더미 옆에서 닷패드를 든 학생" loading="lazy"></figure><figure class="ticker-item" style="--w:362px;--h:411px;margin:0"><img src="assets/co-story-2.webp" alt="닷패드를 읽는 고객" loading="lazy"></figure><figure class="ticker-item big" style="--w:513px;--h:517px;margin:0"><img src="assets/sol-hand.webp" alt="손끝으로 닷패드를 읽는 장면" loading="lazy"></figure><figure class="ticker-item" style="--w:387px;--h:339px;margin:0"><img src="assets/sol-g4.webp" alt="수업에서 닷패드를 쓰는 모습" loading="lazy"></figure><figure class="ticker-item" style="--w:420px;--h:470px;margin:0"><img src="assets/co-story-1.webp" alt="노트북과 닷패드로 발표를 준비하는 모습" loading="lazy"></figure></div></div>
-    <ul class="stories" style="padding-inline:var(--g)">
-      <li class="up" style="--i:0"><figure><img src="assets/co-story-0.webp" alt="" loading="lazy"><blockquote>“슬라이드를 촉각으로 느끼는 순간, 발표가 쉬워졌어요.”</blockquote><figcaption>Dave Williams · 영국 시각장애인 협회(RNIB) Inclusive Design Specialist</figcaption></figure></li>
-      <li class="up" style="--i:1"><figure><img src="assets/co-story-1.webp" alt="" loading="lazy"><blockquote>“Dot Pad의 가능성은 훨씬 더 커질 것 같아요.”</blockquote><figcaption>시각장애인 고객</figcaption></figure></li>
-      <li class="up" style="--i:2"><figure><img src="assets/co-story-2.webp" alt="" loading="lazy"><blockquote>“이제는 혼자 시간을 확인할 수 있어요.”</blockquote><figcaption>시각장애인 학생</figcaption></figure></li>
-    </ul>
+    <div class="rail" style="padding:0 var(--g)"><div class="sx glass up" data-sx>
+      <div class="sx-media" aria-hidden="true"><img src="assets/co-story-0.webp" alt="" loading="lazy" class="on"><img src="assets/co-story-1.webp" alt="" loading="lazy"><img src="assets/co-story-2.webp" alt="" loading="lazy"></div>
+      <div class="sx-body"><div class="sx-tabs" role="tablist" aria-label="이야기 고르기"><button type="button" role="tab" id="sx-t0" aria-controls="sx-p0" aria-selected="true" tabindex="0"><span class="n">01</span><span class="t">Dave Williams</span><span class="k">RNIB</span></button><button type="button" role="tab" id="sx-t1" aria-controls="sx-p1" aria-selected="false" tabindex="-1"><span class="n">02</span><span class="t">시각장애인 고객</span><span class="k"></span></button><button type="button" role="tab" id="sx-t2" aria-controls="sx-p2" aria-selected="false" tabindex="-1"><span class="n">03</span><span class="t">시각장애인 학생</span><span class="k"></span></button></div><div class="sx-panel" role="tabpanel" id="sx-p0" aria-labelledby="sx-t0"><blockquote class="sx-q" data-words>“슬라이드를 촉각으로 느끼는 순간, 발표가 쉬워졌어요.”</blockquote><p class="sx-who">Dave Williams · 영국 시각장애인 협회(RNIB) Inclusive Design Specialist</p></div><div class="sx-panel" role="tabpanel" id="sx-p1" aria-labelledby="sx-t1" hidden><blockquote class="sx-q" data-words>“Dot Pad의 가능성은 훨씬 더 커질 것 같아요.”</blockquote><p class="sx-who">시각장애인 고객</p></div><div class="sx-panel" role="tabpanel" id="sx-p2" aria-labelledby="sx-t2" hidden><blockquote class="sx-q" data-words>“이제는 혼자 시간을 확인할 수 있어요.”</blockquote><p class="sx-who">시각장애인 학생</p></div></div>
+    </div></div>
   </section>
 
   <!-- 07 연혁 -->
