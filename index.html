@@ -213,7 +213,22 @@ footer .inner{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-be
 .qbar .chip2{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:7px;background:rgba(255,255,255,.08);font:500 12px var(--f-mono);color:var(--on-night-2)}
 .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tiles li{position:relative;border-radius:10px;overflow:hidden;outline:2px solid transparent;transition:outline-color .25s ease-out,opacity .25s ease-out;opacity:.42}
-.tiles li.hit{opacity:1;outline-color:rgba(243,244,242,.85)}
+.tiles li.hit{opacity:1;outline-color:transparent}
+/* 【12/04 시안】 찾기 결과 강조 — 검색어가 쳐진 뒤(0.55s) 1위부터 주황 테두리가 한 바퀴 그려지고 순위 번호가 뜬다(0.15s 간격) */
+@property --sw{syntax:'<angle>';inherits:false;initial-value:0deg}
+.tiles li.hit::after{content:"";position:absolute;inset:0;border-radius:10px;border:2px solid #f15b2b;pointer-events:none;
+  -webkit-mask:conic-gradient(from -90deg at 50% 50%,#000 var(--sw),transparent 0);mask:conic-gradient(from -90deg at 50% 50%,#000 var(--sw),transparent 0);
+  --sw:360deg;animation:swdraw .5s cubic-bezier(.45,0,.25,1) both;animation-delay:calc(.55s + var(--r) * .15s)}
+@keyframes swdraw{from{--sw:0deg}to{--sw:360deg}}@keyframes swdraw1{from{--sw:0deg}to{--sw:360deg}}@keyframes swdraw2{from{--sw:0deg}to{--sw:360deg}}
+.tiles li.q1::after{animation-name:swdraw1}.tiles li.q2::after{animation-name:swdraw2}
+.tiles li.hit .rk{background:#f15b2b;animation:rkpop .3s cubic-bezier(.22,1.4,.36,1) both;animation-delay:calc(.95s + var(--r) * .15s)}
+@keyframes rkpop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}@keyframes rkpop1{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}@keyframes rkpop2{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.tiles li.q1 .rk{animation-name:rkpop1}.tiles li.q2 .rk{animation-name:rkpop2}
+.tiles li{transition:outline-color .25s ease-out,opacity .2s ease-out}
+.qbar .qt{display:inline-block;white-space:nowrap;animation:qtype .55s steps(14,end) both}
+@keyframes qtype{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes qtype1{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes qtype2{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.qbar .qt.q1{animation-name:qtype1}.qbar .qt.q2{animation-name:qtype2}
+@media (prefers-reduced-motion:reduce){.tiles li.hit::after,.tiles li.hit .rk,.qbar .qt{animation:none}}
 .tiles canvas{width:100%;aspect-ratio:3/2}
 .tiles .rk{position:absolute;top:6px;left:6px;min-width:20px;height:20px;padding:0 5px;border-radius:5px;background:#000;color:#fff;font:600 11px/20px var(--f-mono);text-align:center}
 .tiles .lb{position:absolute;left:6px;bottom:6px;padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.65);font:500 10px/1.5 var(--f-mono);color:#e7e9e7}
@@ -1411,10 +1426,10 @@ html,body{background:#d9dcdf}
         <div class="win-h"><span class="wt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/> <path d="M14 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/> <path d="M4 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/> <path d="M14 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/></svg>Tactile Worlds</span><span class="wm">예시 자료 · 12개</span></div>
         <div class="win-b">
           <div class="stage-bar"><span class="live"><i aria-hidden="true"></i><span>{{ twCount }}</span></span></div>
-          <div class="qbar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/> <path d="M21 21l-6 -6"/></svg><sc-if value="{{ hasChip }}" hint-placeholder-val="{{ false }}"><span class="chip2">{{ qChip }}</span></sc-if><span>{{ qText }}</span></div>
+          <div class="qbar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/> <path d="M21 21l-6 -6"/></svg><sc-if value="{{ hasChip }}" hint-placeholder-val="{{ false }}"><span class="chip2">{{ qChip }}</span></sc-if><span class="qt {{ qCls }}">{{ qText }}</span></div>
           <ol class="tiles" aria-label="검색 결과">
             <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="12">
-              <li class="{{ t.cls }}"><canvas ref="{{ t.ref }}" width="300" height="200" aria-hidden="true"></canvas><span class="lb">{{ t.k }}</span><sc-if value="{{ t.hit }}" hint-placeholder-val="{{ false }}"><span class="rk">{{ t.rank }}</span></sc-if></li>
+              <li class="{{ t.cls }}" style="{{ t.sty }}"><canvas ref="{{ t.ref }}" width="300" height="200" aria-hidden="true"></canvas><span class="lb">{{ t.k }}</span><sc-if value="{{ t.hit }}" hint-placeholder-val="{{ false }}"><span class="rk">{{ t.rank }}</span></sc-if></li>
             </sc-for>
           </ol>
         </div>
@@ -1974,7 +1989,7 @@ renderVals() {
 var st = this.state, self = this;
 var words = function (i) { var ws = self.lines[i], on = self.reduce || st.seen[i]; return ws.map(function (t, j) { return t === '|' ? { t: '', cls: 'br' } : { t: t, cls: 'w d' + Math.min(j, 15) + (on ? ' on' : '') }; }); };
 var Q = this.queries[st.q];
-var tiles = this.lib.map(function (it, i) { var rank = Q.hits.indexOf(i); return { k: it.k, ref: it.ref, hit: rank >= 0, rank: String(rank + 1), cls: rank >= 0 ? 'hit' : '' }; });
+var tiles = this.lib.map(function (it, i) { var rank = Q.hits.indexOf(i); return { k: it.k, ref: it.ref, hit: rank >= 0, rank: String(rank + 1), cls: rank >= 0 ? 'hit q' + st.q : '', sty: '--r:' + Math.max(rank, 0) }; });
 return {
   yes: true,
   menuOpen: st.menuOpen, menuMount: st.menuMount, menuFx: st.menuFx, menuClosed: !st.menuOpen, menuExp: st.menuOpen ? 'true' : 'false', menuLabel: st.menuOpen ? '메뉴 닫기' : '메뉴 열기', toggleMenu: this.toggleMenu, closeMenu: this.closeMenu,
@@ -1991,7 +2006,7 @@ return {
   prSine: st.sample === 'sine' ? 'true' : 'false', prShapes: st.sample === 'shapes' ? 'true' : 'false', prBars: st.sample === 'bars' ? 'true' : 'false',
   boardRef: this.boardRef, boardLabel: '닷패드 60×40 핀 미리보기. ' + st.boardLabel, pinText: '올라온 핀 ' + st.pins.toLocaleString() + ' / 2,400', onUpload: this.onUpload,
   q0: this.q0, q1: this.q1, q2: this.q2, prQ0: st.q === 0 ? 'true' : 'false', prQ1: st.q === 1 ? 'true' : 'false', prQ2: st.q === 2 ? 'true' : 'false',
-  hasChip: !!Q.chip, qChip: Q.chip, qText: Q.text, tiles: tiles,
+  hasChip: !!Q.chip, qChip: Q.chip, qText: Q.text, qCls: 'q' + st.q, tiles: tiles,
   twCount: Q.hits.length + '개 찾음 · 잘 맞는 순서 · ' + Q.hits.map(function (h) { return self.lib[h].k; }).join(', '),
   tCam: (function () { var C = [[1, 50, 46], [1.6, 49.6, 42.5], [1.95, 50, 77.1], [1.85, 50, 88.3], [1.2, 50, 46]][st.tstep + 1]; return 'transform: scale(' + C[0] + ') translate(' + (50 - C[1]) + '%, ' + (50 - C[2]) + '%)'; })(),
   tSpot: st.tstep < 0 ? '--so:0' : ('--so:1;--sx:50%;--sy:50%;--sr:' + [52, 40, 40, 26][st.tstep] + '%'),
