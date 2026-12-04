@@ -25,10 +25,10 @@
     var kids=[].slice.call(t.children);kids.forEach(function(k){var c=k.cloneNode(true);c.setAttribute('aria-hidden','true');var im=c.querySelector('img');if(im)im.alt='';t.appendChild(c);});
     function sp(){t.style.setProperty('--dur',Math.max(30,(t.scrollWidth/2)/45)+'s');}sp();window.addEventListener('load',sp);
   });
-  /* 영상: 화면에 보일 때만 재생, 멈춤 단추(.vctl) */
+  /* 영상: 화면에 보일 때만 재생, 멈춤 버튼(.vctl) — 아이콘은 Tabler player-pause / player-play */
   var vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
   function btnOf(v){var s=v.closest('.ch,.vbox,.media');return s&&s.querySelector('.vctl');}
-  function setBtn(v){var b=btnOf(v);if(!b)return;var on=!v.paused;b.textContent=on?'II':'▶';b.setAttribute('aria-label',on?'영상 멈춤':'영상 재생');}
+  function setBtn(v){var b=btnOf(v);if(!b)return;var on=!v.paused;b.innerHTML=on?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/> <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13 -8z"/></svg>';b.setAttribute('aria-label',on?'영상 멈춤':'영상 재생');}
   vids.forEach(function(v){var b=btnOf(v);if(b)b.addEventListener('click',function(){if(v.paused){v.__held=false;v.play().catch(function(){});}else{v.__held=true;v.pause();}});
     v.addEventListener('play',function(){setBtn(v)});v.addEventListener('pause',function(){setBtn(v)});if(reduce)v.__held=true;setBtn(v);});
   if('IntersectionObserver' in window){var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.__held){if(v.preload==='none')v.preload='auto';v.play().catch(function(){});}}else if(!v.paused)v.pause();});},{threshold:.25});vids.forEach(function(v){vio.observe(v)});}
