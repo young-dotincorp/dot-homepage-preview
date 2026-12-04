@@ -310,3 +310,8 @@ footer .inner { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content:
 .up{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease-out,cubic-bezier(.22,1,.36,1)),transform .6s var(--ease-out,cubic-bezier(.22,1,.36,1))}
 .up.rv-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.ticker{overflow-x:auto}.up{opacity:1;transform:none;transition:none}}
+
+/* 한글 줄바꿈 기준 — 단어 중간에서 끊지 않음(모든 페이지 공통) */
+body{word-break:keep-all}
+.sub-form input{min-width:0;width:0}
+.sub-form button{white-space:nowrap;flex:none}
