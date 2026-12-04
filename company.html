@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>회사 소개 · Dot Inc. (시안)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1205b">
+<link rel="stylesheet" href="assets/site.css?v=1205c">
 <style>
 /* 회사 소개 — Figure /company 식: 화면 가득 영상 장(챕터) + 큰 글자 + 번호 줄. 내용은 dotincorp.com/ko/company 그대로.
    모션 기준 v1: 영상 장에는 글자 효과 없음 · 번호 줄과 이야기만 떠오름(0.6s, --ease-out) · 움직임 줄이기면 영상 정지. */
@@ -53,7 +53,7 @@ img,video{display:block;max-width:100%}
 
 /* 큰 제목 + 번호 줄 (OUR VALUES 식) */
 .sec{padding:clamp(110px,16vh,190px) var(--g) clamp(60px,9vh,110px)}
-.sec h2.big{margin:0 0 clamp(40px,6vh,72px);font:400 clamp(52px,6.6vw,108px)/.95 var(--f-display);letter-spacing:-.03em;text-transform:uppercase}
+.sec h2.big{margin:0 0 clamp(40px,6vh,72px);font:400 calc(clamp(52px,6.6vw,108px) - 2pt)/.95 var(--f-display);letter-spacing:-.03em;text-transform:uppercase}
 .lede{max-width:780px;margin:-28px 0 64px;font-size:clamp(18px,1.5vw,22px);color:var(--ink-2)}
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .rows>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);padding:clamp(40px,6vh,72px) 0;border-bottom:1px solid var(--line)}
@@ -89,7 +89,7 @@ img,video{display:block;max-width:100%}
 .duo-i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55))}
 .duo-i:hover img{transform:scale(1.03)}
 .duo-i .t,.duo-i .obtn{position:relative;z-index:1}
-.duo-i .t{font:400 clamp(44px,5.4vw,92px)/.9 var(--f-display);letter-spacing:-.03em;text-transform:uppercase}
+.duo-i .t{font:400 calc(clamp(44px,5.4vw,92px) - 2pt)/.9 var(--f-display);letter-spacing:-.03em;text-transform:uppercase}
 .duo-i .obtn{flex:none}
 @media (max-width:860px){.duo{grid-template-columns:1fr}.duo-i{min-height:70vh;flex-direction:column;align-items:flex-start;justify-content:flex-end}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ch .poster{transition:none;transform:none}}
@@ -260,5 +260,5 @@ img,video{display:block;max-width:100%}
 </footer>
 <a href="#main" class="to-top" aria-label="맨 위로" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></a>
 
-<script src="assets/site.js?v=1205b" defer></script>
+<script src="assets/site.js?v=1205c" defer></script>
 </body></html>

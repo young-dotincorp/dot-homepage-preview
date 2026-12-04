@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>디자인 기준 · Dot Inc. (시안)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1205b">
+<link rel="stylesheet" href="assets/site.css?v=1205c">
 <style>
 /* 디자인 기준 안내 페이지 — 이 페이지만의 보조 스타일(견본 칸·표). 부품 자체는 모두 site.css */
 :root{--g:var(--gut)}
@@ -134,7 +134,7 @@ a{color:inherit}
         <div class="glass sg-pad"><h3>큰 숫자</h3><div class="sg-row" style="align-items:baseline;gap:28px"><span class="sg-num"><b class="sg-g">5</b>개국</span><span class="sg-num">2,<b class="sg-g">400</b></span></div></div>
       </div>
     </div>
-    <div class="ticker" tabindex="0" aria-label="사진 띠 예시 — 마우스를 올리거나 초점을 두면 멈춥니다"><div class="ticker-track">
+    <div class="ticker" tabindex="0" aria-label="사진 띠 예시 — 키보드 초점을 두면 멈춥니다"><div class="ticker-track">
       <figure class="ticker-item" style="--w:360px;--h:400px;margin:0"><img src="assets/co-surface.webp" alt="닷패드 핀 면" loading="lazy"></figure>
       <figure class="ticker-item big" style="--w:520px;--h:540px;margin:0"><img src="assets/co-two-people.webp" alt="두 사람이 닷패드를 함께 읽는 장면" loading="lazy"></figure>
       <figure class="ticker-item" style="--w:400px;--h:360px;margin:0"><img src="assets/co-tib.webp" alt="Tactile Studio 화면과 닷패드" loading="lazy"></figure>
@@ -145,11 +145,11 @@ a{color:inherit}
 
   <!-- 움직임 -->
   <section class="rail idx" id="p-motion" aria-labelledby="h-mo">
-    <div class="idx-head"><h2 id="h-mo">움직임</h2><p>글자 효과는 메인과 같은 하나만. 자동으로 넘어가는 배너는 쓰지 않고, 흐르는 것은 멈출 수 있게 합니다.</p></div>
+    <div class="idx-head"><h2 id="h-mo">움직임</h2><p>글자 효과는 메인과 같은 하나만. 자동으로 넘어가는 배너는 쓰지 않습니다. 사진 띠는 계속 흐르되 키보드 초점과 «동작 줄이기»에서 멈춥니다.</p></div>
     <div class="idx-body">
       <div class="tile"><span class="chip-o">fx-reveal</span><h3>제목 단어 등장</h3><p>제목에 data-words 만 달면 단어마다 0.95초, 0.09초 간격. &lt;em&gt; 은 그라데이션 글자.</p></div>
       <div class="tile"><span class="chip-o">.up</span><h3>떠오름</h3><p>문단·카드는 0.6초 아래에서 위로. 화면에 들어올 때 한 번.</p></div>
-      <div class="tile"><span class="chip-o">ticker · video</span><h3>흐름과 영상</h3><p>사진 띠 초당 45px, 올리면 멈춤. 영상은 보일 때만 재생 + 멈춤 단추. '동작 줄이기'면 모두 정지.</p></div>
+      <div class="tile"><span class="chip-o">ticker · video</span><h3>흐름과 영상</h3><p>사진 띠 초당 45px, 마우스를 올려도 계속 흐르고 키보드 초점에서만 멈춤. 영상은 보일 때만 재생 + 멈춤 단추. '동작 줄이기'면 모두 정지.</p></div>
     </div>
   </section>
 
@@ -216,5 +216,5 @@ a{color:inherit}
 box.getAttribute('data-sw').split(' ').forEach(function(v){var val=cs.getPropertyValue(v).trim(),d=document.createElement('div'),i=document.createElement('i');i.style.background='var('+v+')';
 var b=document.createElement('b');b.textContent=v;var s=document.createElement('span');s.textContent=val.length>40?val.slice(0,40)+'…':val;d.append(i,b,s);box.appendChild(d);});})();
 </script>
-<script src="assets/site.js?v=1205b" defer></script>
+<script src="assets/site.js?v=1205c" defer></script>
 </body></html>
