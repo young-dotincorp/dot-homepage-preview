@@ -216,15 +216,16 @@ footer .inner{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-be
 .tiles li.hit{opacity:1;outline-color:transparent}
 /* 【12/04 시안】 찾기 결과 강조 — 검색어가 쳐진 뒤(0.55s) 1위부터 주황 테두리가 한 바퀴 그려지고 순위 번호가 뜬다(0.15s 간격) */
 @property --sw{syntax:'<angle>';inherits:false;initial-value:0deg}
-/* 【12/04】 테두리 = 사이트 그라데이션(fx-grad · 바닥글 띠와 같은 #f08a63 → #c48af0 → #f6a27f). 고리 모양 마스크 ∩ 원뿔 마스크로 한 바퀴 그린다 */
+/* 【12/04】 끝 각도 361deg — 360deg 에서 멈추면 시작점(왼쪽 가운데)에 머리카락 틈이 남는다
+   테두리 = 사이트 그라데이션(fx-grad · 바닥글 띠와 같은 #f08a63 → #c48af0 → #f6a27f). 고리 모양 마스크 ∩ 원뿔 마스크로 한 바퀴 그린다 */
 .tiles li.hit::after{content:"";position:absolute;inset:0;border-radius:10px;padding:2px;pointer-events:none;
   background:linear-gradient(135deg,#f08a63 0%,#c48af0 50%,#f6a27f 100%);
   -webkit-mask:conic-gradient(from -90deg at 50% 50%,#000 var(--sw),transparent 0),linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:source-in,xor;
   mask:conic-gradient(from -90deg at 50% 50%,#000 var(--sw),transparent 0) border-box,linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0) border-box;
   mask-composite:intersect,exclude;
-  --sw:360deg;animation:swdraw .5s cubic-bezier(.45,0,.25,1) both;animation-delay:calc(.55s + var(--r) * .15s)}
-@keyframes swdraw{from{--sw:0deg}to{--sw:360deg}}@keyframes swdraw1{from{--sw:0deg}to{--sw:360deg}}@keyframes swdraw2{from{--sw:0deg}to{--sw:360deg}}
+  --sw:361deg;animation:swdraw .5s cubic-bezier(.45,0,.25,1) both;animation-delay:calc(.55s + var(--r) * .15s)}
+@keyframes swdraw{from{--sw:0deg}to{--sw:361deg}}@keyframes swdraw1{from{--sw:0deg}to{--sw:361deg}}@keyframes swdraw2{from{--sw:0deg}to{--sw:361deg}}
 .tiles li.q1::after{animation-name:swdraw1}.tiles li.q2::after{animation-name:swdraw2}
 .tiles li.hit .rk{background:linear-gradient(135deg,#f08a63,#c48af0);color:#1d1d1f;animation:rkpop .3s cubic-bezier(.22,1.4,.36,1) both;animation-delay:calc(.95s + var(--r) * .15s)}
 @keyframes rkpop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}@keyframes rkpop1{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}@keyframes rkpop2{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
