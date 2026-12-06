@@ -545,14 +545,14 @@ function make(svg){bg(svg);
   var axis=[],curve=[];for(c=1;c<29;c++)axis.push(P(c,13));for(r=1;r<19;r++)axis.push(P(15,r));
   var prev=null;for(c=3;c<=27;c++){var x=(c-15)/2.6,y=x*x-2,rr_=Math.round(13-y*2.2);if(rr_>=0&&rr_<20){curve.push(P(c,rr_));if(prev!==null&&prev!==rr_){var st=rr_>prev?1:-1;for(var k=prev+st;k!==rr_;k+=st)if(k>=0&&k<20)curve.push(P(c,k))}prev=rr_}}
   /* 눈금 막대(왼쪽 뒤) */
-  var ruler=iso(E('g',{},svg),210,232,40);rr(ruler,-130,-120,260,18,4,{fill:'#fff'});
-  for(var i=0;i<52;i++)E('line',{x1:-124+i*5,y1:-104,x2:-124+i*5,y2:-104-(i%5?5:10),stroke:INK,'stroke-width':1,'vector-effect':'non-scaling-stroke'},ruler);
+  var ruler=slab(svg,210,232,-130,-120,232,18,4,40,5,'#fff');
+  var ticks=[];for(var i=0;i<46;i++)ticks.push(E('line',{x1:-124+i*5,y1:-104,x2:-124+i*5,y2:-104-(i%5?5:10),stroke:INK,'stroke-width':1,'vector-effect':'non-scaling-stroke'},ruler));
   var flag=E('g',{},svg);E('line',{x1:0,y1:0,x2:0,y2:-40,stroke:DOT,'stroke-width':3,'stroke-linecap':'round'},flag);E('rect',{x:-8,y:-56,width:16,height:14,rx:5,fill:'none',stroke:DOT,'stroke-width':2},flag);
   var ch=chip(svg,210,384,'y = x² − 2');
   return function(t){var a=Math.min(1,Math.max(0,(t-.5)/1.2)),b=Math.min(1,Math.max(0,(t-1.9)/3));
     axis.forEach(function(p,k){var on=k<a*axis.length;p.setAttribute('fill',on?INK:'#d6d3cd');p.setAttribute('r',on?1.7:1.1)});
     curve.forEach(function(p,k){var on=k<b*curve.length,hot=on&&k>b*curve.length-4&&b<1;p.setAttribute('fill',hot?DOT:on?INK:p===axis[0]?INK:p.getAttribute('fill')==='#d6d3cd'?'#d6d3cd':p.getAttribute('fill'));if(on)p.setAttribute('r',1.9)});
-    var fx=-124+b*250,X=210+(fx-(-111))*.866,Y=232-40+(fx+(-111))*.5;flag.setAttribute('transform','translate('+X+' '+Y+')');
+    var fx=-124+b*222,X=210+(fx-(-111))*.866,Y=232-40+(fx+(-111))*.5;flag.setAttribute('transform','translate('+X+' '+Y+')');ticks.forEach(function(l,i){var d=Math.abs(-124+i*5-fx),on=d<13;l.setAttribute('stroke',on?DOT:INK);l.setAttribute('stroke-width',on?(d<4?2.4:1.8):1)});
     ch.setAttribute('opacity',t>.3?1:0)}}
 
 /* ③ 닷패드로 읽기 — 선으로 그린 닷패드(핀 화면 + 점자 한 줄 + 버튼) · 핀이 위에서 아래로 한 줄씩 올라와 하트 */
