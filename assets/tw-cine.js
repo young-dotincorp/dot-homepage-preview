@@ -106,7 +106,7 @@ export function mountNet(box) {
     ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
     const hp = P2(0, 0);
     let g = ctx.createRadialGradient(hp.x, hp.y, 0, hp.x, hp.y, Math.max(W, H) * .55);
-    g.addColorStop(0, 'rgba(255,255,255,.055)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
     /* 바닥 점선 둥근 판들(TwelveLabs 선화 배경) */
     ctx.setLineDash([5, 6]); ctx.lineWidth = 1; ctx.strokeStyle = ln(.16);
@@ -114,7 +114,7 @@ export function mountNet(box) {
     ctx.setLineDash([]);
 
     /* 큰 판 */
-    slab(0, 0, PW * 2 + 70, PD * 2 + 70, 60, -18, 18, 1, 'rgba(35,34,33,.96)');
+    slab(0, 0, PW * 2 + 70, PD * 2 + 70, 60, -18, 18, 1, BG);
 
     /* 핀 = 구슬 */
     const scan = 900 - ((L[0] + 1.6) / (DUR + 1.6)) * 1300, hU = ease((L[3] - .4) / 2.8), rip = L[4];
