@@ -205,11 +205,17 @@ svg.ti{flex:none}
 .ask .ask-side{background:#1d1c1b}
 .ask .ask-aura i{opacity:0}
 .ask .ask-side[data-scene=find] .ask-aura i[data-k=find],.ask .ask-side[data-scene=read] .ask-aura i[data-k=read],.ask .ask-side[data-scene=make] .ask-aura i[data-k=make],.ask .ask-side[data-scene=send] .ask-aura i[data-k=send]{opacity:1}
-.ask .ask-aura i::after{background:linear-gradient(180deg,rgba(29,28,27,0) 0%,rgba(29,28,27,.2) 40%,#1d1c1b 90%)}
-.ask .ask-aura i[data-k=find]{background-image:radial-gradient(55% 45% at 18% 4%,rgba(155,227,107,.5),transparent 70%),radial-gradient(60% 50% at 88% 14%,rgba(255,150,205,.38),transparent 70%)}
-.ask .ask-aura i[data-k=read]{background-image:radial-gradient(55% 45% at 18% 4%,rgba(155,227,107,.42),transparent 70%),radial-gradient(60% 50% at 88% 14%,rgba(159,168,255,.42),transparent 70%)}
-.ask .ask-aura i[data-k=make]{background-image:radial-gradient(55% 45% at 18% 4%,rgba(255,150,205,.45),transparent 70%),radial-gradient(60% 50% at 88% 14%,rgba(201,162,245,.45),transparent 70%)}
-.ask .ask-aura i[data-k=send]{background-image:radial-gradient(55% 45% at 18% 4%,rgba(242,96,46,.42),transparent 70%),radial-gradient(60% 50% at 88% 14%,rgba(255,150,205,.4),transparent 70%)}
+.ask .ask-aura i::after{background:linear-gradient(180deg,rgba(29,28,27,0) 0%,rgba(29,28,27,.25) 34%,rgba(29,28,27,.8) 54%,rgba(29,28,27,.3) 80%,rgba(29,28,27,0) 100%)}
+.ask .ask-aura i[data-k=find]{background-image:radial-gradient(55% 45% at 18% 4%,rgba(155,227,107,.62),transparent 70%),radial-gradient(60% 50% at 88% 14%,rgba(255,150,205,.48),transparent 70%),radial-gradient(70% 45% at 84% 88%,rgba(255,150,205,.44),transparent 70%),radial-gradient(60% 40% at 12% 90%,rgba(155,227,107,.36),transparent 70%)}
+.ask .ask-aura i[data-k=read]{background-image:radial-gradient(55% 45% at 18% 4%,rgba(155,227,107,.54),transparent 70%),radial-gradient(60% 50% at 88% 14%,rgba(159,168,255,.54),transparent 70%),radial-gradient(70% 45% at 84% 88%,rgba(159,168,255,.46),transparent 70%),radial-gradient(60% 40% at 12% 90%,rgba(155,227,107,.34),transparent 70%)}
+.ask .ask-aura i[data-k=make]{background-image:radial-gradient(55% 45% at 18% 4%,rgba(255,150,205,.56),transparent 70%),radial-gradient(60% 50% at 88% 14%,rgba(201,162,245,.56),transparent 70%),radial-gradient(70% 45% at 84% 88%,rgba(201,162,245,.46),transparent 70%),radial-gradient(60% 40% at 12% 90%,rgba(255,150,205,.36),transparent 70%)}
+.ask .ask-aura i[data-k=send]{background-image:radial-gradient(55% 45% at 18% 4%,rgba(242,96,46,.52),transparent 70%),radial-gradient(60% 50% at 88% 14%,rgba(255,150,205,.5),transparent 70%),radial-gradient(70% 45% at 84% 88%,rgba(255,150,205,.44),transparent 70%),radial-gradient(60% 40% at 12% 90%,rgba(242,96,46,.36),transparent 70%)}
+/* 선: 대화 판 구역 위 가로선(화면 끝까지) + 양옆 세로선 — TwelveLabs Jockey 구역 선 */
+.ask{overflow-x:clip}
+.ask .ask-in{position:relative}
+.ask .ask-in::before{content:"";position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);border-top:1px solid rgba(255,255,255,.14);pointer-events:none}
+.ask .ask-steps{border-right:0}
+.ask .ask-side{border-left:1px solid rgba(255,255,255,.14);border-right:1px solid rgba(255,255,255,.14)}
 .ask .works{color:rgba(243,244,242,.6)}
 .ask .works b{color:var(--on-night)}
 .ask .ask-m .chat{box-shadow:0 24px 48px -32px rgba(0,0,0,.8)}
