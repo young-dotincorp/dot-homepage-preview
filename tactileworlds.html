@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tactile Worlds · Dot Inc. (시안)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=1205e">
+<style>
+/* Tactile Worlds 소개(tactileworlds.html) — TwelveLabs Jockey 짜임을 우리 기준으로:
+   나뉜 첫 화면(.sh) → 넘겨 읽는 네 장 | 고정 대화 판(.ask) → 색인 구역 서비스(.idx · .tile) → FAQ(나뉜 틀 · +/×) → 마무리 띠.
+   공용: 머리·바닥·.rail·.split·.chip-o·.obtn·.idx·.tile·.up·글자 효과는 assets/site.css · site.js. 여기는 이 페이지 짜임만.
+   글은 tactileworlds.com 실제 문장, 판 안 그림은 택타일 이미지 뱅크 실제 핀 데이터. */
+:root{--line:rgba(14,17,19,.1);--g:var(--gut);--pin-on:var(--ink);--pin-off:#e4e1db}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid #2f7bff;outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{left:8px}
+svg.ti{flex:none}
+/* 첫 화면 — solutions.html 과 같은 값 */
+.sh{padding-top:72px}
+.sh .rail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--g);padding:clamp(56px,8vh,96px) var(--g) clamp(48px,7vh,80px)}
+.sh h1{margin:20px 0 0;font:400 clamp(36px,4.4vw,64px)/1.1 var(--f-display);letter-spacing:-.025em;word-break:keep-all;text-wrap:balance}
+.sh .r{align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:28px;max-width:460px}
+.sh .r p{margin:0;font-size:clamp(16px,1.2vw,18px);color:var(--ink-2);word-break:keep-all}
+
+/* ── 내 AI 로 쓰기 ── */
+.ask{border-top:1px solid var(--line)}
+.ask-intro .split{padding-top:clamp(72px,11vh,128px);padding-bottom:clamp(32px,5vh,56px)}
+.ask-intro h2{margin:18px 0 0;font:400 clamp(30px,3.4vw,52px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.ask-intro p{align-self:end;margin:0;max-width:46ch;color:var(--ink-2);word-break:keep-all}
+.ask-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.ask-steps{border-right:1px solid var(--line)}
+.ask-row{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(32px,5vh,56px);padding:clamp(48px,8vh,96px) var(--g)}
+.ask-row+.ask-row{border-top:1px solid var(--line)}
+.ask-top{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.ask-top h3{margin:4px 0 0;font:400 clamp(30px,3.2vw,48px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.ask-top p{margin:0;max-width:40ch;font-size:clamp(16px,1.2vw,18px);color:var(--ink-2);word-break:keep-all}
+.ask-top .obtn{margin-top:8px}
+/* 특징 여섯 — 두 칸, 칸 사이 가는 선 (Jockey 아래 목록) */
+.ask-b{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(16px,2vw,32px)}
+.ask-b li{display:flex;align-items:center;gap:14px;padding:14px 0;font:400 clamp(16px,1.3vw,19px)/1.3 var(--f-display);word-break:keep-all;border-bottom:1px solid var(--line)}
+.ask-b li:nth-last-child(-n+2){border-bottom:0}
+.ask-b svg{width:34px;height:34px;padding:7px;border:1px solid rgba(14,17,19,.22);border-radius:8px;stroke-width:1.5}
+.ask-m{display:none}
+/* 오른쪽 고정 판 — 옅은 회색 바탕 위 흰 대화 판 */
+.ask-side{position:relative;background:rgba(14,17,19,.03)}
+.ask-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:96px var(--g) 40px}
+.works{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;font-size:14px;color:var(--muted)}
+.works b{font-weight:500;color:var(--ink)}
+
+/* 대화 판 */
+.chat{width:min(100%,480px);height:min(600px,calc(100svh - 190px));display:flex;flex-direction:column;background:var(--white);border:1px solid rgba(14,17,19,.1);border-radius:var(--r-frame);box-shadow:0 40px 80px -48px rgba(14,17,19,.35);overflow:hidden}
+.c-hd{display:flex;align-items:center;gap:10px;padding:16px 18px 14px;border-bottom:1px solid rgba(14,17,19,.07);font-size:14px}
+.c-hd .mk{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.c-hd .mk i{width:6px;height:6px;border-radius:50%;background:var(--dot);box-shadow:-8px 0 0 #fff,8px 0 0 #fff}
+.c-hd b{font-weight:600}.c-hd span{color:var(--muted)}
+.c-hd .on{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:1px solid rgba(14,17,19,.14);border-radius:999px;font-size:12px;color:var(--ink-2)}
+.c-hd .on::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dot)}
+.c-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:18px;overflow:hidden}
+.c-me{align-self:flex-end;max-width:84%;padding:10px 14px;border-radius:14px;background:#f0efec;font-size:14px;line-height:1.5;word-break:keep-all}
+.c-tool{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.c-tool svg{width:14px;height:14px;stroke-width:1.75}
+.c-say{margin:0;font-size:14px;line-height:1.55;word-break:keep-all}
+.c-card{border-radius:var(--r-card);background:#f4f3f0;padding:12px}
+.c-card-hd{display:flex;align-items:baseline;gap:8px;padding:2px 4px 10px;font-size:13px}
+.c-card-hd b{font-weight:600}.c-card-hd span{color:var(--muted)}
+.c-card-hd em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:2px}
+.c-card-hd em svg{width:12px;height:12px}
+.c-rows{display:grid;gap:6px}
+.c-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:6px;border-radius:12px;transition:background-color var(--dur-color) ease}
+.c-row.is-hi{background:#fff}
+.c-big canvas{max-width:300px;margin:0 auto}
+.c-row canvas,.c-big canvas{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.c-row b{display:block;font-weight:500;font-size:14px}
+.c-row span{display:block;font-size:12px;color:var(--muted)}
+.c-big{display:grid;gap:10px}
+.c-steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.c-steps li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 8px;border-radius:8px;font-size:13px;line-height:1.45;word-break:keep-all;color:var(--ink-2);transition:background-color var(--dur-color) ease,color var(--dur-color) ease}
+.c-steps li i{font:500 12px/1.45 var(--f-mono);font-style:normal;color:var(--muted)}
+.c-steps li.is-hi{background:#fff;color:var(--ink)}
+.c-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 0;font-size:12px;color:var(--muted)}
+.c-foot b{font-weight:500;color:var(--ink)}
+.c-bar{height:3px;border-radius:2px;background:rgba(14,17,19,.08);overflow:hidden}
+.c-bar i{display:block;height:100%;width:0;background:var(--dot);transition:width 1.6s var(--ease-io)}
+.c-in{margin:0 14px 14px;padding:12px 12px 10px 16px;border:1px solid rgba(14,17,19,.12);border-radius:20px;font-size:14px}
+.c-in p{margin:0 0 14px;min-height:21px;color:var(--muted)}
+.c-in p.typing{color:var(--ink)}
+.c-in p.typing::after{content:"";display:inline-block;width:1px;height:15px;margin-left:2px;vertical-align:-2px;background:var(--ink);animation:caret 1s steps(1) infinite}
+.c-in div{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+.c-in svg{width:18px;height:18px}
+.c-in .send{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff}
+.c-in .send svg{width:16px;height:16px}
+@keyframes caret{50%{opacity:0}}
+/* 등장 — 한 덩이씩 떠오름 */
+.c-body>*{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease-out),transform .45s var(--ease-out)}
+.c-body>.in{opacity:1;transform:none}
+.c-rows .c-row{opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out),background-color var(--dur-color) ease}
+.c-rows .c-row.in{opacity:1;transform:none}
+.chat.fade .c-body{opacity:0;transition:opacity .25s ease}
+
+/* ── 세 장면 선화 ── */
+.tw-ill{border-top:1px solid var(--line);padding-bottom:clamp(72px,11vh,128px)}
+.ill-head{padding-top:clamp(72px,11vh,128px);padding-bottom:clamp(48px,7vh,80px)}
+.ill-head h2{margin:18px 0 0;font:400 clamp(30px,3.4vw,52px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.ill-head .r{align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:28px;max-width:460px}
+.ill-head .r p{margin:0;color:var(--ink-2);word-break:keep-all}
+/* 진한 알약 단추(TwelveLabs Get started) — 이 페이지 첫 사용, 공용 후보 */
+.pbtn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 22px 0 26px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font:500 16px/1 var(--f-body);transition:background-color var(--dur-color) ease}
+.pbtn:hover{background:#000}
+.ill-list{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.ill{aspect-ratio:1;border-radius:var(--r-panel);background:rgba(14,17,19,.04);overflow:hidden}
+.ill svg{display:block;width:100%;height:100%}
+.ill-list h3{margin:24px 0 10px;font:400 clamp(22px,1.9vw,30px)/1.2 var(--f-display);letter-spacing:-.01em;word-break:keep-all}
+.ill-list p{margin:0;max-width:36ch;color:var(--ink-2);word-break:keep-all}
+
+/* ── 서비스 ── */
+.tw-svc{border-top:1px solid var(--line)}
+.tw-svc .idx-head .chip-o{align-self:flex-start}
+.tw-svc .idx-body{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tw-svc .tile h3{margin-top:auto;padding-top:24px}
+.tw-svc .tile .go svg{width:16px;height:16px}
+
+/* ── FAQ — 나뉜 틀, 한 줄 선, +/× ── */
+.tw-faq{border-top:1px solid var(--line)}
+.tw-faq .split{padding-top:clamp(72px,11vh,128px);padding-bottom:clamp(72px,11vh,128px)}
+.tw-faq h2{margin:18px 0 0;font:400 clamp(30px,3.4vw,52px)/1.12 var(--f-display);letter-spacing:-.02em}
+.faq{border-top:1px solid rgba(14,17,19,.18)}
+.fq{border-bottom:1px solid var(--line)}
+.fq h3{margin:0}
+.fq button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;cursor:pointer;font:400 clamp(18px,1.5vw,22px)/1.35 var(--f-display);word-break:keep-all}
+.fq button:focus-visible{outline:2px solid #2f7bff;outline-offset:2px;border-radius:6px}
+.pm{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(14,17,19,.18);border-radius:50%;transition:transform var(--dur-pill) var(--ease-io),background-color var(--dur-color) ease,color var(--dur-color) ease}
+.pm svg{width:18px;height:18px}
+.fq button[aria-expanded="true"] .pm{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
+.fa p{margin:0;padding:0 64px 28px 0;color:var(--ink-2);word-break:keep-all}
+
+.sol-end{padding:0}
+.sol-end .end{max-width:none;margin:0;border-radius:0;min-height:100vh;min-height:100svh}
+
+@media (max-width:860px){
+  .sh .rail{grid-template-columns:1fr}
+  .ask-in{grid-template-columns:1fr}
+  .ask-steps{border-right:0}
+  .ask-side{display:none}
+  .ask-row{min-height:0}
+  .ask-m{display:block}
+  .ask-m .chat{width:100%;height:auto;box-shadow:0 24px 48px -32px rgba(14,17,19,.35)}
+  .ask-m .c-body>*,.ask-m .c-rows .c-row{opacity:1;transform:none}
+  .tw-svc .idx-body{grid-template-columns:1fr}
+  .ill-list{grid-template-columns:1fr}
+  .fa p{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .c-body>*,.c-rows .c-row{opacity:1;transform:none;transition:none}
+  .c-bar i,.pm{transition:none}
+  .c-in p.typing::after{animation:none}
+}
+</style></head>
+<body>
+<a class="skip" href="#main">본문 바로 가기</a>
+<header class="fhead" id="top">
+  <a class="flogo" href="index.html" aria-label="Dot Inc. 홈"><img src="assets/dot_logo_noaccent.svg" alt=""></a>
+  <nav class="flinks" aria-label="주 메뉴">
+    <a href="index.html#products">Products</a>
+    <a href="index.html#products">Software</a>
+    <a href="tactileworlds.html" aria-current="page">Tactile Worlds</a>
+    <a href="solutions.html">Impact</a>
+    <a href="company.html">Company</a>
+    <a href="#contact">KO / EN</a>
+  </nav>
+  <button class="fburger" type="button" aria-expanded="false" aria-label="전체 메뉴 열기" aria-controls="fmenu">
+    <span class="bl" aria-hidden="true"><i></i><i></i></span>
+  </button>
+</header>
+<div class="fmenu" id="fmenu" hidden role="dialog" aria-modal="true" aria-label="전체 메뉴"><div class="fm-top"><a class="flogo" href="index.html" aria-label="Dot Inc. 홈"><img src="assets/dot_logo_noaccent.svg" alt=""></a><button type="button" class="fm-x" aria-label="메뉴 닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/> <path d="M6 6l12 12"/></svg></button></div>
+  <ol class="f-nav">
+    <li style="--i:1"><a href="index.html#products"><span class="n">01</span><span class="t">Products</span><span class="k">제품</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+    <li style="--i:2"><a href="index.html#products"><span class="n">02</span><span class="t">Software</span><span class="k">소프트웨어 · AI</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+    <li style="--i:3"><a href="tactileworlds.html" aria-current="page"><span class="n">03</span><span class="t">Tactile Worlds</span><span class="k">촉각 콘텐츠</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+    <li style="--i:4"><a href="solutions.html"><span class="n">04</span><span class="t">Impact</span><span class="k">활용 사례</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+    <li style="--i:5"><a href="company.html"><span class="n">05</span><span class="t">Company</span><span class="k">회사 · 뉴스</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+    <li style="--i:6"><a href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener"><span class="n">06</span><span class="t">Support</span><span class="k">고객지원</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+  </ol>
+  <div class="fmenu-foot"><a class="f-contact" href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener">도입·제휴 문의<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></a><a href="#" class="lang">KO / EN</a></div>
+</div>
+
+<main id="main">
+  <!-- 첫 화면 — 솔루션 페이지와 같은 나뉜 머리 -->
+  <section class="sh" aria-labelledby="twTitle">
+    <div class="rail">
+      <div><span class="chip-o">Tactile Worlds · 촉각 학습 자료 플랫폼</span><h1 id="twTitle" data-words>촉각으로 여는 새로운 세상</h1></div>
+      <div class="r"><p>손끝으로 읽히는 학습 자료를 한곳에 모으고, 무료로 나누고, 함께 만듭니다. 시각장애 학습자, 부모님, 특수교사, 점역사를 위한 플랫폼입니다.</p><a class="obtn" href="https://tactileworlds.com" target="_blank" rel="noopener">Tactile Worlds 가기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
+    </div>
+  </section>
+
+  <!-- 내 AI 로 쓰기 — 왼쪽은 넘겨 읽는 네 장, 오른쪽은 고정된 대화 판이 장마다 바뀐다 (TwelveLabs Jockey 짜임) -->
+  <section class="ask" aria-labelledby="askTitle">
+    <div class="rail ask-intro">
+      <div class="split">
+        <div><span class="chip-o">내 AI로 쓰기 · MCP</span><h2 id="askTitle" data-words>지금 쓰는 AI에 말로 부탁합니다</h2></div>
+        <p>지금 쓰고 있는 AI에 Tactile Worlds를 한 번 연결하면, AI에게 말로 촉각 그래픽을 찾고, 만들고, 닷패드에 띄울 수 있습니다. 명령어를 외울 필요는 없습니다.</p>
+      </div>
+    </div>
+    <div class="rail ask-in">
+      <div class="ask-steps">
+        <article class="ask-row" data-scene="find" aria-labelledby="s1">
+          <div class="ask-top"><span class="chip-o">Find · 찾기</span><h3 id="s1">말 한마디로 촉각 그래픽 찾기</h3><p>택타일 이미지 뱅크는 교과서 그림, 지도, 도형, 명화를 촉각 그래픽으로 제작해 제공합니다. 모든 자료는 점역사 검수를 거칩니다.</p><a class="obtn" href="https://tactileworlds.com/browse" target="_blank" rel="noopener">그래픽 둘러보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
+          <div class="ask-m" aria-hidden="true"></div>
+          <ul class="ask-b">
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z" /> </svg>도형</li><li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M4 19l16 0" /> <path d="M4 15l4 -6l4 2l4 -5l4 4" /> </svg>수학 그래프</li>
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13" /> <path d="M9 4v13" /> <path d="M15 7v13" /> </svg>단순한 지도</li><li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M9 10l.01 0" /> <path d="M15 10l.01 0" /> <path d="M9.5 15a3.5 3.5 0 0 0 5 0" /> </svg>픽토그램과 표정</li>
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M14.7 13.5c-1.1 -2 -1.441 -2.5 -2.7 -2.5c-1.259 0 -1.736 .755 -2.836 2.747c-.942 1.703 -2.846 1.845 -3.321 3.291c-.097 .265 -.145 .677 -.143 .962c0 1.176 .787 2 1.8 2c1.259 0 3 -1 4.5 -1s3.241 1 4.5 1c1.013 0 1.8 -.823 1.8 -2c0 -.285 -.049 -.697 -.146 -.962c-.475 -1.451 -2.512 -1.835 -3.454 -3.538z" /> <path d="M20.188 8.082a1.039 1.039 0 0 0 -.406 -.082h-.015c-.735 .012 -1.56 .75 -1.993 1.866c-.519 1.335 -.28 2.7 .538 3.052c.129 .055 .267 .082 .406 .082c.739 0 1.575 -.742 2.011 -1.866c.516 -1.335 .273 -2.7 -.54 -3.052z" /> <path d="M9.474 9c.055 0 .109 0 .163 -.011c.944 -.128 1.533 -1.346 1.32 -2.722c-.203 -1.297 -1.047 -2.267 -1.932 -2.267c-.055 0 -.109 0 -.163 .011c-.944 .128 -1.533 1.346 -1.32 2.722c.204 1.293 1.048 2.267 1.933 2.267z" /> <path d="M16.456 6.733c.214 -1.376 -.375 -2.594 -1.32 -2.722a1.164 1.164 0 0 0 -.162 -.011c-.885 0 -1.728 .97 -1.93 2.267c-.214 1.376 .375 2.594 1.32 2.722c.054 .007 .108 .011 .162 .011c.885 0 1.73 -.974 1.93 -2.267z" /> <path d="M5.69 12.918c.816 -.352 1.054 -1.719 .536 -3.052c-.436 -1.124 -1.271 -1.866 -2.009 -1.866c-.14 0 -.277 .027 -.407 .082c-.816 .352 -1.054 1.719 -.536 3.052c.436 1.124 1.271 1.866 2.009 1.866c.14 0 .277 -.027 .407 -.082z" /> </svg>선으로 그린 동물</li><li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M9 3l6 0" /> <path d="M10 9l4 0" /> <path d="M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6" /> </svg>과학 도표</li>
+          </ul>
+        </article>
+        <article class="ask-row" data-scene="read" aria-labelledby="s2">
+          <div class="ask-top"><span class="chip-o">Read · 살펴보기</span><h3 id="s2">손으로 읽는 순서까지 안내</h3><p>그림을 열면 AI가 손으로 어떻게 읽으면 되는지 차례대로 알려 줍니다. 작은 핀 화면에서도 손끝으로 또렷하게 읽히도록 다듬은 자료입니다.</p><a class="obtn" href="https://tactileworlds.com/ai" target="_blank" rel="noopener">내 AI로 쓰기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
+          <div class="ask-m" aria-hidden="true"></div>
+          <ul class="ask-b">
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M5 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M5 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> </svg>핀 미리보기</li><li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5" /> <path d="M11 11.5v-2a1.5 1.5 0 1 1 3 0v2.5" /> <path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5" /> <path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" /> </svg>읽는 순서</li>
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /> <path d="M9 17h6" /> <path d="M9 13h6" /> </svg>그림 설명</li><li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M3 5h11" /> <path d="M12 7l2 -2l-2 -2" /> <path d="M5 3l-2 2l2 2" /> <path d="M19 10v11" /> <path d="M17 19l2 2l2 -2" /> <path d="M21 12l-2 -2l-2 2" /> <path d="M3 10m0 2a2 2 0 0 1 2 -2h7a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2z" /> </svg>60×40 · 96×64</li>
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /> </svg>점역사 검수</li><li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /> <path d="M12 17v-6" /> <path d="M9.5 14.5l2.5 2.5l2.5 -2.5" /> </svg>닷패드 파일</li>
+          </ul>
+        </article>
+        <article class="ask-row" data-scene="make" aria-labelledby="s3">
+          <div class="ask-top"><span class="chip-o">Make · 만들기</span><h3 id="s3">도형과 그래프를 말로 그리기</h3><p>좌표축은 굵게, 곡선은 한 줄로 표현합니다. 만든 그림은 내 Tactile Studio의 초안으로 저장되고, 나만 볼 수 있습니다.</p><a class="obtn" href="https://tactileworlds.com/studio" target="_blank" rel="noopener">스튜디오 열기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
+          <div class="ask-m" aria-hidden="true"></div>
+          <ul class="ask-b">
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M5 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M19 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M5 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M19 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M5 7l0 10" /> <path d="M7 5l10 0" /> <path d="M7 19l10 0" /> <path d="M19 7l0 10" /> </svg>도형 그리기</li><li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M4 19l16 0" /> <path d="M4 15l4 -6l4 2l4 -5l4 4" /> </svg>수학 그래프</li>
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M5 4m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> <path d="M9 4m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> <path d="M5 8h4" /> <path d="M9 16h4" /> <path d="M13.803 4.56l2.184 -.53c.562 -.135 1.133 .19 1.282 .732l3.695 13.418a1.02 1.02 0 0 1 -.634 1.219l-.133 .041l-2.184 .53c-.562 .135 -1.133 -.19 -1.282 -.732l-3.695 -13.418a1.02 1.02 0 0 1 .634 -1.219l.133 -.041z" /> <path d="M14 9l4 -1" /> <path d="M16 16l3.923 -.98" /> </svg>여러 쪽 교재</li><li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M8 9h8" /> <path d="M8 13h6" /> <path d="M9 18h-3a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-3l-3 3l-3 -3z" /> </svg>말로 고치기</li>
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M11.102 17.957c-3.204 -.307 -5.904 -2.294 -8.102 -5.957c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6a19.5 19.5 0 0 1 -.663 1.032" /> <path d="M15 19l2 2l4 -4" /> </svg>읽기 어려운 곳 알림</li><li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2" /> <path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M14 4l0 4l-6 0l0 -4" /> </svg>내 스튜디오 저장</li>
+          </ul>
+        </article>
+        <article class="ask-row" data-scene="send" aria-labelledby="s4">
+          <div class="ask-top"><span class="chip-o">Send · 띄우기</span><h3 id="s4">내 닷패드에 바로 띄우기</h3><p>닷패드 옆의 PC나 폰에서 닷패드 받기 화면을 열어 두면, 그 화면이 AI가 보낸 그림을 받아 닷패드에 올려 줍니다.</p><a class="obtn" href="https://tactileworlds.com/dotpad" target="_blank" rel="noopener">닷패드 받기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
+          <div class="ask-m" aria-hidden="true"></div>
+          <ul class="ask-b">
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z" /> <path d="M7 20h10" /> <path d="M9 16v4" /> <path d="M15 16v4" /> </svg>닷패드 받기 화면</li><li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1 -5 -5l1.5 -1.5z" /> <path d="M17 12l-5 -5l1.5 -1.5a3.536 3.536 0 1 1 5 5l-1.5 1.5z" /> <path d="M3 21l2.5 -2.5" /> <path d="M18.5 5.5l2.5 -2.5" /> <path d="M10 11l-2 2" /> <path d="M13 14l-2 2" /> </svg>Dot Connect Mate</li>
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M3 12h4l3 8l4 -16l3 8h4" /> </svg>상태 확인</li><li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M7 8l10 8l-5 4l0 -16l5 4l-10 8" /> </svg>블루투스 연결</li>
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" /> <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /> <path d="M8 11v-4a4 4 0 1 1 8 0v4" /> </svg>내 닷패드만</li><li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 22v-2" /> <path d="M9 15l6 -6" /> <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" /> <path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463" /> <path d="M20 17h2" /> <path d="M2 7h2" /> <path d="M7 2v2" /> </svg>언제든 끊기</li>
+          </ul>
+        </article>
+      </div>
+      <div class="ask-side" aria-hidden="true">
+        <div class="ask-sticky">
+          <div class="chat" id="chat"></div>
+          <p class="works">이런 AI에서 씁니다 <b>Claude</b><b>ChatGPT</b><b>Gemini CLI</b><b>Codex</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 세 장면 선화 — TwelveLabs «on tap» 타일: 둥근 회색 판 + 아이소메트릭 선화 + 아래 제목·설명 -->
+  <section class="rail tw-ill" aria-labelledby="illTitle">
+    <div class="split ill-head">
+      <div><span class="chip-o">Tactile Worlds · 1 · 2 · 3</span><h2 id="illTitle" data-words>작은 핀 화면에서도 손끝으로 또렷하게</h2></div>
+      <div class="r"><p>사진과 작은 글씨는 핀으로 옮기면 형태가 뭉개집니다. Tactile Worlds는 그래프, 도형, 단순화한 지도처럼 손끝으로 의미가 읽히는 자료를 다듬어 제공합니다.</p><a class="pbtn" href="https://tactileworlds.com/browse" target="_blank" rel="noopener">그래픽 둘러보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
+    </div>
+    <ul class="ill-list">
+      <li class="up"><div class="ill" data-ill="find"></div><h3>그림</h3><p>교과서 그림, 지도, 도형, 명화를 촉각 그래픽으로 찾고 핀 모양을 미리 봅니다.</p></li>
+      <li class="up"><div class="ill" data-ill="make"></div><h3>스튜디오에서 다듬기</h3><p>그림과 사진을 불러와 촉각 그래픽으로 변환하고, 펜과 지우개로 직접 다듬습니다.</p></li>
+      <li class="up"><div class="ill" data-ill="read"></div><h3>닷패드로 읽기</h3><p>닷패드 받기 화면을 열어 두면 그림이 닷패드에 올라옵니다. 60×40, 96×64 핀을 지원합니다.</p></li>
+    </ul>
+  </section>
+
+  <!-- 서비스 — 색인 구역(.idx) + 타일 -->
+  <section class="rail idx tw-svc" aria-labelledby="svcTitle">
+    <div class="idx-head"><span class="chip-o">Services · 7</span><h2 id="svcTitle">한 번 연결로 이용하는 모든 서비스</h2><p>모든 서비스는 보고 찾아가기, 읽고 배우기, 만들고 즐기기의 세 영역으로 나뉩니다.</p><a class="obtn" href="https://tactileworlds.com" target="_blank" rel="noopener">Tactile Worlds 가기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
+    <div class="idx-body">
+      <a class="tile up" href="https://tactileworlds.com/browse" target="_blank" rel="noopener"><span class="chip-o">보고 찾아가기</span><h3>택타일 이미지 뱅크</h3><p>교과서 그림, 지도, 도형, 명화를 촉각 그래픽으로 제작해 제공합니다. 모든 자료는 점역사 검수를 거칩니다.</p><span class="go">그래픽 둘러보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
+      <a class="tile up" href="https://tactileworlds.com/dotmaps" target="_blank" rel="noopener"><span class="chip-o">보고 찾아가기</span><h3>Dot Maps</h3><p>주소와 장소를 검색해 길과 구역을 손끝으로 확인하는 촉각 지도입니다. 점자블록과 음향신호 같은 접근성 정보를 제공합니다.</p><span class="go">지도 열기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
+      <a class="tile up" href="https://tactileworlds.com/dotmate" target="_blank" rel="noopener"><span class="chip-o">보고 찾아가기</span><h3>Dot Mate</h3><p>가까운 가게의 메뉴를 음성과 점자로 미리 확인하는 메뉴 도우미입니다.</p><span class="go">메뉴 찾기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
+      <a class="tile up" href="https://tactileworlds.com/dotlibrary" target="_blank" rel="noopener"><span class="chip-o">읽고 배우기</span><h3>Dot Library</h3><p>점자 도서와 그림책을 닷패드로 읽을 수 있습니다. 워크북과 교과서 같은 특수교육 교재를 점역해 공유할 수 있습니다.</p><span class="go">라이브러리 둘러보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
+      <a class="tile up" href="https://tactileworlds.com/prep" target="_blank" rel="noopener"><span class="chip-o">읽고 배우기</span><h3>Dot Prep</h3><p>공인 시험 문항을 점자(UEB·Nemeth)와 촉각 도표로 옮겨 닷패드에서 풀어 보는 연습 서비스입니다.</p><span class="go">연습 세트 보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
+      <a class="tile up" href="https://tactileworlds.com/studio" target="_blank" rel="noopener"><span class="chip-o">만들고 즐기기</span><h3>Tactile Studio</h3><p>그림과 사진을 불러와 촉각 그래픽으로 변환하고, 펜과 지우개로 직접 다듬어 촉각 자료를 만듭니다.</p><span class="go">스튜디오 열기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
+      <a class="tile up" href="https://tactileworlds.com/games" target="_blank" rel="noopener"><span class="chip-o">만들고 즐기기</span><h3>Dot Games</h3><p>닷패드로 하는 촉각 게임입니다. 미로, 리듬, 도형, 별자리 게임을 제공합니다.</p><span class="go">게임 둘러보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
+    </div>
+  </section>
+
+  <!-- 자주 묻는 질문 — 나뉜 틀, 하나만 열림, +/× -->
+  <section class="rail tw-faq" aria-labelledby="faqTitle">
+    <div class="split">
+      <div><span class="chip-o">FAQ</span><h2 id="faqTitle">자주 묻는 질문</h2></div>
+      <div class="faq" id="faq">
+        <div class="fq"><h3><button type="button" aria-expanded="false" aria-controls="fa1" id="fb1">비용이 듭니까?<span class="pm" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M12 5l0 14" /> <path d="M5 12l14 0" /> </svg></span></button></h3><div class="fa" id="fa1" role="region" aria-labelledby="fb1" hidden><p>Tactile Worlds는 무료입니다. AI 앱의 요금제는 각 회사 정책을 따릅니다.</p></div></div>
+        <div class="fq"><h3><button type="button" aria-expanded="false" aria-controls="fa2" id="fb2">AI가 닷패드를 직접 연결합니까?<span class="pm" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M12 5l0 14" /> <path d="M5 12l14 0" /> </svg></span></button></h3><div class="fa" id="fa2" role="region" aria-labelledby="fb2" hidden><p>아닙니다. AI는 인터넷 너머에 있어서 블루투스에 닿지 못합니다. 닷패드 받기 화면을 열어 두면 그 화면이 연결을 맡습니다. Dot Connect Mate를 쓰면 "닷패드 연결해줘"라고 말로 연결할 수 있습니다.</p></div></div>
+        <div class="fq"><h3><button type="button" aria-expanded="false" aria-controls="fa3" id="fb3">만든 그림은 어디에 저장됩니까?<span class="pm" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M12 5l0 14" /> <path d="M5 12l14 0" /> </svg></span></button></h3><div class="fa" id="fa3" role="region" aria-labelledby="fb3" hidden><p>내 Tactile Studio의 초안으로 저장되고, 나만 볼 수 있습니다. AI가 알려 주는 링크를 열면 스튜디오에서 바로 열립니다.</p></div></div>
+        <div class="fq"><h3><button type="button" aria-expanded="false" aria-controls="fa4" id="fb4">다른 사람과 나누고 싶을 때<span class="pm" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M12 5l0 14" /> <path d="M5 12l14 0" /> </svg></span></button></h3><div class="fa" id="fa4" role="region" aria-labelledby="fb4" hidden><p>Tactile Studio에서 직접 커뮤니티에 공개를 누르면 검수를 거쳐 택타일 이미지 뱅크에 올라갑니다. AI가 대신 공개하지는 않습니다.</p></div></div>
+        <div class="fq"><h3><button type="button" aria-expanded="false" aria-controls="fa5" id="fb5">AI에게 비밀번호를 알려 줘야 합니까?<span class="pm" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M12 5l0 14" /> <path d="M5 12l14 0" /> </svg></span></button></h3><div class="fa" id="fa5" role="region" aria-labelledby="fb5" hidden><p>아닙니다. 로그인은 Tactile Worlds 화면에서만 합니다. AI가 할 수 있는 일은 동의 화면에서 허용한 것뿐이고, 연결은 언제든 끊을 수 있습니다.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sol-end" id="contact" aria-labelledby="endTitle">
+    <div class="end media">
+      <div class="copy">
+        <h2 id="endTitle">세상의 모든 그림을<br>손끝으로</h2>
+        <p>Tactile Worlds 사용료는 없습니다. AI는 이미 쓰고 있는 것을 그대로 씁니다.</p>
+        <div class="actions"><a class="btn btn-light" href="https://tactileworlds.com" target="_blank" rel="noopener">Tactile Worlds 가기</a><a class="btn btn-ghost" href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener">도입 문의</a></div>
+        <span class="contact">TEL 02-864-1113 · FAX 02-864-1989</span>
+      </div>
+      <video class="end-bg" src="assets/dotpad-render.mp4" poster="assets/dotpad-render-poster.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
+      <div class="end-blur" aria-hidden="true"></div>
+      <div class="end-shade" aria-hidden="true"></div>
+      <button class="vctl" type="button" aria-label="배경 영상 멈춤"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/> <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/></svg></button>
+    </div>
+  </section>
+</main>
+
+
+<footer class="site-foot wrap" aria-labelledby="footTitle">
+  <img class="bg" src="assets/pad-front-alpha.webp" alt="">
+  <div class="in">
+    <div>
+      <img class="mark" src="assets/dot_logo_noaccent.svg" alt="Dot Inc.">
+      <h2 id="footTitle">닷에서 전하는 ‘우리들이 사는 세상’</h2>
+      <p class="hint">팟캐스트를 구독하고 흥미로운 에피소드들을 만나보세요.</p>
+      <form class="sub-form" novalidate>
+        <label for="subEmail">이메일 주소</label>
+        <input id="subEmail" type="email" placeholder="이메일 주소*" autocomplete="email">
+        <button type="submit">구독하기</button>
+      </form>
+      <p class="sub-msg" role="status"></p>
+      <div class="social" aria-label="소셜 채널">
+        <a href="https://www.youtube.com/@DotIncorporation" target="_blank" rel="noopener" aria-label="유튜브"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z"/> <path d="M10 9l5 3l-5 3z"/></svg></a>
+        <a href="https://www.instagram.com/dot__inc" target="_blank" rel="noopener" aria-label="인스타그램"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z"/> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/> <path d="M16.5 7.5v.01"/></svg></a>
+        <a href="https://www.linkedin.com/company/dotinc" target="_blank" rel="noopener" aria-label="링크드인"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11v5"/> <path d="M8 8v.01"/> <path d="M12 16v-5"/> <path d="M16 16v-3a2 2 0 1 0 -4 0"/> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"/></svg></a>
+        <a href="https://www.facebook.com/dotincorporation" target="_blank" rel="noopener" aria-label="페이스북"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"/></svg></a>
+        <a href="https://twitter.com/dot_incorp" target="_blank" rel="noopener" aria-label="엑스(트위터)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a>
+        <a href="https://blog.naver.com/dotteam" target="_blank" rel="noopener" aria-label="네이버 블로그"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/> <path d="M7 8h10"/> <path d="M7 12h10"/> <path d="M7 16h10"/></svg></a>
+      </div>
+      <a class="f-contact" href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener">고객지원<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></a>
+      <span class="f-tel">TEL 02-864-1113 · FAX 02-864-1989</span>
+    </div>
+    <nav aria-label="사이트 메뉴">
+      <ol class="f-nav">
+        <li><a href="index.html#products"><span class="n">01</span><span class="t">Products</span><span class="k">제품</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+        <li><a href="index.html#products"><span class="n">02</span><span class="t">Software</span><span class="k">소프트웨어 · AI</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+        <li><a href="tactileworlds.html" aria-current="page"><span class="n">03</span><span class="t">Tactile Worlds</span><span class="k">촉각 콘텐츠</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+        <li><a href="solutions.html"><span class="n">04</span><span class="t">Impact</span><span class="k">활용 사례</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+        <li><a href="company.html"><span class="n">05</span><span class="t">Company</span><span class="k">회사 · 뉴스</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+        <li><a href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener"><span class="n">06</span><span class="t">Support</span><span class="k">고객지원</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+      </ol>
+    </nav>
+    <div class="f-legal">
+      <span>© Dot Inc. 2026.</span>
+      <nav aria-label="약관"><a href="https://www.dotincorp.com/ko/terms" target="_blank" rel="noopener">이용약관</a><a href="https://www.dotincorp.com/ko/privacy" target="_blank" rel="noopener">개인정보처리방침</a><a href="#">접근성 정책</a></nav>
+    </div>
+  </div>
+</footer>
+<a href="#main" class="to-top" aria-label="맨 위로" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/> <path d="M18 11l-6 -6"/> <path d="M6 11l6 -6"/></svg></a>
+
+<script src="assets/site.js?v=1205e" defer></script>
+<script>
+(function(){
+/* 대화 판 — 장(.ask-row)이 화면 가운데에 오면 그 장의 장면을 다시 재생.
+   그림은 택타일 이미지 뱅크 실제 핀 데이터(60×40 · 셀 300개, 셀마다 두 자리: 오른쪽 열 4핀 | 왼쪽 열 4핀).
+   그래프는 Tactile Studio 처럼 y = x² − 2 를 핀 격자에 계산해 그림. 움직임 줄이기면 끝 장면만. */
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var PINS={
+  cat1:"0000000000000000000000000000c08c080080c800000000000000000000000000000000000000000000000000cf342177f70e0000000000000000000000000000000000000000000000000f0000002010e3cc2e02000000000000000000804c26c600000000000080cb000000802c126295110000000000000000003e00803c00000000cc26113d0000003c00000000000000000000000000000ff01100000000f813006801000c000f0000000000000000000000000000703c8c000000e013ce1a0000000f000f0000000000000000000000000000001072a5ce4cde368015c300000f000f00000000000000000000000000000000000000004744454456444447440700000000000000000000000022002200220022002200220022002200220022002200220022000000",
+  cat2:"000000000000cccccc8c0000000000000000000088cccccc0800000000000000000000f01f808c3973ce6e6666666666ce7e13898c10ff00000000000000000000f00ff01f73cecc6e66373367e6cccc7e13ff00ff00000000000000000000f00ff00f00000000000000000000000000ff00ff00000000000000000000f00ff00f0000ffffff0000f0ffff0e0000ff00ff00000000000000000000f00ff08f8888989901eeee3e9199888888ff00ff000000000000000000e0bf890011999999ff00737703f09f9999190190fb0f0000000000000000001171cf18737f3733fb0f00ff3b33777f13c87f110100000000000000000000ec370188882077f7ccccfc772780881833e70c0000000000000000000000333333133133222222222222323311332333030000000000",
+  cat3:"0000000000000000000000000000000000cccc08000080cc0c00000000000000000000000000000000000000000000ff30e7ccec37f10f00000000000000000000c07e3367e68c000000000000ff80ec8ceccef00f000000000000000000001073e68c00ff000000888888ff0c31013113f80f00000000000000000000000000ff00ffc86e3713111173ffefeeee7e130000000000000000000000000000ff007313000000000000001111f10f000000000000000000000000000000ff000000000000000000808c00f00f000000000000000000000000000000ff00000000000000c86e37ff00f00f000000000000000000000000000000f70c00000000007277e60cff00f00f00000000000000000000000000000010332222222222222232033322320300000000000000",
+  heart:"0000000000000080c8cccccccccc8880c8cccccccccc8800000000000000000000000080ec3791c8cccccc98313791c8cccccc9831e78c00000000000000000000fe03e83f11000010316766371100001031ef08f30e000000000000000000ff00ff0000000000000000000000000000f00ff00f000000000000000000ff08f38e00000000000000000000000080fe03f80f00000000000000000030e78c31e78c000000000000000080ec3781ec3700000000000000000000000031e78c31e78c0000000080ec3781ec370100000000000000000000000000000031e78c31e78c80ec3781ec37010000000000000000000000000000000000000031e78c313781ec370100000000000000000000000000000000000000000000003123223301000000000000000000000000"
+};
+function decode(h){var g=[],i,r;for(r=0;r<40;r++)g.push(new Array(60).fill(0));
+  for(i=0;i<300;i++){var R=parseInt(h[i*2],16),L=parseInt(h[i*2+1],16),cx=i%30,cy=(i/30)|0;
+    for(r=0;r<4;r++){if(L>>r&1)g[cy*4+r][cx*2]=1;if(R>>r&1)g[cy*4+r][cx*2+1]=1;}}return g}
+function parabola(){var g=[],r,c;for(r=0;r<40;r++)g.push(new Array(60).fill(0));
+  var ox=30,oy=26,sx=4.2,sy=4.2;           /* 원점 · 칸당 핀 수 */
+  for(c=2;c<58;c++){g[oy][c]=1;g[oy+1][c]=1}  /* x 축 — 굵게 두 줄 */
+  for(r=2;r<38;r++){g[r][ox]=1;g[r][ox+1]=1}  /* y 축 */
+  for(c=ox-1;c>=1;c-=Math.round(sx)){if(oy+2<40)g[oy+2][c]=1}for(c=ox+2;c<59;c+=Math.round(sx)){if(oy+2<40)g[oy+2][c]=1}
+  var prev=null;for(var px=4;px<=56;px+=.25){var x=(px-ox-.5)/sx,y=x*x-2,py=Math.round(oy-y*sy);
+    if(py>=1&&py<39){var p=[Math.round(px),py];if(prev){var dy=p[1]-prev[1],s=dy>0?1:-1;for(var k=prev[1];k!==p[1];k+=s)if(k>=0&&k<40)g[k][prev[0]]=1}g[py][p[0]]=1;prev=p}else prev=null}
+  return g}
+var G={cat1:decode(PINS.cat1),cat2:decode(PINS.cat2),cat3:decode(PINS.cat3),heart:decode(PINS.heart),graph:parabola()};
+var css=getComputedStyle(document.documentElement);
+function pinCanvas(grid,big){var c=document.createElement('canvas'),p=big?8:4,d=Math.min(2,window.devicePixelRatio||1);
+  c.width=60*p*d;c.height=40*p*d;c.__g=grid;c.__p=p*d;c.setAttribute('aria-hidden','true');drawPins(c,1);return c}
+function drawPins(c,t){var x=c.getContext('2d'),p=c.__p,g=c.__g,rows=Math.round(40*t),r,k;
+  x.clearRect(0,0,c.width,c.height);
+  for(r=0;r<40;r++)for(k=0;k<60;k++){var on=g[r][k]&&r<rows;x.fillStyle=on?'#1d1d1f':'#e4e1db';x.beginPath();x.arc(k*p+p/2,r*p+p/2,on?p*.36:p*.2,0,6.2832);x.fill()}}
+function raise(c,ms){if(reduce){drawPins(c,1);return}var t0=performance.now();drawPins(c,0);
+  (function f(now){var t=Math.min(1,(now-t0)/ms);drawPins(c,t);if(t<1)c.__raf=requestAnimationFrame(f)})(t0)}
+
+var IC={check:'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M9 12l2 2l4 -4" /> </svg>',ext:'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg>',plus:'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M12 5l0 14" /> <path d="M5 12l14 0" /> </svg>',up:'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M12 5l0 14" /> <path d="M18 11l-6 -6" /> <path d="M6 11l6 -6" /> </svg>'};
+var S={
+  find:{me:'Tactile Worlds에서 고양이 그림 찾아줘',tool:'택타일 이미지 뱅크에서 찾음',say:'고양이 그림 3개를 찾았습니다. 모두 60×40 닷패드에 바로 띄울 수 있습니다.',
+    card:function(){return card('택타일 이미지 뱅크','3개',[['cat1','고양이','60×40 · 생물'],['cat2','Cat','60×40 · 생물'],['cat3','Cat','60×40 · 생물']])}},
+  read:{me:'하트 그림 하나 열어서 손으로 어떻게 읽으면 되는지 알려줘',tool:'그림 열어 봄 · Heart',say:'하트 그림을 열었습니다. 이 순서로 짚어 보세요.',
+    card:function(){return big('heart','Heart','60×40',[['1','위쪽 두 개의 둥근 봉우리에서 바깥 선을 따라갑니다.'],['2','안쪽에 같은 모양의 선이 한 줄 더 있습니다.'],['3','두 선은 아래 뾰족한 끝에서 만납니다.']])}},
+  make:{me:'y = x² − 2 그래프를 닷패드에 그려줘',tool:'Tactile Studio 초안 만듦',say:'그래프를 그렸습니다. 좌표축은 굵게, 곡선은 한 줄로 표현했습니다.',
+    card:function(){return big('graph','y = x² − 2','60×40 · 수학',null,'내 Tactile Studio 초안','저장됨')}},
+  send:{me:'방금 그린 그래프를 내 닷패드에 띄워줘',tool:'닷패드 받기 화면으로 보냄',say:'닷패드에 띄웠습니다. 손으로 읽어 보세요.',
+    card:function(){return big('graph','Dot Pad','60×40 · 연결됨',null,'핀 올리는 중','',true)}}
+};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function card(title,count,rows){var w=el('div','c-card');w.appendChild(el('div','c-card-hd','<b>'+title+'</b><span>'+count+'</span><em>열기 '+IC.ext+'</em>'));
+  var rs=el('div','c-rows');rows.forEach(function(r){var row=el('div','c-row');row.appendChild(pinCanvas(G[r[0]]));row.appendChild(el('div','', '<b>'+r[1]+'</b><span>'+r[2]+'</span>'));rs.appendChild(row)});w.appendChild(rs);return w}
+function big(key,title,sub,steps,footL,footR,bar){var w=el('div','c-card');w.appendChild(el('div','c-card-hd','<b>'+title+'</b><span>'+sub+'</span><em>열기 '+IC.ext+'</em>'));
+  var b=el('div','c-big');b.appendChild(pinCanvas(G[key],true));
+  if(steps){var ol=el('ol','c-steps');steps.forEach(function(s){ol.appendChild(el('li','','<i>'+s[0]+'</i><span>'+s[1]+'</span>'))});b.appendChild(ol)}
+  if(bar){b.appendChild(el('div','c-bar','<i></i>'))}
+  if(footL){b.appendChild(el('div','c-foot','<span>'+footL+'</span><b>'+(footR||'')+'</b>'))}
+  w.appendChild(b);return w}
+function shell(){var c=el('div','chat');
+  c.innerHTML='<div class="c-hd"><span class="mk"><i></i></span><b>내 AI</b><span>Tactile Worlds</span><span class="on">연결됨</span></div><div class="c-body"></div><div class="c-in"><p>내 AI에게 말하기</p><div>'+IC.plus+'<span class="send">'+IC.up+'</span></div></div>';return c}
+
+var timers=[];function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function stop(chat){timers.forEach(clearTimeout);timers=[];chat.querySelectorAll('canvas').forEach(function(c){cancelAnimationFrame(c.__raf)})}
+function fill(chat,key,still){var s=S[key],body=chat.querySelector('.c-body'),inp=chat.querySelector('.c-in p');body.innerHTML='';
+  var me=el('div','c-me',s.me),tool=el('div','c-tool',IC.check+'<span>'+s.tool+'</span>'),say=el('p','c-say',s.say),cd=s.card();
+  [me,tool,say,cd].forEach(function(n){body.appendChild(n)});
+  if(still){[me,tool,say,cd].forEach(function(n){n.classList.add('in')});cd.querySelectorAll('.c-row').forEach(function(r){r.classList.add('in')});
+    var hi=cd.querySelector('.c-row,.c-steps li');if(hi)hi.classList.add('is-hi');var bi=cd.querySelector('.c-bar i');if(bi){bi.style.width='100%';cd.querySelector('.c-foot span').textContent='닷패드에 표시됨'}
+    inp.textContent='내 AI에게 말하기';inp.className='';return}
+  /* 1 입력칸에 한 글자씩 */
+  inp.textContent='';inp.className='typing';var i=0,txt=s.me;
+  (function type(){inp.textContent=txt.slice(0,++i);if(i<txt.length)later(type,38);else later(send,420)})();
+  function send(){inp.textContent='내 AI에게 말하기';inp.className='';me.classList.add('in');
+    later(function(){tool.classList.add('in')},520);
+    later(function(){say.classList.add('in')},1000);
+    later(function(){cd.classList.add('in');var rows=cd.querySelectorAll('.c-row');
+      if(rows.length){rows.forEach(function(r,k){later(function(){r.classList.add('in');raise(r.querySelector('canvas'),700)},k*170)});cycle(rows,900)}
+      else{var cv=cd.querySelector('canvas');var bi=cd.querySelector('.c-bar i');
+        if(bi){drawPins(cv,0);later(function(){bi.style.width='100%';raise(cv,1600)},300);later(function(){cd.querySelector('.c-foot span').textContent='닷패드에 표시됨'},2000)}
+        else raise(cv,key==='make'?1400:900);
+        var li=cd.querySelectorAll('.c-steps li');if(li.length)cycle(li,1100)}},1500)}
+  function cycle(list,start){var n=0;later(function step(){list.forEach(function(x){x.classList.remove('is-hi')});list[n%list.length].classList.add('is-hi');n++;if(n<list.length*3)later(step,1700)},start)}
+}
+
+var side=document.getElementById('chat'),rows=[].slice.call(document.querySelectorAll('.ask-row'));
+if(side){var live=shell();side.replaceWith(live);live.id='chat';side=live}
+rows.forEach(function(r){var m=r.querySelector('.ask-m');if(m){var c=shell();m.appendChild(c);fill(c,r.dataset.scene,true)}});
+var cur=null;
+function show(key){if(key===cur||!side)return;cur=key;stop(side);
+  if(reduce){fill(side,key,true);return}
+  side.classList.add('fade');later(function(){side.classList.remove('fade');fill(side,key,false)},260)}
+if('IntersectionObserver' in window&&side){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(e.target.dataset.scene)})},{rootMargin:'-45% 0px -45% 0px'});
+  rows.forEach(function(r){io.observe(r)})}
+if(side)fill(side,'find',true);
+
+/* FAQ — 하나만 열림 */
+var fq=[].slice.call(document.querySelectorAll('.fq button'));
+fq.forEach(function(b){b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';
+  fq.forEach(function(o){o.setAttribute('aria-expanded','false');document.getElementById(o.getAttribute('aria-controls')).hidden=true});
+  if(!open){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false}})});
+})();
+
+/* 아이소메트릭 선화 타일 — TwelveLabs Jockey «Your whole archive, on tap» 식.
+   평면 좌표로 그리고 iso() 로 눕힌다. 선은 잉크 1px, 배경은 점선 판, 강조는 닷 주황 하나.
+   그림 속 핀 모양은 택타일 이미지 뱅크 실제 데이터(고양이·하트)를 줄여 쓴다. 움직임 줄이기면 끝 장면에서 멈춤. */
+(function(){
+var NS='http://www.w3.org/2000/svg',reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var INK='#2a2a2c',SOFT='#b9b7b2',DOT='#f15b2b',FILL='#f4f3f0';
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function iso(g,cx,cy,z){g.setAttribute('transform','translate('+cx+' '+(cy-(z||0))+') matrix(0.866 0.5 -0.866 0.5 0 0)');return g}
+function rr(p,x,y,w,h,r,a){var o={x:x,y:y,width:w,height:h,rx:r,fill:'none',stroke:INK,'stroke-width':1,'vector-effect':'non-scaling-stroke'};for(var k in a)o[k]=a[k];return E('rect',o,p)}
+function grid(h){var g=[],r,i;for(r=0;r<40;r++)g.push(new Array(60).fill(0));for(i=0;i<300;i++){var R=parseInt(h[i*2],16),L=parseInt(h[i*2+1],16),cx=i%30,cy=(i/30)|0;for(r=0;r<4;r++){if(L>>r&1)g[cy*4+r][cx*2]=1;if(R>>r&1)g[cy*4+r][cx*2+1]=1}}return g}
+function down(g,f){var o=[],r,c;for(r=0;r<40/f;r++){o.push([]);for(c=0;c<60/f;c++){var s=0;for(var a=0;a<f;a++)for(var b=0;b<f;b++)s+=g[r*f+a][c*f+b];o[r].push(s>=Math.max(1,f*f*.34)?1:0)}}return o}
+function bg(svg){var g=iso(E('g',{},svg),210,40,0);
+  [[-180,-40,170,120],[120,-170,190,110],[-210,190,150,110],[250,160,170,120],[60,330,180,100]].forEach(function(b){rr(g,b[0],b[1],b[2],b[3],22,{stroke:SOFT,'stroke-dasharray':'5 5'})})}
+function chip(svg,x,y,txt){var g=E('g',{class:'i-chip',transform:'translate('+x+' '+y+')'},svg);var r=E('rect',{x:0,y:0,height:26,rx:6,fill:'#fff',stroke:INK,'stroke-width':1},g);var t=E('text',{x:10,y:17.5,'font-size':12,'font-family':'JetBrains Mono, Pretendard, monospace','letter-spacing':'.06em',fill:INK},g);g.__r=r;g.__t=t;g.set=function(s){t.textContent=s;g.setAttribute('opacity',s?1:0);var w=Math.max(40,t.getComputedTextLength?t.getComputedTextLength()+20:s.length*9);r.setAttribute('width',w);r.setAttribute('x',-w/2);t.setAttribute('x',-w/2+10)};g.set(txt||'');return g}
+var CAT="0000000000000000000000000000000000cccc08000080cc0c00000000000000000000000000000000000000000000ff30e7ccec37f10f00000000000000000000c07e3367e68c000000000000ff80ec8ceccef00f000000000000000000001073e68c00ff000000888888ff0c31013113f80f00000000000000000000000000ff00ffc86e3713111173ffefeeee7e130000000000000000000000000000ff007313000000000000001111f10f000000000000000000000000000000ff000000000000000000808c00f00f000000000000000000000000000000ff00000000000000c86e37ff00f00f000000000000000000000000000000f70c00000000007277e60cff00f00f00000000000000000000000000000010332222222222222232033322320300000000000000";
+var HEART="0000000000000080c8cccccccccc8880c8cccccccccc8800000000000000000000000080ec3791c8cccccc98313791c8cccccc9831e78c00000000000000000000fe03e83f11000010316766371100001031ef08f30e000000000000000000ff00ff0000000000000000000000000000f00ff00f000000000000000000ff08f38e00000000000000000000000080fe03f80f00000000000000000030e78c31e78c000000000000000080ec3781ec3700000000000000000000000031e78c31e78c0000000080ec3781ec370100000000000000000000000000000031e78c31e78c80ec3781ec37010000000000000000000000000000000000000031e78c313781ec370100000000000000000000000000000000000000000000003123223301000000000000000000000000";
+var catS=down(grid(CAT),4),heartS=down(grid(HEART),2);
+
+/* ① 그림 찾기 — 세 층 서랍(택타일 이미지 뱅크) · 검색어가 쳐지면 세 칸이 주황 테두리로 떠오름 */
+function find(svg){bg(svg);var cells=[];
+  for(var L=0;L<3;L++){var z=L*46,g=iso(E('g',{},svg),210,214,z);
+    rr(g,-110,-75,220,150,18,{fill:L===0?FILL:'rgba(244,243,240,.55)'});
+    for(var r=0;r<2;r++)for(var c=0;c<3;c++){var x=-96+c*66,y=-60+r*64;var cg=E('g',{},g);var b=rr(cg,x,y,58,54,10,{fill:'#fff',stroke:SOFT});
+      var dots=E('g',{opacity:.0},cg);catS.forEach(function(row,ri){row.forEach(function(v,ci){if(v)E('circle',{cx:x+6+ci*3.1,cy:y+11+ri*3.1,r:1.05,fill:INK},dots)})});
+      cells.push({b:b,d:dots,L:L,i:r*3+c})}
+    if(L<2){[[-110,-75],[110,-75],[110,75],[-110,75]].forEach(function(p){})}}
+  /* 층 사이 기둥 */
+  var cols=E('g',{},svg);[[-104,-69],[104,-69],[104,69],[-104,69]].forEach(function(p){var X=210+(p[0]-p[1])*.866,Y=214+(p[0]+p[1])*.5;E('line',{x1:X,y1:Y,x2:X,y2:Y-92,stroke:INK,'stroke-width':1},cols)});
+  svg.insertBefore(cols,svg.children[1]);
+  var ch=chip(svg,210,372,'');var picks=[cells[13],cells[15],cells[17]];
+  return function(t){var q='고양이',n=Math.max(0,Math.min(q.length,Math.floor((t-.6)/.35)));ch.set(t<.6?'':q.slice(0,n)+(n<q.length&&t%0.8<.4?'|':''));
+    cells.forEach(function(c){c.b.setAttribute('stroke',SOFT);c.d.setAttribute('opacity',t>2.2?.12:0)});
+    picks.forEach(function(c,k){var on=t>2.4+k*.35;c.b.setAttribute('stroke',on?DOT:SOFT);c.b.setAttribute('stroke-width',on?2:1);c.d.setAttribute('opacity',on?1:(t>2.2?.12:0))})}}
+
+/* ② 스튜디오에서 다듬기 — 판 위 핀 격자에 곡선이 한 핀씩 그려지고, 눈금 막대 위 깃발이 따라감 */
+function make(svg){bg(svg);
+  var base=iso(E('g',{},svg),210,232,0);rr(base,-130,-88,260,176,18,{fill:FILL});
+  var top=iso(E('g',{},svg),210,232,12);rr(top,-130,-88,260,176,18,{fill:'#fff'});
+  var pins=[],r,c,ox=-112,oy=-72,s=7.4;
+  for(r=0;r<20;r++)for(c=0;c<30;c++)pins.push(E('circle',{cx:ox+c*s+3,cy:oy+r*s+3,r:1.1,fill:'#d6d3cd'},top));
+  function P(c,r){return pins[r*30+c]}
+  var axis=[],curve=[];for(c=1;c<29;c++)axis.push(P(c,13));for(r=1;r<19;r++)axis.push(P(15,r));
+  var prev=null;for(c=3;c<=27;c++){var x=(c-15)/2.6,y=x*x-2,rr_=Math.round(13-y*2.2);if(rr_>=0&&rr_<20){curve.push(P(c,rr_));if(prev!==null&&prev!==rr_){var st=rr_>prev?1:-1;for(var k=prev+st;k!==rr_;k+=st)if(k>=0&&k<20)curve.push(P(c,k))}prev=rr_}}
+  /* 눈금 막대(왼쪽 뒤) */
+  var ruler=iso(E('g',{},svg),210,232,40);rr(ruler,-130,-120,260,18,4,{fill:'#fff'});
+  for(var i=0;i<52;i++)E('line',{x1:-124+i*5,y1:-104,x2:-124+i*5,y2:-104-(i%5?5:10),stroke:INK,'stroke-width':1,'vector-effect':'non-scaling-stroke'},ruler);
+  var flag=E('g',{},svg);E('line',{x1:0,y1:0,x2:0,y2:-40,stroke:DOT,'stroke-width':3,'stroke-linecap':'round'},flag);E('rect',{x:-8,y:-56,width:16,height:14,rx:5,fill:'none',stroke:DOT,'stroke-width':2},flag);
+  var ch=chip(svg,210,388,'y = x² − 2');
+  return function(t){var a=Math.min(1,Math.max(0,(t-.5)/1.2)),b=Math.min(1,Math.max(0,(t-1.9)/3));
+    axis.forEach(function(p,k){var on=k<a*axis.length;p.setAttribute('fill',on?INK:'#d6d3cd');p.setAttribute('r',on?1.7:1.1)});
+    curve.forEach(function(p,k){var on=k<b*curve.length,hot=on&&k>b*curve.length-4&&b<1;p.setAttribute('fill',hot?DOT:on?INK:p===axis[0]?INK:p.getAttribute('fill')==='#d6d3cd'?'#d6d3cd':p.getAttribute('fill'));if(on)p.setAttribute('r',1.9)});
+    var fx=-124+b*250,X=210+(fx-(-111))*.866,Y=232-40+(fx+(-111))*.5;flag.setAttribute('transform','translate('+X+' '+Y+')');
+    ch.setAttribute('opacity',t>.3?1:0)}}
+
+/* ③ 닷패드로 읽기 — 선으로 그린 닷패드(핀 화면 + 점자 한 줄 + 버튼) · 핀이 위에서 아래로 한 줄씩 올라와 하트 */
+function read(svg){bg(svg);
+  var base=iso(E('g',{},svg),210,236,0);rr(base,-140,-100,280,200,22,{fill:FILL});
+  var top=iso(E('g',{},svg),210,236,14);rr(top,-140,-100,280,200,22,{fill:'#fff'});
+  rr(top,-124,-86,248,128,10,{stroke:SOFT});rr(top,-124,52,248,22,6,{stroke:SOFT});
+  for(var k=0;k<4;k++)rr(top,-60+k*32,82,22,10,5,{stroke:SOFT});
+  var pins=[],r,c,s=8;for(r=0;r<15;r++)for(c=0;c<30;c++){pins.push({e:E('circle',{cx:-118+c*s+4,cy:-80+r*s+4,r:1.1,fill:'#d6d3cd'},top),on:(heartS[r+2]||[])[c]===1,r:r})}
+  var br=[];for(c=0;c<20;c++)for(r=0;r<3;r++)for(var cc=0;cc<2;cc++)br.push({e:E('circle',{cx:-116+c*12+cc*3.6,cy:56+r*4.6,r:.9,fill:'#d6d3cd'},top),on:((c*7+r*3+cc)%5)<2&&c<11});
+  var ch=chip(svg,210,392,'');
+  return function(t){var row=Math.floor((t-.8)/.12);
+    pins.forEach(function(p){var up=p.on&&p.r<=row;var hot=up&&p.r>row-3&&row<16;p.e.setAttribute('fill',hot?DOT:up?INK:'#d6d3cd');p.e.setAttribute('r',up?2.2:1.1)});
+    br.forEach(function(b){var up=b.on&&t>3;b.e.setAttribute('fill',up?INK:'#d6d3cd');b.e.setAttribute('r',up?1.4:.9)});
+    ch.set(t<.4?'':t<3?'닷패드 연결됨':'60×40 · 하트')}}
+
+var SC={find:find,make:make,read:read},tiles=[].slice.call(document.querySelectorAll('[data-ill]'));
+tiles.forEach(function(box){var svg=E('svg',{viewBox:'0 0 420 420',role:'presentation','aria-hidden':'true'},box);var f=SC[box.dataset.ill](svg),D=8,t0=null,raf=0,vis=false;
+  function tick(now){if(t0===null)t0=now;var t=((now-t0)/1000)%D;f(t);raf=requestAnimationFrame(tick)}
+  if(reduce){f(D-.5);return}
+  f(0);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!vis){vis=true;t0=null;raf=requestAnimationFrame(tick)}else if(!e.isIntersecting&&vis){vis=false;cancelAnimationFrame(raf)}})},{threshold:.2}).observe(box)});
+})();
+</script>
+
+</body></html>
