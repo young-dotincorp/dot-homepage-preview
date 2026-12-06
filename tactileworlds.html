@@ -193,6 +193,10 @@ svg.ti{flex:none}
   .c-in p.typing::after{animation:none}
   .ask-aura i{animation:none}
 }
+
+/* 구역 머리 오른쪽 설명 — TwelveLabs 처럼 왼편에 얇은 세로선 */
+.lined{border-left:1px solid rgba(29,29,31,.18);padding-left:clamp(20px,2vw,28px);align-self:end}
+[data-tone=dark] .lined{border-left-color:rgba(255,255,255,.2)}
 </style></head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
@@ -242,7 +246,7 @@ svg.ti{flex:none}
     <div class="rail ask-intro">
       <div class="split">
         <div><span class="chip-o">내 AI로 쓰기 · MCP</span><h2 id="askTitle" data-words>지금 쓰는 AI에 말로 부탁합니다</h2></div>
-        <p>지금 쓰고 있는 AI에 Tactile Worlds를 한 번 연결하면, AI에게 말로 촉각 그래픽을 찾고, 만들고, 닷패드에 띄울 수 있습니다. 명령어를 외울 필요는 없습니다.</p>
+        <p class="lined">지금 쓰고 있는 AI에 Tactile Worlds를 한 번 연결하면, AI에게 말로 촉각 그래픽을 찾고, 만들고, 닷패드에 띄울 수 있습니다. 명령어를 외울 필요는 없습니다.</p>
       </div>
     </div>
     <div class="rail ask-in">
@@ -298,7 +302,7 @@ svg.ti{flex:none}
   <section class="rail tw-ill" aria-labelledby="illTitle">
     <div class="split ill-head">
       <div><span class="chip-o">Tactile Worlds · 1 · 2 · 3</span><h2 id="illTitle" data-words>작은 핀 화면에서도 손끝으로 또렷하게</h2></div>
-      <div class="r"><p>사진과 작은 글씨는 핀으로 옮기면 형태가 뭉개집니다. Tactile Worlds는 그래프, 도형, 단순화한 지도처럼 손끝으로 의미가 읽히는 자료를 다듬어 제공합니다.</p><a class="pbtn" href="https://tactileworlds.com/browse" target="_blank" rel="noopener">그래픽 둘러보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
+      <div class="r lined"><p>사진과 작은 글씨는 핀으로 옮기면 형태가 뭉개집니다. Tactile Worlds는 그래프, 도형, 단순화한 지도처럼 손끝으로 의미가 읽히는 자료를 다듬어 제공합니다.</p><a class="pbtn" href="https://tactileworlds.com/browse" target="_blank" rel="noopener">그래픽 둘러보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
     </div>
     <ul class="ill-list">
       <li class="up"><div class="ill" data-ill="find"></div><h3>그림</h3><p>교과서 그림, 지도, 도형, 명화를 촉각 그래픽으로 찾고 핀 모양을 미리 봅니다.</p></li>
