@@ -16,7 +16,7 @@ export function mountDots(box, opts = {}) {
 
   const vs = `attribute vec2 p; varying vec2 uv; void main(){ uv = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
   const fs = `precision mediump float; varying vec2 uv;
-    uniform sampler2D tex; uniform vec2 res; uniform vec2 vres; uniform float t; uniform float cell; uniform float ready; uniform float calmY;
+    uniform sampler2D tex; uniform vec2 res; uniform vec2 vres; uniform float t; uniform float cell; uniform float ready; uniform float calmY; uniform float shiftY;
     float hash(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
     vec3 band(float x){ /* 연두 → 크림 → 노랑 → 분홍 → 닷 주황 */
       vec3 a = vec3(.62,.89,.42), b = vec3(.96,.91,.78), c = vec3(1.,.83,.42), d = vec3(1.,.56,.82), e = vec3(.95,.36,.17);
@@ -26,7 +26,7 @@ export function mountDots(box, opts = {}) {
       /* 영상은 화면을 덮도록(cover) */
       float ra = res.x / res.y, va = vres.x / vres.y; vec2 s = cuv - .5;
       if (ra > va) s.y *= va / ra; else s.x *= ra / va;
-      vec3 col = texture2D(tex, vec2(s.x + .5, .5 - s.y)).rgb * ready;
+      vec3 col = texture2D(tex, vec2(s.x + .5, .5 - s.y + shiftY)).rgb * ready;
       float lum = dot(col, vec3(.299, .587, .114));
       /* 비스듬한 빛 띠 — 화면을 천천히 가로지름 */
       float d = (cuv.x * .9 - cuv.y * .55) - t * .018;
@@ -36,7 +36,7 @@ export function mountDots(box, opts = {}) {
       float calm = smoothstep(.12, .46, length(cc));
       float h = hash(id);
       float tw = step(.985, hash(id + floor(t * 2.2 + h * 7.)));          /* 반짝이는 핀 */
-      float k = pow(lum, 1.35) * (.55 + .75 * bandMask) * mix(.35, 1., calm) + tw * .55 * calm;
+      float k = min(1., pow(lum, 1.05) * 1.6) * (.6 + .7 * bandMask) * mix(.35, 1., calm) + tw * .55 * calm;
       float r = cell * (.11 + .33 * clamp(k, 0., 1.));
       float dist = length(px - cpx);
       float dot_ = smoothstep(r, r - 1.1, dist);
@@ -62,7 +62,7 @@ export function mountDots(box, opts = {}) {
     if (v.readyState >= 2) { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); ready = Math.min(1, ready + .04); }
     gl.uniform2f(U('res'), cv.width, cv.height); gl.uniform2f(U('vres'), v.videoWidth || 16, v.videoHeight || 9);
     gl.uniform1f(U('t'), t); gl.uniform1f(U('cell'), (innerWidth < 700 ? 6 : 7) * dpr); const d = v.duration || 0, ct = v.currentTime || 0, edge = d ? Math.min(1, Math.min(ct, d - ct) / .6) : 1;
-    gl.uniform1f(U('ready'), (reduce ? 1 : ready) * edge); gl.uniform1f(U('calmY'), opts.calmY || .48);
+    gl.uniform1f(U('ready'), (reduce ? 1 : ready) * edge); gl.uniform1f(U('calmY'), opts.calmY || .48); gl.uniform1f(U('shiftY'), opts.shiftY || 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   function loop(now) { t = (now - t0) / 1000; draw(); if (running) raf = requestAnimationFrame(loop); }
