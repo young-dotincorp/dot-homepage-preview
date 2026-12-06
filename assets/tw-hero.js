@@ -17,8 +17,8 @@ function grid(h) { const g = []; for (let r = 0; r < 40; r++) g.push(new Uint8Ar
     for (let r = 0; r < 4; r++) { if (L >> r & 1) g[cy * 4 + r][cx * 2] = 1; if (R >> r & 1) g[cy * 4 + r][cx * 2 + 1] = 1; } } return g; }
 function parabola() { const g = []; for (let r = 0; r < 40; r++) g.push(new Uint8Array(60)); for (let c = 2; c < 58; c++) g[26][c] = 1; for (let r = 2; r < 38; r++) g[r][30] = 1;
   for (let px = 4; px <= 56; px += .25) { const x = (px - 30) / 4.2, py = Math.round(26 - (x * x - 2) * 4.2); if (py >= 1 && py < 39) g[py][Math.round(px)] = 1; } return g; }
-const SYM = 'M121.8,62.25l26.7-45.2h-75.8l13.3,22.6,13.3,22.5,10.2-17-4.3-7.3,1.3-1.3c5.1,8.7,10.2,17,15.3,25.7h0Z';
-function symGrid() { const c = document.createElement('canvas'); c.width = 60; c.height = 40; const x = c.getContext('2d'); x.translate(.5, 2.5); x.scale(.78, .78); x.translate(-72.7, -17); x.fill(new Path2D(SYM)); const d = x.getImageData(0, 0, 60, 40).data, g = []; for (let r = 0; r < 40; r++) { g.push(new Uint8Array(60)); for (let k = 0; k < 60; k++) g[r][k] = d[(r * 60 + k) * 4 + 3] > 110 ? 1 : 0; } return g; }
+const SYM = 'M38.3,17.05V39.65H55.3V62.25H77.9V39.65H83.9L70.6,17.05ZM121.8,62.25l26.7-45.2h-75.8l13.3,22.6,13.3,22.5,10.2-17-4.3-7.3,1.3-1.3c5.1,8.7,10.2,17,15.3,25.7h0Z';
+function symGrid() { const c = document.createElement('canvas'); c.width = 60; c.height = 40; const x = c.getContext('2d'); x.translate(1.5, 8.2); x.scale(.52, .52); x.translate(-38.3, -17); x.fill(new Path2D(SYM)); const d = x.getImageData(0, 0, 60, 40).data, g = []; for (let r = 0; r < 40; r++) { g.push(new Uint8Array(60)); for (let k = 0; k < 60; k++) g[r][k] = d[(r * 60 + k) * 4 + 3] > 110 ? 1 : 0; } return g; }
 const G = { cat: grid(PINS.cat), heart: grid(PINS.heart), fly: grid(PINS.fly), cat2: grid(PINS.cat2), graph: parabola() };
 G.sym = symGrid();
 const pts = g => { const o = []; for (let r = 0; r < 40; r++) for (let c = 0; c < 60; c++) if (g[r][c]) o.push([c, r]); return o; };
@@ -107,8 +107,8 @@ export function mountHero(box, opts = {}) {
 
   /* ── 간판 — 트랙 시작 «Tactile Worlds» ── */
   const signC = document.createElement('canvas'); signC.width = 1400; signC.height = 360; const sx = signC.getContext('2d');
-  sx.fillStyle = '#0d0f10'; sx.fillRect(0, 0, 1400, 360); sx.fillStyle = '#f3f4f2'; sx.font = '500 168px "Space Grotesk", Inter, Pretendard, sans-serif'; sx.textBaseline = 'middle'; sx.fillText('Tactile Worlds', 220, 186);
-  sx.save(); sx.translate(40, 112); sx.scale(1.9, 1.9); sx.translate(-72.7, -17); sx.fillStyle = '#f3f4f2'; sx.fill(new Path2D(SYM)); sx.restore();
+  sx.fillStyle = '#0d0f10'; sx.fillRect(0, 0, 1400, 360); sx.fillStyle = '#f3f4f2'; sx.font = '500 168px "Space Grotesk", Inter, Pretendard, sans-serif'; sx.textBaseline = 'middle'; sx.fillText('Tactile Worlds', 248, 186);
+  sx.save(); sx.translate(70, 152); sx.scale(1.25, 1.25); sx.translate(-38.3, -17); sx.fillStyle = '#f3f4f2'; sx.fill(new Path2D(SYM)); sx.restore();
   const signTex = new THREE.CanvasTexture(signC); signTex.colorSpace = THREE.SRGBColorSpace; signTex.anisotropy = 4;
   const sign = new THREE.Group();
   const signBox = new THREE.Mesh(new THREE.BoxGeometry(28, 7.6, .8), new THREE.MeshBasicMaterial({ color: 0x111314 }));
@@ -138,58 +138,76 @@ export function mountHero(box, opts = {}) {
   const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
   const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.6)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const pMat2 = new THREE.PointsMaterial({ size: 3.6, map: dotTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
-  const cloud = new THREE.Points(pGeo, pMat2); cloud.frustumCulled = false; scene.add(cloud);
+  pMat2.depthTest = false; const cloud = new THREE.Points(pGeo, pMat2); cloud.frustumCulled = false; cloud.renderOrder = 10; scene.add(cloud);
   /* 꼬리 불꽃 */
   const T = 1400, tPos = new Float32Array(T * 3), tCol = new Float32Array(T * 3), tVel = new Float32Array(T * 3), tLife = new Float32Array(T);
   const tGeo = new THREE.BufferGeometry(); tGeo.setAttribute('position', new THREE.BufferAttribute(tPos, 3)); tGeo.setAttribute('color', new THREE.BufferAttribute(tCol, 3));
   const trail = new THREE.Points(tGeo, new THREE.PointsMaterial({ size: 2.4, map: dotTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false })); trail.frustumCulled = false; scene.add(trail);
   let tHead = 0;
 
-  /* ── 카메라(아이소메트릭) ── */
+  /* ── 카메라(아이소메트릭) — 천천히 돌고 다가갔다 물러남 ── */
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -500, 500);
-  const camDir = new THREE.Vector3(-0.62, 0.62, 0.48).normalize();
-  const look = new THREE.Vector3();
-  function size() { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); const vh = w < 700 ? 46 : 38, a = w / h; cam.left = -vh * a / 2; cam.right = vh * a / 2; cam.top = vh / 2; cam.bottom = -vh / 2; cam.updateProjectionMatrix(); }
+  const look = new THREE.Vector3(), camDir = new THREE.Vector3();
+  let W = 1, H = 1, mobile = false;
+  function size() { W = box.clientWidth; H = box.clientHeight; mobile = W < 700; renderer.setSize(W, H, false); }
+  function frustum(vh) { const a = W / H; cam.left = -vh * a / 2; cam.right = vh * a / 2; cam.top = vh / 2; cam.bottom = -vh / 2; cam.updateProjectionMatrix(); }
   size(); addEventListener('resize', size);
 
   /* ── 움직임 ── */
-  const SPEED = 7.5, TRACK = COLS * SX + 24, SHAPE_T = 4.2;
-  const tmp = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3();
+  const SPEED = 7.5, TRACK = COLS * SX + 24, SHAPE_T = 5.2;
+  const tmp = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(), fwd = new THREE.Vector3(), fig = new THREE.Vector3();
   let t = 0, last = performance.now(), running = false, raf = 0, paused = false;
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; step(t, dt); renderer.render(scene, cam);
     if (running) raf = requestAnimationFrame(frame);
   }
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   function step(t, dt) {
-    const s = X0 - 4 + (t * SPEED) % TRACK;                  /* 그림이 있는 자리 */
-    look.set(s - 12, 9, 6); cam.position.copy(look).addScaledVector(camDir, 100); cam.lookAt(look);
-    /* 카드: 지나간 자리 켜짐 + 핀처럼 솟음, 천천히 꺼짐 */
-    for (let i = 0; i < N; i++) { const b = base[i]; const d = s - b.x;
-      if (d > 0 && d < 2.2 && Math.abs(b.z) < 7) b.lit = 1; else b.lit = Math.max(0, b.lit - dt * .22);
-      const hTarget = (d > -1 && d < 3) ? 1.3 * (1 - Math.abs(d - 1) / 2) : 0; b.h += (Math.max(0, hTarget) - b.h) * Math.min(1, dt * 8);
+    const s = X0 - 4 + (t * SPEED) % TRACK;
+    /* 그림이 나는 길 — 트랙을 가로질러 S 자로, 위아래로 출렁 */
+    fig.set(s, 8.2 + Math.sin(t * 1.25) * 1.1, Math.sin(t * .42) * 5.2);
+    /* 카메라: 방위각·높이·확대가 천천히 바뀜 */
+    const az = -2.48 + Math.sin(t * .11) * .3, el = .66 + Math.sin(t * .07 + 1) * .08, vh = (mobile ? 46 : 36) + Math.sin(t * .09) * 4.5;
+    camDir.set(Math.cos(az) * Math.cos(el), Math.sin(el), -Math.sin(az) * Math.cos(el)).normalize();
+    frustum(vh);
+    cam.position.copy(fig).addScaledVector(camDir, 100); cam.lookAt(fig); cam.updateMatrixWorld();
+    right.setFromMatrixColumn(cam.matrixWorld, 0); up.setFromMatrixColumn(cam.matrixWorld, 1);
+    /* 그림을 화면 오른쪽 위 1/3 에 고정 — 제목(왼쪽 아래)과 겹치지 않게 */
+    const fw = vh * W / H, ox = mobile ? 0 : fw * .2, oy = mobile ? vh * .2 : vh * .1;
+    look.copy(fig).addScaledVector(right, -ox).addScaledVector(up, -oy);
+    cam.position.copy(look).addScaledVector(camDir, 100); cam.lookAt(look);
+    /* 카드: 그림 아래를 지난 자리 켜짐 + 핀처럼 솟음 */
+    for (let i = 0; i < N; i++) { const b = base[i], d = s - b.x, dz = b.z - fig.z;
+      if (d > 0 && d < 2.4 && Math.abs(dz) < 3.6) b.lit = 1; else b.lit = Math.max(0, b.lit - dt * .2);
+      const r = Math.hypot(d - 1, dz * .8), hTarget = r < 3.2 ? 1.5 * (1 - r / 3.2) : 0; b.h += (hTarget - b.h) * Math.min(1, dt * 7);
       aLit[i] = b.lit; M.makeTranslation(b.x, .05 + b.h, b.z); cardMesh.setMatrixAt(i, M); }
     litAttr.needsUpdate = true; cardMesh.instanceMatrix.needsUpdate = true;
-    /* 그림 모양: 고양이 → 하트 → 나비, 바뀔 때 흩어졌다 모임 */
-    const k = Math.floor(t / SHAPE_T) % shapes.length, ph = (t % SHAPE_T) / SHAPE_T, sh = shapes[k];
-    const scatter = ph < .14 ? 1 - ph / .14 : (ph > .9 ? (ph - .9) / .1 : 0);
-    right.setFromMatrixColumn(cam.matrixWorld, 0); up.setFromMatrixColumn(cam.matrixWorld, 1);
-    const cx = s, cy = 6.2, sc = .3, bob = Math.sin(t * 7) * .25;
-    for (let i = 0; i < P; i++) { const q = sh[(i * 7919) % sh.length], sd = seed[i];
-      const lx = (q[0] - 30) * sc + (sd - .5) * .18, ly = (20 - q[1]) * sc + bob + (seed[(i + 1) % P] - .5) * .18;
-      tmp.set(cx, cy, 0).addScaledVector(right, lx).addScaledVector(up, ly);
-      const n = scatter * (2.5 + sd * 3); tmp.x += Math.sin(i * 1.7 + t * 3) * n; tmp.y += Math.cos(i * 2.3 + t * 2) * n * .6; tmp.z += Math.sin(i * .9) * n;
-      pPos.set([tmp.x, tmp.y, tmp.z], i * 3);
-      const gx = Math.min(.999, Math.max(0, (q[0] / 60) * .9 + (sd - .5) * .2)) * 3, gi = Math.floor(gx), c = grad[gi].clone().lerp(grad[gi + 1], gx - gi);
-      const tw = .75 + .25 * Math.sin(t * 9 + i); pCol.set([c.r * tw, c.g * tw, c.b * tw], i * 3); }
+    /* 그림: 하트 → 나비 → TW 심볼. 바뀔 때 소용돌이로 터졌다가 다시 모임, 일부는 고리로 맴돎 */
+    const k = Math.floor(t / SHAPE_T) % shapes.length, ph = (t % SHAPE_T) / SHAPE_T, sh = shapes[k], nk = shapes[(k + 1) % shapes.length];
+    const burst = ph < .18 ? 1 - ease(ph / .18) : (ph > .86 ? ease((ph - .86) / .14) : 0);
+    const sc = mobile ? .3 : .36, breathe = 1 + Math.sin(t * 2.2) * .025;
+    for (let i = 0; i < P; i++) { const sd = seed[i];
+      let lx, ly, lz = 0;
+      if (i % 11 === 0) { const a = t * (.9 + sd) + i, rx = 12.5 + sd * 2.5; lx = Math.cos(a) * rx; ly = Math.sin(a) * rx * .34 - 1; lz = Math.sin(a) * 3; }
+      else { const q = (ph > .86 ? nk : sh)[(i * 7919) % (ph > .86 ? nk : sh).length];
+        lx = (q[0] - 30) * sc * breathe + (sd - .5) * .16; ly = (20 - q[1]) * sc * breathe + (seed[(i + 1) % P] - .5) * .16;
+        if (burst > 0) { const a = Math.atan2(ly, lx) + burst * 2.4 * (sd - .3), rr = Math.hypot(lx, ly) * (1 + burst * (1.2 + sd * 1.6)) + burst * 4 * sd;
+          lx = Math.cos(a) * rr; ly = Math.sin(a) * rr; lz = (sd - .5) * burst * 10; } }
+      tmp.copy(fig).addScaledVector(right, lx).addScaledVector(up, ly); tmp.z += lz;
+      pPos[i * 3] = tmp.x; pPos[i * 3 + 1] = tmp.y; pPos[i * 3 + 2] = tmp.z;
+      const gx = Math.min(.999, Math.max(0, (lx / (60 * sc) + .5) * .95 + (sd - .5) * .12)) * 3, gi = Math.floor(gx), c = grad[gi], c2 = grad[gi + 1], f = gx - gi;
+      const tw = (i % 11 === 0 ? .55 : .78) + .22 * Math.sin(t * 9 + i);
+      pCol[i * 3] = (c.r + (c2.r - c.r) * f) * tw; pCol[i * 3 + 1] = (c.g + (c2.g - c.g) * f) * tw; pCol[i * 3 + 2] = (c.b + (c2.b - c.b) * f) * tw; }
     pGeo.attributes.position.needsUpdate = true; pGeo.attributes.color.needsUpdate = true;
-    /* 꼬리 불꽃 — 그림 뒤로 흘러 사라짐 */
-    for (let e = 0; e < 26; e++) { const i = tHead; tHead = (tHead + 1) % T; const src = (Math.random() * P) | 0;
+    /* 꼬리 불꽃 — 뒤로 흘러 카드 위로 내려앉음 */
+    const emit = 30 + Math.round(burst * 60);
+    for (let e = 0; e < emit; e++) { const i = tHead; tHead = (tHead + 1) % T; const src = (Math.random() * P) | 0;
       tPos[i * 3] = pPos[src * 3]; tPos[i * 3 + 1] = pPos[src * 3 + 1]; tPos[i * 3 + 2] = pPos[src * 3 + 2];
-      tVel[i * 3] = -2 - Math.random() * 3; tVel[i * 3 + 1] = (Math.random() - .3) * 1.4; tVel[i * 3 + 2] = (Math.random() - .5) * 2.4; tLife[i] = 1;
+      tVel[i * 3] = -3 - Math.random() * 4; tVel[i * 3 + 1] = -1.2 - Math.random() * 1.6; tVel[i * 3 + 2] = (Math.random() - .5) * 3; tLife[i] = 1;
       tCol[i * 3] = pCol[src * 3]; tCol[i * 3 + 1] = pCol[src * 3 + 1]; tCol[i * 3 + 2] = pCol[src * 3 + 2]; }
-    for (let i = 0; i < T; i++) { if (tLife[i] <= 0) continue; tLife[i] -= dt * .8; const f = Math.max(0, tLife[i]);
-      tPos[i * 3] += tVel[i * 3] * dt; tPos[i * 3 + 1] += tVel[i * 3 + 1] * dt - dt * .6; tPos[i * 3 + 2] += tVel[i * 3 + 2] * dt;
-      tCol[i * 3] *= .985; tCol[i * 3 + 1] *= .985; tCol[i * 3 + 2] *= .985; if (f === 0) { tCol[i * 3] = tCol[i * 3 + 1] = tCol[i * 3 + 2] = 0; } }
+    for (let i = 0; i < T; i++) { if (tLife[i] <= 0) continue; tLife[i] -= dt * .7; const f = Math.max(0, tLife[i]);
+      tPos[i * 3] += tVel[i * 3] * dt; tPos[i * 3 + 1] = Math.max(.15, tPos[i * 3 + 1] + tVel[i * 3 + 1] * dt); tPos[i * 3 + 2] += tVel[i * 3 + 2] * dt;
+      tVel[i * 3] *= .985; tCol[i * 3] *= .982; tCol[i * 3 + 1] *= .982; tCol[i * 3 + 2] *= .982; if (f === 0) { tCol[i * 3] = tCol[i * 3 + 1] = tCol[i * 3 + 2] = 0; } }
     tGeo.attributes.position.needsUpdate = true; tGeo.attributes.color.needsUpdate = true;
     /* 닷패드 — 그림이 가까워지면 핀이 위에서 한 줄씩 올라 지금 모양을 보여 줌 */
     const near = pad.position.x - s, rowsUp = near < 34 ? Math.floor((34 - near) * 2.2) : -1, gk = ORDER[k];
