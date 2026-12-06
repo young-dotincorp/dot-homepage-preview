@@ -27,14 +27,17 @@ svg.ti{flex:none}
 
 /* ── 첫 화면 — 화면 가득 큰 핀 화면(촉각으로 연결되는 세상), 글은 가운데 아래쪽 ── */
 .tw-hero{height:100vh;height:100svh;min-height:600px;background:#05060a}
-.hero-card{position:relative;height:100%;overflow:hidden;background:#06070a;color:var(--on-night);display:grid;place-items:end center}
+.hero-card{position:relative;height:100%;overflow:hidden;background:#06070a;color:var(--on-night);display:grid;place-items:end start}
 .hero-stage,.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero-card.no-gl .hero-stage{background:radial-gradient(60% 70% at 30% 70%,rgba(155,227,107,.16),transparent 70%),radial-gradient(50% 60% at 75% 30%,rgba(255,143,208,.14),transparent 70%),#06070a}
-.hero-copy{position:relative;z-index:1;margin:0 0 clamp(56px,11vh,128px);display:flex;flex-direction:column;align-items:center;gap:22px;max-width:880px;padding:0 var(--g);text-align:center}
+.hero-copy{position:relative;z-index:1;margin:0 0 clamp(48px,9vh,104px) clamp(20px,5vw,88px);display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:640px;padding:0 var(--g) 0 0;text-align:left;pointer-events:none}
+.hero-copy>*{pointer-events:auto}
+.hero-copy h1 .hw.fx-grad{text-shadow:none;background-image:linear-gradient(90deg,#9be36b 0%,#f5dba8 30%,#ffcd6e 52%,#ff96cd 76%,#f2602e 100%)}
+@media (max-width:759px){.hero-copy{margin:0 0 40px;padding:0 var(--g)}.hero-card .vctl{top:84px;bottom:auto;right:16px}}
 .hero-copy .chip-o{color:rgba(243,244,242,.88)}
 .hero-copy h1{margin:0;font:400 clamp(40px,5.6vw,84px)/1.06 var(--f-display);letter-spacing:-.03em;word-break:keep-all;text-shadow:0 2px 24px rgba(0,0,0,.5)}
 .hero-copy p{margin:0;max-width:40ch;font-size:clamp(16px,1.3vw,19px);color:rgba(243,244,242,.82);word-break:keep-all;text-shadow:0 1px 12px rgba(0,0,0,.6)}
-.hero-copy .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.hero-copy .actions{display:flex;flex-wrap:wrap;gap:12px}
 .hero-copy .btn{margin-top:6px}
 .hero-copy .btn svg{width:16px;height:16px}
 .hero-card .vctl{position:absolute;right:24px;bottom:24px;z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.3);color:#fff;cursor:pointer}
@@ -190,6 +193,10 @@ svg.ti{flex:none}
   .c-in p.typing::after{animation:none}
   .ask-aura i{animation:none}
 }
+
+/* 구역 머리 오른쪽 설명 — TwelveLabs 처럼 왼편에 얇은 세로선 */
+.lined{border-left:1px solid rgba(29,29,31,.18);padding-left:clamp(20px,2vw,28px);align-self:end}
+[data-tone=dark] .lined{border-left-color:rgba(255,255,255,.2)}
 </style></head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
@@ -220,13 +227,13 @@ svg.ti{flex:none}
 </div>
 
 <main id="main">
-  <!-- 첫 화면 — TwelveLabs Jockey 식 어두운 아이소메트릭 장면(assets/tw-hero.js, three.js 로 그 자리에서 그림) + 왼쪽 아래 큰 제목 -->
+  <!-- 첫 화면 — 촉각으로 연결하는 세상: 핀 판 위 Tactile Worlds 가운데 연결망(assets/tw-net.js, Canvas2D) + 왼쪽 아래 큰 제목(촉각으로 = fx-grad, 리빌) -->
   <section class="tw-hero" data-tone="dark" aria-labelledby="twTitle">
     <div class="hero-card">
       <div class="hero-stage" id="heroStage" aria-hidden="true"></div>
       <div class="hero-copy">
         <span class="chip-o">Tactile Worlds · 촉각 학습 자료 플랫폼</span>
-        <h1 id="twTitle">촉각으로 여는<br>새로운 세상</h1>
+        <h1 id="twTitle" data-words><em>촉각으로</em> 여는<br>새로운 세상</h1>
         <p>손끝으로 읽히는 학습 자료를 한곳에 모으고, 무료로 나누고, 함께 만듭니다.</p>
         <div class="actions"><a class="btn btn-light" href="https://tactileworlds.com" target="_blank" rel="noopener">Tactile Worlds 가기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a><a class="btn btn-ghost" href="#askTitle">내 AI로 쓰기</a></div>
       </div>
@@ -239,7 +246,7 @@ svg.ti{flex:none}
     <div class="rail ask-intro">
       <div class="split">
         <div><span class="chip-o">내 AI로 쓰기 · MCP</span><h2 id="askTitle" data-words>지금 쓰는 AI에 말로 부탁합니다</h2></div>
-        <p>지금 쓰고 있는 AI에 Tactile Worlds를 한 번 연결하면, AI에게 말로 촉각 그래픽을 찾고, 만들고, 닷패드에 띄울 수 있습니다. 명령어를 외울 필요는 없습니다.</p>
+        <p class="lined">지금 쓰고 있는 AI에 Tactile Worlds를 한 번 연결하면, AI에게 말로 촉각 그래픽을 찾고, 만들고, 닷패드에 띄울 수 있습니다. 명령어를 외울 필요는 없습니다.</p>
       </div>
     </div>
     <div class="rail ask-in">
@@ -295,7 +302,7 @@ svg.ti{flex:none}
   <section class="rail tw-ill" aria-labelledby="illTitle">
     <div class="split ill-head">
       <div><span class="chip-o">Tactile Worlds · 1 · 2 · 3</span><h2 id="illTitle" data-words>작은 핀 화면에서도 손끝으로 또렷하게</h2></div>
-      <div class="r"><p>사진과 작은 글씨는 핀으로 옮기면 형태가 뭉개집니다. Tactile Worlds는 그래프, 도형, 단순화한 지도처럼 손끝으로 의미가 읽히는 자료를 다듬어 제공합니다.</p><a class="pbtn" href="https://tactileworlds.com/browse" target="_blank" rel="noopener">그래픽 둘러보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
+      <div class="r lined"><p>사진과 작은 글씨는 핀으로 옮기면 형태가 뭉개집니다. Tactile Worlds는 그래프, 도형, 단순화한 지도처럼 손끝으로 의미가 읽히는 자료를 다듬어 제공합니다.</p><a class="pbtn" href="https://tactileworlds.com/browse" target="_blank" rel="noopener">그래픽 둘러보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
     </div>
     <ul class="ill-list">
       <li class="up"><div class="ill" data-ill="find"></div><h3>그림</h3><p>교과서 그림, 지도, 도형, 명화를 촉각 그래픽으로 찾고 핀 모양을 미리 봅니다.</p></li>
@@ -498,6 +505,13 @@ var INK='#2a2a2c',SOFT='#b9b7b2',DOT='#f15b2b',FILL='#f4f3f0';
 function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function iso(g,cx,cy,z){g.setAttribute('transform','translate('+cx+' '+(cy-(z||0))+') matrix(0.866 0.5 -0.866 0.5 0 0)');return g}
 function rr(p,x,y,w,h,r,a){var o={x:x,y:y,width:w,height:h,rx:r,fill:'none',stroke:INK,'stroke-width':1,'vector-effect':'non-scaling-stroke'};for(var k in a)o[k]=a[k];return E('rect',o,p)}
+function sx(cx,x,y){return cx+(x-y)*.866}function sy(cy,x,y,z){return cy+(x+y)*.5-z}
+/* 판 두께: 아래 판 + 실루엣 세로선(왼·앞·오른) + 위 판 — TwelveLabs 아이소 선화처럼 */
+function slab(svg,cx,cy,x,y,w,h,r,z,th,topFill,botFill){var gb=iso(E('g',{},svg),cx,cy,z-th);rr(gb,x,y,w,h,r,{fill:botFill||FILL});
+  var k=1.2247*r,e=E('g',{},svg),L=[[sx(cx,x+r,y+h-r)-k,sy(cy,x+r,y+h-r,0)],[sx(cx,x+w-r,y+h-r),sy(cy,x+w-r,y+h-r,0)+.7071*r],[sx(cx,x+w-r,y+r)+k,sy(cy,x+w-r,y+r,0)]];
+  L.forEach(function(q){E('line',{x1:q[0],y1:q[1]-z+th,x2:q[0],y2:q[1]-z,stroke:INK,'stroke-width':1},e)});
+  var gt=iso(E('g',{},svg),cx,cy,z);var t=rr(gt,x,y,w,h,r,{fill:topFill});return gt}
+function post(svg,cx,cy,x,y,z0,z1){E('line',{x1:sx(cx,x,y),y1:sy(cy,x,y,z0),x2:sx(cx,x,y),y2:sy(cy,x,y,z1),stroke:INK,'stroke-width':1},svg)}
 function grid(h){var g=[],r,i;for(r=0;r<40;r++)g.push(new Array(60).fill(0));for(i=0;i<300;i++){var R=parseInt(h[i*2],16),L=parseInt(h[i*2+1],16),cx=i%30,cy=(i/30)|0;for(r=0;r<4;r++){if(L>>r&1)g[cy*4+r][cx*2]=1;if(R>>r&1)g[cy*4+r][cx*2+1]=1}}return g}
 function down(g,f){var o=[],r,c;for(r=0;r<40/f;r++){o.push([]);for(c=0;c<60/f;c++){var s=0;for(var a=0;a<f;a++)for(var b=0;b<f;b++)s+=g[r*f+a][c*f+b];o[r].push(s>=Math.max(1,f*f*.34)?1:0)}}return o}
 function bg(svg){var g=iso(E('g',{},svg),210,40,0);
@@ -510,15 +524,13 @@ var heartS=down(grid(HEART),2),heartT=down(grid(HEART),4);
 
 /* ① 그림 찾기 — 세 층 서랍(택타일 이미지 뱅크) · 검색어가 쳐지면 세 칸이 주황 테두리로 떠오름 */
 function find(svg){bg(svg);var cells=[];
-  for(var L=0;L<3;L++){var z=L*46,g=iso(E('g',{},svg),210,214,z);
-    rr(g,-110,-75,220,150,18,{fill:L===0?FILL:'rgba(244,243,240,.55)'});
+  var TH=7,GAP=50,PO=[[-100,-65],[100,-65],[100,65],[-100,65]];
+  for(var L=0;L<3;L++){var z=L*GAP;
+    if(L>0)PO.forEach(function(p){post(svg,210,206,p[0],p[1],(L-1)*GAP,z-TH)});
+    var g=slab(svg,210,206,-110,-75,220,150,18,z,TH,L===2?'#fbfaf8':'rgba(247,246,243,.92)');
     for(var r=0;r<2;r++)for(var c=0;c<3;c++){var x=-96+c*66,y=-60+r*64;var cg=E('g',{},g);var b=rr(cg,x,y,58,54,10,{fill:'#fff',stroke:SOFT});
       var dots=E('g',{opacity:.0},cg);heartT.forEach(function(row,ri){row.forEach(function(v,ci){if(v)E('circle',{cx:x+6+ci*3.1,cy:y+11+ri*3.1,r:1.05,fill:INK},dots)})});
-      cells.push({b:b,d:dots,L:L,i:r*3+c})}
-    if(L<2){[[-110,-75],[110,-75],[110,75],[-110,75]].forEach(function(p){})}}
-  /* 층 사이 기둥 */
-  var cols=E('g',{},svg);[[-104,-69],[104,-69],[104,69],[-104,69]].forEach(function(p){var X=210+(p[0]-p[1])*.866,Y=214+(p[0]+p[1])*.5;E('line',{x1:X,y1:Y,x2:X,y2:Y-92,stroke:INK,'stroke-width':1},cols)});
-  svg.insertBefore(cols,svg.children[1]);
+      cells.push({b:b,d:dots,L:L,i:r*3+c})}}
   var ch=chip(svg,210,384,'');var picks=[cells[13],cells[15],cells[17]];
   return function(t){var q='하트',n=Math.max(0,Math.min(q.length,Math.floor((t-.6)/.35)));ch.set(t<.6?'':q.slice(0,n)+(n<q.length&&t%0.8<.4?'|':''));
     cells.forEach(function(c){c.b.setAttribute('stroke',SOFT);c.d.setAttribute('opacity',t>2.2?.12:0)});
@@ -526,28 +538,26 @@ function find(svg){bg(svg);var cells=[];
 
 /* ② 스튜디오에서 다듬기 — 판 위 핀 격자에 곡선이 한 핀씩 그려지고, 눈금 막대 위 깃발이 따라감 */
 function make(svg){bg(svg);
-  var base=iso(E('g',{},svg),210,232,0);rr(base,-130,-88,260,176,18,{fill:FILL});
-  var top=iso(E('g',{},svg),210,232,12);rr(top,-130,-88,260,176,18,{fill:'#fff'});
+  var top=slab(svg,210,232,-130,-88,260,176,18,12,12,'#fff');
   var pins=[],r,c,ox=-112,oy=-72,s=7.4;
   for(r=0;r<20;r++)for(c=0;c<30;c++)pins.push(E('circle',{cx:ox+c*s+3,cy:oy+r*s+3,r:1.1,fill:'#d6d3cd'},top));
   function P(c,r){return pins[r*30+c]}
   var axis=[],curve=[];for(c=1;c<29;c++)axis.push(P(c,13));for(r=1;r<19;r++)axis.push(P(15,r));
   var prev=null;for(c=3;c<=27;c++){var x=(c-15)/2.6,y=x*x-2,rr_=Math.round(13-y*2.2);if(rr_>=0&&rr_<20){curve.push(P(c,rr_));if(prev!==null&&prev!==rr_){var st=rr_>prev?1:-1;for(var k=prev+st;k!==rr_;k+=st)if(k>=0&&k<20)curve.push(P(c,k))}prev=rr_}}
   /* 눈금 막대(왼쪽 뒤) */
-  var ruler=iso(E('g',{},svg),210,232,40);rr(ruler,-130,-120,260,18,4,{fill:'#fff'});
-  for(var i=0;i<52;i++)E('line',{x1:-124+i*5,y1:-104,x2:-124+i*5,y2:-104-(i%5?5:10),stroke:INK,'stroke-width':1,'vector-effect':'non-scaling-stroke'},ruler);
+  var ruler=slab(svg,210,232,-130,-120,232,18,4,40,5,'#fff');
+  var ticks=[];for(var i=0;i<46;i++)ticks.push(E('line',{x1:-124+i*5,y1:-104,x2:-124+i*5,y2:-104-(i%5?5:10),stroke:INK,'stroke-width':1,'vector-effect':'non-scaling-stroke'},ruler));
   var flag=E('g',{},svg);E('line',{x1:0,y1:0,x2:0,y2:-40,stroke:DOT,'stroke-width':3,'stroke-linecap':'round'},flag);E('rect',{x:-8,y:-56,width:16,height:14,rx:5,fill:'none',stroke:DOT,'stroke-width':2},flag);
   var ch=chip(svg,210,384,'y = x² − 2');
   return function(t){var a=Math.min(1,Math.max(0,(t-.5)/1.2)),b=Math.min(1,Math.max(0,(t-1.9)/3));
     axis.forEach(function(p,k){var on=k<a*axis.length;p.setAttribute('fill',on?INK:'#d6d3cd');p.setAttribute('r',on?1.7:1.1)});
     curve.forEach(function(p,k){var on=k<b*curve.length,hot=on&&k>b*curve.length-4&&b<1;p.setAttribute('fill',hot?DOT:on?INK:p===axis[0]?INK:p.getAttribute('fill')==='#d6d3cd'?'#d6d3cd':p.getAttribute('fill'));if(on)p.setAttribute('r',1.9)});
-    var fx=-124+b*250,X=210+(fx-(-111))*.866,Y=232-40+(fx+(-111))*.5;flag.setAttribute('transform','translate('+X+' '+Y+')');
+    var fx=-124+b*222,X=210+(fx-(-111))*.866,Y=232-40+(fx+(-111))*.5;flag.setAttribute('transform','translate('+X+' '+Y+')');ticks.forEach(function(l,i){var d=Math.abs(-124+i*5-fx),on=d<13;l.setAttribute('stroke',on?DOT:INK);l.setAttribute('stroke-width',on?(d<4?2.4:1.8):1)});
     ch.setAttribute('opacity',t>.3?1:0)}}
 
 /* ③ 닷패드로 읽기 — 선으로 그린 닷패드(핀 화면 + 점자 한 줄 + 버튼) · 핀이 위에서 아래로 한 줄씩 올라와 하트 */
 function read(svg){bg(svg);
-  var base=iso(E('g',{},svg),210,236,0);rr(base,-140,-100,280,200,22,{fill:FILL});
-  var top=iso(E('g',{},svg),210,236,14);rr(top,-140,-100,280,200,22,{fill:'#fff'});
+  var top=slab(svg,210,236,-140,-100,280,200,22,14,14,'#fff');
   rr(top,-124,-86,248,128,10,{stroke:SOFT});rr(top,-124,52,248,22,6,{stroke:SOFT});
   for(var k=0;k<4;k++)rr(top,-60+k*32,82,22,10,5,{stroke:SOFT});
   var pins=[],r,c,s=8;for(r=0;r<15;r++)for(c=0;c<30;c++){pins.push({e:E('circle',{cx:-118+c*s+4,cy:-80+r*s+4,r:1.1,fill:'#d6d3cd'},top),on:(heartS[r+2]||[])[c]===1,r:r})}
@@ -567,10 +577,10 @@ tiles.forEach(function(box){var svg=E('svg',{viewBox:'0 0 420 420',role:'present
 })();
 </script>
 <script type="module">
-import { mountDots } from './assets/tw-dots.js?v=1206g';
+import { mountNet } from './assets/tw-net.js?v=1206n';
 const box = document.getElementById('heroStage'), sec = box.closest('.hero-card'), ctl = document.getElementById('heroCtl');
 const PAUSE = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> </svg>', PLAY = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M7 4v16l13 -8z" /> </svg>';
-const h = mountDots(box, { src: 'assets/tw-hands.mp4', calmY: .74, shiftY: .14, still: 7.5 });
+const h = mountNet(box);
 if (!h) { sec.classList.add('no-gl'); ctl.hidden = true; }
 else {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) ctl.hidden = true;
