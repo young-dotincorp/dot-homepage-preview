@@ -48,7 +48,7 @@ def page(title, cur_href, css, main, extra=''):
     top = TOP.replace(f'href="{cur_href}"', f'href="{cur_href}" aria-current="page"') if cur_href else TOP
     foot = FOOT.replace(f'href="{cur_href}"', f'href="{cur_href}" aria-current="page"') if cur_href else FOOT
     h = HEAD.replace(re.search(r'<title>.*?</title>', HEAD).group(0), f'<title>{title} · Dot Inc. (시안)</title>')
-    h = h.replace('assets/site.css?v=1205e', 'assets/site.css?v=1207p')
+    h = h.replace('assets/site.css?v=1205e', 'assets/site.css?v=1207r')
     return h + '<style>\n' + BASE_CSS + css + '\n</style></head>\n' + top + '<main id="main">\n' + main + '\n</main>' + foot.replace('</body>', extra + '\n</body>')
 
 # ─────────────────────────── 뉴스룸 ───────────────────────────
@@ -395,19 +395,19 @@ part_main = f"""  <section class="sh aura p-hero" aria-labelledby="pTitle">
 
   <section class="p-idx p-dark" data-tone="dark" aria-labelledby="tTitle">
     <div class="rail idx">
-      <div class="idx-head"><span class="chip-o" style="align-self:flex-start">Trusted by industry leaders</span><h2 id="tTitle">선도 기업들이 선택한 포용적 사업 파트너, Dot Inc.</h2><p>글로벌 기업들과 함께, 모두를 위한 기술 혁신을 실현하고 있습니다.</p></div>
+      <div class="idx-head"><span class="chip-o" style="align-self:flex-start">Trusted by industry leaders</span><h2 id="tTitle" data-words>선도 기업들이 선택한 포용적 사업 파트너, Dot Inc.</h2><p>글로벌 기업들과 함께, 모두를 위한 기술 혁신을 실현하고 있습니다.</p></div>
       <div class="idx-body">{tiles}</div>
     </div>
   </section>
 
   <section class="p-biz" aria-labelledby="bTitle">
-    <div class="rail"><div class="split"><div><span class="chip-o">Core services</span><h2 id="bTitle">닷 패드 위의 두 가지 핵심 서비스</h2></div><p>콘텐츠는 Tactile Worlds가, 일상 작업은 베로니카가 맡습니다. 파트너십을 통해 기술의 가치를 확장하고, 모두가 함께하는 미래를 설계합니다.</p></div></div>
+    <div class="rail"><div class="split"><div><span class="chip-o">Core services</span><h2 id="bTitle" data-words>닷 패드 위의 두 가지 <em>핵심 서비스</em></h2></div><p>콘텐츠는 Tactile Worlds가, 일상 작업은 베로니카가 맡습니다. 파트너십을 통해 기술의 가치를 확장하고, 모두가 함께하는 미래를 설계합니다.</p></div></div>
     <ol class="wf-list">{wf}</ol>
   </section>
 
   <section class="p-types aura" aria-labelledby="yTitle">
     <div class="rail">
-      <div class="split"><div><span class="chip-o">Partnership</span><h2 id="yTitle">귀사의 비즈니스에 맞는 파트너십을 선택하세요.</h2></div><p>B2G(기관 맞춤형 솔루션)와 달리, 파트너사가 하드웨어 유통에 집중하여 빠르고 명확하게 시장을 선점할 수 있도록 돕는 최적화된 프로그램입니다.</p></div>
+      <div class="split"><div><span class="chip-o">Partnership</span><h2 id="yTitle" class="fx-sweep" data-words>귀사의 비즈니스에 맞는 파트너십을 선택하세요.</h2></div><p>B2G(기관 맞춤형 솔루션)와 달리, 파트너사가 하드웨어 유통에 집중하여 빠르고 명확하게 시장을 선점할 수 있도록 돕는 최적화된 프로그램입니다.</p></div>
       <div class="duo2">
         <article class="glass up"><span class="chip-o" style="align-self:flex-start">Business partner</span><h3>비즈니스 파트너</h3><p>경쟁력 있는 B2B 단가(하드웨어 기준)와 MOQ 정책, 전문 영업 및 마케팅 자료를 지원받아 귀사의 비즈니스를 빠르고 효율적으로 성장시켜 보세요.</p><ul><li>B2B 단가</li><li>MOQ 정책</li><li>영업 · 마케팅 자료</li></ul></article>
         <article class="glass up" style="transition-delay:90ms"><span class="chip-o" style="align-self:flex-start">Solution &amp; tech partner</span><h3>솔루션 &amp; 기술 파트너</h3><p>귀사의 기술과 콘텐츠로 포용 교육을 실현해보세요. Tactile Worlds와 베로니카, 닷 패드 연동으로 핵심 목표를 함께 이룹니다.</p><ul><li>Tactile Worlds 콘텐츠</li><li>베로니카</li><li>닷 패드 연동</li></ul></article>
@@ -417,7 +417,7 @@ part_main = f"""  <section class="sh aura p-hero" aria-labelledby="pTitle">
 
   <section class="p-res aura" id="resellers" aria-labelledby="rTitle">
     <div class="rail"><div class="inner">
-      <span class="chip-o">Resellers</span><h2 class="big" id="rTitle">제품 구매처</h2>
+      <span class="chip-o">Resellers</span><h2 class="big" id="rTitle" data-words>제품 구매처</h2>
       <p class="rs-lead">전세계 믿을 수 있는 유통사에서 닷 패드를 구매하실 수 있습니다. <b>{n_cty}개 나라 · {len(RES)}곳</b></p>
       <div class="rs-bar"><ul class="chips" role="group" aria-label="지역 거르기" data-filter="#ctys" data-live="rLive">{rchips}</ul>{search}</div>
       <p class="sr" id="rLive" role="status"></p>
