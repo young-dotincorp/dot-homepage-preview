@@ -124,16 +124,17 @@ svg.ti{flex:none}
 /* 8 FAQ · 9 구성품 */
 .pd-faq,.pd-box{border-top:1px solid var(--line)}
 .pd-pad{padding-bottom:clamp(72px,11vh,128px)}
-.pd-box-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(14,17,19,.18)}
-.pd-box-list li{display:flex;align-items:baseline;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);word-break:keep-all}
-.pd-box-list b{font:400 24px/1 var(--f-display);min-width:1.6em}
+.pd-box-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,48px);border-top:1px solid rgba(14,17,19,.18)}
+.pd-box-list li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);word-break:keep-all}
+.pd-box-name{font-size:16px;color:var(--ink)}
+.pd-box-qty{flex:none;font:400 16px/1 var(--f-display);color:var(--muted);font-variant-numeric:tabular-nums}
 @media (max-width:860px){
   .pd-hero-in,.pd-spec,.pd-feat-in{grid-template-columns:1fr}
   .pd-spec-img,.pd-feat-img{position:static}
   .pd-feat-img img{aspect-ratio:4/3;max-height:none}
   .pd-who .idx-body,.pd-feat-list,.pd-voice-list{grid-template-columns:1fr}
   .pd-voice-list li:nth-child(odd){border-right:0}
-  .pd-box-list{grid-template-columns:1fr 1fr}
+  .pd-box-list{grid-template-columns:1fr}
   .pd-copy h1{white-space:normal}
 }
 </style></head>
@@ -289,10 +290,7 @@ svg.ti{flex:none}
   <section class="rail pd-box" aria-labelledby="boxTitle">
     <div class="split sec-split pd-pad">
       <div><span class="chip-o">In the box</span><h2 id="boxTitle" data-words>구성품</h2></div>
-      <ul class="pd-box-list">
-        <li><b>1</b>닷 패드 X 본체</li><li><b>1</b>전용 가방</li><li><b>1</b>범퍼 케이스</li><li><b>1</b>C to C 케이블</li>
-        <li><b>3</b>300셀 보호 필름</li><li><b>3</b>20셀 보호 필름</li><li><b>1</b>필름 교체용 드라이버</li><li><b>10</b>여분 나사</li><li><b>1</b>사용자 설명서 및 보증서</li>
-      </ul>
+      <ul class="pd-box-list" aria-label="구성품과 수량"><li><span class="pd-box-name">닷 패드 X 본체</span><span class="pd-box-qty">1대</span></li><li><span class="pd-box-name">전용 가방</span><span class="pd-box-qty">1개</span></li><li><span class="pd-box-name">범퍼 케이스</span><span class="pd-box-qty">1개</span></li><li><span class="pd-box-name">C to C 케이블</span><span class="pd-box-qty">1개</span></li><li><span class="pd-box-name">300셀 보호 필름</span><span class="pd-box-qty">3장</span></li><li><span class="pd-box-name">20셀 보호 필름</span><span class="pd-box-qty">3장</span></li><li><span class="pd-box-name">필름 교체용 드라이버</span><span class="pd-box-qty">1개</span></li><li><span class="pd-box-name">여분 나사</span><span class="pd-box-qty">10개</span></li><li><span class="pd-box-name">사용자 설명서 및 보증서</span><span class="pd-box-qty">1부</span></li></ul>
     </div>
   </section>
   <section class="sol-end" id="contact" aria-labelledby="endTitle">
