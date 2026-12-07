@@ -173,7 +173,8 @@ flow = ('<figure class="flowmap wide" aria-label="Apple·Microsoft·Google 기�
         '</figure>')
 
 # 2) 로고 띠 — 솔루션과 같은 .marquee (두 줄로 이어 붙여 끊김 없이)
-LOGOS = [('google','Google',38),('apple','Apple',38),('microsoft','Microsoft',28),('aph','APH (American Printing House)',38),('johns_hopkins','Johns Hopkins University',38),('columbia','Columbia University',34),('hanyang_erica','한양대학교 ERICA',30),('dongascience','동아사이언스',26),('motrex','모트렉스',24),('mangoslab','망고슬래브',24),('nmk','NMK',30),('pps','조달청',34)]
+# 높이는 «눈에 보이는 크기»로 맞춘 값(12/07 YOUNG) — 잉크 상자 비율·획 굵기·두 줄 로고를 보고 조정. 화면 높이 = 값 × .72
+LOGOS = [('google','Google',39),('apple','Apple',42),('microsoft','Microsoft',33),('aph','APH (American Printing House)',50),('johns_hopkins','Johns Hopkins University',42),('columbia','Columbia University',43),('hanyang_erica','한양대학교 ERICA',33),('dongascience','동아사이언스',46),('motrex','모트렉스',29),('mangoslab','망고슬래브',28),('nmk','국립중앙박물관',46),('pps','조달청',56)]
 def track(alt=True):
     return ''.join(f'<li class="logo"><img src="assets/partners/{k}.svg" alt="{n if alt else ""}" style="--h:{h}px" loading="lazy"></li>' for k, n, h in LOGOS)
 marquee = f'<div class="marquee"><ul class="track" aria-label="함께하는 곳">{track()}</ul><ul class="track" aria-hidden="true">{track(False)}</ul></div>'
