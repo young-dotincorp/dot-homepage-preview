@@ -41,12 +41,20 @@ can = ''.join(f'<article class="tile up" style="transition-delay:{i*70}ms"><span
 
 # 3) 견주기 — 어두운 구역(강약)
 ROWS = [
- ('누가', '학교 · 복지관 · 기관', '시각장애 학습자 · 부모님 · 선생님 개인'),
- ('부르는 법', '음성으로 “베로니카”', '지금 쓰는 AI 대화창에 글이나 말로'),
- ('바꾸는 자료', '사진 · 그림 · PDF', '글 · 수식 · 숫자 · 도형'),
- ('닷 패드', '베로니카 앱에서 바로', 'Tactile Worlds 화면을 거쳐 바로'),
+ ('누가', '주로 쓰는 사람', '학교 · 복지관 · 기관', '시각장애 학습자 · 부모님 · 선생님 개인'),
+ ('부르는 법', '처음 말을 거는 방법', '음성으로 “베로니카”', '지금 쓰는 AI 대화창에 글이나 말로'),
+ ('바꾸는 자료', '촉각 자료로 만드는 재료', '사진 · 그림 · PDF', '글 · 수식 · 숫자 · 도형'),
+ ('닷 패드', '손끝으로 읽는 길', '베로니카 앱에서 바로', 'Tactile Worlds 화면을 거쳐 바로'),
 ]
-cmp_rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in ROWS)
+# 예시 — 각 서비스에서 실제로 되는 요청만(베로니카 문구는 기존 소개에서)
+EX = [
+ ('그림 그리기', '말 한마디로 촉각 그림', '“화산 단면을 그려 줘”', '“삼각형 안에 원을 그려 줘”'),
+ ('자료 바꾸기', '가진 자료를 촉각 그래픽으로', '“이 사진을 촉각 그래픽으로 바꿔 줘”', '“요일별 걸음 수 3, 5, 2, 8, 6을 막대그래프로”'),
+ ('수업 준비', '여러 쪽 수업자료', '“이 PDF 수업자료를 촉각 그래픽으로”', '“삼각형 넓이 수업자료를 3쪽으로 만들어 닷 패드에 보여 줘”'),
+]
+def trs(rows, q=False):
+    return ''.join(f'<tr><th scope="row"><b>{a}</b><span>{d}</span></th><td{" class=q" if q else ""}>{b}</td><td class="hl{" q" if q else ""}">{c}<i aria-hidden="true"></i></td></tr>' for a, d, b, c in rows)
+cmp_rows = trs(ROWS); ex_rows = trs(EX, True)
 
 # 4) 연결 방법 — .nums
 STEPS = [
@@ -76,18 +84,34 @@ sw_css = """
 .p-dark::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;background:radial-gradient(40% 50% at 12% 10%,rgba(240,138,99,.2),transparent 70%),radial-gradient(40% 50% at 88% 30%,rgba(196,138,240,.18),transparent 70%)}
 .p-dark .rail{border-color:rgba(255,255,255,.1)}
 .s-cmp .rail{padding:clamp(80px,12vh,140px) 0}
-.s-cmp .split p{color:rgba(243,244,242,.68)}
+.cmp-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:0 var(--g) clamp(40px,6vh,64px)}
+.cmp-head h2{margin:16px 0 0;font:400 clamp(34px,3.8vw,56px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.cmp-head p{margin:18px 0 0;max-width:44ch;color:rgba(243,244,242,.68);word-break:keep-all}
+.seg{display:inline-flex;gap:4px;margin-top:clamp(28px,4vh,40px);padding:4px;border:1px solid rgba(255,255,255,.16);border-radius:999px}
+.seg button{height:38px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:rgba(243,244,242,.68);font:500 14px/1 var(--f-body);cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-selected=true]{background:rgba(255,255,255,.14);color:var(--on-night)}
+.seg button:hover{color:var(--on-night)}
 .cmp-wrap{padding:0 var(--g)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .p-dark h2{color:var(--on-night)}
 .cmp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(15px,1.15vw,17px)}
-.cmp th,.cmp td{padding:clamp(18px,2.2vh,26px) clamp(12px,1.6vw,24px);text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.12);word-break:keep-all}
-.cmp thead th{border-top:0;padding-top:0;font:500 13px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(243,244,242,.56)}
-.cmp thead th b{display:block;margin-top:8px;font:400 clamp(24px,2.2vw,32px)/1.15 var(--f-display);letter-spacing:-.015em;text-transform:none;color:var(--on-night)}
-col.c1{width:20%}
-.cmp tbody th{font-weight:500;color:rgba(243,244,242,.56)}
-.cmp td:last-child,.cmp thead th:last-child{background:rgba(255,255,255,.04)}
-.cmp thead th{padding-top:clamp(18px,2.2vh,26px)}
+col.c1{width:30%}
+.cmp th,.cmp td{padding:clamp(22px,3vh,32px) clamp(12px,1.6vw,24px);text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.12);word-break:keep-all}
+.cmp thead td,.cmp thead th{border-top:0;vertical-align:bottom;padding-top:clamp(18px,2.4vh,26px);padding-bottom:clamp(16px,2.2vh,22px);font:500 13px/1.4 var(--f-mono);letter-spacing:.04em;color:rgba(243,244,242,.56)}
+.cmp thead th b{display:block;margin-top:8px;font:400 clamp(20px,1.8vw,26px)/1.2 var(--f-display);letter-spacing:-.01em;color:var(--on-night)}
+.cmp thead th.hl b{background:linear-gradient(90deg,#f08a63,#c48af0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cmp tbody th{font-weight:400}
+.cmp tbody th b{display:block;font:500 17px/1.35 var(--f-body);color:var(--on-night)}
+.cmp tbody th span{display:block;margin-top:6px;font-size:14px;color:rgba(243,244,242,.56)}
+.cmp td{color:rgba(243,244,242,.86)}
+.cmp td.q{font:400 clamp(16px,1.3vw,19px)/1.45 var(--f-display);color:var(--on-night)}
+/* 강조 열 — TwelveLabs 벤치마크 표처럼 한 줄기로 이어지는 밝은 기둥 + 칸마다 색 밑줄 */
+.cmp .hl{background:rgba(255,255,255,.05)}
+.cmp thead th.hl{border-radius:var(--r-card) var(--r-card) 0 0}
+.cmp tbody tr:last-child .hl{border-radius:0 0 var(--r-card) var(--r-card)}
+.cmp td.hl i{display:block;height:2px;margin-top:16px;border-radius:2px;background:linear-gradient(90deg,#f08a63,#c48af0);opacity:.85}
+.cmp-note{margin:clamp(20px,3vh,28px) 0 0;font-size:14px;color:rgba(243,244,242,.56)}
+@media (max-width:860px){col.c1{width:26%}.cmp th,.cmp td{padding-left:10px;padding-right:10px}.cmp tbody th span{display:none}.cmp thead th b{font-size:18px}}
 .s-how{padding:clamp(80px,12vh,140px) 0}
 .s-how .nums li{justify-content:flex-start;gap:28px}
 .s-how .nums div{display:flex;flex-direction:column;gap:10px}
@@ -100,7 +124,7 @@ col.c1{width:20%}
 .s-how .nums{margin-left:var(--g);margin-right:var(--g)}
 .sol-end{padding:0}
 .sol-end .end{max-width:none;margin:0;border-radius:0;min-height:100vh;min-height:100svh}
-@media (max-width:860px){.cmp thead th b{font-size:20px}col.c1{width:26%}.cmp th,.cmp td{padding-left:10px;padding-right:10px}.ai-row a{margin-left:0}}
+@media (max-width:860px){.ai-row a{margin-left:0}}
 """
 
 end_media = sol[sol.index('<section class="sol-end"'):sol.index('</section>', sol.index('<section class="sol-end"')) + len('</section>')]
@@ -126,10 +150,17 @@ sw_main = f"""  <section class="sh aura p-hero" aria-labelledby="sTitle">
 
   <section class="s-cmp p-dark" data-tone="dark" aria-labelledby="mTitle">
     <div class="rail">
-      <div class="split"><div><span class="chip-o">Compare</span><h2 id="mTitle" data-words>같은 닷 패드, <em>쓰는 곳</em>에 맞게</h2></div><p>여럿이 함께 쓰는 곳에는 베로니카를, 집에서 혼자 또는 가족과 쓸 때는 내 AI를 권합니다. 두 길 모두 같은 닷 패드에서 읽습니다.</p></div>
-      <div class="cmp-wrap"><table class="cmp"><caption class="sr">베로니카와 Tactile Worlds + 내 AI 견주기</caption><colgroup><col class="c1"><col><col></colgroup>
-        <thead><tr><td></td><th scope="col">기관 · 시설<b>베로니카</b></th><th scope="col">개인 · 가정<b>Tactile Worlds + 내 AI</b></th></tr></thead>
-        <tbody>{cmp_rows}</tbody></table></div>
+      <div class="cmp-head"><span class="chip-o">Compare</span><h2 id="mTitle" data-words>같은 닷 패드, <em>쓰는 곳</em>에 맞게</h2><p>여럿이 함께 쓰는 곳에는 베로니카를, 집에서 혼자 또는 가족과 쓸 때는 내 AI를 권합니다.</p>
+        <div class="seg" role="tablist" aria-label="견주기 보기"><button type="button" role="tab" id="tb1" aria-controls="pn1" aria-selected="true">견주기</button><button type="button" role="tab" id="tb2" aria-controls="pn2" aria-selected="false" tabindex="-1">예시</button></div></div>
+      <div class="cmp-wrap">
+        <div role="tabpanel" id="pn1" aria-labelledby="tb1"><table class="cmp"><caption class="sr">베로니카와 Tactile Worlds + 내 AI 견주기</caption><colgroup><col class="c1"><col><col></colgroup>
+          <thead><tr><td>항목</td><th scope="col">기관 · 시설<b>베로니카</b></th><th scope="col" class="hl">개인 · 가정<b>Tactile Worlds + 내 AI</b></th></tr></thead>
+          <tbody>{cmp_rows}</tbody></table></div>
+        <div role="tabpanel" id="pn2" aria-labelledby="tb2" hidden><table class="cmp"><caption class="sr">이렇게 부탁합니다 — 예시</caption><colgroup><col class="c1"><col><col></colgroup>
+          <thead><tr><td>하고 싶은 일</td><th scope="col">기관 · 시설<b>베로니카</b></th><th scope="col" class="hl">개인 · 가정<b>Tactile Worlds + 내 AI</b></th></tr></thead>
+          <tbody>{ex_rows}</tbody></table></div>
+        <p class="cmp-note">두 길 모두 같은 닷 패드(60×40 · 96×64)에서 손끝으로 읽습니다.</p>
+      </div>
     </div>
   </section>
 
@@ -143,6 +174,13 @@ sw_main = f"""  <section class="sh aura p-hero" aria-labelledby="sTitle">
 
 {end_html}"""
 
-out = page('소프트웨어', 'software.html', sw_css, sw_main)
+tab_js = '''<script>
+(function(){var tl=document.querySelector('.seg');if(!tl)return;var bs=[].slice.call(tl.querySelectorAll('[role=tab]'));
+function sel(b){bs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+tl.addEventListener('click',function(e){var b=e.target.closest('[role=tab]');if(b)sel(b);});
+tl.addEventListener('keydown',function(e){var i=bs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];sel(n);n.focus();}});
+})();
+</script>'''
+out = page('소프트웨어', 'software.html', sw_css, sw_main, tab_js)
 open(ROOT + 'software.html', 'w', encoding='utf-8').write(out)
 print('software ok', len(out))
