@@ -99,6 +99,31 @@ for k, name, desc in SECS:
     </div>
   </section>
 ''')
+# 【12/07 저녁】 언론 보도 전체(dotincorp.com/ko/news 199건 · work/news-all.json) — TwelveLabs /press 의 Load More:
+#   처음 6장 · 누를 때마다 6장 · 다 보이면 버튼이 사라진다. 우리는 + 연도 거르기 · 새 카드 떠오름(.6s) · 첫 새 카드로 초점 · 읽어 주기.
+import json as _json
+ARCH = _json.load(open(ROOT + 'work/news-all.json', encoding='utf-8'))
+def acard(x, i):
+    m = re.match(r'\[([^\]]+)\]\s*(.*)', x['t']); src, tt = (m.group(1), m.group(2)) if m else ('', x['t'])
+    th = f'<img src="{S3}{x["img"]}" alt="" loading="lazy">' if x['img'] else ''
+    return (f'<li class="pc" data-y="{x["d"][:4]}"{" hidden" if i >= 6 else ""}><a href="{esc(x["u"])}" target="_blank" rel="noopener">'
+            f'<span class="th">{th}</span><span class="mt"><span class="tg">{esc(src) or "보도"}</span><time datetime="{x["d"]}">{dk(x["d"])}</time></span>'
+            f'<span class="tt">{esc(tt)}<span class="sr">(새 창)</span></span></a></li>')
+yrs = sorted({x['d'][:4] for x in ARCH}, reverse=True)
+ychips = f'<li><button type="button" data-y="all" aria-pressed="true">전체<span class="n">{len(ARCH)}</span></button></li>' + ''.join(
+    f'<li><button type="button" data-y="{y}" aria-pressed="false">{y}<span class="n">{sum(1 for x in ARCH if x["d"][:4] == y)}</span></button></li>' for y in yrs)
+arch = f'''  <section class="ps" id="press" aria-labelledby="ps-press">
+    <div class="rail ps-in">
+      <div class="ps-h"><h2 id="ps-press">언론 보도</h2><p>세상이 전한 닷의 이야기를 모두 모았습니다.</p><span class="cnt">{len(ARCH)}건</span></div>
+      <div class="ps-r">
+        <ul class="chips yr-chips" role="group" aria-label="연도 거르기">{ychips}</ul>
+        <ol class="ps-g" id="arch" data-step="6">{''.join(acard(x, i) for i, x in enumerate(ARCH))}</ol>
+        <div class="lm"><button type="button" class="obtn lm-btn" aria-controls="arch">더 보기</button><span class="lm-n" aria-hidden="true"></span></div>
+        <p class="sr" id="archLive" role="status"></p>
+      </div>
+    </div>
+  </section>
+'''
 SOC = re.findall(r'<a href="(https://[^"]+)" target="_blank" rel="noopener" aria-label="([^"]+)">(<svg.*?</svg>)</a>', FOOT, re.S)
 social = ''.join(f'<li><a href="{h}" target="_blank" rel="noopener"><span class="si">{sv.replace("width=\"22\" height=\"22\"", "width=\"40\" height=\"40\"")}</span><span class="sn">{n}</span></a></li>' for h, n, sv in SOC)
 
@@ -137,6 +162,16 @@ news_css = """
 .so a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:2/1;border-radius:var(--r-card);background:#ebebe8;color:var(--ink);text-decoration:none;transition:background .3s,transform .5s var(--ease-out)}
 .so a:hover{background:#e3e3df;transform:translateY(-3px)}
 .so .sn{font-size:14px;color:var(--ink-2)}
+.ps-r{padding:0 var(--g);min-width:0}.ps-r .ps-g{padding:0}
+.yr-chips{margin:0 0 clamp(24px,4vh,36px)}
+.pc[hidden]{display:none}
+.pc .th:empty{background:#ebebe8 radial-gradient(circle,rgba(14,17,19,.16) 1px,transparent 1.2px) 0 0/9px 9px}
+.pc.in{animation:pcIn .6s var(--ease-out) both;animation-delay:calc(var(--i,0) * 60ms)}
+@keyframes pcIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.lm{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:clamp(40px,6vh,56px)}
+.lm[hidden]{display:none}
+.lm-n{font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.pc.in{animation:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .more{display:flex;justify-content:center;padding:clamp(40px,6vh,64px) 0 clamp(96px,14vh,160px)}
 @media (max-width:1024px){.ps-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -152,7 +187,7 @@ news_main = f"""  <section class="nh" aria-labelledby="nTitle">
     </div></div>
   </section>
 
-{secs}  <div class="more"><a class="obtn" href="https://www.dotincorp.com/ko/news" target="_blank" rel="noopener">지난 소식 더 보기 {EXT}</a></div>
+{secs}{arch}
 
   <section class="ps" aria-labelledby="ps-media">
     <div class="rail ps-in">
@@ -167,7 +202,19 @@ news_main = f"""  <section class="nh" aria-labelledby="nTitle">
       <ul class="so">{social}</ul>
     </div>
   </section>"""
-news_js = ''
+news_js = """<script>
+/* 더 보기(Load More) — 6장씩. 연도 거르기를 바꾸면 처음 6장부터 */
+(function(){var list=document.getElementById('arch');if(!list)return;var step=+list.dataset.step||6,items=[].slice.call(list.children),btn=document.querySelector('.lm-btn'),wrap=btn.parentNode,cnt=wrap.querySelector('.lm-n'),live=document.getElementById('archLive'),bar=document.querySelector('.yr-chips'),year='all',shown=0;
+function pool(){return items.filter(function(li){return year==='all'||li.dataset.y===year;});}
+function render(add){var p=pool(),from=shown;shown=Math.min(p.length,add?shown+step:step);
+  items.forEach(function(li){li.hidden=true;li.classList.remove('in');});
+  p.slice(0,shown).forEach(function(li,i){li.hidden=false;if(add&&i>=from){li.style.setProperty('--i',i-from);li.classList.add('in');}});
+  wrap.hidden=shown>=p.length;cnt.textContent=shown+' / '+p.length;
+  if(add&&p[from]){p[from].querySelector('a').focus({preventScroll:true});live.textContent=(shown-from)+'건을 더 보여 드립니다. '+p.length+'건 중 '+shown+'건';}}
+btn.addEventListener('click',function(){render(true);});
+bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});year=b.dataset.y;shown=0;render(false);live.textContent=b.firstChild.textContent.trim()+' '+pool().length+'건';});
+render(false);})();
+</script>"""
 
 open(ROOT + 'news.html', 'w', encoding='utf-8').write(page('회사소식', 'company.html', news_css, news_main, news_js))
 
