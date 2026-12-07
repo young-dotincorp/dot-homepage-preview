@@ -420,10 +420,11 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 @media (prefers-reduced-motion:reduce){.pinart .ar{animation:none}.pinart .r{transition:none;transform:none;opacity:1}}
 
 /* ── 두 칸 전환 버튼(.seg-pill) — 메인 News / IR 와 같은 모양 · 12/07
-   바탕 알약 안에서 진한 알약이 부드럽게 미끄러진다(.5s cubic-bezier(.32,.72,0,1) — .lab-seg 와 같은 곡선).
+   바탕 알약 안에서 진한 알약이 미끄러진다 — 메인 움직임 사전 ③ fx-pill 과 같은 값(--ease-io .65,0,.25,1 · 0.5초 · 글자색 0.3초).
+   메인(index)은 자체 .has-pill 스크립트를 쓰므로 이 클래스를 붙이지 않는다.
    aria-pressed(토글) · aria-selected(탭) 둘 다. 밝은 바탕 기본, 어두운 구역은 .on-dark */
 .seg-pill.seg-pill{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;padding:4px;border-radius:999px;background:#ebecea;isolation:isolate}
-.seg-pill::before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 2);border-radius:999px;background:var(--ink);transition:transform .5s cubic-bezier(.32,.72,0,1)}
+.seg-pill::before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 2);border-radius:999px;background:var(--ink);transition:transform .5s cubic-bezier(.65,0,.25,1)}
 .seg-pill:has(> button:nth-child(2):is([aria-pressed="true"],[aria-selected="true"]))::before{transform:translateX(100%)}
 .seg-pill.seg-pill button{height:40px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 15px/1 var(--f-body);cursor:pointer;transition:color .3s ease}
 .seg-pill.seg-pill button:is([aria-pressed="true"],[aria-selected="true"]){background:transparent;color:#fff}
