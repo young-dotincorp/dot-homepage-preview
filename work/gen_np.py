@@ -68,74 +68,85 @@ KIND = {'award': '수상', 'event': '방문 · 행사', 'story': '이야기'}
 def esc(s): return html.escape(s, quote=True)
 def dk(d): return d.replace('-', '.')
 
+# 【12/07 v2】 TwelveLabs /research 짜임: 핀 무늬 판 위 가운데 큰 문장(사이사이 작은 아이콘) → 거르기·건수 줄 → 큰 카드 2장 + 3칸 카드
+FEAT = {'https://kr.aving.net/news/articleView.html?idxno=1816980', 'https://www.ablenews.co.kr/news/articleView.html?idxno=233833'}
+ORDER = [n for n in NEWS if n[3] in FEAT] + [n for n in NEWS if n[3] not in FEAT]
 rows = ''
-for d, o, t, u, img, k in NEWS:
-    rows += (f'<li class="nr" data-k="{k}"><a href="{esc(u)}" target="_blank" rel="noopener">'
-             f'<time datetime="{d}">{dk(d)}</time><span class="src">{esc(o)}<em>{KIND[k]}</em></span>'
+n_sm = len(ORDER) - len(FEAT); tail4 = 4 if n_sm % 3 == 1 and n_sm >= 4 else 0   # 3칸 줄 끝에 한 장만 남지 않게 마지막 4장은 4칸 줄
+for i, (d, o, t, u, img, k) in enumerate(ORDER):
+    big = ' big' if u in FEAT else (' q4' if tail4 and i >= len(ORDER) - tail4 else '')
+    rows += (f'<li class="nr{big}" data-k="{k}"><a href="{esc(u)}" target="_blank" rel="noopener">'
+             f'<span class="th"><img src="{S3}{img}" alt="" loading="lazy"></span>'
+             f'<span class="mt"><span class="tg">{KIND[k]}</span><time datetime="{d}">{dk(d)}</time></span>'
              f'<span class="tt">{esc(t)}<span class="sr">(새 창)</span></span>'
-             f'<span class="th"><img src="{S3}{img}" alt="" loading="lazy"></span>{EXT}</a></li>\n')
+             f'<span class="src">{esc(o)} {EXT}</span></a></li>\n')
 counts = {k: sum(1 for n in NEWS if n[5] == k) for k in KIND}
 chips = f'<li><button type="button" data-k="all" aria-pressed="true">전체<span class="n">{len(NEWS)}</span></button></li>' + ''.join(
     f'<li><button type="button" data-k="{k}" aria-pressed="false">{v}<span class="n">{counts[k]}</span></button></li>' for k, v in KIND.items())
+def ichip(paths):   # 문장 속 작은 아이콘 칩(Tabler)
+    return '<span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ''.join(f'<path d="{d}"/>' for d in paths) + '</svg></span>'
+I_HAND = ['M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5', 'M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5', 'M14 5.5a1.5 1.5 0 0 1 3 0v6.5', 'M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47']
+I_SCHOOL = ['M22 9l-10 -4l-10 4l10 4l10 -4v6', 'M6 10.6v5.4a6 3 0 0 0 12 0v-5.4']
+I_CAR = ['M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5']
+I_AWARD = ['M6 9a6 6 0 1 0 12 0a6 6 0 1 0 -12 0', 'M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889', 'M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889']
 
-news_css = '''
-/* 뉴스룸 — TwelveLabs newsroom 짜임: 나뉜 첫 화면 → 굵직한 소식 두 장 → 거르기 + 날짜·매체·제목 목록 */
-.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);padding:0 var(--g) clamp(8px,2vh,16px)}
-.hl a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:clamp(280px,34vw,420px);padding:clamp(24px,3vw,40px);border-radius:var(--r-frame);text-decoration:none;color:#fff;overflow:hidden;isolation:isolate;background:var(--grad-deep)}
-.hl a::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 85% 10%,rgba(240,138,99,.45),transparent 70%),radial-gradient(60% 60% at 10% 100%,rgba(196,138,240,.35),transparent 70%);transition:opacity .4s}
-.hl a:hover::after{opacity:.75}
-.hl .k{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
-.hl b{display:block;margin-top:14px;font:400 clamp(30px,3.4vw,52px)/1.05 var(--f-display);letter-spacing:-.025em}
-.hl p{margin:0;max-width:44ch;color:rgba(255,255,255,.82);word-break:keep-all}
-.hl .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:500}
-.nl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.nr a{display:grid;grid-template-columns:120px 160px minmax(0,1fr) 132px 20px;gap:clamp(16px,2vw,32px);align-items:center;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s,padding .25s var(--ease-out)}
-.nr a:hover{background:rgba(255,255,255,.6);padding-inline:16px}
-.nr time{font:500 13px/1 var(--f-mono);color:var(--muted);letter-spacing:.04em}
-.nr .src{display:flex;flex-direction:column;gap:6px;font-weight:600}
-.nr .src em{font:500 12px/1 var(--f-body);font-style:normal;color:var(--muted)}
-.nr .tt{font:400 clamp(17px,1.35vw,21px)/1.45 var(--f-body);word-break:keep-all}
-.nr .th{aspect-ratio:16/10;border-radius:var(--r-card);overflow:hidden;background:#e7e7e3}
-.nr .th img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
-.nr a:hover .th img{transform:scale(1.05)}
-.nr svg{color:var(--muted)}
+news_css = """
+/* 뉴스룸 v2 — TwelveLabs /research 짜임(12/07) */
+.nh{padding-top:72px}.nh .rail{padding-top:clamp(16px,2vw,24px)}
+.nh .pane{position:relative;margin:0 var(--g);padding:clamp(72px,11vh,128px) clamp(20px,6vw,96px);border-radius:var(--r-frame);background:#fbfbfa;overflow:hidden;isolation:isolate;text-align:center}
+/* 닷 패드 핀 판 느낌 — 작은 점 격자가 가장자리로 갈수록 짙어진다 */
+.nh .pane::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,rgba(14,17,19,.22) 1.1px,transparent 1.3px);background-size:9px 9px;-webkit-mask:radial-gradient(60% 70% at 50% 50%,transparent 30%,#000 100%);mask:radial-gradient(60% 70% at 50% 50%,transparent 30%,#000 100%)}
+.nh .chip-o{margin-bottom:clamp(20px,3vh,32px)}
+.nh h1{margin:0 auto;max-width:22ch;font:400 clamp(30px,3.6vw,54px)/1.32 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.nh .ic{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;margin:0 .12em;vertical-align:-.14em;border-radius:.28em;background:#fff;box-shadow:0 1px 0 rgba(14,17,19,.06),0 0 0 1px rgba(14,17,19,.08);color:var(--ink)}
+.nh .ic svg{width:.62em;height:.62em}
+.nh .nw{white-space:nowrap}
+.nbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:clamp(32px,5vh,48px) 0 clamp(20px,3vh,28px)}
+.nbar .cnt{font:500 13px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.nl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(36px,5vh,56px) clamp(16px,1.8vw,24px)}
+.nr{grid-column:span 4}.nl:not(.flt) .nr.big{grid-column:span 6}.nl:not(.flt) .nr.q4{grid-column:span 3}
+.nr a{display:flex;flex-direction:column;gap:14px;height:100%;text-decoration:none;color:inherit}
+.nr .th{display:block;aspect-ratio:16/10;border-radius:var(--r-card);overflow:hidden;background:#fff;border:1px solid rgba(14,17,19,.07)}
+.nl:not(.flt) .nr.big .th{aspect-ratio:16/9}
+.nr .th img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.nr a:hover .th img{transform:scale(1.04)}
+.nr .mt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px}
+.nr .tg{padding:3px 8px;border:1px solid rgba(14,17,19,.5);border-radius:6px;font:500 12px/1.3 var(--f-body)}
+.nr time{font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.nr .tt{padding:0 4px;font:400 clamp(18px,1.4vw,22px)/1.4 var(--f-display);letter-spacing:-.01em;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nl:not(.flt) .nr.big .tt{font-size:clamp(22px,1.9vw,30px)}
+.nr .src{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding:0 4px;font-size:14px;color:var(--ink-2)}
+.nr .src svg{width:14px;height:14px;color:var(--muted);transition:transform .3s var(--ease-out)}
+.nr a:hover .src svg{transform:translate(2px,-2px)}
+.nr a:hover .tt{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.more{display:flex;justify-content:center;padding:clamp(40px,6vh,64px) 0 clamp(96px,14vh,160px)}
-@media (max-width:860px){
- .hl{grid-template-columns:1fr}
- .nr a{grid-template-columns:minmax(0,1fr) 96px;grid-template-areas:"m th" "tt th";row-gap:8px}
- .nr time,.nr .src{grid-area:m}.nr .src{display:none}.nr .tt{grid-area:tt}.nr .th{grid-area:th}.nr svg{display:none}
- .nr a:hover{padding-inline:0}
-}
-@media (prefers-reduced-motion:reduce){.nr a,.nr .th img{transition:none}}
-'''
-news_main = f'''  <section class="sh" aria-labelledby="nTitle">
-    <div class="rail">
-      <div><span class="chip-o">Newsroom</span><h1 id="nTitle" data-words>회사소식</h1></div>
-      <div class="r"><p>닷의 최신 소식을 확인해보세요.</p><a class="obtn" href="#list">최근 소식 {len(NEWS)}건 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/> <path d="M18 13l-6 6"/> <path d="M6 13l6 6"/></svg></a></div>
-    </div>
-  </section>
-
-  <section class="hls" aria-label="주요 소식">
-    <div class="rail"><div class="hl">
-      <a class="up" href="https://kr.aving.net/news/articleView.html?idxno=1816980" target="_blank" rel="noopener"><div><span class="k">CES 2027 · Innovation Award</span><b>CES 2027 혁신상</b></div><div><p>닷 · 모트렉스 공동 개발 로보택시 인포테인먼트 인터페이스 GAM(Greater Accessible Mobility)</p><span class="go">기사 보기 {EXT}</span></div></a>
-      <a class="up" href="https://www.ablenews.co.kr/news/articleView.html?idxno=233833" target="_blank" rel="noopener"><div><span class="k">Helen Keller Foundation</span><b>2026 AccessAbility Awards</b></div><div><p>한 줄 점자 넘어 촉각 그래픽까지, 국내 접근성 기술 미국서 수상</p><span class="go">기사 보기 {EXT}</span></div></a>
+.more{display:flex;justify-content:center;padding:clamp(56px,8vh,88px) 0 clamp(96px,14vh,160px)}
+@media (max-width:1024px){.nl{grid-template-columns:repeat(2,minmax(0,1fr))}.nr,.nl:not(.flt) .nr.big,.nl:not(.flt) .nr.q4{grid-column:span 1}}
+@media (max-width:640px){.nl{grid-template-columns:1fr}.nh .pane{padding:64px 20px}}
+@media (prefers-reduced-motion:reduce){.nr .th img,.nr .src svg{transition:none}}
+"""
+news_main = f"""  <section class="nh" aria-labelledby="nTitle">
+    <div class="rail"><div class="pane">
+      <span class="chip-o">Newsroom</span>
+      <h1 id="nTitle">닷은 <span class="nw">손끝{ichip(I_HAND)}으로</span> 읽는 기술을 만들고, <span class="nw">교실{ichip(I_SCHOOL)}과</span> <span class="nw">거리{ichip(I_CAR)}에서</span> 그 <span class="nw">가치{ichip(I_AWARD)}를</span> 증명합니다</h1>
     </div></div>
   </section>
 
-  <section class="blk" id="list" aria-labelledby="lTitle">
-    <div class="rail">
-      <div class="split"><div><span class="chip-o">Press</span><h2 id="lTitle">언론 보도</h2></div><p>기사 제목을 누르면 매체 페이지가 새 창으로 열립니다.</p></div>
-      <div class="inner">
-        <ul class="chips" style="margin-bottom:24px" role="group" aria-label="소식 거르기" data-filter="#nl" data-live="nLive">{chips}</ul>
-        <p class="sr" id="nLive" role="status"></p>
-        <ol class="nl" id="nl">
-{rows}        </ol>
-        <div class="more"><a class="obtn" href="https://www.dotincorp.com/ko/news" target="_blank" rel="noopener">지난 소식 더 보기 {EXT}</a></div>
-      </div>
-    </div>
-  </section>'''
-open(ROOT + 'news.html', 'w', encoding='utf-8').write(page('회사소식', 'company.html', news_css, news_main, filt_js('#nl', '.nr')))
+  <section id="list" aria-label="언론 보도">
+    <div class="rail"><div class="inner">
+      <div class="nbar"><ul class="chips" role="group" aria-label="소식 거르기" data-filter="#nl" data-live="nLive">{chips}</ul><span class="cnt" id="nCnt">{len(NEWS)}건의 소식</span></div>
+      <p class="sr" id="nLive" role="status"></p>
+      <ol class="nl" id="nl">
+{rows}      </ol>
+      <div class="more"><a class="obtn" href="https://www.dotincorp.com/ko/news" target="_blank" rel="noopener">지난 소식 더 보기 {EXT}</a></div>
+    </div></div>
+  </section>"""
+news_js = filt_js('#nl', '.nr') + """<script>
+(function(){var bar=document.querySelector('[data-filter="#nl"]'),nl=document.getElementById('nl'),c=document.getElementById('nCnt');
+bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;nl.classList.toggle('flt',b.dataset.k!=='all');
+c.textContent=nl.querySelectorAll('.nr:not([hidden])').length+'건의 소식';});})();
+</script>"""
+open(ROOT + 'news.html', 'w', encoding='utf-8').write(page('회사소식', 'company.html', news_css, news_main, news_js))
 
 # ─────────────────────────── 파트너 (v2 · TwelveLabs /partners 짜임 + 우리 모듈) ───────────────────────────
 # 짜임: 첫 화면(.aura + 칩·큰 제목 | 설명·단추) + 생태계 흐름 그림(.flowmap, 유리판) → 함께하는 곳 로고 띠(.marquee)
