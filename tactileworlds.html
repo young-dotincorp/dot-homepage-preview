@@ -82,7 +82,7 @@ svg.ti{flex:none}
 .works b{font-weight:500;color:var(--ink)}
 
 /* 대화 판 */
-.chat{width:min(100%,480px);height:min(600px,calc(100svh - 190px));display:flex;flex-direction:column;background:var(--white);border:1px solid rgba(14,17,19,.1);border-radius:var(--r-frame);box-shadow:0 40px 80px -48px rgba(14,17,19,.35);overflow:hidden}
+.chat{width:480px;max-width:none;height:600px;flex:none;display:flex;flex-direction:column;background:var(--white);border:1px solid rgba(14,17,19,.1);border-radius:var(--r-frame);box-shadow:0 40px 80px -48px rgba(14,17,19,.35);overflow:hidden}
 .c-hd{display:flex;align-items:center;gap:10px;padding:16px 18px 14px;border-bottom:1px solid rgba(14,17,19,.07);font-size:14px}
 .c-hd .mk{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
 .c-hd .mk svg{width:20px;height:auto;display:block}
@@ -223,6 +223,10 @@ svg.ti{flex:none}
 .ask .split p{color:rgba(243,244,242,.72)}
 .hero-stage canvas{-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
 .ask .chat{color:var(--ink)}
+
+/* 작은 창·작은 노트북: 대화 판은 480×600 그대로 두고 통째로 줄여 맞춤(내용이 잘리지 않게) — tw-script.js fitChat */
+.ask-sticky .chat{transform-origin:50% 50%}
+@media (max-height:760px){.ask-sticky{padding-top:84px;padding-bottom:24px;gap:14px}}
 </style></head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
@@ -520,8 +524,15 @@ var fq=[].slice.call(document.querySelectorAll('.fq button'));
 fq.forEach(function(b){b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';
   fq.forEach(function(o){o.setAttribute('aria-expanded','false');document.getElementById(o.getAttribute('aria-controls')).hidden=true});
   if(!open){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false}})});
-})();
 
+/* 대화 판 맞춤: 고정 판(화면 높이) 안에 480×600 판이 다 들어가도록 비율 그대로 줄임 */
+function fitChat(){var st=document.querySelector('.ask-sticky');if(!st)return;var c=st.querySelector('.chat');if(!c)return;
+  var cs=getComputedStyle(st),w=st.querySelector('.works'),wh=w?w.offsetHeight+parseFloat(cs.rowGap||cs.gap||0):0;
+  var availH=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-wh,availW=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  var k=Math.min(1,availH/600,availW/480);k=Math.max(.5,k);
+  c.style.transform=k<1?'scale('+k.toFixed(3)+')':'';var m=k<1?-(600*(1-k))/2:0,mx=k<1?-(480*(1-k))/2:0;c.style.margin=m+'px '+mx+'px'}
+fitChat();addEventListener('resize',fitChat);
+})();
 /* 아이소메트릭 선화 타일 — TwelveLabs Jockey «Your whole archive, on tap» 식.
    평면 좌표로 그리고 iso() 로 눕힌다. 선은 잉크 1px, 배경은 점선 판, 강조는 닷 주황 하나.
    그림 속 핀 모양은 택타일 이미지 뱅크 실제 데이터(고양이·하트)를 줄여 쓴다. 움직임 줄이기면 끝 장면에서 멈춤. */
