@@ -87,10 +87,7 @@ sw_css = """
 .cmp-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:0 var(--g) clamp(40px,6vh,64px)}
 .cmp-head h2{margin:16px 0 0;font:400 clamp(34px,3.8vw,56px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
 .cmp-head p{margin:18px 0 0;max-width:44ch;color:rgba(243,244,242,.68);word-break:keep-all}
-.seg{display:inline-flex;gap:4px;margin-top:clamp(28px,4vh,40px);padding:4px;border:1px solid rgba(255,255,255,.16);border-radius:999px}
-.seg button{height:38px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:rgba(243,244,242,.68);font:500 14px/1 var(--f-body);cursor:pointer;transition:background .2s,color .2s}
-.seg button[aria-selected=true]{background:rgba(255,255,255,.14);color:var(--on-night)}
-.seg button:hover{color:var(--on-night)}
+.cmp-head .seg-pill{margin-top:clamp(28px,4vh,40px)}
 .cmp-wrap{padding:0 var(--g)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .p-dark h2{color:var(--on-night)}
@@ -151,7 +148,7 @@ sw_main = f"""  <section class="sh aura p-hero" aria-labelledby="sTitle">
   <section class="s-cmp p-dark" data-tone="dark" aria-labelledby="mTitle">
     <div class="rail">
       <div class="cmp-head"><span class="chip-o">Compare</span><h2 id="mTitle" data-words>같은 닷 패드, <em>쓰는 곳</em>에 맞게</h2><p>여럿이 함께 쓰는 곳에는 베로니카를, 집에서 혼자 또는 가족과 쓸 때는 내 AI를 권합니다.</p>
-        <div class="seg" role="tablist" aria-label="견주기 보기"><button type="button" role="tab" id="tb1" aria-controls="pn1" aria-selected="true">견주기</button><button type="button" role="tab" id="tb2" aria-controls="pn2" aria-selected="false" tabindex="-1">예시</button></div></div>
+        <div class="seg-pill on-dark" role="tablist" aria-label="견주기 보기"><button type="button" role="tab" id="tb1" aria-controls="pn1" aria-selected="true">견주기</button><button type="button" role="tab" id="tb2" aria-controls="pn2" aria-selected="false" tabindex="-1">예시</button></div></div>
       <div class="cmp-wrap">
         <div role="tabpanel" id="pn1" aria-labelledby="tb1"><table class="cmp"><caption class="sr">베로니카와 Tactile Worlds + 내 AI 견주기</caption><colgroup><col class="c1"><col><col></colgroup>
           <thead><tr><td>항목</td><th scope="col">기관 · 시설<b>베로니카</b></th><th scope="col" class="hl">개인 · 가정<b>Tactile Worlds + 내 AI</b></th></tr></thead>
@@ -175,7 +172,7 @@ sw_main = f"""  <section class="sh aura p-hero" aria-labelledby="sTitle">
 {end_html}"""
 
 tab_js = '''<script>
-(function(){var tl=document.querySelector('.seg');if(!tl)return;var bs=[].slice.call(tl.querySelectorAll('[role=tab]'));
+(function(){var tl=document.querySelector('.cmp-head .seg-pill');if(!tl)return;var bs=[].slice.call(tl.querySelectorAll('[role=tab]'));
 function sel(b){bs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
 tl.addEventListener('click',function(e){var b=e.target.closest('[role=tab]');if(b)sel(b);});
 tl.addEventListener('keydown',function(e){var i=bs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];sel(n);n.focus();}});
