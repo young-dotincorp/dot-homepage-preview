@@ -1,0 +1,115 @@
+<main id="main">
+  <!-- 첫 화면 — 촉각으로 연결하는 세상: 핀 판 위 Tactile Worlds 가운데 연결망(assets/tw-net.js, Canvas2D) + 왼쪽 아래 큰 제목(촉각으로 = fx-grad, 리빌) -->
+  <section class="tw-hero" data-tone="dark" aria-labelledby="twTitle">
+    <div class="hero-card">
+      <div class="hero-stage" id="heroStage" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <span class="chip-o">Tactile Worlds · 촉각 학습 자료 플랫폼</span>
+        <h1 id="twTitle" data-words>촉각으로 여는<br>새로운 세상</h1>
+        <p>손끝으로 읽히는 학습 자료를 한곳에 모으고, 무료로 나누고, 함께 만듭니다.</p>
+        <div class="actions"><a class="btn btn-light" href="https://tactileworlds.com" target="_blank" rel="noopener">Tactile Worlds 가기 {{i:arrow-up-right}}</a><a class="btn btn-ghost" href="#askTitle">내 AI로 쓰기</a></div>
+      </div>
+      <button class="vctl" type="button" id="heroCtl" aria-label="배경 움직임 멈춤">{{i:player-pause}}</button>
+    </div>
+  </section>
+
+  <!-- 내 AI 로 쓰기 — 왼쪽은 넘겨 읽는 네 장, 오른쪽은 고정된 대화 판이 장마다 바뀐다 (TwelveLabs Jockey 짜임) -->
+  <section class="ask on-dark" data-tone="dark" aria-labelledby="askTitle">
+    <div class="rail ask-intro">
+      <div class="split">
+        <div><span class="chip-o">내 AI로 쓰기 · MCP</span><h2 id="askTitle" data-words>지금 쓰는 AI에 말로 부탁합니다</h2></div>
+        <p class="lined">지금 쓰고 있는 AI에 Tactile Worlds를 한 번 연결하면, AI에게 말로 촉각 그래픽을 찾고, 만들고, 닷패드에 띄울 수 있습니다. 명령어를 외울 필요는 없습니다.</p>
+      </div>
+    </div>
+    <div class="rail ask-in">
+      <div class="ask-steps">
+        <article class="ask-row" data-scene="find" aria-labelledby="s1">
+          <div class="ask-top"><span class="chip-o">Find · 찾기</span><h3 id="s1">말 한마디로 촉각 그래픽 찾기</h3><p>택타일 이미지 뱅크는 교과서 그림, 지도, 도형, 명화를 촉각 그래픽으로 제작해 제공합니다. 모든 자료는 점역사 검수를 거칩니다.</p><a class="obtn" href="https://tactileworlds.com/browse" target="_blank" rel="noopener">그래픽 둘러보기 {{i:arrow-up-right}}</a></div>
+          <div class="ask-m" aria-hidden="true"></div>
+          <ul class="ask-b">
+            <li>{{i:triangle}}도형</li><li>{{i:chart-line}}수학 그래프</li>
+            <li>{{i:map}}단순한 지도</li><li>{{i:mood-smile}}픽토그램과 표정</li>
+            <li>{{i:paw}}선으로 그린 동물</li><li>{{i:flask}}과학 도표</li>
+          </ul>
+        </article>
+        <article class="ask-row" data-scene="read" aria-labelledby="s2">
+          <div class="ask-top"><span class="chip-o">Read · 살펴보기</span><h3 id="s2">손으로 읽는 순서까지 안내</h3><p>그림을 열면 AI가 손으로 어떻게 읽으면 되는지 차례대로 알려 줍니다. 작은 핀 화면에서도 손끝으로 또렷하게 읽히도록 다듬은 자료입니다.</p><a class="obtn" href="https://tactileworlds.com/ai" target="_blank" rel="noopener">내 AI로 쓰기 {{i:arrow-up-right}}</a></div>
+          <div class="ask-m" aria-hidden="true"></div>
+          <ul class="ask-b">
+            <li>{{i:grid-dots}}핀 미리보기</li><li>{{i:hand-finger}}읽는 순서</li>
+            <li>{{i:file-description}}그림 설명</li><li>{{i:dimensions}}60×40 · 96×64</li>
+            <li>{{i:shield-check}}점역사 검수</li><li>{{i:file-download}}닷패드 파일</li>
+          </ul>
+        </article>
+        <article class="ask-row" data-scene="make" aria-labelledby="s3">
+          <div class="ask-top"><span class="chip-o">Make · 만들기</span><h3 id="s3">도형과 그래프를 말로 그리기</h3><p>좌표축은 굵게, 곡선은 한 줄로 표현합니다. 만든 그림은 내 Tactile Studio의 초안으로 저장되고, 나만 볼 수 있습니다.</p><a class="obtn" href="https://tactileworlds.com/studio" target="_blank" rel="noopener">스튜디오 열기 {{i:arrow-up-right}}</a></div>
+          <div class="ask-m" aria-hidden="true"></div>
+          <ul class="ask-b">
+            <li>{{i:shape}}도형 그리기</li><li>{{i:chart-line}}수학 그래프</li>
+            <li>{{i:books}}여러 쪽 교재</li><li>{{i:message-2}}말로 고치기</li>
+            <li>{{i:eye-check}}읽기 어려운 곳 알림</li><li>{{i:device-floppy}}내 스튜디오 저장</li>
+          </ul>
+        </article>
+        <article class="ask-row" data-scene="send" aria-labelledby="s4">
+          <div class="ask-top"><span class="chip-o">Send · 띄우기</span><h3 id="s4">내 닷패드에 바로 띄우기</h3><p>닷패드 옆의 PC나 폰에서 닷패드 받기 화면을 열어 두면, 그 화면이 AI가 보낸 그림을 받아 닷패드에 올려 줍니다.</p><a class="obtn" href="https://tactileworlds.com/dotpad" target="_blank" rel="noopener">닷패드 받기 {{i:arrow-up-right}}</a></div>
+          <div class="ask-m" aria-hidden="true"></div>
+          <ul class="ask-b">
+            <li>{{i:device-desktop}}닷패드 받기 화면</li><li>{{i:plug-connected}}Dot Connect Mate</li>
+            <li>{{i:activity}}상태 확인</li><li>{{i:bluetooth}}블루투스 연결</li>
+            <li>{{i:lock}}내 닷패드만</li><li>{{i:unlink}}언제든 끊기</li>
+          </ul>
+        </article>
+      </div>
+      <div class="ask-side" aria-hidden="true">
+        <div class="ask-sticky">
+          <div class="ask-aura" aria-hidden="true"><i data-k="find"></i><i data-k="read"></i><i data-k="make"></i><i data-k="send"></i></div>
+          <div class="chat" id="chat"></div>
+          <p class="works">이런 AI에서 씁니다 <b>Claude</b><b>ChatGPT</b><b>Gemini CLI</b><b>Codex</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 세 장면 선화 — TwelveLabs «on tap» 타일: 둥근 회색 판 + 아이소메트릭 선화 + 아래 제목·설명 -->
+  <section class="rail tw-ill" aria-labelledby="illTitle">
+    <div class="split ill-head">
+      <div><span class="chip-o">Tactile Worlds · 1 · 2 · 3</span><h2 id="illTitle" class="fx-sweep" data-words>작은 핀 화면에서도 손끝으로 또렷하게</h2></div>
+      <div class="r lined"><p>사진과 작은 글씨는 핀으로 옮기면 형태가 뭉개집니다. Tactile Worlds는 그래프, 도형, 단순화한 지도처럼 손끝으로 의미가 읽히는 자료를 다듬어 제공합니다.</p><a class="pbtn" href="https://tactileworlds.com/browse" target="_blank" rel="noopener">그래픽 둘러보기 {{i:arrow-up-right}}</a></div>
+    </div>
+    <ul class="ill-list">
+      <li class="up"><div class="ill" data-ill="find"></div><h3>그림</h3><p>교과서 그림, 지도, 도형, 명화를 촉각 그래픽으로 찾고 핀 모양을 미리 봅니다.</p></li>
+      <li class="up"><div class="ill" data-ill="make"></div><h3>스튜디오에서 다듬기</h3><p>그림과 사진을 불러와 촉각 그래픽으로 변환하고, 펜과 지우개로 직접 다듬습니다.</p></li>
+      <li class="up"><div class="ill" data-ill="read"></div><h3>닷패드로 읽기</h3><p>닷패드 받기 화면을 열어 두면 그림이 닷패드에 올라옵니다. 60×40, 96×64 핀을 지원합니다.</p></li>
+    </ul>
+  </section>
+
+  <!-- 서비스 — 색인 구역(.idx) + 타일 -->
+  <!-- 서비스 — 무대 하나 + 서비스 탭(TwelveLabs 제품 판 · Figure 큰 화면 한 장) · 12/07 -->
+  <section class="rail tw-stage" aria-labelledby="svcTitle">
+    <div class="split stg-head"><div><span class="chip-o">Services · 7</span><h2 id="svcTitle">한 번 연결로 이용하는 모든 서비스</h2></div><div class="r"><p>모든 서비스는 보고 찾아가기, 읽고 배우기, 만들고 즐기기의 세 영역으로 나뉩니다.</p><a class="obtn" href="https://tactileworlds.com" target="_blank" rel="noopener">Tactile Worlds 가기 {{i:arrow-up-right}}</a></div></div>
+    <div class="stg-tabs" role="tablist" aria-label="Tactile Worlds 서비스"><button type="button" role="tab" id="stg-t0" aria-controls="stgPanel" aria-selected="true"><span class="k">보고 찾아가기</span><b>택타일 이미지 뱅크</b><i class="bar" aria-hidden="true"><i></i></i></button><button type="button" role="tab" id="stg-t1" aria-controls="stgPanel" aria-selected="false" tabindex="-1"><span class="k">만들고 즐기기</span><b>Tactile Studio</b><i class="bar" aria-hidden="true"><i></i></i></button><button type="button" role="tab" id="stg-t2" aria-controls="stgPanel" aria-selected="false" tabindex="-1"><span class="k">읽고 배우기</span><b>Dot Library</b><i class="bar" aria-hidden="true"><i></i></i></button><button type="button" role="tab" id="stg-t3" aria-controls="stgPanel" aria-selected="false" tabindex="-1"><span class="k">만들고 즐기기</span><b>Dot Games</b><i class="bar" aria-hidden="true"><i></i></i></button><button type="button" role="tab" id="stg-t4" aria-controls="stgPanel" aria-selected="false" tabindex="-1"><span class="k">보고 찾아가기</span><b>Dot Maps</b><i class="bar" aria-hidden="true"><i></i></i></button><button type="button" role="tab" id="stg-t5" aria-controls="stgPanel" aria-selected="false" tabindex="-1"><span class="k">읽고 배우기</span><b>Dot Prep</b><i class="bar" aria-hidden="true"><i></i></i></button><button type="button" role="tab" id="stg-t6" aria-controls="stgPanel" aria-selected="false" tabindex="-1"><span class="k">보고 찾아가기</span><b>Dot Mate</b><i class="bar" aria-hidden="true"><i></i></i></button></div>
+    <div class="stg" id="stgPanel" role="tabpanel" aria-labelledby="stg-t0">
+      <div class="stg-media">
+        <video muted playsinline preload="none"></video>
+        <div class="stg-wait" hidden><span class="chip-o">영상 준비 중</span><b></b><p></p></div>
+        <button class="stg-play" type="button" aria-label="영상 멈춤">{{i:player-pause}}</button>
+      </div>
+      <div class="stg-info"><div><span class="k"></span><h3></h3><p></p></div><a class="obtn" target="_blank" rel="noopener"><span></span> {{i:arrow-up-right}}</a></div>
+    </div>
+    <script type="application/json" id="stgData">[{"n": "택타일 이미지 뱅크", "k": "보고 찾아가기", "d": "교과서 그림, 지도, 도형, 명화를 촉각 그래픽으로 제작해 제공합니다. 모든 자료는 점역사 검수를 거칩니다.", "h": "https://tactileworlds.com/browse", "g": "그래픽 둘러보기", "v": "assets/tw-promo.mp4", "a": "택타일 이미지 뱅크 시연 영상(영어 화면) — 지도를 검색하고, 미국 지도의 핀 미리 보기를 본 뒤 닷패드로 보냅니다."}, {"n": "Tactile Studio", "k": "만들고 즐기기", "d": "그림과 사진을 불러와 촉각 그래픽으로 변환하고, 펜과 지우개로 직접 다듬어 촉각 자료를 만듭니다.", "h": "https://tactileworlds.com/studio", "g": "스튜디오 열기", "v": "", "a": ""}, {"n": "Dot Library", "k": "읽고 배우기", "d": "점자 도서와 그림책을 닷패드로 읽을 수 있습니다. 워크북과 교과서 같은 특수교육 교재를 점역해 공유할 수 있습니다.", "h": "https://tactileworlds.com/dotlibrary", "g": "라이브러리 둘러보기", "v": "", "a": ""}, {"n": "Dot Games", "k": "만들고 즐기기", "d": "닷패드로 하는 촉각 게임입니다. 미로, 리듬, 도형, 별자리 게임을 제공합니다.", "h": "https://tactileworlds.com/games", "g": "게임 둘러보기", "v": "", "a": ""}, {"n": "Dot Maps", "k": "보고 찾아가기", "d": "주소와 장소를 검색해 길과 구역을 손끝으로 확인하는 촉각 지도입니다. 점자블록과 음향신호 같은 접근성 정보를 제공합니다.", "h": "https://tactileworlds.com/dotmaps", "g": "지도 열기", "v": "", "a": ""}, {"n": "Dot Prep", "k": "읽고 배우기", "d": "공인 시험 문항을 점자(UEB·Nemeth)와 촉각 도표로 옮겨 닷패드에서 풀어 보는 연습 서비스입니다.", "h": "https://tactileworlds.com/prep", "g": "연습 세트 보기", "v": "", "a": ""}, {"n": "Dot Mate", "k": "보고 찾아가기", "d": "가까운 가게의 메뉴를 음성과 점자로 미리 확인하는 메뉴 도우미입니다.", "h": "https://tactileworlds.com/dotmate", "g": "메뉴 찾기", "v": "", "a": ""}]</script>
+  </section>
+
+  <!-- 자주 묻는 질문 — 나뉜 틀, 하나만 열림, +/× -->
+  <section class="rail tw-faq" aria-labelledby="faqTitle">
+    <div class="split">
+      <div><span class="chip-o">FAQ</span><h2 id="faqTitle">자주 묻는 질문</h2></div>
+      <div class="faq" id="faq">
+        <div class="fq"><h3><button type="button" aria-expanded="false" aria-controls="fa1" id="fb1">비용이 듭니까?<span class="pm" aria-hidden="true">{{i:plus}}</span></button></h3><div class="fa" id="fa1" role="region" aria-labelledby="fb1" hidden><p>Tactile Worlds는 무료입니다. AI 앱의 요금제는 각 회사 정책을 따릅니다.</p></div></div>
+        <div class="fq"><h3><button type="button" aria-expanded="false" aria-controls="fa2" id="fb2">AI가 닷패드를 직접 연결합니까?<span class="pm" aria-hidden="true">{{i:plus}}</span></button></h3><div class="fa" id="fa2" role="region" aria-labelledby="fb2" hidden><p>아닙니다. AI는 인터넷 너머에 있어서 블루투스에 닿지 못합니다. 닷패드 받기 화면을 열어 두면 그 화면이 연결을 맡습니다. Dot Connect Mate를 쓰면 "닷패드 연결해줘"라고 말로 연결할 수 있습니다.</p></div></div>
+        <div class="fq"><h3><button type="button" aria-expanded="false" aria-controls="fa3" id="fb3">만든 그림은 어디에 저장됩니까?<span class="pm" aria-hidden="true">{{i:plus}}</span></button></h3><div class="fa" id="fa3" role="region" aria-labelledby="fb3" hidden><p>내 Tactile Studio의 초안으로 저장되고, 나만 볼 수 있습니다. AI가 알려 주는 링크를 열면 스튜디오에서 바로 열립니다.</p></div></div>
+        <div class="fq"><h3><button type="button" aria-expanded="false" aria-controls="fa4" id="fb4">다른 사람과 나누고 싶을 때<span class="pm" aria-hidden="true">{{i:plus}}</span></button></h3><div class="fa" id="fa4" role="region" aria-labelledby="fb4" hidden><p>Tactile Studio에서 직접 커뮤니티에 공개를 누르면 검수를 거쳐 택타일 이미지 뱅크에 올라갑니다. AI가 대신 공개하지는 않습니다.</p></div></div>
+        <div class="fq"><h3><button type="button" aria-expanded="false" aria-controls="fa5" id="fb5">AI에게 비밀번호를 알려 줘야 합니까?<span class="pm" aria-hidden="true">{{i:plus}}</span></button></h3><div class="fa" id="fa5" role="region" aria-labelledby="fb5" hidden><p>아닙니다. 로그인은 Tactile Worlds 화면에서만 합니다. AI가 할 수 있는 일은 동의 화면에서 허용한 것뿐이고, 연결은 언제든 끊을 수 있습니다.</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
