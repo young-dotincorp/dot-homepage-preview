@@ -24,39 +24,46 @@ img{display:block;max-width:100%}a{color:inherit}
 @media (max-width:860px){.sh .rail{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* 뉴스룸 v2 — TwelveLabs /research 짜임(12/07) */
+/* 회사소식 v3 — 첫 화면 TwelveLabs /research · 아래 TwelveLabs /press 짜임(12/07) */
 .nh{padding-top:72px}.nh .rail{padding-top:clamp(16px,2vw,24px)}
 .nh .pane{position:relative;margin:0 var(--g);padding:clamp(72px,11vh,128px) clamp(20px,6vw,96px);border-radius:var(--r-frame);background:#fbfbfa;overflow:hidden;isolation:isolate;text-align:center}
-/* 닷 패드 핀 판 느낌 — 작은 점 격자가 가장자리로 갈수록 짙어진다 */
 .nh .pane::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,rgba(14,17,19,.22) 1.1px,transparent 1.3px);background-size:9px 9px;-webkit-mask:radial-gradient(60% 70% at 50% 50%,transparent 30%,#000 100%);mask:radial-gradient(60% 70% at 50% 50%,transparent 30%,#000 100%)}
 .nh .chip-o{margin-bottom:clamp(20px,3vh,32px)}
 .nh h1{margin:0 auto;max-width:22ch;font:400 clamp(30px,3.6vw,54px)/1.32 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
 .nh .ic{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;margin:0 .12em;vertical-align:-.14em;border-radius:.28em;background:#fff;box-shadow:0 1px 0 rgba(14,17,19,.06),0 0 0 1px rgba(14,17,19,.08);color:var(--ink)}
-.nh .ic svg{width:.62em;height:.62em}
-.nh .nw{white-space:nowrap}
-.nbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:clamp(32px,5vh,48px) 0 clamp(20px,3vh,28px)}
-.nbar .cnt{font:500 13px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
-.nl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(36px,5vh,56px) clamp(16px,1.8vw,24px)}
-.nr{grid-column:span 4}.nl:not(.flt) .nr.big{grid-column:span 6}.nl:not(.flt) .nr.q4{grid-column:span 3}
-.nr a{display:flex;flex-direction:column;gap:14px;height:100%;text-decoration:none;color:inherit}
-.nr .th{display:block;aspect-ratio:16/10;border-radius:var(--r-card);overflow:hidden;background:#fff;border:1px solid rgba(14,17,19,.07)}
-.nl:not(.flt) .nr.big .th{aspect-ratio:16/9}
-.nr .th img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
-.nr a:hover .th img{transform:scale(1.04)}
-.nr .mt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px}
-.nr .tg{padding:3px 8px;border:1px solid rgba(14,17,19,.5);border-radius:6px;font:500 12px/1.3 var(--f-body)}
-.nr time{font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
-.nr .tt{padding:0 4px;font:400 clamp(18px,1.4vw,22px)/1.4 var(--f-display);letter-spacing:-.01em;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.nl:not(.flt) .nr.big .tt{font-size:clamp(22px,1.9vw,30px)}
-.nr .src{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding:0 4px;font-size:14px;color:var(--ink-2)}
-.nr .src svg{width:14px;height:14px;color:var(--muted);transition:transform .3s var(--ease-out)}
-.nr a:hover .src svg{transform:translate(2px,-2px)}
-.nr a:hover .tt{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.nh .ic svg{width:.62em;height:.62em}.nh .nw{white-space:nowrap}
+/* 구역 — 왼쪽 붙박이 이름표 | 세로선 | 오른쪽 3칸 */
+.ps-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);padding:clamp(56px,9vh,104px) 0 0}
+.ps:last-of-type .ps-in{padding-bottom:clamp(56px,9vh,104px)}
+.ps-h{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:12px;padding:0 var(--g);border-right:1px solid rgba(14,17,19,.12);min-height:100%}
+.ps-h h2{margin:0;font:400 clamp(24px,2.2vw,32px)/1.2 var(--f-display);letter-spacing:-.015em}
+.ps-h p{margin:0;max-width:28ch;color:var(--ink-2);font-size:15px;word-break:keep-all}
+.ps-h .cnt{font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.ps-g{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,5vh,48px) clamp(14px,1.6vw,22px);align-content:start}
+.pc a{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit}
+.pc .th{display:block;aspect-ratio:4/3;border-radius:var(--r-card);overflow:hidden;background:#ebebe8}
+.pc .th img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.pc a:hover .th img{transform:scale(1.04)}
+.pc .mt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+.pc .tg{padding:3px 8px;border:1px solid rgba(14,17,19,.5);border-radius:6px;font:500 12px/1.3 var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+.pc time{font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.pc .tt{padding:0 4px;font:400 clamp(17px,1.3vw,20px)/1.42 var(--f-display);letter-spacing:-.01em;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pc a:hover .tt{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+/* 미디어 문의 띠 — press kit 자리. 오른쪽 끝이 사이트 그라데이션으로 번진다 */
+.mk{position:relative;display:flex;align-items:center;min-height:200px;margin:0 var(--g);padding:clamp(28px,3vw,44px);border-radius:var(--r-frame);background:#ebebe8;overflow:hidden;isolation:isolate}
+.mk::after{content:"";position:absolute;inset:0 0 0 45%;z-index:-1;background:linear-gradient(90deg,rgba(235,235,232,0),rgba(240,138,99,.55) 55%,rgba(196,138,240,.65));}
+.mk p{margin:0 0 20px;font:400 clamp(22px,2vw,30px)/1.3 var(--f-display);letter-spacing:-.01em;word-break:keep-all}
+.mk .pbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500}
+.so{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);align-content:start}
+.so a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:2/1;border-radius:var(--r-card);background:#ebebe8;color:var(--ink);text-decoration:none;transition:background .3s,transform .5s var(--ease-out)}
+.so a:hover{background:#e3e3df;transform:translateY(-3px)}
+.so .sn{font-size:14px;color:var(--ink-2)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.more{display:flex;justify-content:center;padding:clamp(56px,8vh,88px) 0 clamp(96px,14vh,160px)}
-@media (max-width:1024px){.nl{grid-template-columns:repeat(2,minmax(0,1fr))}.nr,.nl:not(.flt) .nr.big,.nl:not(.flt) .nr.q4{grid-column:span 1}}
-@media (max-width:640px){.nl{grid-template-columns:1fr}.nh .pane{padding:64px 20px}}
-@media (prefers-reduced-motion:reduce){.nr .th img,.nr .src svg{transition:none}}
+.more{display:flex;justify-content:center;padding:clamp(40px,6vh,64px) 0 clamp(96px,14vh,160px)}
+@media (max-width:1024px){.ps-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.ps-in{grid-template-columns:1fr}.ps-h{position:static;border-right:0;padding-bottom:28px}.ps-g,.so{grid-template-columns:1fr 1fr}.mk::after{inset:55% 0 0 0;background:linear-gradient(180deg,rgba(235,235,232,0),rgba(240,138,99,.5),rgba(196,138,240,.6))}}
+@media (max-width:560px){.ps-g{grid-template-columns:1fr}.nh .pane{padding:64px 20px}}
+@media (prefers-reduced-motion:reduce){.pc .th img,.so a{transition:none}}
 
 </style></head>
 <body>
@@ -95,23 +102,38 @@ img{display:block;max-width:100%}a{color:inherit}
     </div></div>
   </section>
 
-  <section id="list" aria-label="언론 보도">
-    <div class="rail"><div class="inner">
-      <div class="nbar"><ul class="chips" role="group" aria-label="소식 거르기" data-filter="#nl" data-live="nLive"><li><button type="button" data-k="all" aria-pressed="true">전체<span class="n">9</span></button></li><li><button type="button" data-k="award" aria-pressed="false">수상<span class="n">5</span></button></li><li><button type="button" data-k="event" aria-pressed="false">방문 · 행사<span class="n">3</span></button></li><li><button type="button" data-k="story" aria-pressed="false">이야기<span class="n">1</span></button></li></ul><span class="cnt" id="nCnt">9건의 소식</span></div>
-      <p class="sr" id="nLive" role="status"></p>
-      <ol class="nl" id="nl">
-<li class="nr big" data-k="award"><a href="https://kr.aving.net/news/articleView.html?idxno=1816980" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261115051736000823.png" alt="" loading="lazy"></span><span class="mt"><span class="tg">수상</span><time datetime="2026-11-12">2026.11.12</time></span><span class="tt">운전기사 없는 로보택시, 손끝으로 길 읽는다… 주식회사 닷 · 모트렉스 공동 개발 인포테인먼트 인터페이스 GAM(Greater Accessible Mobility) ‘CES 2027 혁신상’ 수상<span class="sr">(새 창)</span></span><span class="src">에이빙 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></span></a></li>
-<li class="nr big" data-k="award"><a href="https://www.ablenews.co.kr/news/articleView.html?idxno=233833" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261019064251000476.png" alt="" loading="lazy"></span><span class="mt"><span class="tg">수상</span><time datetime="2026-10-16">2026.10.16</time></span><span class="tt">닷, 미국 헬렌 켈러재단 ‘2026 AccessAbility Awards’ 수상<span class="sr">(새 창)</span></span><span class="src">에이블뉴스 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></span></a></li>
-<li class="nr" data-k="award"><a href="https://v.daum.net/v/20261113115113940" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261115051304000820.png" alt="" loading="lazy"></span><span class="mt"><span class="tg">수상</span><time datetime="2026-11-13">2026.11.13</time></span><span class="tt">닷 “모트렉스 공동개발 로보택시 IVI ‘GAM’, CES 혁신상 수상”<span class="sr">(새 창)</span></span><span class="src">한스경제 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></span></a></li>
-<li class="nr" data-k="story"><a href="https://www.kead-webzine.or.kr/2026/vol379/pc/sub_01_02.html" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261027055422000634.png" alt="" loading="lazy"></span><span class="mt"><span class="tg">이야기</span><time datetime="2026-11-01">2026.11.01</time></span><span class="tt">‘닷 패드’로 세상의 장벽을 낮추다<span class="sr">(새 창)</span></span><span class="src">장애인과 일터 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></span></a></li>
-<li class="nr" data-k="event"><a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=279720" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261027061208000637.jpeg" alt="" loading="lazy"></span><span class="mt"><span class="tg">방문 · 행사</span><time datetime="2026-10-26">2026.10.26</time></span><span class="tt">18개국 사회적경제 리더들, ‘닷’의 배리어프리 기술에 주목<span class="sr">(새 창)</span></span><span class="src">BK <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></span></a></li>
-<li class="nr q4" data-k="event"><a href="https://www.worktoday.co.kr/news/articleView.html?idxno=91010" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261027060103000636.jpeg" alt="" loading="lazy"></span><span class="mt"><span class="tg">방문 · 행사</span><time datetime="2026-10-23">2026.10.23</time></span><span class="tt">닷, 18개국 사회적경제 리더에 접근성 기술 소개<span class="sr">(새 창)</span></span><span class="src">워크투데이 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></span></a></li>
-<li class="nr q4" data-k="event"><a href="https://naver.me/Fc6GgYnZ" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261027055944000635.jpeg" alt="" loading="lazy"></span><span class="mt"><span class="tg">방문 · 행사</span><time datetime="2026-10-22">2026.10.22</time></span><span class="tt">글로벌 리더 40명, 소셜벤처 닷 본사 방문 ‘닷패드 체험’<span class="sr">(새 창)</span></span><span class="src">Thebell <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></span></a></li>
-<li class="nr q4" data-k="award"><a href="https://platum.kr/archives/296241" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261019064309000477.png" alt="" loading="lazy"></span><span class="mt"><span class="tg">수상</span><time datetime="2026-10-14">2026.10.14</time></span><span class="tt">한 줄 점자 넘어 촉각 그래픽까지, 국내 접근성 기술 미국서 수상<span class="sr">(새 창)</span></span><span class="src">플래텀 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></span></a></li>
-<li class="nr q4" data-k="award"><a href="https://www.hansbiz.co.kr/news/articleView.html?idxno=872613" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261019065030000485.png" alt="" loading="lazy"></span><span class="mt"><span class="tg">수상</span><time datetime="2026-10-12">2026.10.12</time></span><span class="tt">닷, 美헬렌 켈러재단 ‘AccessAbility Awards’ 수상<span class="sr">(새 창)</span></span><span class="src">한스경제 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></span></a></li>
-      </ol>
-      <div class="more"><a class="obtn" href="https://www.dotincorp.com/ko/news" target="_blank" rel="noopener">지난 소식 더 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></a></div>
-    </div></div>
+  <section class="ps" aria-labelledby="ps-award">
+    <div class="rail ps-in">
+      <div class="ps-h"><h2 id="ps-award">수상</h2><p>닷의 기술이 받은 상과 인정을 모았습니다.</p><span class="cnt">5건</span></div>
+      <ol class="ps-g"><li class="pc"><a href="https://v.daum.net/v/20261113115113940" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261115051304000820.png" alt="" loading="lazy"></span><span class="mt"><span class="tg">한스경제</span><time datetime="2026-11-13">2026.11.13</time></span><span class="tt">닷 “모트렉스 공동개발 로보택시 IVI ‘GAM’, CES 혁신상 수상”<span class="sr">(새 창)</span></span></a></li><li class="pc"><a href="https://kr.aving.net/news/articleView.html?idxno=1816980" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261115051736000823.png" alt="" loading="lazy"></span><span class="mt"><span class="tg">에이빙</span><time datetime="2026-11-12">2026.11.12</time></span><span class="tt">운전기사 없는 로보택시, 손끝으로 길 읽는다… 주식회사 닷 · 모트렉스 공동 개발 인포테인먼트 인터페이스 GAM(Greater Accessible Mobility) ‘CES 2027 혁신상’ 수상<span class="sr">(새 창)</span></span></a></li><li class="pc"><a href="https://www.ablenews.co.kr/news/articleView.html?idxno=233833" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261019064251000476.png" alt="" loading="lazy"></span><span class="mt"><span class="tg">에이블뉴스</span><time datetime="2026-10-16">2026.10.16</time></span><span class="tt">닷, 미국 헬렌 켈러재단 ‘2026 AccessAbility Awards’ 수상<span class="sr">(새 창)</span></span></a></li><li class="pc"><a href="https://platum.kr/archives/296241" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261019064309000477.png" alt="" loading="lazy"></span><span class="mt"><span class="tg">플래텀</span><time datetime="2026-10-14">2026.10.14</time></span><span class="tt">한 줄 점자 넘어 촉각 그래픽까지, 국내 접근성 기술 미국서 수상<span class="sr">(새 창)</span></span></a></li><li class="pc"><a href="https://www.hansbiz.co.kr/news/articleView.html?idxno=872613" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261019065030000485.png" alt="" loading="lazy"></span><span class="mt"><span class="tg">한스경제</span><time datetime="2026-10-12">2026.10.12</time></span><span class="tt">닷, 美헬렌 켈러재단 ‘AccessAbility Awards’ 수상<span class="sr">(새 창)</span></span></a></li></ol>
+    </div>
+  </section>
+  <section class="ps" aria-labelledby="ps-event">
+    <div class="rail ps-in">
+      <div class="ps-h"><h2 id="ps-event">행사 · 방문</h2><p>닷을 찾아온 사람들과 함께한 자리입니다.</p><span class="cnt">3건</span></div>
+      <ol class="ps-g"><li class="pc"><a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=279720" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261027061208000637.jpeg" alt="" loading="lazy"></span><span class="mt"><span class="tg">BK</span><time datetime="2026-10-26">2026.10.26</time></span><span class="tt">18개국 사회적경제 리더들, ‘닷’의 배리어프리 기술에 주목<span class="sr">(새 창)</span></span></a></li><li class="pc"><a href="https://www.worktoday.co.kr/news/articleView.html?idxno=91010" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261027060103000636.jpeg" alt="" loading="lazy"></span><span class="mt"><span class="tg">워크투데이</span><time datetime="2026-10-23">2026.10.23</time></span><span class="tt">닷, 18개국 사회적경제 리더에 접근성 기술 소개<span class="sr">(새 창)</span></span></a></li><li class="pc"><a href="https://naver.me/Fc6GgYnZ" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261027055944000635.jpeg" alt="" loading="lazy"></span><span class="mt"><span class="tg">Thebell</span><time datetime="2026-10-22">2026.10.22</time></span><span class="tt">글로벌 리더 40명, 소셜벤처 닷 본사 방문 ‘닷패드 체험’<span class="sr">(새 창)</span></span></a></li></ol>
+    </div>
+  </section>
+  <section class="ps" aria-labelledby="ps-story">
+    <div class="rail ps-in">
+      <div class="ps-h"><h2 id="ps-story">이야기</h2><p>닷 패드가 바꾼 일상을 전하는 글입니다.</p><span class="cnt">1건</span></div>
+      <ol class="ps-g"><li class="pc"><a href="https://www.kead-webzine.or.kr/2026/vol379/pc/sub_01_02.html" target="_blank" rel="noopener"><span class="th"><img src="https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/20261027055422000634.png" alt="" loading="lazy"></span><span class="mt"><span class="tg">장애인과 일터</span><time datetime="2026-11-01">2026.11.01</time></span><span class="tt">‘닷 패드’로 세상의 장벽을 낮추다<span class="sr">(새 창)</span></span></a></li></ol>
+    </div>
+  </section>
+  <div class="more"><a class="obtn" href="https://www.dotincorp.com/ko/news" target="_blank" rel="noopener">지난 소식 더 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></a></div>
+
+  <section class="ps" aria-labelledby="ps-media">
+    <div class="rail ps-in">
+      <div class="ps-h"><h2 id="ps-media">미디어 문의</h2><p>취재와 인터뷰, 자료 요청은 메일로 보내 주세요.</p></div>
+      <div class="mk"><div><p>닷의 이야기를 함께 전해 주세요.</p><a class="pbtn" href="mailto:info@dotincorp.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/><path d="M3 7l9 6l9 -6"/></svg> info@dotincorp.com</a></div></div>
+    </div>
+  </section>
+
+  <section class="ps" aria-labelledby="ps-social">
+    <div class="rail ps-in">
+      <div class="ps-h"><h2 id="ps-social">소셜 채널</h2><p>새 소식과 현장의 모습을 가장 먼저 만나 보세요.</p></div>
+      <ul class="so"><li><a href="https://www.youtube.com/@DotIncorporation" target="_blank" rel="noopener"><span class="si"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z"/> <path d="M10 9l5 3l-5 3z"/></svg></span><span class="sn">유튜브</span></a></li><li><a href="https://www.instagram.com/dot__inc" target="_blank" rel="noopener"><span class="si"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z"/> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/> <path d="M16.5 7.5v.01"/></svg></span><span class="sn">인스타그램</span></a></li><li><a href="https://www.linkedin.com/company/dotinc" target="_blank" rel="noopener"><span class="si"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11v5"/> <path d="M8 8v.01"/> <path d="M12 16v-5"/> <path d="M16 16v-3a2 2 0 1 0 -4 0"/> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"/></svg></span><span class="sn">링크드인</span></a></li><li><a href="https://www.facebook.com/dotincorporation" target="_blank" rel="noopener"><span class="si"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"/></svg></span><span class="sn">페이스북</span></a></li><li><a href="https://twitter.com/dot_incorp" target="_blank" rel="noopener"><span class="si"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></span><span class="sn">엑스(트위터)</span></a></li><li><a href="https://blog.naver.com/dotteam" target="_blank" rel="noopener"><span class="si"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/> <path d="M7 8h10"/> <path d="M7 12h10"/> <path d="M7 16h10"/></svg></span><span class="sn">네이버 블로그</span></a></li></ul>
+    </div>
   </section>
 </main>
 
@@ -151,7 +173,7 @@ img{display:block;max-width:100%}a{color:inherit}
     </nav>
     <div class="f-legal">
       <span>© Dot Inc. 2026.</span>
-      <nav aria-label="약관"><a href="news.html">회사소식</a><a href="partners.html">파트너 · 구매처</a><a href="https://www.dotincorp.com/ko/terms" target="_blank" rel="noopener">이용약관</a><a href="https://www.dotincorp.com/ko/privacy" target="_blank" rel="noopener">개인정보처리방침</a><a href="#">접근성 정책</a></nav>
+      <nav aria-label="약관"><a href="news.html">회사소식</a><a href="ir.html">IR</a><a href="partners.html">파트너 · 구매처</a><a href="https://www.dotincorp.com/ko/terms" target="_blank" rel="noopener">이용약관</a><a href="https://www.dotincorp.com/ko/privacy" target="_blank" rel="noopener">개인정보처리방침</a><a href="#">접근성 정책</a></nav>
     </div>
   </div>
 </footer>
@@ -159,17 +181,5 @@ img{display:block;max-width:100%}a{color:inherit}
 
 <script src="assets/site.js?v=1205e" defer></script>
 
-<script>
-document.querySelectorAll('[data-filter]').forEach(function(bar){
-  var list=document.querySelector(bar.dataset.filter), items=list.querySelectorAll('.nr'), live=document.getElementById(bar.dataset.live);
-  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-    bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    var k=b.dataset.k,n=0;items.forEach(function(it){var on=k==='all'||(' '+it.dataset.k+' ').indexOf(' '+k+' ')>-1;it.hidden=!on;if(on)n+=+(it.dataset.c||1)});
-    if(live)live.textContent=b.textContent.replace(/\d+$/,'').trim()+' '+n+'건';});
-});
-</script><script>
-(function(){var bar=document.querySelector('[data-filter="#nl"]'),nl=document.getElementById('nl'),c=document.getElementById('nCnt');
-bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;nl.classList.toggle('flt',b.dataset.k!=='all');
-c.textContent=nl.querySelectorAll('.nr:not([hidden])').length+'건의 소식';});})();
-</script>
+
 </body></html>
