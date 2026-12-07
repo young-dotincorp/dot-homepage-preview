@@ -22,6 +22,7 @@ img,video{display:block;max-width:100%}
 .ch video,.ch .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ch .poster{object-position:var(--pos,50% 50%);transform:scale(1.06);transition:transform 2.4s var(--ease-out)}
 .ch .poster.rv-in{transform:none}
+@media (max-aspect-ratio:1/1){.ch .poster{object-position:var(--pos-m,var(--pos,50% 50%))}}
 /* 폰(세로 화면): DOT PAD 장 영상은 16:9 를 꽉 채우면 dot 글자가 잘린다 → 가로 150% 로 두고 위아래를 검정으로 녹인다(12/05) */
 @media (max-aspect-ratio:4/5){.ch:has(video[src*="dotpad-beauty"]){background:#000}.ch video[src*="dotpad-beauty"]{inset:auto;top:18%;left:50%;width:150%;max-width:none;height:auto;aspect-ratio:16/9;transform:translateX(-50%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 80%,transparent 100%)}}
 .ch .no{display:block;margin-bottom:14px;font:500 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:#ffb79a}
@@ -152,7 +153,7 @@ img,video{display:block;max-width:100%}
 
   <!-- 03 Tactile Worlds -->
   <section class="ch ch-left" aria-labelledby="c3">
-    <img class="poster" src="assets/co-tib.webp" alt="" loading="lazy" style="--pos:50% 50%">
+    <img class="poster" src="assets/co-tib.webp" alt="" loading="lazy" style="--pos:50% 50%;--pos-m:73% 50%">
     <div class="cap"><span class="no">03 · Tactile Worlds</span><h2 id="c3">좋은 촉각 자료를 한곳에</h2><p>찾고, 만들고, 손끝으로 나누는 무료 촉각 학습 자료.</p></div>
   </section>
 
