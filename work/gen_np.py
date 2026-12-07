@@ -139,7 +139,7 @@ open(ROOT + 'news.html', 'w', encoding='utf-8').write(page('회사소식', 'comp
 
 # ─────────────────────────── 파트너 (v2 · TwelveLabs /partners 짜임 + 우리 모듈) ───────────────────────────
 # 짜임: 첫 화면(.aura + 칩·큰 제목 | 설명·단추) + 생태계 흐름 그림(.flowmap, 유리판) → 함께하는 곳 로고 띠(.marquee)
-#       → 기술 파트너(.idx + .tile) → 파트너 유형 두 판(.glass, .aura) → Dot for business 단계 카드(.wf-card + .pinart 핀 그림)
+#       → 기술 파트너(.idx + .tile) → 핵심 서비스 Tactile Worlds · 베로니카(.wf-card + .pinart 핀 그림, 60×40) → 파트너 유형 두 판(.glass, .aura)
 #       → 큰 숫자 셋(.nums) + 나라별 구매처(.chips 거르기 + 찾기) → 마무리 띠(.end, 솔루션과 같음)
 # 둥글기는 site.css 토큰만(--r-card · --r-panel · --r-frame). 새 문구는 ※.
 def ti(paths, size=18, cls='ti'):
@@ -154,11 +154,12 @@ IC = {
  'pad': ['M5 4a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1v-16z', 'M11 17a1 1 0 1 0 2 0a1 1 0 0 0 -2 0'],
  'photo': ['M15 8h.01', 'M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z', 'M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5', 'M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3'],
  'chart': ['M4 19l16 0', 'M4 15l4 -6l4 2l4 -5l4 4'],
+ 'mic': ['M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1 -6 0z', 'M5 10a7 7 0 0 0 14 0', 'M8 21l8 0', 'M12 17l0 4'],
  'search': ['M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0', 'M21 21l-6 -6'],
 }
 
 # 1) 생태계 흐름 그림 — 위: 기술 파트너 3 → 가운데 Dot Pad → 아래: 기관·유통·콘텐츠
-flow = ('<figure class="flowmap wide" aria-label="Apple·Microsoft·Google 기술 연동이 닷 패드로 모이고, 교육·공공 기관과 유통사, 콘텐츠 파트너로 이어지는 그림">'
+flow = ('<figure class="flowmap wide" aria-label="Apple·Microsoft·Google 기술 연동이 닷 패드로 모이고, Tactile Worlds와 베로니카, 교육·유통 파트너로 이어지는 그림">'
         '<svg class="fm-lines" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">'
         '<path d="M200 70 C200 160 500 140 500 190"/><path d="M500 70 C500 140 500 150 500 190"/><path d="M800 70 C800 160 500 140 500 190"/>'
         '<path class="out" d="M500 250 C500 300 200 280 200 370"/><path class="out" d="M500 250 C500 300 500 300 500 370"/><path class="out" d="M500 250 C500 300 800 280 800 370"/></svg>'
@@ -166,9 +167,9 @@ flow = ('<figure class="flowmap wide" aria-label="Apple·Microsoft·Google 기�
         f'<span class="fm-chip" style="left:50%;top:16%">{ti(IC["sparkles"])}Microsoft · AI</span>'
         f'<span class="fm-chip" style="left:80%;top:16%">{ti(IC["browser"])}Google · Chrome OS</span>'
         f'<span class="fm-core" style="left:50%;top:50%">{ti(IC["pad"], 34)}<b>Dot Pad</b></span>'
-        f'<span class="fm-chip is-dot" style="left:20%;top:84%">{ti(IC["school"])}교육 · 공공 기관</span>'
-        f'<span class="fm-chip is-dot" style="left:50%;top:84%">{ti(IC["store"])}유통사 58곳</span>'
-        f'<span class="fm-chip is-dot" style="left:80%;top:84%">{ti(IC["book"])}콘텐츠 · 기술 연동</span>'
+        f'<span class="fm-chip is-dot" style="left:20%;top:84%">{ti(IC["book"])}Tactile Worlds</span>'
+        f'<span class="fm-chip is-dot" style="left:50%;top:84%">{ti(IC["mic"])}베로니카</span>'
+        f'<span class="fm-chip is-dot" style="left:80%;top:84%">{ti(IC["store"])}교육 · 유통 파트너</span>'
         '</figure>')
 
 # 2) 로고 띠 — 솔루션과 같은 .marquee (두 줄로 이어 붙여 끊김 없이)
@@ -180,13 +181,14 @@ marquee = f'<div class="marquee"><ul class="track" aria-label="함께하는 곳"
 # 3) 기술 파트너 — .idx + .tile
 TECH = [
  ('apple', 'Apple', '기술 생태계', 'iOS 연동 API로 촉각 생태계 구축', 'Dot Pad 택타일 API - iOS 공식 연동으로 촉각 앱 생태계 확장'),
- ('microsoft', 'Microsoft', 'AI 기술', 'AI 기반 촉각 변환 기술 (Dot Vista)', 'MS Build 2025 컨퍼런스에서 AI 기술 시연, 개발자 생태계 공략'),
+ ('microsoft', 'Microsoft', 'AI 기술', 'AI 기반 촉각 변환 기술', 'MS Build 2025 컨퍼런스에서 AI 기술 시연, 개발자 생태계 공략'),
  ('google', 'Google', '접근성', '구글 교육 플랫폼의 파트너, 닷 패드', '구글(Google)과 파트너십 체결 이후 닷 패드 크롬 OS 네이티브 연동으로 포용적 교육 생태계 및 웹 접근성 솔루션 확대'),
 ]
 tiles = ''.join(f'<article class="tile tp up" style="transition-delay:{i*90}ms"><div class="tp-lg"><img src="assets/partners/{k}.svg" alt="{n}" loading="lazy"></div><span class="chip-o">{c}</span><h3>{t}</h3><p>{d}</p></article>' for i, (k, n, c, t, d) in enumerate(TECH))
 
 # 4) Dot for business — 핀 그림(.pinart): 왼쪽 원본(아이콘) → 점선 → 오른쪽 핀 격자에 솟은 모양
-C, R = 22, 14
+C, R = 60, 40
+FLOWER60 = ['000000000000000000000000000000000000000000000000000000000000', '000000000000000000000000000000000000000000000000000000000000', '000000000000000000000000000001111100000000000000000000000000', '000000000000000000000000000010000010000000000000000000000000', '000000000000000000000000000100000001000000000000000000000000', '000000000000000000000000000100000001000000000000000000000000', '000000000000000000000000111100000001111000000000000000000000', '000000000000000000000011000100000001000110000000000000000000', '000000000000000000000010000010000010000010000000000000000000', '000000000000000000000100000011000110000001000000000000000000', '000000000000000000000100000001111100000001000000000000000000', '000000000000000000000100000001000100000001000000000000000000', '000000000000000000000100000001000100000001000000000000000000', '000000000000000000000010000011000110000010000000000000000000', '000000000000000000000001111100111001111100000000000000000000', '000000000000000000000000100000010000001000000000000000000000', '000000000000000000000001000000010000000100000000000000000000', '000000000000000000000001000000010000000100000000000000000000', '000000000000000000000001000000010000000100000000000000000000', '000000000000000000000000100000010000001000000000000000000000', '000000000000000000000000110000111000011000000000000000000000', '000000000000000000000000001111010111100000000000000000000000', '000000000000000000000000000000010000000000000000000000000000', '000000000000000000000000000000010000000000000000000000000000', '000000000000000000000000000000010000000000000000000000000000', '000000000000000000000000000000010000000000000000000000000000', '000000000000000000000000000000010000000000000000000000000000', '000000000000000000111100000000010000000001111000000000000000', '000000000000000000100111110000010000011111001000000000000000', '000000000000000000111100011000010000110001111000000000000000', '000000000000000000010110001100010001100011010000000000000000', '000000000000000000011001100110010011001100110000000000000000', '000000000000000000001100110011010110011001100000000000000000', '000000000000000000000110001101010101100011000000000000000000', '000000000000000000000011000111111111000110000000000000000000', '000000000000000000000001111100111001111100000000000000000000', '000000000000000000000000000111111111000000000000000000000000', '000000000000000000000000000000010000000000000000000000000000', '000000000000000000000000000000010000000000000000000000000000', '000000000000000000000000000000000000000000000000000000000000']
 def shape(kind):
     on = set()
     if kind == 'tri':          # 도형(STEM) — 삼각형
@@ -209,32 +211,48 @@ def shape(kind):
             t = (x - 11.5) / 8.5
             y = round(11 - 9 * (1 - t*t))
             if 1 <= y <= 11: on.add((x, y))
+    elif kind == 'flower':     # Tactile Worlds — 홈페이지 사진의 닷패드·태블릿과 같은 꽃(60×40 그대로)
+        for y, row in enumerate(FLOWER60):
+            for x, v in enumerate(row):
+                if v == '1': on.add((x, y))
+    elif kind == 'volcano':    # 베로니카 — «화산 단면을 그려 줘» (60×40)
+        import math
+        def ln(p, q):
+            n = int(max(abs(q[0]-p[0]), abs(q[1]-p[1]))*1.5) + 1
+            for i in range(n+1):
+                t = i/n; on.add((round(p[0]+(q[0]-p[0])*t), round(p[1]+(q[1]-p[1])*t)))
+        ln((4, 37), (55, 37))                       # 땅
+        ln((5, 37), (24, 12)); ln((35, 12), (54, 37)) # 비탈
+        ln((24, 12), (27, 14)); ln((35, 12), (32, 14)) # 분화구
+        ln((28, 15), (28, 30)); ln((31, 15), (31, 30)) # 화도
+        for i in range(48):                          # 마그마 방
+            t = 2*math.pi*i/48; on.add((round(29.5 + 9*math.cos(t)), round(33 + 3*math.sin(t))))
+        for x, y in ((26,7),(29,4),(33,7),(24,3),(35,3),(31,1),(28,0),(22,6),(37,6)): on.add((x, y))
     return on
 def pinart(kind, icon, label):
     W, H = 640, 400
-    gx0, gy0, p = 268, 66, 15.5
+    gx0, gy0, p = 262, 84, 5.9
     on = shape(kind)
-    dots, k = '', 0
-    for y in range(R):
-        for x in range(C):
-            cx, cy = gx0 + x*p, gy0 + y*p
-            if (x, y) in on:
-                dots += f'<circle class="r" cx="{cx:.1f}" cy="{cy:.1f}" r="5.2" style="--d:{k}"/>'; k += 1
-            else:
-                dots += f'<circle class="f" cx="{cx:.1f}" cy="{cy:.1f}" r="1.6"/>'
+    pts = sorted(on, key=lambda q: (q[1], q[0])); tot = max(1, len(pts))
+    dots = ''.join(f'<circle class="r" cx="{gx0 + x*p:.1f}" cy="{gy0 + y*p:.1f}" r="2.35" style="--d:{round(i*55/tot)}"/>' for i, (x, y) in enumerate(pts) if 0 <= x < C and 0 <= y < R)
+    grid = (f'<pattern id="pinF" x="{gx0 - p/2:.2f}" y="{gy0 - p/2:.2f}" width="{p}" height="{p}" patternUnits="userSpaceOnUse"><circle class="f" cx="{p/2}" cy="{p/2}" r=".8"/></pattern>'
+            f'<rect x="{gx0 - p/2:.2f}" y="{gy0 - p/2:.2f}" width="{C*p:.1f}" height="{R*p:.1f}" fill="url(#pinF)"/>')
     ic = ''.join(f'<path d="{d}"/>' for d in IC[icon])
     return (f'<svg class="pinart" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
             f'<defs><linearGradient id="pinG" gradientUnits="userSpaceOnUse" x1="260" y1="60" x2="610" y2="280"><stop offset="0" stop-color="#f08a63"/><stop offset=".5" stop-color="#c48af0"/><stop offset="1" stop-color="#f6a27f"/></linearGradient></defs>'
             f'<g transform="translate(64 140) scale(4.2)"><g class="ln" style="stroke-width:.4">{ic}</g></g>'
             f'<text x="114" y="300" text-anchor="middle" style="font:500 13px var(--f-mono);letter-spacing:.06em;fill:#6e6e73">{label}</text>'
             f'<path class="ar" d="M178 190 C205 190 220 190 250 190"/>'
-            f'{dots}</svg>')
+            f'{grid}{dots}</svg>')
 BIZ = [
- ('Dot Apps', 'tri', 'book', 'STEM CONTENT', '귀사의 핵심 디지털 콘텐츠(STEM)를 촉각 기반으로 재창조해 보세요. Dot Apps는 귀사의 콘텐츠 자산을 점자와 촉각 그래픽으로 변환하여, 새로운 시장과 사용자층에게 도달할 수 있는 강력한 솔루션입니다.'),
- ('Dot Vista', 'mtn', 'photo', 'IMAGE · UI', '닷의 강력한 AI 엔진, Dot Vista를 경험해 보세요. 이미지, 도형, UI 등 모든 시각 정보를 실시간으로 분석하여 Dot Pad에 완벽하게 자동 변환합니다. 귀사의 서비스에 Dot Vista를 연동하여, 모든 사용자에게 차별화된 접근성과 혁신적인 경험을 즉시 제공하세요.'),
- ('Dot Cane', 'graph', 'chart', 'GRAPH · DIAGRAM', 'Dot AI 엔진이 교과서 속 복잡한 그래프와 다이어그램, 이미지를 실시간으로 분석하여 만질 수 있는 촉각 그래픽으로 자동 변환합니다. 학생들은 이제 촉각으로 직접 지식을 탐색하며 더 깊고 직관적인 이해에 도달할 수 있습니다.'),
+ ('Tactile Worlds', 'flower', 'book', 'TIB · STUDIO · LIBRARY', '촉각 콘텐츠 플랫폼',
+  '손끝으로 읽히는 학습 자료를 한곳에 모으고, 무료로 나누고, 함께 만듭니다. 점역사 검수를 거친 촉각 그래픽과 점자 도서를 찾고, Tactile Studio에서 직접 만들어 닷 패드로 바로 읽습니다.',
+  ['촉각 그래픽 · 점자 도서 무료', 'Tactile Studio', '지금 쓰는 AI로 연결'], 'tactileworlds.html', 'Tactile Worlds 살펴보기'),
+ ('베로니카', 'volcano', 'mic', '“화산 단면을 그려 줘”', '촉각 AI 에이전트',
+  '말로 묻고, 듣고, 손끝으로 확인하세요. 음성으로 일상 작업을 돕고, 사진·그림·PDF를 점형 그래픽으로 바꿔 닷패드에서 직접 만져 읽습니다. 한 시간 수업 분량도 10분이면 준비할 수 있어요.',
+  ['음성 우선', '사진·PDF → 촉각 그래픽', 'macOS · Windows · Android'], 'https://www.dotincorp.com/ko/service/veronica', '베로니카 살펴보기'),
 ]
-wf = ''.join(f'<li class="wf-card glass up" style="--k:{i+1}"><div class="wf-txt"><span class="wf-no">0{i+1}</span><h3>{n}</h3><p>{d}</p></div><div class="wf-vis">{pinart(kind, icon, lab)}</div></li>' for i, (n, kind, icon, lab, d) in enumerate(BIZ))
+wf = ''.join(f'<li class="wf-card glass up" style="--k:{i+1}"><div class="wf-txt"><span class="wf-no">0{i+1} · {kicker}</span><h3>{n}</h3><p>{d}</p><ul class="pts">' + ''.join(f'<li>{p}</li>' for p in pts) + f'</ul><a class="obtn" href="{href}"' + (' target="_blank" rel="noopener"' if href.startswith('http') else '') + f'>{go} {EXT}</a></div><div class="wf-vis">{pinart(kind, icon, lab)}</div></li>' for i, (n, kind, icon, lab, kicker, d, pts, href, go) in enumerate(BIZ))
 
 # 5) 구매처 데이터(나라별)
 RES = [('Australia','Royal Society'),('Austria','fluSoft GbR'),('Bahrain','Topland for People of Determination'),('Belgium','Sensotec Belgium'),('Canada','CNIB'),('Croatia','Tiflo globus'),('Cyprus','VisionAid Technologies Ltd'),('Egypt','Topland for People of Determination'),('Finland','AVIRIS'),('France','Ceciaa'),('France','AVH'),('Germany','fluSoft GbR'),('Germany','Help Tech GmbH'),('Hungary','ALKO-SOFT Nonprofit Bt'),('Ireland','VisionAid Technologies Ltd'),('Italy','Vision Dept srl'),('Japan','Nippon Telesoft'),('Jordan','Topland for People of Determination'),('Kuwait','Topland for People of Determination'),('Luxembourg','Sensotec Belgium'),('Oman','Topland for People of Determination'),('Poland','Harpo Sp. z.o.o.'),('Qatar','Topland for People of Determination'),('Republic of China','Foresight Assistive Technology Inc'),('Romania','Assistive Support SRL'),('Saudi Arabia','Topland for People of Determination'),('Slovakia','KVANT'),('South Africa','Editmicro'),('Sweden','Insyn Scandinavia AB'),('South Korea','Dot incorp.'),('South Korea','파라다이스복지재단'),('South Korea','셀바스헬스케어'),('Switzerland','Accesstech AG'),('Taiwan','Foresight Assistive Technology'),('The Netherlands','Sensotec The Netherlands')] + [('The United States of America', n) for n in ['A.T. Guys','Ability2Access','Advanced Low Vision Technology','Alpha Sensory','Boundless Assistive Tech','Christal Vision','Digital Apex','Dream Vision Group','Florida Vision Technologies','Leading Edge Vision','Louisiana Association for the Blind','LS&S','Magnifiers and More','Mountain View Low Vision','Nanopac','Palmer Vision','Selvas BLV','Sterling Adaptives, LLC','Sweetman Systems','US Computers Inc.','Woodlake Technologies']] + [('United Kingdom','VisionAid Technologies Ltd'),('United Arab Emirates','Topland for People of Determination')]
@@ -290,6 +308,8 @@ part_css = """
 .duo2 li{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.7);font-size:14px}
 .p-biz{padding:clamp(80px,12vh,140px) 0}
 .p-biz .split{padding-bottom:clamp(48px,7vh,80px)}
+.wf-card .pts{list-style:none;margin:24px 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.wf-card .pts li{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.7);font-size:14px;color:var(--ink-2)}
 .p-res .rail{padding:clamp(80px,12vh,140px) 0 clamp(80px,12vh,120px)}
 .p-res .inner{padding:0 var(--g)}
 .p-res h2.big{margin:16px 0 0;font:400 clamp(34px,3.8vw,56px)/1.12 var(--f-display);letter-spacing:-.02em}
@@ -345,19 +365,19 @@ part_main = f"""  <section class="sh aura p-hero" aria-labelledby="pTitle">
     </div>
   </section>
 
+  <section class="p-biz" aria-labelledby="bTitle">
+    <div class="rail"><div class="split"><div><span class="chip-o">Core services</span><h2 id="bTitle">닷 패드 위의 두 가지 핵심 서비스</h2></div><p>콘텐츠는 Tactile Worlds가, 일상 작업은 베로니카가 맡습니다. 파트너십을 통해 기술의 가치를 확장하고, 모두가 함께하는 미래를 설계합니다.</p></div></div>
+    <ol class="wf-list">{wf}</ol>
+  </section>
+
   <section class="p-types aura" aria-labelledby="yTitle">
     <div class="rail">
       <div class="split"><div><span class="chip-o">Partnership</span><h2 id="yTitle">귀사의 비즈니스에 맞는 파트너십을 선택하세요.</h2></div><p>B2G(기관 맞춤형 솔루션)와 달리, 파트너사가 하드웨어 유통에 집중하여 빠르고 명확하게 시장을 선점할 수 있도록 돕는 최적화된 프로그램입니다.</p></div>
       <div class="duo2">
         <article class="glass up"><span class="chip-o" style="align-self:flex-start">Business partner</span><h3>비즈니스 파트너</h3><p>경쟁력 있는 B2B 단가(하드웨어 기준)와 MOQ 정책, 전문 영업 및 마케팅 자료를 지원받아 귀사의 비즈니스를 빠르고 효율적으로 성장시켜 보세요.</p><ul><li>B2B 단가</li><li>MOQ 정책</li><li>영업 · 마케팅 자료</li></ul></article>
-        <article class="glass up" style="transition-delay:90ms"><span class="chip-o" style="align-self:flex-start">Solution &amp; tech partner</span><h3>솔루션 &amp; 기술 파트너</h3><p>귀사의 기술과 콘텐츠로 포용 교육을 실현해보세요. 비즈니스를 위한 Dot Apps, Dot 프로그램과 함께 핵심 목표를 이루어 보세요.</p><ul><li>Dot Apps</li><li>Dot Vista</li><li>Dot Cane</li></ul></article>
+        <article class="glass up" style="transition-delay:90ms"><span class="chip-o" style="align-self:flex-start">Solution &amp; tech partner</span><h3>솔루션 &amp; 기술 파트너</h3><p>귀사의 기술과 콘텐츠로 포용 교육을 실현해보세요. Tactile Worlds와 베로니카, 닷 패드 연동으로 핵심 목표를 함께 이룹니다.</p><ul><li>Tactile Worlds 콘텐츠</li><li>베로니카</li><li>닷 패드 연동</li></ul></article>
       </div>
     </div>
-  </section>
-
-  <section class="p-biz" aria-labelledby="bTitle">
-    <div class="rail"><div class="split"><div><span class="chip-o">Dot for business</span><h2 id="bTitle">Dot의 기술과 소프트웨어로, 더 나은 미래로.</h2></div><p>파트너십을 통해 기술의 가치를 확장하고, 모두가 함께하는 미래를 설계합니다.</p></div></div>
-    <ol class="wf-list">{wf}</ol>
   </section>
 
   <section class="p-res aura" id="resellers" aria-labelledby="rTitle">
