@@ -81,7 +81,7 @@ chips = f'<li><button type="button" data-k="all" aria-pressed="true">전체<span
 news_css = '''
 /* 뉴스룸 — TwelveLabs newsroom 짜임: 나뉜 첫 화면 → 굵직한 소식 두 장 → 거르기 + 날짜·매체·제목 목록 */
 .hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);padding:0 var(--g) clamp(8px,2vh,16px)}
-.hl a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:clamp(280px,34vw,420px);padding:clamp(24px,3vw,40px);border-radius:var(--r-panel);text-decoration:none;color:#fff;overflow:hidden;isolation:isolate;background:var(--grad-deep)}
+.hl a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:clamp(280px,34vw,420px);padding:clamp(24px,3vw,40px);border-radius:var(--r-frame);text-decoration:none;color:#fff;overflow:hidden;isolation:isolate;background:var(--grad-deep)}
 .hl a::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 85% 10%,rgba(240,138,99,.45),transparent 70%),radial-gradient(60% 60% at 10% 100%,rgba(196,138,240,.35),transparent 70%);transition:opacity .4s}
 .hl a:hover::after{opacity:.75}
 .hl .k{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
@@ -269,12 +269,23 @@ for c, n in RES: groups.setdefault(c, []).append(n)
 order = sorted(groups, key=lambda c: (list(REG).index(reg_of[c]), KO[c]))
 cards = ''
 for rk,(rname,cs) in REG.items():
-    rows=''
-    for c in sorted([c for c in groups if reg_of[c]==rk], key=lambda c: KO[c]):
-        ns=''.join(f'<span class="nm">{esc(n)}</span>' for n in groups[c])
-        rows+=f'<li class="cty" data-k="{rk}" data-c="{len(groups[c])}"><b>{KO[c]}<span lang="en">{esc(c)}</span></b><p>{ns}</p></li>'
-    cnt=sum(len(groups[c]) for c in groups if reg_of[c]==rk)
-    cards+=f'<li class="rg" data-k="{rk}"><h3 class="rg-h">{rname}<span>{cnt}</span></h3><ul class="rl">{rows}</ul></li>\n'
+    cs_ = [c for c in groups if reg_of[c]==rk]
+    merged = {}                                   # 같은 유통사 목록을 가진 나라끼리 한 카드
+    for c in cs_: merged.setdefault(tuple(groups[c]), []).append(c)
+    blocks = sorted(merged.items(), key=lambda kv: (-len(kv[0]), -len(kv[1]), KO[sorted(kv[1], key=lambda c: KO[c])[0]]))
+    items = ''
+    for names, ctys in blocks:
+        ctys = sorted(ctys, key=lambda c: KO[c])
+        ko = ' · '.join(KO[c] for c in ctys); en = ' · '.join(esc(c) for c in ctys)
+        big = ' wide' if len(names) > 6 else ''
+        many = ' many' if len(ctys) > 2 else ''
+        ns = ''.join(f'<li>{esc(n)}</li>' for n in names)
+        items += (f'<li class="rc{big}{many}" data-k="{rk}" data-c="{len(names)}" data-n="{len(ctys)}">'
+                  f'<div class="rc-h"><b>{ko}</b><span lang="en">{en}</span></div>'
+                  f'<ul class="rc-n">{ns}</ul>' + (f'<span class="rc-c">{len(names)}곳</span>' if len(names) > 1 else '') + '</li>')
+    cnt = sum(len(groups[c]) for c in cs_)
+    cards += (f'<li class="rg" data-k="{rk}"><div class="rg-h"><h3>{rname}</h3><span>{len(cs_)}개 나라 · {cnt}곳</span></div>'
+              f'<ul class="rgrid">{items}</ul></li>\n')
 rc = {k: sum(len(groups[c]) for c in groups if reg_of[c] == k) for k in REG}
 rchips = f'<li><button type="button" data-k="all" aria-pressed="true">전체<span class="n">{len(RES)}</span></button></li>' + ''.join(f'<li><button type="button" data-k="{k}" aria-pressed="false">{v[0]}<span class="n">{rc[k]}</span></button></li>' for k, v in REG.items())
 
@@ -290,12 +301,24 @@ part_css = """
 .p-hero .panel{margin:0 var(--g);padding:clamp(16px,2vw,28px)}
 .flowmap.wide{aspect-ratio:1000/440;border-radius:calc(var(--r-panel) - clamp(16px,2vw,28px))}
 .p-trust .rail{padding:clamp(56px,8vh,96px) var(--g) clamp(24px,4vh,40px)}
-.marquee .logo{display:flex;align-items:center;height:96px;padding:0 clamp(28px,3vw,48px)}
-.marquee .logo img{height:var(--h,32px);width:auto;max-width:none;filter:grayscale(1);opacity:.72;transition:filter .3s,opacity .3s}
+.marquee .logo{display:flex;align-items:center;height:80px;padding:0 clamp(28px,3vw,48px)}
+.marquee .logo img{height:calc(var(--h,32px) * .72);width:auto;max-width:none;filter:grayscale(1);opacity:.72;transition:filter .3s,opacity .3s}
 .marquee .logo:hover img{filter:none;opacity:1}
-.p-idx{border-top:1px solid rgba(14,17,19,.1)}
+.p-idx{border-top:1px solid rgba(255,255,255,.1)}
+/* 어두운 구역(Tactile Worlds 페이지 .ask 와 같은 #1d1c1b) — 로고 띠 + 기술 파트너 */
+.p-dark{position:relative;background:#1d1c1b;color:var(--on-night);overflow:hidden;isolation:isolate}
+.p-dark .rail{border-color:rgba(255,255,255,.1)}
+.p-trust.p-dark::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;background:radial-gradient(40% 50% at 15% 10%,rgba(240,138,99,.22),transparent 70%),radial-gradient(40% 50% at 90% 30%,rgba(196,138,240,.2),transparent 70%)}
+.p-dark .trust-head{border-top-color:rgba(255,255,255,.14)}
+.p-dark .trust-head p,.p-dark .idx-head p,.p-dark .tile p{color:rgba(243,244,242,.68)}
+.p-dark .marquee .logo img,.p-dark .tp-lg img{filter:brightness(0) invert(1);opacity:.78}
+.p-dark .marquee .logo:hover img{filter:brightness(0) invert(1);opacity:1}
+.p-dark .idx-head{border-right-color:rgba(255,255,255,.12)}
+.p-dark .tile{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.p-dark .tile.tp:hover{background:rgba(255,255,255,.09)}
+.p-idx.p-dark .idx{padding-bottom:clamp(80px,12vh,140px)}
 .tp-lg{height:48px;display:flex;align-items:center;margin-bottom:clamp(24px,4vh,48px)}
-.tp-lg img{height:34px;width:auto}
+.tp-lg img{height:24px;width:auto}
 .tile.tp{transition:background .3s,transform .5s var(--ease-out)}
 .tile.tp:hover{background:rgba(14,17,19,.07);transform:translateY(-4px)}
 .p-types{padding:clamp(80px,12vh,140px) 0}
@@ -318,22 +341,34 @@ part_css = """
 .rs-find{display:flex;align-items:center;gap:10px;height:44px;min-width:min(320px,100%);padding:0 16px;border:1px solid rgba(14,17,19,.14);border-radius:999px;background:rgba(255,255,255,.7);color:var(--muted)}
 .rs-find:focus-within{border-color:var(--ink);color:var(--ink)}
 .rs-find input{flex:1;min-width:0;border:0;background:transparent;font:400 15px/1 var(--f-body);color:var(--ink);outline:none}
-.ctys{list-style:none;margin:0;padding:0;display:grid;gap:clamp(32px,5vh,48px)}
-.rg-h{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;font:500 13px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.rg-h span{font-weight:400;opacity:.7}
-.rl{list-style:none;margin:0;padding:0;border-top:1px solid rgba(14,17,19,.14)}
-.rl .cty{display:grid;grid-template-columns:minmax(140px,4fr) minmax(0,8fr);gap:clamp(16px,3vw,48px);align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(14,17,19,.08)}
-.rl b{display:flex;flex-direction:column;gap:6px;font:500 17px/1.3 var(--f-body)}
-.rl b span{font:500 11px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.rl p{margin:0;display:flex;flex-wrap:wrap;gap:2px 20px;color:var(--ink-2);font-size:16px;line-height:1.55}
-.rl p>span[aria-hidden]{color:var(--faint)}
-@media (min-width:1000px){.rl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,4vw,64px)}}
-@media (max-width:640px){.rl .cty{grid-template-columns:1fr;gap:8px}}
+.ctys{list-style:none;margin:0;padding:0;display:grid;gap:clamp(40px,6vh,64px)}
+.rg-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid rgba(14,17,19,.14)}
+.rg-h h3{margin:0;font:400 clamp(24px,2.2vw,32px)/1.15 var(--f-display);letter-spacing:-.015em}
+.rg-h span{font:500 13px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.rgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:clamp(12px,1.4vw,16px);grid-auto-flow:row dense}
+.rc{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(20px,1.8vw,26px);border-radius:var(--r-card);background:rgba(255,255,255,.62);border:1px solid rgba(14,17,19,.06);transition:background .25s,transform .4s var(--ease-out)}
+.rc:hover{background:#fff;transform:translateY(-2px)}
+.rc.wide{grid-column:1/-1}
+.rc.many{grid-column:span 2}
+.rc-h{display:flex;flex-direction:column;gap:6px;padding-right:48px}
+.rc-h b{font:600 17px/1.35 var(--f-body);word-break:keep-all}
+.rc-h span{font:500 11px/1.5 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rc-n{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid rgba(14,17,19,.08);display:grid;gap:6px;color:var(--ink-2);font-size:15px;line-height:1.45}
+.rc.wide .rc-n{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));column-gap:24px}
+.rc-c{position:absolute;top:clamp(20px,1.8vw,26px);right:clamp(20px,1.8vw,26px);font:500 12px/1 var(--f-mono);color:var(--muted)}
+@media (max-width:640px){.rc.many{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){.rc{transition:none}.rc:hover{transform:none}}
 .rs-none{margin:24px 0 0;color:var(--muted)}
 .rs-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(32px,5vh,48px);padding-top:24px;border-top:1px solid rgba(14,17,19,.1);color:var(--ink-2)}
 .rs-note p{margin:0;max-width:64ch}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sol-end{padding:0}
+/* 둥글기 — 메인(index) 카드와 같게: 큰 판 --r-frame 28, 카드 --r-card 20 (12/07 YOUNG) */
+.p-hero .panel.glass,.duo2 .glass,.wf-card.glass{border-radius:var(--r-frame)}
+.flowmap.wide{border-radius:calc(var(--r-frame) - clamp(16px,2vw,28px) + 8px)}
+.p-idx .tile{border-radius:var(--r-card)}
+.wf-vis{border-radius:var(--r-card)}
+
 .sol-end .end{max-width:none;margin:0;border-radius:0;min-height:100vh;min-height:100svh}
 @media (max-width:860px){.duo2{grid-template-columns:1fr}.duo2 .glass{min-height:0}.flowmap.wide{aspect-ratio:1/1}.marquee .logo{height:72px}}
 @media (prefers-reduced-motion:reduce){.tile.tp,.marquee .logo img{transition:none}.tile.tp:hover{transform:none}}
@@ -351,14 +386,14 @@ part_main = f"""  <section class="sh aura p-hero" aria-labelledby="pTitle">
     </div>
   </section>
 
-  <section class="p-trust" aria-labelledby="wTitle">
+  <section class="p-trust p-dark" data-tone="dark" aria-labelledby="wTitle">
     <div class="rail">
       <div class="trust-head"><h2 id="wTitle">함께하는 곳</h2><p>기업 · 대학 · 기관 파트너</p></div>
       {marquee}
     </div>
   </section>
 
-  <section class="p-idx" aria-labelledby="tTitle">
+  <section class="p-idx p-dark" data-tone="dark" aria-labelledby="tTitle">
     <div class="rail idx">
       <div class="idx-head"><span class="chip-o" style="align-self:flex-start">Trusted by industry leaders</span><h2 id="tTitle">선도 기업들이 선택한 포용적 사업 파트너, Dot Inc.</h2><p>글로벌 기업들과 함께, 모두를 위한 기술 혁신을 실현하고 있습니다.</p></div>
       <div class="idx-body">{tiles}</div>
@@ -397,11 +432,11 @@ part_main = f"""  <section class="sh aura p-hero" aria-labelledby="pTitle">
 
 res_js = """<script>
 (function(){
-  var bar=document.querySelector('[data-filter="#ctys"]'),q=document.getElementById('rsQ'),items=[].slice.call(document.querySelectorAll('#ctys .cty')),groupsEl=[].slice.call(document.querySelectorAll('#ctys .rg')),live=document.getElementById('rLive'),none=document.getElementById('rsNone'),reg='all';
+  var bar=document.querySelector('[data-filter="#ctys"]'),q=document.getElementById('rsQ'),items=[].slice.call(document.querySelectorAll('#ctys .rc')),groupsEl=[].slice.call(document.querySelectorAll('#ctys .rg')),live=document.getElementById('rLive'),none=document.getElementById('rsNone'),reg='all';
   items.forEach(function(it){it._t=it.textContent.toLowerCase();});
   function run(){var s=(q.value||'').trim().toLowerCase(),n=0,c=0;
-    items.forEach(function(it){var on=(reg==='all'||it.dataset.k===reg)&&(!s||it._t.indexOf(s)>-1);it.hidden=!on;if(on){c++;n+=+(it.dataset.c||1);}});
-    groupsEl.forEach(function(g){g.hidden=!g.querySelector('.cty:not([hidden])');});none.hidden=c>0;live.textContent=c?('나라 '+c+'곳, 유통사 '+n+'곳'):'찾는 구매처가 없습니다';}
+    items.forEach(function(it){var on=(reg==='all'||it.dataset.k===reg)&&(!s||it._t.indexOf(s)>-1);it.hidden=!on;if(on){c+=+(it.dataset.n||1);n+=+(it.dataset.c||1);}});
+    groupsEl.forEach(function(g){g.hidden=!g.querySelector('.rc:not([hidden])');});none.hidden=c>0;live.textContent=c?('나라 '+c+'곳, 유통사 '+n+'곳'):'찾는 구매처가 없습니다';}
   bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});reg=b.dataset.k;run();});
   q.addEventListener('input',run);
