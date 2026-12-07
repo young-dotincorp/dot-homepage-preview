@@ -389,3 +389,31 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 .i-ext{display:inline-block;vertical-align:-2px;margin-left:2px;flex:none}
 .vctl{display:inline-grid;place-items:center}
 .vctl svg{display:block}
+
+/* 【12/07】 공용 모듈로 올림 — 솔루션·파트너·뉴스가 같은 규칙을 쓴다(둥글기는 --r-card 20 · --r-frame 28 · --r-panel 28–64 · --r-media 24–48 · --r-media-lg 32–72 만)
+   .wf  겹겹이 쌓이는 단계 카드(TwelveLabs) · .nums 큰 숫자 셋 · .chips 거르기 단추 · .pinart 핀 그림(닷패드 60×40 느낌의 선·점 그림) */
+.wf-list{list-style:none;margin:0 auto;padding:0 var(--gut);max-width:1408px;display:grid;gap:clamp(20px,3vh,32px)}
+.wf-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(24px,4.4vw,72px)}
+.wf-no{font:500 13px/1 var(--f-mono);letter-spacing:.08em;color:var(--muted)}
+.wf-card h3{margin:14px 0 18px;font:400 clamp(28px,2.8vw,42px)/1.15 var(--f-display);letter-spacing:-.015em;word-break:keep-all}
+.wf-card p{margin:0;max-width:46ch;color:var(--ink-2);word-break:keep-all}
+.wf-vis{border-radius:var(--r-card);overflow:hidden;background:#fff;aspect-ratio:16/10;box-shadow:0 24px 48px -28px rgba(14,17,19,.35)}
+.wf-vis img,.wf-vis svg{width:100%;height:100%;object-fit:cover;display:block}
+.nums{list-style:none;margin:clamp(48px,7vh,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(14,17,19,.1)}
+.nums li{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:220px;padding:clamp(28px,3vw,40px) clamp(20px,2.4vw,32px) clamp(28px,3vw,40px) 0}
+.nums li+li{border-left:1px solid rgba(14,17,19,.1);padding-left:clamp(20px,2.4vw,32px)}
+.nums b{font:400 clamp(56px,6vw,96px)/1 var(--f-display);letter-spacing:-.03em}
+.nums span{color:var(--ink-2);word-break:keep-all}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips button{height:40px;padding:0 18px;border:1px solid rgba(14,17,19,.14);border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink-2);font:500 14px/1 var(--f-body);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips .n{margin-left:6px;font:500 12px/1 var(--f-mono);opacity:.6}
+.pinart{display:block;width:100%;height:100%;background:radial-gradient(70% 70% at 70% 40%,rgba(240,138,99,.12),rgba(196,138,240,.08) 55%,rgba(255,255,255,0) 80%),#fff}
+.pinart .ln{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pinart .ar{fill:none;stroke:rgba(14,17,19,.3);stroke-width:1.25;stroke-dasharray:4 6;animation:fmflow 1.6s linear infinite}
+.pinart .f{fill:#d9dcdf}
+.pinart .r{fill:url(#pinG);transform-box:fill-box;transform-origin:center;transform:scale(.35);opacity:.3;transition:transform .6s cubic-bezier(.34,1.56,.64,1) calc(var(--d,0)*22ms + .2s),opacity .4s ease calc(var(--d,0)*22ms + .2s)}
+.rv-in .pinart .r,.pinart.on .r{transform:none;opacity:1}
+@media (max-width:860px){.wf-card{grid-template-columns:1fr}.nums{grid-template-columns:1fr}.nums li+li{border-left:0;border-top:1px solid rgba(14,17,19,.1);padding-left:0}.nums li{min-height:0}}
+@media (prefers-reduced-motion:reduce){.pinart .ar{animation:none}.pinart .r{transition:none;transform:none;opacity:1}}
