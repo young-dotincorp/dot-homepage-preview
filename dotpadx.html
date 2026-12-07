@@ -16,11 +16,11 @@
 
 /* 1 첫 화면 */
 .pd-hero{border-bottom:1px solid var(--line)}
-.pd-hero-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:clamp(24px,4vw,64px);padding:clamp(28px,4vh,48px) var(--g) clamp(48px,8vh,96px)}
+.pd-hero-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:clamp(24px,4vw,64px);padding:120px var(--g) clamp(48px,8vh,96px)}
 .pd-shot{margin:0;border-radius:var(--r-media);overflow:hidden;background:#e9e8e5;aspect-ratio:3/2}
 .pd-shot img{width:100%;height:100%;object-fit:cover;display:block}
 .pd-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding-bottom:clamp(8px,2vh,24px)}
-.pd-copy h1{margin:0;font:300 clamp(56px,8.4vw,136px)/.95 var(--f-display);letter-spacing:-.04em;text-transform:uppercase}
+.pd-copy h1{margin:0;white-space:nowrap;font:300 clamp(48px,6.4vw,112px)/.95 var(--f-display);letter-spacing:-.04em;text-transform:uppercase}
 .pd-copy p{margin:0;max-width:30ch;font-size:clamp(16px,1.3vw,19px);color:var(--ink-2);word-break:keep-all}
 .pd-copy .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 
@@ -113,6 +113,9 @@
 }
 @media (prefers-reduced-motion:reduce){.pm{transition:none}}
 .pd-voice .split h2{color:var(--on-night)}
+
+.pd-who .idx-head .chip-o{align-self:flex-start}
+@media (max-width:900px){.pd-hero-in{padding-top:88px}}
 </style></head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
