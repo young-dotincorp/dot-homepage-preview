@@ -26,7 +26,7 @@ img{display:block;max-width:100%}a{color:inherit}
 
 /* 뉴스룸 — TwelveLabs newsroom 짜임: 나뉜 첫 화면 → 굵직한 소식 두 장 → 거르기 + 날짜·매체·제목 목록 */
 .hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);padding:0 var(--g) clamp(8px,2vh,16px)}
-.hl a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:clamp(280px,34vw,420px);padding:clamp(24px,3vw,40px);border-radius:var(--r-panel);text-decoration:none;color:#fff;overflow:hidden;isolation:isolate;background:var(--grad-deep)}
+.hl a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:clamp(280px,34vw,420px);padding:clamp(24px,3vw,40px);border-radius:var(--r-frame);text-decoration:none;color:#fff;overflow:hidden;isolation:isolate;background:var(--grad-deep)}
 .hl a::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 85% 10%,rgba(240,138,99,.45),transparent 70%),radial-gradient(60% 60% at 10% 100%,rgba(196,138,240,.35),transparent 70%);transition:opacity .4s}
 .hl a:hover::after{opacity:.75}
 .hl .k{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
