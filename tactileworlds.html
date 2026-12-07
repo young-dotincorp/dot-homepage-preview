@@ -227,6 +227,49 @@ svg.ti{flex:none}
 /* 작은 창·작은 노트북: 대화 판은 480×600 그대로 두고 통째로 줄여 맞춤(내용이 잘리지 않게) — tw-script.js fitChat */
 .ask-sticky .chat{transform-origin:50% 50%}
 @media (max-height:760px){.ask-sticky{padding-top:84px;padding-bottom:24px;gap:14px}}
+
+/* 서비스 무대(.tw-stage) — 탭 하나 = 서비스 하나, 무대에는 늘 영상 하나 · 12/07
+   탭 위 진행 줄이 영상(또는 6초)만큼 차고 끝나면 다음 서비스로. 화면에 보일 때만 재생, 동작 줄이기면 멈춤 */
+.tw-stage{border-top:1px solid var(--line);padding:clamp(80px,12vh,140px) 0}
+.stg-head{padding-bottom:clamp(40px,6vh,64px)}
+.stg-head .chip-o{align-self:flex-start}
+.stg-head .r{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.stg-head .r p{margin:0}
+.stg-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 var(--g);border-top:1px solid var(--line)}
+.stg-tabs button{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 14px 22px 0;color:var(--muted);transition:color .3s ease}
+.stg-tabs button:hover{color:var(--ink-2)}
+.stg-tabs button[aria-selected="true"]{color:var(--ink)}
+.stg-tabs .k{font:500 11px/1.3 var(--f-mono);letter-spacing:.04em}
+.stg-tabs b{font:500 15px/1.3 var(--f-body);word-break:keep-all}
+.stg-tabs .bar{position:absolute;left:0;right:14px;top:-1px;height:2px;border-radius:2px;overflow:hidden}
+.stg-tabs button[aria-selected="true"] .bar{background:rgba(14,17,19,.12)}
+.stg-tabs .bar i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,#f08a63,#c48af0)}
+.stg-tabs button:focus-visible{outline:2px solid #f15b2b;outline-offset:4px;border-radius:6px}
+.stg{margin:clamp(8px,1.4vh,16px) var(--g) 0}
+.stg-media{position:relative;aspect-ratio:16/9;border-radius:var(--r-frame);overflow:hidden;background:#f6f6f4}
+.stg-media video{display:block;width:100%;height:100%;object-fit:cover}
+.stg-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;isolation:isolate}
+.stg-wait::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 60% at 20% 10%,rgba(236,230,246,.9),transparent 70%),radial-gradient(60% 60% at 90% 100%,rgba(246,222,208,.9),transparent 70%)}
+.stg-wait::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,rgba(14,17,19,.18) 1.1px,transparent 1.3px);background-size:10px 10px;-webkit-mask:radial-gradient(55% 60% at 50% 50%,transparent 35%,#000 100%);mask:radial-gradient(55% 60% at 50% 50%,transparent 35%,#000 100%)}
+.stg-wait[hidden]{display:none}
+.stg-wait b{font:400 clamp(32px,4vw,64px)/1.05 var(--f-display);letter-spacing:-.025em}
+.stg-wait p{margin:0;color:var(--ink-2)}
+.stg-play{position:absolute;right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 2px 10px rgba(14,17,19,.12);cursor:pointer}
+.stg-play[hidden]{display:none}
+.stg-info{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(20px,3vh,28px) 4px 0}
+.stg-info .k{font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.stg-info h3{margin:10px 0 0;font:400 clamp(26px,2.4vw,36px)/1.15 var(--f-display);letter-spacing:-.015em}
+.stg-info p{margin:10px 0 0;max-width:56ch;color:var(--ink-2);word-break:keep-all}
+.stg-info .obtn{flex:none}
+.stg-media,.stg-info{transition:opacity .45s cubic-bezier(.32,.72,0,1),transform .45s cubic-bezier(.32,.72,0,1)}
+.stg.sw .stg-media,.stg.sw .stg-info{opacity:0;transform:translateY(8px)}
+@media (max-width:860px){
+ .stg-tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .stg-tabs::-webkit-scrollbar{display:none}
+ .stg-tabs button{scroll-snap-align:start}
+ .stg-info{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.stg-media,.stg-info,.stg-tabs button{transition:none}.stg.sw .stg-media,.stg.sw .stg-info{opacity:1;transform:none}}
 </style></head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
@@ -342,17 +385,19 @@ svg.ti{flex:none}
   </section>
 
   <!-- 서비스 — 색인 구역(.idx) + 타일 -->
-  <section class="rail idx tw-svc" aria-labelledby="svcTitle">
-    <div class="idx-head"><span class="chip-o">Services · 7</span><h2 id="svcTitle">한 번 연결로 이용하는 모든 서비스</h2><p>모든 서비스는 보고 찾아가기, 읽고 배우기, 만들고 즐기기의 세 영역으로 나뉩니다.</p><a class="obtn" href="https://tactileworlds.com" target="_blank" rel="noopener">Tactile Worlds 가기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
-    <div class="idx-body">
-      <a class="tile up" href="https://tactileworlds.com/browse" target="_blank" rel="noopener"><span class="chip-o">보고 찾아가기</span><h3>택타일 이미지 뱅크</h3><p>교과서 그림, 지도, 도형, 명화를 촉각 그래픽으로 제작해 제공합니다. 모든 자료는 점역사 검수를 거칩니다.</p><span class="go">그래픽 둘러보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
-      <a class="tile up" href="https://tactileworlds.com/dotmaps" target="_blank" rel="noopener"><span class="chip-o">보고 찾아가기</span><h3>Dot Maps</h3><p>주소와 장소를 검색해 길과 구역을 손끝으로 확인하는 촉각 지도입니다. 점자블록과 음향신호 같은 접근성 정보를 제공합니다.</p><span class="go">지도 열기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
-      <a class="tile up" href="https://tactileworlds.com/dotmate" target="_blank" rel="noopener"><span class="chip-o">보고 찾아가기</span><h3>Dot Mate</h3><p>가까운 가게의 메뉴를 음성과 점자로 미리 확인하는 메뉴 도우미입니다.</p><span class="go">메뉴 찾기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
-      <a class="tile up" href="https://tactileworlds.com/dotlibrary" target="_blank" rel="noopener"><span class="chip-o">읽고 배우기</span><h3>Dot Library</h3><p>점자 도서와 그림책을 닷패드로 읽을 수 있습니다. 워크북과 교과서 같은 특수교육 교재를 점역해 공유할 수 있습니다.</p><span class="go">라이브러리 둘러보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
-      <a class="tile up" href="https://tactileworlds.com/prep" target="_blank" rel="noopener"><span class="chip-o">읽고 배우기</span><h3>Dot Prep</h3><p>공인 시험 문항을 점자(UEB·Nemeth)와 촉각 도표로 옮겨 닷패드에서 풀어 보는 연습 서비스입니다.</p><span class="go">연습 세트 보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
-      <a class="tile up" href="https://tactileworlds.com/studio" target="_blank" rel="noopener"><span class="chip-o">만들고 즐기기</span><h3>Tactile Studio</h3><p>그림과 사진을 불러와 촉각 그래픽으로 변환하고, 펜과 지우개로 직접 다듬어 촉각 자료를 만듭니다.</p><span class="go">스튜디오 열기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
-      <a class="tile up" href="https://tactileworlds.com/games" target="_blank" rel="noopener"><span class="chip-o">만들고 즐기기</span><h3>Dot Games</h3><p>닷패드로 하는 촉각 게임입니다. 미로, 리듬, 도형, 별자리 게임을 제공합니다.</p><span class="go">게임 둘러보기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></span></a>
+  <!-- 서비스 — 무대 하나 + 서비스 탭(TwelveLabs 제품 판 · Figure 큰 화면 한 장) · 12/07 -->
+  <section class="rail tw-stage" aria-labelledby="svcTitle">
+    <div class="split stg-head"><div><span class="chip-o">Services · 7</span><h2 id="svcTitle">한 번 연결로 이용하는 모든 서비스</h2></div><div class="r"><p>모든 서비스는 보고 찾아가기, 읽고 배우기, 만들고 즐기기의 세 영역으로 나뉩니다.</p><a class="obtn" href="https://tactileworlds.com" target="_blank" rel="noopener">Tactile Worlds 가기 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div></div>
+    <div class="stg-tabs" role="tablist" aria-label="Tactile Worlds 서비스"><button type="button" role="tab" id="stg-t0" aria-controls="stgPanel" aria-selected="true"><span class="k">보고 찾아가기</span><b>택타일 이미지 뱅크</b><i class="bar" aria-hidden="true"><i></i></i></button><button type="button" role="tab" id="stg-t1" aria-controls="stgPanel" aria-selected="false" tabindex="-1"><span class="k">만들고 즐기기</span><b>Tactile Studio</b><i class="bar" aria-hidden="true"><i></i></i></button><button type="button" role="tab" id="stg-t2" aria-controls="stgPanel" aria-selected="false" tabindex="-1"><span class="k">읽고 배우기</span><b>Dot Library</b><i class="bar" aria-hidden="true"><i></i></i></button><button type="button" role="tab" id="stg-t3" aria-controls="stgPanel" aria-selected="false" tabindex="-1"><span class="k">만들고 즐기기</span><b>Dot Games</b><i class="bar" aria-hidden="true"><i></i></i></button><button type="button" role="tab" id="stg-t4" aria-controls="stgPanel" aria-selected="false" tabindex="-1"><span class="k">보고 찾아가기</span><b>Dot Maps</b><i class="bar" aria-hidden="true"><i></i></i></button><button type="button" role="tab" id="stg-t5" aria-controls="stgPanel" aria-selected="false" tabindex="-1"><span class="k">읽고 배우기</span><b>Dot Prep</b><i class="bar" aria-hidden="true"><i></i></i></button><button type="button" role="tab" id="stg-t6" aria-controls="stgPanel" aria-selected="false" tabindex="-1"><span class="k">보고 찾아가기</span><b>Dot Mate</b><i class="bar" aria-hidden="true"><i></i></i></button></div>
+    <div class="stg" id="stgPanel" role="tabpanel" aria-labelledby="stg-t0">
+      <div class="stg-media">
+        <video muted playsinline preload="none"></video>
+        <div class="stg-wait" hidden><span class="chip-o">영상 준비 중</span><b></b><p></p></div>
+        <button class="stg-play" type="button" aria-label="영상 멈춤"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> </svg></button>
+      </div>
+      <div class="stg-info"><div><span class="k"></span><h3></h3><p></p></div><a class="obtn" target="_blank" rel="noopener"><span></span> <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /> </svg></a></div>
     </div>
+    <script type="application/json" id="stgData">[{"n": "택타일 이미지 뱅크", "k": "보고 찾아가기", "d": "교과서 그림, 지도, 도형, 명화를 촉각 그래픽으로 제작해 제공합니다. 모든 자료는 점역사 검수를 거칩니다.", "h": "https://tactileworlds.com/browse", "g": "그래픽 둘러보기", "v": "assets/tw-promo.mp4", "a": "택타일 이미지 뱅크 시연 영상(영어 화면) — 지도를 검색하고, 미국 지도의 핀 미리 보기를 본 뒤 닷패드로 보냅니다."}, {"n": "Tactile Studio", "k": "만들고 즐기기", "d": "그림과 사진을 불러와 촉각 그래픽으로 변환하고, 펜과 지우개로 직접 다듬어 촉각 자료를 만듭니다.", "h": "https://tactileworlds.com/studio", "g": "스튜디오 열기", "v": "", "a": ""}, {"n": "Dot Library", "k": "읽고 배우기", "d": "점자 도서와 그림책을 닷패드로 읽을 수 있습니다. 워크북과 교과서 같은 특수교육 교재를 점역해 공유할 수 있습니다.", "h": "https://tactileworlds.com/dotlibrary", "g": "라이브러리 둘러보기", "v": "", "a": ""}, {"n": "Dot Games", "k": "만들고 즐기기", "d": "닷패드로 하는 촉각 게임입니다. 미로, 리듬, 도형, 별자리 게임을 제공합니다.", "h": "https://tactileworlds.com/games", "g": "게임 둘러보기", "v": "", "a": ""}, {"n": "Dot Maps", "k": "보고 찾아가기", "d": "주소와 장소를 검색해 길과 구역을 손끝으로 확인하는 촉각 지도입니다. 점자블록과 음향신호 같은 접근성 정보를 제공합니다.", "h": "https://tactileworlds.com/dotmaps", "g": "지도 열기", "v": "", "a": ""}, {"n": "Dot Prep", "k": "읽고 배우기", "d": "공인 시험 문항을 점자(UEB·Nemeth)와 촉각 도표로 옮겨 닷패드에서 풀어 보는 연습 서비스입니다.", "h": "https://tactileworlds.com/prep", "g": "연습 세트 보기", "v": "", "a": ""}, {"n": "Dot Mate", "k": "보고 찾아가기", "d": "가까운 가게의 메뉴를 음성과 점자로 미리 확인하는 메뉴 도우미입니다.", "h": "https://tactileworlds.com/dotmate", "g": "메뉴 찾기", "v": "", "a": ""}]</script>
   </section>
 
   <!-- 자주 묻는 질문 — 나뉜 틀, 하나만 열림, +/× -->
@@ -533,6 +578,39 @@ function fitChat(){var st=document.querySelector('.ask-sticky');if(!st)return;va
   c.style.transform=k<1?'scale('+k.toFixed(3)+')':'';var m=k<1?-(600*(1-k))/2:0,mx=k<1?-(480*(1-k))/2:0;c.style.margin=m+'px '+mx+'px'}
 fitChat();addEventListener('resize',fitChat);
 })();
+/* 서비스 무대 — 탭·진행 줄·영상 하나 (12/07) */
+(function(){
+  var root=document.querySelector('.tw-stage');if(!root)return;
+  var data=JSON.parse(document.getElementById('stgData').textContent);
+  var tabs=[].slice.call(root.querySelectorAll('[role=tab]')),stg=root.querySelector('.stg'),v=stg.querySelector('video'),wait=stg.querySelector('.stg-wait'),btn=stg.querySelector('.stg-play');
+  var info=stg.querySelector('.stg-info'),link=info.querySelector('a');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=0,inView=false,paused=reduce,t0=0,STILL=6000;
+  var PAUSE=btn.innerHTML,PLAY='<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M7 4v16l13 -8z" /> </svg>';
+  function setBtn(){btn.innerHTML=paused?PLAY:PAUSE;btn.setAttribute('aria-label',paused?'영상 재생':'영상 멈춤');}
+  function fill(i){var d=data[i];
+    info.querySelector('.k').textContent=d.k;info.querySelector('h3').textContent=d.n;info.querySelector('p').textContent=d.d;link.href=d.h;link.querySelector('span').textContent=d.g;
+    if(d.v){wait.hidden=true;v.hidden=false;btn.hidden=false;if(v.getAttribute('src')!==d.v){v.src=d.v;}v.setAttribute('aria-label',d.a);v.currentTime=0;if(inView&&!paused)v.play().catch(function(){});}
+    else{v.pause();v.removeAttribute('src');v.load();v.hidden=true;btn.hidden=true;wait.hidden=false;wait.querySelector('b').textContent=d.n;wait.querySelector('p').textContent='시연 영상을 준비하고 있습니다.';}
+    t0=performance.now();}
+  function show(i,focus){if(i===cur&&!focus)return;cur=i;
+    tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.style.setProperty('--p',0);});
+    stg.setAttribute('aria-labelledby',tabs[i].id);if(focus)tabs[i].focus();
+    var tl=tabs[i].parentNode;if(tl.scrollWidth>tl.clientWidth)tl.scrollTo({left:tabs[i].offsetLeft-tl.offsetLeft,behavior:reduce?'auto':'smooth'});
+    if(reduce){fill(i);return;}
+    stg.classList.add('sw');setTimeout(function(){fill(i);stg.classList.remove('sw');},220);}
+  function next(){show((cur+1)%tabs.length);}
+  tabs.forEach(function(t,j){t.addEventListener('click',function(){show(j);});});
+  root.querySelector('[role=tablist]').addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight')n=(cur+1)%tabs.length;else if(k==='ArrowLeft')n=(cur+tabs.length-1)%tabs.length;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;if(n!==null){e.preventDefault();show(n,true);}});
+  btn.addEventListener('click',function(){paused=!paused;setBtn();if(paused)v.pause();else{if(inView)v.play().catch(function(){});t0=performance.now();}});
+  v.addEventListener('ended',function(){if(!paused&&inView)next();});
+  new IntersectionObserver(function(es){inView=es[0].isIntersecting;if(data[cur].v){if(inView&&!paused)v.play().catch(function(){});else v.pause();}t0=performance.now();},{threshold:.35}).observe(stg);
+  (function tick(now){var t=tabs[cur],d=data[cur],p=0;
+    if(d.v&&v.duration)p=v.currentTime/v.duration;
+    else if(!d.v){if(paused||!inView)t0=now-(parseFloat(t.style.getPropertyValue('--p'))||0)*STILL;p=Math.min(1,(now-t0)/STILL);if(p>=1&&!paused&&inView){next();}}
+    t.style.setProperty('--p',p.toFixed(4));requestAnimationFrame(tick);})(performance.now());
+  setBtn();fill(0);
+})();
+
 /* 아이소메트릭 선화 타일 — TwelveLabs Jockey «Your whole archive, on tap» 식.
    평면 좌표로 그리고 iso() 로 눕힌다. 선은 잉크 1px, 배경은 점선 판, 강조는 닷 주황 하나.
    그림 속 핀 모양은 택타일 이미지 뱅크 실제 데이터(고양이·하트)를 줄여 쓴다. 움직임 줄이기면 끝 장면에서 멈춤. */
