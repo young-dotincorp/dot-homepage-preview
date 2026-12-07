@@ -1602,7 +1602,7 @@ html,body{background:#d9dcdf}
       <li><a href="#"><span class="no">2</span><span class="tt">제10기 정기주주총회 소집 공고</span><span class="dt">2025.03.17</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"></path></svg></a></li>
     </ol>
     </sc-if>
-    <div class="news-more"><a class="btn btn-line" href="#">{{ moreLabel }}</a></div>
+    <div class="news-more"><a class="btn btn-line" href="{{ moreHref }}">{{ moreLabel }}</a></div>
   </div>
 </section>
 <section class="wrap" id="contact" aria-labelledby="endTitle">
@@ -1660,7 +1660,7 @@ html,body{background:#d9dcdf}
     </nav>
     <div class="f-legal">
       <span>© Dot Inc. 2026.</span>
-      <nav aria-label="약관"><a href="news.html">회사소식</a><a href="partners.html">파트너 · 구매처</a><a href="https://www.dotincorp.com/ko/terms" target="_blank" rel="noopener">이용약관</a><a href="https://www.dotincorp.com/ko/privacy" target="_blank" rel="noopener">개인정보처리방침</a><a href="#">접근성 정책</a></nav>
+      <nav aria-label="약관"><a href="news.html">회사소식</a><a href="ir.html">IR</a><a href="partners.html">파트너 · 구매처</a><a href="https://www.dotincorp.com/ko/terms" target="_blank" rel="noopener">이용약관</a><a href="https://www.dotincorp.com/ko/privacy" target="_blank" rel="noopener">개인정보처리방침</a><a href="#">접근성 정책</a></nav>
     </div>
   </div>
 </footer>
@@ -2036,7 +2036,7 @@ return {
   cmpP0: (st.cmpK || 'cell') === 'cell' ? 'true' : 'false', cmpP1: st.cmpK === 'graph' ? 'true' : 'false', cmpP2: st.cmpK === 'house' ? 'true' : 'false',
   mStripRef: this.mStripRef, mLabel: '원본 → 60 × 40 핀',
   startRef: this.startRef, readyRef: this.readyRef, startFx: (st.startIn ? 'in' : '') + (st.startLit ? ' lit' : ''), readyFx: st.readyIn ? 'in' : '', iaiRef: this.iaiRef, iaiFx: (st.iaiIn ? 'in' : '') + (st.iaiLit ? ' lit' : ''),
-  ntNews: this.ntNews, ntIr: this.ntIr, showNews: st.nt === 'news', showIr: st.nt === 'ir', prNews: st.nt === 'news' ? 'true' : 'false', prIr: st.nt === 'ir' ? 'true' : 'false', moreLabel: st.nt === 'ir' ? 'IR 공시 전체 보기' : '뉴스 전체 보기',
+  ntNews: this.ntNews, ntIr: this.ntIr, showNews: st.nt === 'news', showIr: st.nt === 'ir', prNews: st.nt === 'news' ? 'true' : 'false', prIr: st.nt === 'ir' ? 'true' : 'false', moreLabel: st.nt === 'ir' ? 'IR 공시 전체 보기' : '뉴스 전체 보기', moreHref: st.nt === 'ir' ? 'ir.html' : 'news.html',
   aiRef: this.aiRef, endVidRef: this.endVidRef, toggleEnd: this.toggleEnd, endPaused: st.endPaused, endPlaying: !st.endPaused, endLabel: st.endPaused ? '영상 재생' : '영상 정지', subRef: this.subRef, onSub: this.onSub, subMsg: st.subMsg
 };
 }
