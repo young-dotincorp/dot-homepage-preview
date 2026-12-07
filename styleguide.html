@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>디자인 기준 · Dot Inc. (시안)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1205e">
+<link rel="stylesheet" href="assets/site.css?v=1207r">
 <style>
 /* 디자인 기준 안내 페이지 — 이 페이지만의 보조 스타일(견본 칸·표). 부품 자체는 모두 site.css */
 :root{--g:var(--gut)}
@@ -104,9 +104,9 @@ a{color:inherit}
     <div class="idx-body sg-rad">
       <div><i style="border-radius:var(--r-card)"></i><b>--r-card</b><span>20 · 카드 사진·작은 판</span></div>
       <div><i style="border-radius:var(--r-frame)"></i><b>--r-frame</b><span>28 · 마무리 띠·큰 틀</span></div>
-      <div><i style="border-radius:var(--r-media)"></i><b>--r-media</b><span>최대 48 · 사진 띠</span></div>
-      <div><i style="border-radius:var(--r-media-lg)"></i><b>--r-media-lg</b><span>최대 72 · 큰 사진</span></div>
-      <div><i style="border-radius:var(--r-panel)"></i><b>--r-panel</b><span>최대 64 · glass·tile 판</span></div>
+      <div><i style="border-radius:var(--r-media)"></i><b>--r-media</b><span>= 20(--r-card) · 사진 띠</span></div>
+      <div><i style="border-radius:var(--r-media-lg)"></i><b>--r-media-lg</b><span>= 28(--r-frame) · 큰 사진</span></div>
+      <div><i style="border-radius:var(--r-panel)"></i><b>--r-panel</b><span>= 28(--r-frame) · glass 판</span></div>
       <div><i style="border-radius:999px;height:56px"></i><b>999px</b><span>단추 · 칩</span></div>
     </div>
   </section>
@@ -161,7 +161,7 @@ a{color:inherit}
       <div role="row"><span role="cell">첫 화면</span><span role="cell">화면 가득 영상 + 한 문장</span><span role="cell">칩 + 큰 제목 | 설명 + 단추</span><span role="cell">회사 = Figure, 솔루션 = TwelveLabs</span></div>
       <div role="row"><span role="cell">틀</span><span role="cell">가장자리까지 사진</span><span role="cell">최대폭 + 가는 세로선</span><span role="cell">.rail 1408 + 세로선, 사진 장은 가장자리까지</span></div>
       <div role="row"><span role="cell">색</span><span role="cell">흑백 · 사진 색</span><span role="cell">파스텔 그라데이션(연두·분홍)</span><span role="cell">--aura 연보라·살구·주황, 연두 뺌</span></div>
-      <div role="row"><span role="cell">둥글기</span><span role="cell">거의 없음(2–4px)</span><span role="cell">80 · 124 · 160px</span><span role="cell">20 · 28 · 48 · 64 · 72px (약 60%)</span></div>
+      <div role="row"><span role="cell">둥글기</span><span role="cell">거의 없음(2–4px)</span><span role="cell">80 · 124 · 160px</span><span role="cell">20 · 28px 두 단계(메인과 같음)</span></div>
       <div role="row"><span role="cell">목록 구역</span><span role="cell">번호 줄(01 02 03)</span><span role="cell">왼쪽 제목 | 세로선 | 카드 3</span><span role="cell">.idx + .tile, 번호 줄은 .sx · ESG</span></div>
       <div role="row"><span role="cell">고객 이야기</span><span role="cell">사진 + 짧은 인용</span><span role="cell">가로 띠 + 이야기 카드</span><span role="cell">.sx 한 판에 사진 하나 + 번호 탭, 자동 넘김 없음</span></div>
       <div role="row"><span role="cell">움직임</span><span role="cell">영상 · 천천히 확대</span><span role="cell">사진 흐름 · 떠오름</span><span role="cell">fx-reveal 하나 + .up, 모두 멈춤 가능</span></div>
