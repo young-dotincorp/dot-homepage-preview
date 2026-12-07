@@ -74,6 +74,12 @@ svg.ti{flex:none}
 .pd-spec dt{font-size:14px;color:var(--muted)}
 .pd-spec dd{margin:6px 0 0;display:flex;align-items:baseline;gap:8px}
 .pd-spec dd b{font:400 clamp(56px,6.4vw,104px)/.95 var(--f-display);letter-spacing:-.035em}
+/* 큰 숫자 — 사이트 빛 띠(fx-sweep) 그라데이션이 차례로 지나감 */
+.pd-spec dd b{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 39%,#f08a63 44%,#c48af0 50%,#f6a27f 56%,var(--ink) 61%,var(--ink) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep2 5s cubic-bezier(.45,0,.25,1) infinite;padding-right:.04em}
+.pd-spec dl>div:nth-child(2) dd b{animation-delay:.5s}
+.pd-spec dl>div:nth-child(3) dd b{animation-delay:1s}
+.pd-spec dl>div:nth-child(4) dd b{animation-delay:1.5s}
+@media (prefers-reduced-motion:reduce){.pd-spec dd b{animation:none;background:none;color:var(--ink)}}
 .pd-spec dd span{font:400 clamp(18px,1.6vw,24px)/1 var(--f-display);color:var(--ink-2)}
 /* 3 화면 가득 영상 + 왼쪽 아래 제목 */
 .pd-film{color:var(--on-night)}
