@@ -7,7 +7,7 @@ import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OLD = 'https://www.dotincorp.com/ko/'
 TW = 'https://tactileworlds.com'
-V_CSS, V_JS = '1208e', '1208e'
+V_CSS, V_JS = '1208f', '1208f'
 
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 BASE_HEAD = src[:src.index('<main')]
@@ -268,7 +268,7 @@ def careers():
         groups += f'<section class="rgroup" data-rgroup="{k}" aria-labelledby="rg-{k}"><h3 id="rg-{k}">{n}</h3><ul>{cards}</ul></section>'
     R = '<span class="req" aria-hidden="true">*</span>'
     teams_r = ''.join(f'<label class="ck rad"><input type="radio" name="team" value="{k}" required data-name="지원 분야"><span>{n}</span></label>' for k, n in TEAMS)
-    steps = ''.join(f'<li class="up"><h3>{t}</h3><p>{d}</p></li>' for t, d in STEPS)
+    steps = ''.join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in STEPS)
     main = f'''<main id="main">
   <!-- 첫 화면 — 큰 제목 + 세로선 + 설명(<PageTitle>). 비전 문장은 dotincorp.com 회사소개 -->
   <!-- 첫 화면 + 사진 띠를 한 오로라 바탕(.aura) 안에 — Impact 와 같은 기준 -->
@@ -321,6 +321,8 @@ def careers():
         <span class="chip-o">Apply</span>
         <h2 id="apTitle">지원하기</h2>
         <p class="tag">Making the world accessible, dot by Dot.</p>
+        <!-- 채용 과정(<Steps compact>) — 양식 옆에 두어 지원 뒤 흐름을 함께 보여 줌 -->
+        <div class="ap-steps"><h3 id="stepTitle">채용 과정 {DRAFT}</h3><ol aria-labelledby="stepTitle">{steps}</ol></div>
       </div>
       <form class="cform apply-f" novalidate aria-labelledby="apTitle" data-q="team" data-done="입력하신 지원서를 확인했습니다. 지금은 시안 페이지라 실제로 보내지지 않습니다. 정식 페이지에서는 채용 담당자에게 바로 전달됩니다.">
         <span class="draft">시안 · 실제로 보내지지 않습니다</span>
@@ -347,12 +349,6 @@ def careers():
         <div class="done" role="status" tabindex="-1"></div>
       </form>
     </div>
-  </section>
-
-  <!-- 채용 과정(<Steps>) -->
-  <section class="rail hsec" aria-labelledby="stepTitle">
-{SectionHead('Process', 'stepTitle', '채용 과정', '지원부터 입사까지 네 단계로 진행합니다.', False, '<p style="margin:16px 0 0">' + DRAFT + '</p>')}
-    <ol class="steps">{steps}</ol>
   </section>
 
 {CtaBand('kEnd', '찾는 자리가 없나요?', '관심 있는 분야를 알려 주시면 맞는 자리가 생길 때 먼저 연락드리겠습니다.', [('인재채용 페이지', OLD + 'career'), ('문의하기', 'contact.html?type=etc')], 'assets/co-people.jpg', '60% 40%')}
