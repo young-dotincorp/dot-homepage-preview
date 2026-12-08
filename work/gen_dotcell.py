@@ -8,7 +8,7 @@ src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
 # 제품 페이지 전용 스크립트(FAQ·이야기 탭)는 빼고 site.js 만 남긴다
-FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1205e" defer></script>\n<script src="assets/iso-ill.js?v=1208a"></script>\n<script src="assets/dotcell-ill.js?v=1208a"></script>\n</body>\n</html>\n'
+FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1205e" defer></script>\n<script src="assets/iso-ill.js?v=1208a"></script>\n<script src="assets/dotcell-ill.js?v=1208a"></script>\n<script src="assets/dotcell-fx.js?v=1208a"></script>\n<script src="assets/mega.js?v=1208a" defer></script>\n</body>\n</html>\n'
 HEAD = re.sub(r'<title>.*?</title>', '<title>닷 셀 · Dot Inc. (시안)</title>', HEAD)
 HEAD = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="소재의 혁신으로 사이즈도 줄이고 가격까지 낮춘 차세대 촉각 셀, 닷 셀."', HEAD)
 
@@ -18,6 +18,7 @@ CSS = '''
 /* ===== 닷 셀 (gen_dotcell.py) ===== */
 .dc-hero{background:#000}
 .dc-hero video{object-fit:contain;background:#000}
+.dc-fx{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
 .dc-hero .pd-film-shade{background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,0) 60%)}
 .dc-hero .pd-film-copy{top:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
 .dc-hero h1{margin:14px 0 0;font:400 clamp(48px,6vw,96px)/1 var(--f-display);letter-spacing:-.035em}
@@ -56,6 +57,7 @@ MAIN = f'''<main id="main">
   <!-- 첫 화면 — 팀원 작업 닷 셀 영상(윤곽 빛 → 분해 → 조립 → 핀) 화면 가득 + 왼쪽 아래 이름. 문장은 dotincorp.com/ko/product/dotcell -->
   <section class="media pd-film dc-hero" data-tone="dark" aria-labelledby="dcTitle">
     <video src="assets/dotcell-act.mp4" poster="assets/dotcell-act-poster.jpg" muted loop playsinline preload="auto" data-auto aria-hidden="true"></video>
+    <canvas class="dc-fx" aria-hidden="true"></canvas>
     <div class="pd-film-shade" aria-hidden="true"></div>
     <div class="rail pd-film-copy">
       <span class="chip-o">Dot Cell</span>
