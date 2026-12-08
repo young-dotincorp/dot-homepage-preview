@@ -7,7 +7,7 @@ import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OLD = 'https://www.dotincorp.com/ko/'
 TW = 'https://tactileworlds.com'
-V_CSS, V_JS = '1208d', '1208d'
+V_CSS, V_JS = '1208e', '1208e'
 
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 BASE_HEAD = src[:src.index('<main')]
@@ -55,7 +55,8 @@ DRAFT = '<span class="draft">시안 · 내용 확인 중</span>'
 
 # ---------- 공용 부품 ----------
 def SectionHead(chip, hid, title, lead='', sweep=False, extra=''):   # <SectionHead>
-    cls = ' class="fx-sweep"' if sweep else ''
+    # sweep='once' = 나타날 때 빛 띠 한 번(한 페이지에 여러 구역 제목이 함께 쓸 때) · True = 계속(페이지에 한 곳)
+    cls = ' class="fx-sweep fx-once"' if sweep == 'once' else (' class="fx-sweep"' if sweep else '')
     lead_html = f'<p class="lined">{lead}</p>' if lead else ''
     return f'''    <div class="split">
       <div><span class="chip-o">{chip}</span><h2 id="{hid}"{cls} data-words>{title}</h2>{extra}</div>
@@ -513,19 +514,19 @@ def developers():
 
   <!-- 만들 수 있는 것(<MediaCard>) -->
   <section class="rail hsec" aria-labelledby="bTitle">
-{SectionHead('What you can build', 'bTitle', '만들 수 있는 것', 'Tactile Worlds가 쓰는 도구를 그대로 씁니다. 모두 같은 품질 기준으로 핀에 맞춥니다.', True)}
+{SectionHead('What you can build', 'bTitle', '만들 수 있는 것', 'Tactile Worlds가 쓰는 도구를 그대로 씁니다. 모두 같은 품질 기준으로 핀에 맞춥니다.', 'once')}
     <ul class="mcard">{mc(builds)}</ul>
   </section>
 
   <!-- 연결 방식(<IconCards>) + 스크린리더 -->
   <section class="rail hsec" aria-labelledby="nTitle">
-{SectionHead('Connect', 'nTitle', '닷패드 연결 방식', 'VoiceOver, NVDA, JAWS, 센스리더와 함께 씁니다. 닷은 2024년 Apple 보조기기 부문 Tactile Graphics Display 공식 서드파티 파트너로 등록되었습니다.')}
+{SectionHead('Connect', 'nTitle', '닷패드 연결 방식', 'VoiceOver, NVDA, JAWS, 센스리더와 함께 씁니다. 닷은 2024년 Apple 보조기기 부문 Tactile Graphics Display 공식 서드파티 파트너로 등록되었습니다.', 'once')}
     <ul class="vgrid" style="padding:0 var(--g)">{cn}</ul>
   </section>
 
   <!-- 제품별로 보기 -->
   <section class="rail hsec" aria-labelledby="pTitle">
-{SectionHead('By product', 'pTitle', '제품별로 보기', '화면으로 쓰거나, 기기 안에 넣거나, 안내판으로 씁니다.')}
+{SectionHead('By product', 'pTitle', '제품별로 보기', '화면으로 쓰거나, 기기 안에 넣거나, 안내판으로 씁니다.', 'once')}
     <ul class="mcard">{mc(prods)}</ul>
   </section>
 
