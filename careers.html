@@ -156,10 +156,11 @@ svg.ti{flex:none}
 .hub-end .end p{max-width:46ch}
 .hub-end .end .end-shade{background:linear-gradient(90deg,rgba(11,13,14,.94) 0%,rgba(11,13,14,.78) 38%,rgba(11,13,14,.25) 72%,rgba(11,13,14,.1) 100%)}
 .hub-ql{padding:0 var(--g) clamp(72px,11vh,128px)}
-.pstrip .vctl{border-color:rgba(14,17,19,.3);background:rgba(255,255,255,.85);color:var(--ink);width:44px;height:44px;border-radius:50%;border-style:solid;border-width:1px;cursor:pointer}
+.k-top{padding-bottom:clamp(56px,9vh,104px)}
+.k-top .ticker{padding-block:clamp(8px,2vh,24px) 0}
 .dotfield-ctl{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.3);color:#fff;cursor:pointer;display:inline-grid;place-items:center}
 @media (max-width:860px){.hub-end .end .copy{min-height:560px;max-width:none;padding-top:72px;padding-bottom:72px}.hub-end .end .end-shade{background:linear-gradient(180deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,.9) 60%)}}
-</style><link rel="stylesheet" href="assets/hub.css?v=1208a">
+</style><link rel="stylesheet" href="assets/hub.css?v=1208b">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
@@ -191,6 +192,8 @@ svg.ti{flex:none}
 
 <main id="main">
   <!-- 첫 화면 — 큰 제목 + 세로선 + 설명(<PageTitle>). 비전 문장은 dotincorp.com 회사소개 -->
+  <!-- 첫 화면 + 사진 띠를 한 오로라 바탕(.aura) 안에 — Impact 와 같은 기준 -->
+  <div class="aura k-top">
   <section class="ptitle" aria-labelledby="kTitle">
     <div class="rail pt-in">
       <div><span class="chip-o">Careers</span><h1 id="kTitle" data-words>함께 만들 사람을 찾습니다</h1></div>
@@ -199,11 +202,9 @@ svg.ti{flex:none}
     </div>
   </section>
 
-  <!-- 사진 띠 — 실제 사진만, 천천히 흐름 · 멈춤 버튼 · 마우스나 초점이 오면 멈춤 -->
-  <section class="pstrip" aria-label="닷 제품을 쓰는 사람들">
-    <ul><li><img src="assets/co-two-people.webp" alt="두 사람이 책상에 앉아 닷 패드를 함께 만지며 웃고 있습니다." loading="lazy" decoding="async"></li><li><img src="assets/co-story-0.webp" alt="선글라스를 쓴 사람이 소파에 앉아 노트북 옆 닷 패드를 읽고 있습니다." loading="lazy" decoding="async"></li><li><img src="assets/pins-graph.webp" alt="닷 패드 핀으로 솟은 그림을 손가락으로 읽고 있습니다." loading="lazy" decoding="async"></li><li><img src="assets/co-story-1.webp" alt="한 사람이 두 손으로 닷 패드를 읽고 있습니다." loading="lazy" decoding="async"></li><li><img src="assets/co-people.jpg" alt="여러 사람이 닷 패드를 둘러싸고 시연을 보고 있습니다." loading="lazy" decoding="async"></li><li><img src="assets/iai-desk-v4.webp" alt="노트북 옆 닷 패드에 손을 올려 그림을 읽고 있습니다." loading="lazy" decoding="async"></li><li><img src="assets/co-story-2.webp" alt="대회 상패와 닷 제품 상자를 든 학생이 웃고 있습니다." loading="lazy" decoding="async"></li><li><img src="assets/co-demo.webp" alt="탁자 위 닷 패드를 두 손으로 읽고 있습니다." loading="lazy" decoding="async"></li><li aria-hidden="true"><img src="assets/co-two-people.webp" alt="" loading="lazy" decoding="async"></li><li aria-hidden="true"><img src="assets/co-story-0.webp" alt="" loading="lazy" decoding="async"></li><li aria-hidden="true"><img src="assets/pins-graph.webp" alt="" loading="lazy" decoding="async"></li><li aria-hidden="true"><img src="assets/co-story-1.webp" alt="" loading="lazy" decoding="async"></li><li aria-hidden="true"><img src="assets/co-people.jpg" alt="" loading="lazy" decoding="async"></li><li aria-hidden="true"><img src="assets/iai-desk-v4.webp" alt="" loading="lazy" decoding="async"></li><li aria-hidden="true"><img src="assets/co-story-2.webp" alt="" loading="lazy" decoding="async"></li><li aria-hidden="true"><img src="assets/co-demo.webp" alt="" loading="lazy" decoding="async"></li></ul>
-    <button class="vctl" type="button" aria-label="사진 띠 움직임 멈춤"></button>
-  </section>
+  <!-- 사진 띠(<Ticker>) — Impact 와 같은 공용 부품. 실제 사진만, 키보드 초점이 오면 멈춤 -->
+  <div class="ticker" tabindex="0" aria-label="닷 제품을 쓰는 사람들 사진 — 키보드 초점을 두면 멈춥니다"><div class="ticker-track"><figure class="ticker-item big" style="--w:560px;--h:600px;margin:0"><img src="assets/co-two-people.webp" alt="두 사람이 책상에 앉아 닷 패드를 함께 만지며 웃고 있습니다." loading="lazy" decoding="async"></figure><figure class="ticker-item" style="--w:420px;--h:480px;margin:0"><img src="assets/co-story-0.webp" alt="선글라스를 쓴 사람이 소파에 앉아 노트북 옆 닷 패드를 읽고 있습니다." loading="lazy" decoding="async"></figure><figure class="ticker-item" style="--w:640px;--h:420px;margin:0"><img src="assets/pins-graph.webp" alt="닷 패드 핀으로 솟은 그림을 손가락으로 읽고 있습니다." loading="lazy" decoding="async"></figure><figure class="ticker-item big" style="--w:540px;--h:560px;margin:0"><img src="assets/co-story-1.webp" alt="한 사람이 두 손으로 닷 패드를 읽고 있습니다." loading="lazy" decoding="async"></figure><figure class="ticker-item" style="--w:400px;--h:460px;margin:0"><img src="assets/co-people.jpg" alt="여러 사람이 닷 패드를 둘러싸고 시연을 보고 있습니다." loading="lazy" decoding="async"></figure><figure class="ticker-item" style="--w:460px;--h:400px;margin:0"><img src="assets/iai-desk-v4.webp" alt="노트북 옆 닷 패드에 손을 올려 그림을 읽고 있습니다." loading="lazy" decoding="async"></figure><figure class="ticker-item" style="--w:600px;--h:440px;margin:0"><img src="assets/co-story-2.webp" alt="대회 상패와 닷 제품 상자를 든 학생이 웃고 있습니다." loading="lazy" decoding="async"></figure><figure class="ticker-item big" style="--w:420px;--h:520px;margin:0"><img src="assets/co-demo.webp" alt="탁자 위 닷 패드를 두 손으로 읽고 있습니다." loading="lazy" decoding="async"></figure></div></div>
+  </div>
 
   <!-- 일하는 방식 01–03(<Pillars>) -->
   <section class="rail hsec" aria-labelledby="howTitle">
@@ -312,6 +313,6 @@ svg.ti{flex:none}
 
 <script src="assets/site.js?v=1205e" defer></script>
 <script src="assets/mega.js?v=1208r" defer></script>
-<script src="assets/hub.js?v=1208a" defer></script>
+<script src="assets/hub.js?v=1208b" defer></script>
 </body>
 </html>

@@ -186,14 +186,6 @@
 .steps h3{margin:0;font:400 clamp(20px,1.6vw,24px)/1.25 var(--f-display)}
 .steps p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.6;word-break:keep-all}
 
-/* <PhotoStrip> 사진 띠 — 천천히 흐름, 멈춤 버튼, 움직임 줄이기면 멈춤 */
-.pstrip{position:relative;overflow:hidden;padding:0 0 clamp(56px,9vh,104px)}
-.pstrip ul{list-style:none;margin:0;padding:0;display:flex;gap:16px;width:max-content;animation:pstrip 70s linear infinite}
-.pstrip.paused ul,.pstrip:hover ul,.pstrip:focus-within ul{animation-play-state:paused}
-.pstrip li{flex:none;height:clamp(220px,28vw,380px);border-radius:var(--r-card);overflow:hidden;background:#e4e2de}
-.pstrip img{height:100%;width:auto;display:block}
-.pstrip .vctl{position:absolute;right:var(--g);bottom:clamp(14px,2vh,24px)}
-@keyframes pstrip{to{transform:translateX(-50%)}}
 
 /* ---------- <ContactHero> 추상 핀 배경 + 문의 양식 (contact) ---------- */
 .chero{position:relative;padding-top:72px;overflow:hidden;isolation:isolate}
@@ -280,10 +272,8 @@
   .cform .row2,.cform .prods{grid-template-columns:1fr}
   .chero::after{background:linear-gradient(180deg,rgba(11,13,14,.75) 0%,rgba(11,13,14,.9) 60%)}
   .cways{margin-top:8px}
-  .pstrip li{height:220px}
 }
 @media (prefers-reduced-motion:reduce){
-  .pstrip ul{animation:none}
   .lib-sec.in,.tabpanel-in{animation:none}
   .gviz::before,.mcard .ph img,.gcard .go svg,.mcard .go svg,.roles a{transition:none}
 }

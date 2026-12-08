@@ -1,7 +1,7 @@
 /* 지원·회사 허브 동작 (contact · careers · guides · developers) — 12/08
    모든 동작은 data-* 속성으로 켠다. React 때: 아래 함수 하나 = 훅/컴포넌트 하나.
    filterGroup → <FilterChips>/<SideFilter> + useQueryParam · tabs → <Tabs> · copy → <CopyButton>
-   contactForm → <ContactForm> · dotField → <DotField> · strip → <PhotoStrip> */
+   contactForm → <ContactForm> · dotField → <DotField> */
 (function(){
 'use strict';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -70,13 +70,6 @@ function copy(btn){
     function ok(){var lab=btn.querySelector('.t');if(lab){lab.textContent='복사했습니다';setTimeout(function(){lab.textContent='복사'},1800)}if(live)live.textContent='코드를 복사했습니다.'}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){if(live)live.textContent='복사하지 못했습니다. 직접 선택해서 복사해 주세요.'})}
   });
-}
-
-/* ---- 사진 띠: 멈춤 버튼 ---- */
-function strip(box){
-  var b=box.querySelector('.vctl');if(!b)return;var on=reduce;
-  if(reduce)box.classList.add('paused');pauseBtn(b,on,'사진 띠 움직임');
-  b.addEventListener('click',function(){on=!on;box.classList.toggle('paused',on);pauseBtn(b,on,'사진 띠 움직임')});
 }
 
 /* ---- 추상 핀 배경(<DotField>): 닷패드 핀처럼 촘촘한 점. 물결이 지나가며 핀이 솟고(밝고 커짐) 색은 주황→보라.
@@ -169,7 +162,6 @@ function init(){
   $$('[data-tabs]').forEach(tabs);
   $$('[data-variants]').forEach(variants);
   $$('.code .copy').forEach(copy);
-  $$('.pstrip').forEach(strip);
   $$('canvas.dotfield').forEach(dotField);
   $$('form.cform').forEach(contactForm);
 }
