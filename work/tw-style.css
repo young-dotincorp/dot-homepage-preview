@@ -236,7 +236,7 @@ svg.ti{flex:none}
 .stg-tabs b{font:500 15px/1.3 var(--f-body);word-break:keep-all}
 .stg-tabs .bar{position:absolute;left:0;right:14px;top:-1px;height:2px;border-radius:2px;overflow:hidden}
 .stg-tabs button[aria-selected="true"] .bar{background:rgba(14,17,19,.12)}
-.stg-tabs .bar i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,#f08a63,#c48af0)}
+.stg-tabs .bar i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,#f77745,#b462f3)}
 .stg-tabs button:focus-visible{outline:2px solid #f15b2b;outline-offset:4px;border-radius:6px}
 .stg{margin:clamp(8px,1.4vh,16px) var(--g) 0}
 .stg-media{position:relative;aspect-ratio:16/9;border-radius:var(--r-frame);overflow:hidden;background:#f6f6f4}

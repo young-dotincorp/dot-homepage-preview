@@ -155,7 +155,7 @@ news_css = """
 .pc a:hover .tt{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 /* 미디어 문의 띠 — press kit 자리. 오른쪽 끝이 사이트 그라데이션으로 번진다 */
 .mk{position:relative;display:flex;align-items:center;min-height:200px;margin:0 var(--g);padding:clamp(28px,3vw,44px);border-radius:var(--r-frame);background:#ebebe8;overflow:hidden;isolation:isolate}
-.mk::after{content:"";position:absolute;inset:0 0 0 45%;z-index:-1;background:linear-gradient(90deg,rgba(235,235,232,0),rgba(240,138,99,.55) 55%,rgba(196,138,240,.65));}
+.mk::after{content:"";position:absolute;inset:0 0 0 45%;z-index:-1;background:linear-gradient(90deg,rgba(235,235,232,0),rgba(247,119,69,.55) 55%,rgba(180,98,243,.65));}
 .mk p{margin:0 0 20px;font:400 clamp(22px,2vw,30px)/1.3 var(--f-display);letter-spacing:-.01em;word-break:keep-all}
 .mk .pbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500}
 .so{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);align-content:start}
@@ -175,7 +175,7 @@ news_css = """
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .more{display:flex;justify-content:center;padding:clamp(40px,6vh,64px) 0 clamp(96px,14vh,160px)}
 @media (max-width:1024px){.ps-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:860px){.ps-in{grid-template-columns:1fr}.ps-h{position:static;border-right:0;padding-bottom:28px}.ps-g,.so{grid-template-columns:1fr 1fr}.mk::after{inset:55% 0 0 0;background:linear-gradient(180deg,rgba(235,235,232,0),rgba(240,138,99,.5),rgba(196,138,240,.6))}}
+@media (max-width:860px){.ps-in{grid-template-columns:1fr}.ps-h{position:static;border-right:0;padding-bottom:28px}.ps-g,.so{grid-template-columns:1fr 1fr}.mk::after{inset:55% 0 0 0;background:linear-gradient(180deg,rgba(235,235,232,0),rgba(247,119,69,.5),rgba(180,98,243,.6))}}
 @media (max-width:560px){.ps-g{grid-template-columns:1fr}.nh .pane{padding:64px 20px}}
 @media (prefers-reduced-motion:reduce){.pc .th img,.so a{transition:none}}
 """
@@ -321,7 +321,7 @@ def pinart(kind, icon, label):
             f'<rect x="{gx0 - p/2:.2f}" y="{gy0 - p/2:.2f}" width="{C*p:.1f}" height="{R*p:.1f}" fill="url(#pinF)"/>')
     ic = ''.join(f'<path d="{d}"/>' for d in IC[icon])
     return (f'<svg class="pinart" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
-            f'<defs><linearGradient id="pinG" gradientUnits="userSpaceOnUse" x1="260" y1="60" x2="610" y2="280"><stop offset="0" stop-color="#f08a63"/><stop offset=".5" stop-color="#c48af0"/><stop offset="1" stop-color="#f6a27f"/></linearGradient></defs>'
+            f'<defs><linearGradient id="pinG" gradientUnits="userSpaceOnUse" x1="260" y1="60" x2="610" y2="280"><stop offset="0" stop-color="#f77745"/><stop offset=".5" stop-color="#b462f3"/><stop offset="1" stop-color="#fb8e60"/></linearGradient></defs>'
             f'<g transform="translate(64 140) scale(4.2)"><g class="ln" style="stroke-width:.4">{ic}</g></g>'
             f'<text x="114" y="300" text-anchor="middle" style="font:500 13px var(--f-mono);letter-spacing:.06em;fill:#6e6e73">{label}</text>'
             f'<path class="ar" d="M178 190 C205 190 220 190 250 190"/>'
@@ -390,7 +390,7 @@ part_css = """
 /* 어두운 구역(Tactile Worlds 페이지 .ask 와 같은 #1d1c1b) — 로고 띠 + 기술 파트너 */
 .p-dark{position:relative;background:#1d1c1b;color:var(--on-night);overflow:hidden;isolation:isolate}
 .p-dark .rail{border-color:rgba(255,255,255,.1)}
-.p-trust.p-dark::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;background:radial-gradient(40% 50% at 15% 10%,rgba(240,138,99,.22),transparent 70%),radial-gradient(40% 50% at 90% 30%,rgba(196,138,240,.2),transparent 70%)}
+.p-trust.p-dark::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;background:radial-gradient(40% 50% at 15% 10%,rgba(247,119,69,.22),transparent 70%),radial-gradient(40% 50% at 90% 30%,rgba(180,98,243,.2),transparent 70%)}
 .p-dark .trust-head{border-top-color:rgba(255,255,255,.14)}
 .p-dark .trust-head p,.p-dark .idx-head p,.p-dark .tile p{color:rgba(243,244,242,.68)}
 .p-dark .marquee .logo img,.p-dark .tp-lg img{filter:brightness(0) invert(1);opacity:.78}

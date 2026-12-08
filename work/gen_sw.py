@@ -81,7 +81,7 @@ sw_css = """
 .tl-ic{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:999px;background:rgba(255,255,255,.75);color:var(--ink)}
 /* 어두운 견주기 — Tactile Worlds 페이지 .ask 와 같은 #1d1c1b */
 .p-dark{position:relative;background:#1d1c1b;color:var(--on-night);overflow:hidden;isolation:isolate}
-.p-dark::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;background:radial-gradient(40% 50% at 12% 10%,rgba(240,138,99,.2),transparent 70%),radial-gradient(40% 50% at 88% 30%,rgba(196,138,240,.18),transparent 70%)}
+.p-dark::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;background:radial-gradient(40% 50% at 12% 10%,rgba(247,119,69,.2),transparent 70%),radial-gradient(40% 50% at 88% 30%,rgba(180,98,243,.18),transparent 70%)}
 .p-dark .rail{border-color:rgba(255,255,255,.1)}
 .s-cmp .rail{padding:clamp(80px,12vh,140px) 0}
 .cmp-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:0 var(--g) clamp(40px,6vh,64px)}
@@ -96,7 +96,7 @@ col.c1{width:30%}
 .cmp th,.cmp td{padding:clamp(22px,3vh,32px) clamp(12px,1.6vw,24px);text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.12);word-break:keep-all}
 .cmp thead td,.cmp thead th{border-top:0;vertical-align:bottom;padding-top:clamp(18px,2.4vh,26px);padding-bottom:clamp(16px,2.2vh,22px);font:500 13px/1.4 var(--f-mono);letter-spacing:.04em;color:rgba(243,244,242,.56)}
 .cmp thead th b{display:block;margin-top:8px;font:400 clamp(20px,1.8vw,26px)/1.2 var(--f-display);letter-spacing:-.01em;color:var(--on-night)}
-.cmp thead th.hl b{background:linear-gradient(90deg,#f08a63,#c48af0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cmp thead th.hl b{background:linear-gradient(90deg,#f77745,#b462f3);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cmp tbody th{font-weight:400}
 .cmp tbody th b{display:block;font:500 17px/1.35 var(--f-body);color:var(--on-night)}
 .cmp tbody th span{display:block;margin-top:6px;font-size:14px;color:rgba(243,244,242,.56)}
@@ -106,7 +106,7 @@ col.c1{width:30%}
 .cmp .hl{background:rgba(255,255,255,.05)}
 .cmp thead th.hl{border-radius:var(--r-card) var(--r-card) 0 0}
 .cmp tbody tr:last-child .hl{border-radius:0 0 var(--r-card) var(--r-card)}
-.cmp td.hl i{display:block;height:2px;margin-top:16px;border-radius:2px;background:linear-gradient(90deg,#f08a63,#c48af0);opacity:.85}
+.cmp td.hl i{display:block;height:2px;margin-top:16px;border-radius:2px;background:linear-gradient(90deg,#f77745,#b462f3);opacity:.85}
 .cmp-note{margin:clamp(20px,3vh,28px) 0 0;font-size:14px;color:rgba(243,244,242,.56)}
 @media (max-width:860px){col.c1{width:26%}.cmp th,.cmp td{padding-left:10px;padding-right:10px}.cmp tbody th span{display:none}.cmp thead th b{font-size:18px}}
 .s-how{padding:clamp(80px,12vh,140px) 0}
