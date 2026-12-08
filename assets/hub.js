@@ -1,7 +1,7 @@
 /* 지원·회사 허브 동작 (contact · careers · guides · developers) — 12/08
    모든 동작은 data-* 속성으로 켠다. React 때: 아래 함수 하나 = 훅/컴포넌트 하나.
    filterGroup → <FilterChips>/<SideFilter> + useQueryParam · tabs → <Tabs> · copy → <CopyButton>
-   contactForm → <ContactForm> · dotField → <DotField> */
+   contactForm → <ContactForm> · roleFilter → <SelectFilter> · pick → 지원 분야 미리 고르기 */
 (function(){
 'use strict';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -62,7 +62,7 @@ function variants(box){
     cs.forEach(function(c){c.hidden=c.getAttribute('data-v')!==v})})});
 }
 
-/* ---- 복사: button.copy 가 같은 .code 의 pre 글자를 복사하고, 결과를 읽어 준다 ---- */
+/* ---- 복사: button.cbtn 가 같은 .code 의 pre 글자를 복사하고, 결과를 읽어 준다 ---- */
 function copy(btn){
   btn.addEventListener('click',function(){
     var pre=btn.closest('.code').querySelector('pre');var txt=$$('.l',pre).map(function(l){return l.textContent}).join('\n');
@@ -72,37 +72,31 @@ function copy(btn){
   });
 }
 
-/* ---- 추상 핀 배경(<DotField>): 닷패드 핀처럼 촘촘한 점. 물결이 지나가며 핀이 솟고(밝고 커짐) 색은 주황→보라.
-   보일 때만 그리고, 탭이 숨으면 멈춘다. 움직임 줄이기면 한 장면만. 장식이므로 aria-hidden. ---- */
-function dotField(cv){
-  var ctx=cv.getContext('2d');if(!ctx)return;
-  var dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,gap=14,cols=0,rows=0,t0=performance.now(),raf=0,vis=true,stopped=reduce;
-  var btn=document.querySelector('[data-dotfield-ctl]');
-  var A=[247,119,69],B=[180,98,243];
-  function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);gap=W<700?11:14;cols=Math.ceil(W/gap)+1;rows=Math.ceil(H/gap)+1}
-  function draw(t){
-    ctx.clearRect(0,0,W,H);
-    var s=t/1000;
-    for(var y=0;y<rows;y++){for(var x=0;x<cols;x++){
-      var px=x*gap+(y%2?gap/2:0),py=y*gap;
-      var nx=px/W,ny=py/H;
-      // 두 물결이 겹쳐 지나간다 — 솟은 핀(h 0~1)
-      var w1=Math.sin(nx*6.2-s*.9+ny*2.4),w2=Math.sin(ny*7.5+s*.6-nx*3.1);
-      var h=Math.max(0,(w1*.6+w2*.4))*Math.max(0,1.15-nx*.2);h=h*h;
-      var r=1.1+h*2.3,a=.28+h*.72;
-      var m=Math.min(1,Math.max(0,nx*1.1-ny*.2)),c=[A[0]+(B[0]-A[0])*m|0,A[1]+(B[1]-A[1])*m|0,A[2]+(B[2]-A[2])*m|0];
-      ctx.fillStyle=h>.05?'rgba('+c[0]+','+c[1]+','+c[2]+','+a.toFixed(3)+')':'rgba(255,255,255,'+(.11+h*1.5).toFixed(3)+')';
-      ctx.beginPath();ctx.arc(px,py,r,0,6.2832);ctx.fill();
-    }}
+/* ---- 공고 고르기(<SelectFilter> + <RoleGroups>): [data-rolefilter] 의 select[data-by] 들(AND)로 [data-role] 을 거른다.
+   빈 분야 묶음은 접고, 개수를 읽어 준다. ?team= / ?loc= 로 처음 값을 받는다. ---- */
+function roleFilter(box){
+  var sels=$$('select[data-by]',box),items=$$('[data-role]'),groups=$$('[data-rgroup]');
+  var status=document.getElementById(box.getAttribute('data-status')||''),empty=document.getElementById(box.getAttribute('data-empty')||'');
+  var q=new URLSearchParams(location.search);
+  sels.forEach(function(s){var v=q.get(s.getAttribute('data-by'));if(v&&[].some.call(s.options,function(o){return o.value===v}))s.value=v});
+  function apply(){
+    var n=0;
+    items.forEach(function(it){var on=sels.every(function(s){return s.value==='all'||it.getAttribute('data-'+s.getAttribute('data-by'))===s.value});it.hidden=!on;if(on)n++});
+    groups.forEach(function(g){g.hidden=!g.querySelector('[data-role]:not([hidden])')});
+    var lab=sels.map(function(s){return s.value==='all'?'':s.options[s.selectedIndex].text}).filter(Boolean).join(' · ')||'전체';
+    if(status)status.textContent=lab+' · '+n+'개 자리';
+    if(empty)empty.hidden=n>0;
   }
-  function loop(now){draw(now-t0);raf=requestAnimationFrame(loop)}
-  function go(){cancelAnimationFrame(raf);if(!stopped&&vis&&!document.hidden)raf=requestAnimationFrame(loop);else draw(stopped?2600:performance.now()-t0)}
-  size();draw(2600);
-  window.addEventListener('resize',function(){size();go()});
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;go()}).observe(cv);
-  document.addEventListener('visibilitychange',go);
-  if(btn){pauseBtn(btn,stopped,'배경 움직임');btn.addEventListener('click',function(){stopped=!stopped;pauseBtn(btn,stopped,'배경 움직임');go()})}
-  go();
+  sels.forEach(function(s){s.addEventListener('change',apply)});apply();
+}
+
+/* ---- 지원하기 연결: a[data-pick] 을 누르면 지원서의 분야(radio name=team)를 미리 고르고, 이동 뒤 그 칸으로 초점 ---- */
+function pick(a){
+  a.addEventListener('click',function(){
+    var r=document.querySelector('form input[name=team][value="'+a.getAttribute('data-pick')+'"]');if(!r)return;
+    r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));
+    setTimeout(function(){r.focus({preventScroll:true})},reduce?0:450);
+  });
 }
 
 /* ---- 문의 양식(<ContactForm>): 브라우저 검사 + 한국어 안내, 오류 요약(링크) → 첫 오류로 초점.
@@ -112,8 +106,8 @@ var MSG={valueMissing:'{f}{을} 입력해 주세요.',typeMismatch:'{f} 형식�
 function josa(w){var c=w.charCodeAt(w.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'을':'를'}
 function contactForm(f){
   var sum=f.querySelector('.esum'),done=f.querySelector('.done');
-  var q=new URLSearchParams(location.search).get('type');
-  if(q){var r=f.querySelector('input[name=type][value="'+q+'"]');if(r)r.checked=true}
+  var qn=f.getAttribute('data-q'),q=qn&&new URLSearchParams(location.search).get(qn);
+  if(q){var r=f.querySelector('input[name="'+qn+'"][value="'+q+'"]');if(r)r.checked=true}
   var ta=f.querySelector('textarea'),cnt=f.querySelector('[data-count]');
   if(ta&&cnt){var mx=ta.getAttribute('maxlength');function upd(){cnt.textContent=ta.value.length+' / '+mx}ta.addEventListener('input',upd);upd()}
   function label(el){return el.getAttribute('data-name')||el.name}
@@ -121,19 +115,21 @@ function contactForm(f){
     var box=el.closest('[data-field]'),err=box&&box.querySelector('.err');var v=el.validity,m='';
     if(el.type==='radio'){var any=f.querySelector('input[name="'+el.name+'"]:checked');if(el.required&&!any)m='{f}{을} 골라 주세요.'}
     else if(el.type==='checkbox'){if(el.required&&!el.checked)m='{f}에 동의해 주세요.'}
+    else if(el.type==='file'){var fl=el.files&&el.files[0],mx=+el.getAttribute('data-max-mb')||0;
+      if(el.required&&!fl)m='{f}{을} 첨부해 주세요.';else if(fl&&mx&&fl.size>mx*1048576)m='{f} 파일이 '+mx+'MB보다 큽니다. 더 큰 파일은 메일로 보내 주세요.'}
     else if(!v.valid){for(var k in MSG){if(v[k]){m=MSG[k];break}}}
     var nm=label(el);m=m.replace('{f}',nm).replace('{을}',josa(nm)).replace('{n}',el.getAttribute('minlength')||'');
     var grp=el.type==='radio'?$$('input[name="'+el.name+'"]',f):[el];
     grp.forEach(function(g){if(m)g.setAttribute('aria-invalid','true');else g.removeAttribute('aria-invalid')});
     if(err)err.textContent=m;return m;
   }
-  $$('input,select,textarea',f).forEach(function(el){el.addEventListener(el.type==='radio'||el.type==='checkbox'?'change':'blur',function(){if(el.getAttribute('aria-invalid')||el.value)check(el)})});
+  $$('input,select,textarea',f).forEach(function(el){el.addEventListener(el.type==='radio'||el.type==='checkbox'||el.type==='file'?'change':'blur',function(){if(el.getAttribute('aria-invalid')||el.value)check(el)})});
   f.addEventListener('submit',function(e){
     e.preventDefault();done.textContent='';
     var seen={},errs=[];
     $$('[required]',f).forEach(function(el){if(el.type==='radio'){if(seen[el.name])return;seen[el.name]=1}
       var m=check(el);if(m)errs.push({el:el,m:m})});
-    var em=f.querySelector('input[type=email]');if(em&&em.value&&!em.required){var m2=check(em);if(m2)errs.push({el:em,m:m2})}
+    $$('input[type=email]:not([required]),input[type=file]:not([required])',f).forEach(function(x){var m2=check(x);if(m2)errs.push({el:x,m:m2})});
     if(errs.length){
       sum.hidden=false;
       sum.querySelector('ul').innerHTML=errs.map(function(x){var id=x.el.id||(x.el.closest('fieldset')||{}).id;return '<li><a href="#'+id+'">'+x.m+'</a></li>'}).join('');
@@ -143,7 +139,7 @@ function contactForm(f){
       return;
     }
     sum.hidden=true;
-    done.textContent='입력하신 내용을 확인했습니다. 지금은 시안 페이지라 실제로 보내지지 않습니다. 정식 페이지에서는 담당자에게 바로 전달됩니다.';
+    done.textContent=f.getAttribute('data-done')||'입력하신 내용을 확인했습니다.';
     done.focus();
   });
 }
@@ -156,13 +152,60 @@ function faq(box){
     if(!open){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false}})});
 }
 
+/* ---- 고르기 상자(<Select>): select.csel 을 우리 모양(버튼 + 목록, Tabler chevron)으로. 값은 원래 select 에 그대로 넣고 change 를 보낸다.
+   키보드: 열기 Enter·Space·↓ · 옮기기 ↑↓ Home End · 첫 글자 · 고르기 Enter · 닫기 Esc·Tab. 목록은 role=listbox, 칸은 role=option ---- */
+var CHEV='<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg>';
+var CHECK='<svg class="ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>';
+var selN=0;
+function cselect(sel){
+  var id='cs'+(++selN),lab=document.querySelector('label[for="'+sel.id+'"]');
+  var wrap=document.createElement('div');wrap.className='csel-w';
+  var btn=document.createElement('button');btn.type='button';btn.className='csel-b';btn.id=id+'b';
+  btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',id+'l');
+  if(lab){lab.id=lab.id||id+'lab';btn.setAttribute('aria-labelledby',lab.id+' '+id+'b');lab.setAttribute('for',id+'b')}
+  var list=document.createElement('ul');list.className='csel-l';list.id=id+'l';list.setAttribute('role','listbox');list.tabIndex=-1;list.hidden=true;
+  if(lab)list.setAttribute('aria-labelledby',lab.id);
+  var opts=[].map.call(sel.options,function(o,i){var li=document.createElement('li');li.setAttribute('role','option');li.id=id+'o'+i;li.dataset.v=o.value;li.innerHTML='<span>'+o.text+'</span>'+CHECK;list.appendChild(li);return li});
+  sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);wrap.appendChild(btn);wrap.appendChild(list);
+  sel.classList.add('csel-n');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
+  var act=0;
+  function paint(){var i=sel.selectedIndex;btn.innerHTML='<span>'+sel.options[i].text+'</span>'+CHEV;opts.forEach(function(o,k){o.setAttribute('aria-selected',k===i?'true':'false')})}
+  function hi(k){act=Math.max(0,Math.min(opts.length-1,k));opts.forEach(function(o,n){o.classList.toggle('act',n===act)});list.setAttribute('aria-activedescendant',opts[act].id);opts[act].scrollIntoView({block:'nearest'})}
+  function open(){list.hidden=false;wrap.classList.add('on');btn.setAttribute('aria-expanded','true');hi(sel.selectedIndex);list.focus()}
+  function close(f){list.hidden=true;wrap.classList.remove('on');btn.setAttribute('aria-expanded','false');if(f)btn.focus()}
+  function choose(k){if(sel.selectedIndex!==k){sel.selectedIndex=k;sel.dispatchEvent(new Event('change',{bubbles:true}))}paint();close(true)}
+  btn.addEventListener('click',function(){list.hidden?open():close(true)});
+  btn.addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','Enter',' '].indexOf(e.key)>-1){e.preventDefault();open()}});
+  var typed='',tt=0;
+  list.addEventListener('keydown',function(e){var k=e.key;
+    if(k==='ArrowDown'){e.preventDefault();hi(act+1)}else if(k==='ArrowUp'){e.preventDefault();hi(act-1)}
+    else if(k==='Home'){e.preventDefault();hi(0)}else if(k==='End'){e.preventDefault();hi(opts.length-1)}
+    else if(k==='Enter'||k===' '){e.preventDefault();choose(act)}else if(k==='Escape'){e.preventDefault();close(true)}else if(k==='Tab'){close(false)}
+    else if(k.length===1){clearTimeout(tt);typed+=k.toLowerCase();tt=setTimeout(function(){typed=''},600);
+      var f=opts.findIndex(function(o){return o.textContent.toLowerCase().indexOf(typed)===0});if(f>-1)hi(f)}});
+  opts.forEach(function(o,k){o.addEventListener('click',function(){choose(k)});o.addEventListener('mousemove',function(){if(act!==k)hi(k)})});
+  document.addEventListener('pointerdown',function(e){if(!wrap.contains(e.target)&&!list.hidden)close(false)});
+  sel.addEventListener('change',paint);paint();
+}
+
+/* ---- 파일 고르기(<FilePick>): 고른 파일 이름과 크기를 보여 주고 읽어 준다 ---- */
+function filePick(inp){
+  var nm=document.getElementById(inp.id+'N');
+  inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];
+    nm.textContent=f?f.name+' ('+(f.size>1048576?(f.size/1048576).toFixed(1)+'MB':Math.max(1,Math.round(f.size/1024))+'KB')+')':'선택된 파일 없음';
+    inp.closest('.fpick').classList.toggle('has',!!f)});
+}
+
 function init(){
+  $$('select.csel').forEach(cselect);
+  $$('input.fin').forEach(filePick);
   $$('[data-faq]').forEach(faq);
   $$('[data-filter]').forEach(filterGroup);
   $$('[data-tabs]').forEach(tabs);
   $$('[data-variants]').forEach(variants);
-  $$('.code .copy').forEach(copy);
-  $$('canvas.dotfield').forEach(dotField);
+  $$('.code .cbtn').forEach(copy);
+  $$('[data-rolefilter]').forEach(roleFilter);
+  $$('a[data-pick]').forEach(pick);
   $$('form.cform').forEach(contactForm);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

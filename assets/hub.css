@@ -91,9 +91,9 @@
 .code pre .l{display:block;white-space:pre}
 .code pre .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.2em;margin-right:1em;text-align:right;color:rgba(255,255,255,.28);text-indent:0}
 .code .c{color:#8e9497}.code .s{color:#ffb08f}.code .k{color:#d6a8ff}
-.copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:transparent;color:var(--on-night);font:500 12px/1 var(--f-body);cursor:pointer}
-.copy:hover{background:rgba(255,255,255,.08)}
-.copy svg{width:14px;height:14px}
+.cbtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:transparent;color:var(--on-night);font:500 12px/1 var(--f-body);cursor:pointer}
+.cbtn:hover{background:rgba(255,255,255,.08)}
+.cbtn svg{width:14px;height:14px}
 
 /* <StatRow4> 큰 숫자 넷 (Marengo 숫자 줄) */
 .stat4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.12)}
@@ -163,21 +163,42 @@
 .vgrid p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.6;word-break:keep-all}
 .tabpanel-in{animation:hubin .45s var(--ease-out) both}
 
-/* <RoleList> 채용 공고 목록 + 직군 칩 */
-.roles-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--g) 20px}
-.roles-bar [role=status]{font-size:14px;color:var(--ink-2)}
-.roles{list-style:none;margin:0;padding:0 var(--g)}
-.roles li[hidden]{display:none}
-.roles a{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) 40px;gap:16px;align-items:center;min-height:88px;padding:18px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:padding .3s var(--ease-out),background .3s}
-.roles li:first-child a{border-top:1px solid rgba(14,17,19,.2)}
-.roles a:hover{padding-left:12px;padding-right:12px;background:rgba(14,17,19,.03)}
-.roles .t{font:400 clamp(19px,1.6vw,24px)/1.3 var(--f-display);word-break:keep-all}
-.roles .t small{display:block;margin-top:6px;font:400 14px/1.4 var(--f-body);color:var(--muted)}
-.roles .m{color:var(--ink-2);font-size:15px}
-.roles .arw{justify-self:end;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(14,17,19,.14)}
-.roles .arw svg{width:16px;height:16px}
+/* <SelectFilter> + <RoleGroups> 분야 · 근무지 고르기 + 분야별 묶음(왼쪽 이름 | 세로선 | 오른쪽 카드) */
+.rsel{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;padding:0 var(--g) clamp(24px,4vh,40px)}
+.rsel > div{flex:1 1 240px;max-width:360px}
+.rsel .lb{display:block;margin-bottom:8px;font-weight:500;font-size:14px}
+.rsel [role=status]{margin:0 0 14px auto;font-size:14px;color:var(--ink-2)}
+.rgroups{border-top:1px solid var(--line)}
+.rgroup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);border-bottom:1px solid var(--line)}
+.rgroup[hidden]{display:none}
+.rgroup h3{margin:0;padding:clamp(28px,4vh,40px) var(--g);border-right:1px solid var(--line);font:400 clamp(22px,1.9vw,30px)/1.2 var(--f-display);letter-spacing:-.01em}
+.rgroup ul{list-style:none;margin:0;padding:clamp(20px,3vh,32px) var(--g);display:flex;flex-direction:column;gap:12px}
+.rgroup li[hidden]{display:none}
+.rcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:22px 26px;border-radius:var(--r-card);background:rgba(14,17,19,.04);color:inherit;text-decoration:none;transition:background .3s}
+.rcard:hover{background:rgba(14,17,19,.07)}
+.rcard .t{font:400 clamp(18px,1.45vw,22px)/1.3 var(--f-display);word-break:keep-all}
+.rcard .m{grid-column:1;font-size:14px;color:var(--ink-2)}
+.rcard .ex{display:inline-flex;align-items:center;height:20px;margin-left:6px;padding:0 7px;border-radius:5px;background:rgba(241,91,43,.1);color:#b23c12;font:500 11px/1 var(--f-mono)}
+.rcard .ap{grid-column:2;grid-row:1 / span 2;display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
+.rcard .ap svg{width:16px;height:16px;transition:transform .3s var(--ease-out)}
+.rcard:hover .ap svg{transform:translateX(3px)}
 .roles-empty{margin:0;padding:40px var(--g);color:var(--ink-2)}
 .roles-empty[hidden]{display:none}
+
+/* <ApplyForm> 왼쪽 회색 판(분야 안내) + 오른쪽 흰 판 양식 */
+.apply{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);margin:clamp(72px,11vh,128px) var(--g) 0;border-radius:var(--r-frame);background:rgba(14,17,19,.04);overflow:hidden}
+.apply-l{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:clamp(32px,4vw,64px)}
+.apply-l h2{margin:0;font:400 clamp(34px,3.6vw,56px)/1.05 var(--f-display);letter-spacing:-.025em}
+.apply-l .tag{margin:0;color:var(--ink-2);font-size:clamp(16px,1.2vw,18px)}
+.apply-f{border-radius:var(--r-frame);margin:8px;box-shadow:none}
+.cform .teams{display:flex;flex-direction:column;gap:10px}
+.cform .rad input{border-radius:50%}
+.cform .fnote{margin:-6px 0 0;font-size:13px;color:#b23c12;line-height:1.6}
+.cform .consent{max-height:220px;overflow:auto;padding:18px 20px;border:1px solid rgba(14,17,19,.14);border-radius:12px;background:#fbfbfa;font-size:14px;line-height:1.6;color:var(--ink-2)}
+.cform .consent:focus-visible{outline:2px solid var(--dot);outline-offset:2px}
+.cform .consent h3{margin:0 0 8px;font:500 16px/1.4 var(--f-body);color:var(--ink)}
+.cform .consent h4{margin:14px 0 4px;font:500 14px/1.4 var(--f-body);color:var(--ink)}
+.cform .consent p{margin:0}
 
 /* <Steps> 채용 과정 단계 */
 .steps{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);counter-reset:st}
@@ -187,24 +208,30 @@
 .steps p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.6;word-break:keep-all}
 
 
-/* ---------- <ContactHero> 추상 핀 배경 + 문의 양식 (contact) ---------- */
-.chero{position:relative;padding-top:72px;overflow:hidden;isolation:isolate}
-.chero canvas.dotfield{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
-.chero{background:radial-gradient(45% 55% at 88% 25%,rgba(180,98,243,.22) 0%,rgba(180,98,243,0) 70%),radial-gradient(40% 50% at 10% 90%,rgba(247,119,69,.16) 0%,rgba(247,119,69,0) 70%),#0b0d0e}
-.chero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(11,13,14,.82) 0%,rgba(11,13,14,.4) 42%,rgba(11,13,14,.05) 100%)}
-.chero .rail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--g);padding:clamp(56px,9vh,104px) var(--g) clamp(56px,9vh,104px)}
-.chero .l{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.chero h1{margin:0;font:400 clamp(44px,5.6vw,88px)/1.02 var(--f-display);letter-spacing:-.035em;word-break:keep-all}
-.chero .l > p{margin:0;max-width:40ch;font-size:clamp(16px,1.25vw,19px);line-height:1.6;word-break:keep-all}
-.cways{list-style:none;margin:auto 0 0;padding:24px 0 0;display:flex;flex-direction:column;gap:2px;width:100%;max-width:440px;border-top:1px solid rgba(255,255,255,.14)}
-.cways a,.cways span.v{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;color:var(--on-night);text-decoration:none}
-.cways .k{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on-night-2)}
+/* ---------- <ContactHero> 밝은 바탕 + 큰 점자 칸 추상 (contact) ----------
+   점 여섯(2열×3행) 중 1·4·5 가 솟은 «d»(Dot). 솟은 점은 강조색 그라데이션, 나머지는 옅은 점. 들어올 때 한 번만 떠오름 */
+.chero2{position:relative;padding-top:72px;overflow:hidden;isolation:isolate;background:var(--paper)}
+.chero2 .rail{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--g);padding:clamp(56px,10vh,120px) var(--g) clamp(64px,10vh,120px);border-color:transparent}
+.chero2 .l{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.chero2 h1{margin:0;font:400 clamp(44px,5.6vw,88px)/1.02 var(--f-display);letter-spacing:-.035em;word-break:keep-all}
+.chero2 .l > p{margin:0;max-width:40ch;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.cbraille{position:absolute;z-index:0;left:24%;top:120px;display:grid;grid-template-columns:repeat(2,var(--bd));grid-template-rows:repeat(3,var(--bd));grid-auto-flow:column;gap:calc(var(--bd) * .28);--bd:clamp(240px,24vw,400px);transform:rotate(-28deg);transform-origin:0 0;pointer-events:none}
+.cbraille i{display:block;border-radius:50%;background:radial-gradient(60% 60% at 50% 40%,rgba(14,17,19,.05) 0%,rgba(14,17,19,.025) 60%,rgba(14,17,19,0) 72%);filter:blur(1px)}
+.cbraille i.on{filter:blur(18px);opacity:.92}
+.cbraille .b1{background:radial-gradient(circle at 35% 35%,#fb8e60 0%,#f77745 42%,rgba(247,119,69,0) 70%)}
+.cbraille .b4{background:radial-gradient(circle at 40% 35%,#f2a7c3 0%,#b462f3 50%,rgba(180,98,243,0) 72%)}
+.cbraille .b5{background:radial-gradient(circle at 40% 40%,#fbd1b4 0%,#f2a7c3 40%,#fb8e60 58%,rgba(251,142,96,0) 74%)}
+.cbraille i.on{animation:braillein 1.4s var(--ease-out) both}
+.cbraille .b4{animation-delay:.15s}.cbraille .b5{animation-delay:.3s}
+@keyframes braillein{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:.92;transform:none}}
+.cways{list-style:none;margin:auto 0 0;padding:24px 0 0;display:flex;flex-direction:column;gap:2px;width:100%;max-width:440px;border-top:1px solid var(--line)}
+.cways a,.cways span.v{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;color:var(--ink);text-decoration:none}
+.cways .k{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .cways b{font:400 18px/1.3 var(--f-display);user-select:all}
 .cways a:hover b{text-decoration:underline;text-underline-offset:4px}
-.dotfield-ctl{position:absolute;right:var(--g);bottom:20px;z-index:2}
 
 /* <ContactForm> 흰 판 양식 */
-.cform{align-self:start;display:flex;flex-direction:column;gap:22px;padding:clamp(24px,3vw,44px);border-radius:var(--r-frame);background:#fff;color:var(--ink);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.cform{align-self:start;display:flex;flex-direction:column;gap:22px;padding:clamp(24px,3vw,44px);border-radius:var(--r-frame);background:#fff;color:var(--ink);box-shadow:0 40px 80px -48px rgba(14,17,19,.35),0 0 0 1px rgba(14,17,19,.05)}
 .cform h2{margin:0;font:400 clamp(24px,2vw,30px)/1.2 var(--f-display);letter-spacing:-.01em}
 .cform .req-note{margin:-12px 0 0;font-size:14px;color:var(--muted)}
 .cform fieldset{margin:0;padding:0;border:0;min-width:0}
@@ -251,11 +278,9 @@
   .stat4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat4 li:nth-child(2){border-right:0}
   .stat4 li:nth-child(n+3){padding-top:28px}
-  .roles a{grid-template-columns:minmax(0,1fr) auto 40px}
-  .roles .m.x{display:none}
 }
 @media (max-width:860px){
-  .ptitle .rail.pt-in,.chero .rail{grid-template-columns:1fr}
+  .ptitle .rail.pt-in,.chero2 .rail{grid-template-columns:1fr}
   .lib{grid-template-columns:1fr}
   .lib-side{border-right:0;border-bottom:1px solid var(--line);padding-top:24px;padding-bottom:16px}
   .lib-side .in{position:static}
@@ -266,18 +291,71 @@
   .cgrid,.mcard,.vgrid,.pill3,.steps,.stmt{grid-template-columns:1fr}
   .stmt li{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
   .stat4 li{padding-left:var(--g);padding-right:var(--g)}
-  .roles a{grid-template-columns:minmax(0,1fr) 40px;gap:10px}
-  .roles .m{display:none}
-  .roles .t small{display:block}
+  .rgroup,.apply{grid-template-columns:1fr}
+  .rgroup h3{border-right:0;padding-bottom:0}
+  .rcard{grid-template-columns:1fr}
+  .rcard .ap{grid-column:1;grid-row:auto}
+  .cbraille{--bd:clamp(150px,44vw,220px);left:10%;top:200px;opacity:.7}
   .cform .row2,.cform .prods{grid-template-columns:1fr}
-  .chero::after{background:linear-gradient(180deg,rgba(11,13,14,.75) 0%,rgba(11,13,14,.9) 60%)}
   .cways{margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){
   .lib-sec.in,.tabpanel-in{animation:none}
-  .gviz::before,.mcard .ph img,.gcard .go svg,.mcard .go svg,.roles a{transition:none}
+  .gviz::before,.mcard .ph img,.gcard .go svg,.mcard .go svg,.rcard,.rcard .ap svg{transition:none}
+  .cbraille i.on{animation:none}
 }
-/* 어두운 구역 안 흰 판(양식)은 본래 글자색 */
+/* 어두운 구역 안 흰 판(양식)이 와도 본래 글자색 */
 .night .cform h2,.night .cform h3,.night .cform legend,.night .cform label{color:var(--ink)}
 .night .cform p{color:var(--muted)}
 .cform .hint [data-count]{flex:none;white-space:nowrap;padding-left:12px}
+.cform .draft{align-self:flex-start}
+
+/* ---------- 우리 모양 입력 부품 (12/08) — 시스템 모양 대신 토큰 + Tabler 아이콘 ---------- */
+/* <Select> 고르기 상자: 버튼 + 목록. 원래 select 는 숨겨 값만 담는다 */
+.csel-w{position:relative}
+.csel-n{position:absolute !important;width:1px !important;height:1px !important;opacity:0;pointer-events:none}
+.csel-b{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:52px;padding:0 14px 0 16px;border:1px solid rgba(14,17,19,.18);border-radius:12px;background:#fbfbfa;color:var(--ink);font:400 16px/1 var(--f-body);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.rsel .csel-b{background:#fff}
+.csel-b:hover{border-color:rgba(14,17,19,.4)}
+.csel-b:focus-visible,.csel-w.on .csel-b{outline:none;border-color:var(--ink);background:#fff}
+.csel-b .chev{flex:none;color:var(--ink-2);transition:transform .3s var(--ease-out)}
+.csel-w.on .csel-b .chev{transform:rotate(180deg)}
+.csel-l{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;margin:0;padding:6px;list-style:none;max-height:300px;overflow:auto;border-radius:14px;background:#fff;border:1px solid rgba(14,17,19,.1);box-shadow:0 24px 48px -20px rgba(14,17,19,.3);animation:cselin .22s var(--ease-out) both}
+.csel-l:focus{outline:none}
+.csel-l[hidden]{display:none}
+.csel-l li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 12px;border-radius:9px;font-size:15px;color:var(--ink);cursor:pointer}
+.csel-l li.act{background:rgba(14,17,19,.06)}
+.csel-l li .ok{color:var(--dot);opacity:0}
+.csel-l li[aria-selected=true]{font-weight:500}
+.csel-l li[aria-selected=true] .ok{opacity:1}
+@keyframes cselin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* <Check> <Radio> — 네모 6px · 원, 고르면 잉크색 + Tabler check */
+.cform .ck input[type=checkbox],.cform .ck input[type=radio]{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid rgba(14,17,19,.35);border-radius:6px;background:#fff center/14px 14px no-repeat;cursor:pointer;transition:background-color .2s,border-color .2s}
+.cform .ck input[type=radio]{border-radius:50%}
+.cform .ck input:hover{border-color:var(--ink)}
+.cform .ck input:checked{background-color:var(--ink);border-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E")}
+.cform .ck input[type=radio]:checked{background-image:none;box-shadow:inset 0 0 0 5px #fff}
+.cform .ck input:focus-visible{outline:2px solid var(--dot);outline-offset:2px}
+.cform .ck input[aria-invalid=true]{border-color:#c43d12}
+.cform .ck{align-items:center}
+.cform .agree .ck{align-items:flex-start}
+
+/* <FilePick> 파일 고르기 — 숨긴 input + 우리 버튼(Tabler paperclip) + 파일 이름 */
+.fpick{position:relative;display:flex;align-items:center;gap:10px}
+.fpick .fin{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}
+.fpick .fname{flex:1;min-width:0;display:flex;align-items:center;height:52px;padding:0 16px;border:1px solid rgba(14,17,19,.18);border-radius:12px;background:#fbfbfa;color:var(--muted);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;order:1}
+.fpick.has .fname{color:var(--ink)}
+.fpick .fbtn{order:2;flex:none;display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 20px;border:1px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:500 15px/1 var(--f-body);cursor:pointer;transition:background .2s}
+.fpick:hover .fbtn{background:rgba(14,17,19,.04)}
+.fpick:focus-within .fbtn{outline:2px solid var(--dot);outline-offset:2px}
+.fpick .fin[aria-invalid=true] ~ .fname{border-color:#c43d12;background:#fff8f5}
+@media (prefers-reduced-motion:reduce){.csel-l{animation:none}.csel-b .chev{transition:none}}
+
+/* 어두운 구역의 글자 그라데이션(.fx-sweep) — 바탕 글자색만 밝게, 강조 색 흐름은 메인과 같음 */
+.night .fx-sweep.lit{background-image:linear-gradient(100deg,var(--on-night) 0%,var(--on-night) 39%,#f77745 44%,#b462f3 50%,#fb8e60 56%,var(--on-night) 61%,var(--on-night) 100%)}
+@media (prefers-reduced-motion:reduce){.night .fx-sweep.lit{background:none}}
+.stat4 b .fx-sweep{display:inline-block}
+/* 어두운 구역의 구역 머리 — 설명 글자 밝게, 아래 간격 넓게 */
+.night .split p,.night .split .lined{color:var(--on-night-2)}
+.night .split{padding-bottom:clamp(36px,6vh,64px)}
