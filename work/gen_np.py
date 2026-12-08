@@ -48,7 +48,7 @@ def page(title, cur_href, css, main, extra=''):
     top = TOP.replace(f'href="{cur_href}"', f'href="{cur_href}" aria-current="page"') if cur_href else TOP
     foot = FOOT.replace(f'href="{cur_href}"', f'href="{cur_href}" aria-current="page"') if cur_href else FOOT
     h = HEAD.replace(re.search(r'<title>.*?</title>', HEAD).group(0), f'<title>{title} · Dot Inc. (시안)</title>')
-    h = h.replace('assets/site.css?v=1205e', 'assets/site.css?v=1208a')
+    h = h.replace('assets/site.css?v=1208e', 'assets/site.css?v=1208a')
     return h + '<style>\n' + BASE_CSS + css + '\n</style></head>\n' + top + '<main id="main">\n' + main + '\n</main>' + foot.replace('</body>', extra + '\n</body>')
 
 # ─────────────────────────── 뉴스룸 ───────────────────────────
@@ -451,7 +451,7 @@ part_css = """
 .p-idx .tile{border-radius:var(--r-card)}
 .wf-vis{border-radius:var(--r-card)}
 
-.sol-end .end{max-width:none;margin:0;border-radius:0;min-height:100vh;min-height:100svh}
+.sol-end .end{max-width:none;margin:0;border-radius:0}
 @media (max-width:860px){.duo2{grid-template-columns:1fr}.duo2 .glass{min-height:0}.flowmap.wide{aspect-ratio:1/1}.marquee .logo{height:72px}}
 @media (prefers-reduced-motion:reduce){.tile.tp,.marquee .logo img{transition:none}.tile.tp:hover{transform:none}}
 """

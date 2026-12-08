@@ -163,7 +163,7 @@ svg.ti{flex:none}
 .fa p{margin:0;padding:0 64px 28px 0;color:var(--ink-2);word-break:keep-all}
 
 .sol-end{padding:0}
-.sol-end .end{max-width:none;margin:0;border-radius:0;min-height:100vh;min-height:100svh}
+.sol-end .end{max-width:none;margin:0;border-radius:0}
 
 @media (max-width:860px){
   .sh .rail{grid-template-columns:1fr}

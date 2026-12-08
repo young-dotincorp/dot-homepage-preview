@@ -174,13 +174,13 @@ CSS = '''
 .prd-buy .qlinks a{display:inline-flex;align-items:center;gap:8px}
 .prd-buy .qlinks a svg{width:16px;height:16px}
 .prd-end{padding-top:0;padding-bottom:0}
-.prd-end .end .copy{min-height:100vh;min-height:100svh;max-width:min(820px,58vw);justify-content:center;padding-top:clamp(88px,13vh,150px);padding-bottom:clamp(88px,13vh,150px)}
+.prd-end .end .copy{min-height:680px;max-width:min(820px,58vw);justify-content:center;padding-top:clamp(80px,11vh,120px);padding-bottom:clamp(80px,11vh,120px)}
 .prd-end .end h2{font-size:clamp(40px,4.6vw,76px)}
 .prd-end .end p{max-width:46ch}
 .prd-end .end .end-bg{object-position:70% 50%}
 .prd-end .end .end-shade{background:linear-gradient(90deg,rgba(11,13,14,.94) 0%,rgba(11,13,14,.78) 38%,rgba(11,13,14,.25) 72%,rgba(11,13,14,.1) 100%)}
 .prd-buy{padding-bottom:clamp(72px,11vh,128px)}
-@media (max-width:860px){.prd-end .end .copy{min-height:0;max-width:none;padding-top:clamp(56px,9vh,88px);padding-bottom:clamp(56px,9vh,88px)}.prd-end .end .end-shade{background:linear-gradient(180deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,.9) 60%)}}
+@media (max-width:860px){.prd-end .end .copy{min-height:560px;max-width:none;padding-top:72px;padding-bottom:72px}.prd-end .end .end-shade{background:linear-gradient(180deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,.9) 60%)}}
 @media (max-width:1080px){.prd-list{grid-template-columns:1fr 1fr}.prd-sw .idx-body{grid-template-columns:1fr}}
 @media (max-width:860px){.prd-list{grid-template-columns:1fr}.prd-film{height:70svh}.aw-list li{grid-template-columns:1fr auto;}.aw-p{grid-column:1}.aw-y{grid-row:1;grid-column:2}}
 @media (prefers-reduced-motion:reduce){.prd.in{animation:none}.prd-media img,.prd .go svg{transition:none}}
