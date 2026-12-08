@@ -47,8 +47,11 @@ function init(){
   var head=document.querySelector('.fhead'),nav=head&&head.querySelector('.flinks');if(!nav||nav.__mg)return;nav.__mg=1;
   var here=(location.pathname.split('/').pop()||'index.html');
   var open=null,timer=0,openedAt=0;
-  function close(fo){if(!open)return;var o=open;open=null;o.b.setAttribute('aria-expanded','false');o.p.hidden=true;head.classList.remove('mg-on');if(fo)o.b.focus()}
-  function show(o){if(open===o)return;close();open=o;o.b.setAttribute('aria-expanded','true');o.p.hidden=false;openedAt=Date.now();head.classList.add('mg-on');head.classList.remove('hide')}
+  /* 【12/08 부드럽게】 닫을 때 0.22초 동안 위로 접히며 사라진 뒤 숨긴다(움직임 줄이기면 바로). 다른 판으로 넘어갈 때는 바로 바꾼다(깜빡임 없게). */
+  function close(fo,swap){if(!open)return;var o=open;open=null;o.b.setAttribute('aria-expanded','false');
+    if(swap||reduce){o.p.classList.remove('mg-out');o.p.hidden=true}else{o.p.classList.add('mg-out');clearTimeout(o.t);o.t=setTimeout(function(){if(open!==o){o.p.hidden=true;o.p.classList.remove('mg-out')}},220)}
+    if(!swap)head.classList.remove('mg-on');if(fo)o.b.focus()}
+  function show(o){if(open===o)return;var swap=!!open;close(false,swap);clearTimeout(o.t);o.p.classList.remove('mg-out');o.p.classList.toggle('mg-swap',swap);open=o;o.b.setAttribute('aria-expanded','true');o.p.hidden=false;openedAt=Date.now();head.classList.add('mg-on');head.classList.remove('hide')}
   [].slice.call(nav.querySelectorAll('a')).forEach(function(a){var m=MENU[a.getAttribute('href')];if(!m)return;
     var id='mg-'+m.key,b=document.createElement('button');b.type='button';b.className='mg-btn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',id);
     var cur=a.getAttribute('aria-current')==='page'||m.groups.some(function(g){return g.items.some(function(it){return it.h===here})});

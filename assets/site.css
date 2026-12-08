@@ -492,3 +492,19 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 .sol-end .end > picture{position:absolute;inset:0}
 .sol-end .end > .vctl{position:absolute;right:24px;bottom:24px;z-index:2}
 @media (max-width:860px){.sol-end .end > .vctl{right:16px;bottom:16px;top:auto}}
+
+/* ── 메가 메뉴 부드럽게 (12/08) — «툭» 나오지 않게: 판은 위에서 아래로 펼쳐지고(clip-path), 안의 열은 차례로 떠오른다.
+   머리띠 배경도 0.3초에 걸쳐 바뀐다. 닫을 때는 .mg-out 으로 0.22초 접힌 뒤 숨김(mega.js). 판을 바꿀 때(.mg-swap)는 내용만 살짝. ── */
+.fhead{transition:background-color .3s ease,background .3s ease}
+.mg-panel{animation:mgDrop .46s cubic-bezier(.22,1,.36,1) both}
+.mg-panel .mg-col,.mg-panel .mg-feat,.mg-panel .mg-all{animation:mgUp .5s cubic-bezier(.22,1,.36,1) both}
+.mg-panel .mg-col:nth-child(1){animation-delay:.06s}.mg-panel .mg-col:nth-child(2){animation-delay:.1s}.mg-panel .mg-col:nth-child(3){animation-delay:.14s}.mg-panel .mg-col:nth-child(4){animation-delay:.18s}
+.mg-panel .mg-feat{animation-delay:.2s}.mg-panel .mg-all{animation-delay:.24s}
+.mg-panel.mg-swap{animation:mgFade .28s ease both}
+.mg-panel.mg-out{animation:mgUpOut .22s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+.mg-panel.mg-out .mg-col,.mg-panel.mg-out .mg-feat,.mg-panel.mg-out .mg-all{animation:none}
+@keyframes mgDrop{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 -48px 0)}}
+@keyframes mgUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mgFade{from{opacity:.4}to{opacity:1}}
+@keyframes mgUpOut{from{opacity:1;clip-path:inset(0 0 -48px 0)}to{opacity:0;clip-path:inset(0 0 100% 0)}}
+@media (prefers-reduced-motion:reduce){.mg-panel,.mg-panel .mg-col,.mg-panel .mg-feat,.mg-panel .mg-all,.mg-panel.mg-out{animation:none}.fhead{transition:none}}
