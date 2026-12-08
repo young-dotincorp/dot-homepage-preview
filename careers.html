@@ -159,7 +159,7 @@ svg.ti{flex:none}
 .k-top{padding-bottom:clamp(56px,9vh,104px)}
 .k-top .ticker{padding-block:clamp(8px,2vh,24px) 0}
 @media (max-width:860px){.hub-end .end .copy{min-height:560px;max-width:none;padding-top:72px;padding-bottom:72px}.hub-end .end .end-shade{background:linear-gradient(180deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,.9) 60%)}}
-</style><link rel="stylesheet" href="assets/hub.css?v=1208e">
+</style><link rel="stylesheet" href="assets/hub.css?v=1208f">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
@@ -250,6 +250,8 @@ svg.ti{flex:none}
         <span class="chip-o">Apply</span>
         <h2 id="apTitle">지원하기</h2>
         <p class="tag">Making the world accessible, dot by Dot.</p>
+        <!-- 채용 과정(<Steps compact>) — 양식 옆에 두어 지원 뒤 흐름을 함께 보여 줌 -->
+        <div class="ap-steps"><h3 id="stepTitle">채용 과정 <span class="draft">시안 · 내용 확인 중</span></h3><ol aria-labelledby="stepTitle"><li><b>서류 검토</b><span>이력서와 포트폴리오를 보고 결과를 메일로 알려 드립니다.</span></li><li><b>실무 인터뷰</b><span>함께 일할 팀과 해 온 일, 하고 싶은 일을 이야기합니다.</span></li><li><b>최종 인터뷰</b><span>닷이 가는 방향과 일하는 방식을 함께 나눕니다.</span></li><li><b>처우 협의 · 입사</b><span>조건을 맞추고 첫 출근을 준비합니다.</span></li></ol></div>
       </div>
       <form class="cform apply-f" novalidate aria-labelledby="apTitle" data-q="team" data-done="입력하신 지원서를 확인했습니다. 지금은 시안 페이지라 실제로 보내지지 않습니다. 정식 페이지에서는 채용 담당자에게 바로 전달됩니다.">
         <span class="draft">시안 · 실제로 보내지지 않습니다</span>
@@ -276,15 +278,6 @@ svg.ti{flex:none}
         <div class="done" role="status" tabindex="-1"></div>
       </form>
     </div>
-  </section>
-
-  <!-- 채용 과정(<Steps>) -->
-  <section class="rail hsec" aria-labelledby="stepTitle">
-    <div class="split">
-      <div><span class="chip-o">Process</span><h2 id="stepTitle" data-words>채용 과정</h2><p style="margin:16px 0 0"><span class="draft">시안 · 내용 확인 중</span></p></div>
-      <p class="lined">지원부터 입사까지 네 단계로 진행합니다.</p>
-    </div>
-    <ol class="steps"><li class="up"><h3>서류 검토</h3><p>이력서와 포트폴리오를 보고 결과를 메일로 알려 드립니다.</p></li><li class="up"><h3>실무 인터뷰</h3><p>함께 일할 팀과 해 온 일, 하고 싶은 일을 이야기합니다.</p></li><li class="up"><h3>최종 인터뷰</h3><p>닷이 가는 방향과 일하는 방식을 함께 나눕니다.</p></li><li class="up"><h3>처우 협의 · 입사</h3><p>조건을 맞추고 첫 출근을 준비합니다.</p></li></ol>
   </section>
 
   <section class="sol-end hub-end" aria-labelledby="kEnd">
@@ -348,6 +341,6 @@ svg.ti{flex:none}
 
 <script src="assets/site.js?v=1205e" defer></script>
 <script src="assets/mega.js?v=1208r" defer></script>
-<script src="assets/hub.js?v=1208e" defer></script>
+<script src="assets/hub.js?v=1208f" defer></script>
 </body>
 </html>
