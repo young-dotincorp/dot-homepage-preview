@@ -158,9 +158,8 @@ svg.ti{flex:none}
 .hub-ql{padding:0 var(--g) clamp(72px,11vh,128px)}
 .k-top{padding-bottom:clamp(56px,9vh,104px)}
 .k-top .ticker{padding-block:clamp(8px,2vh,24px) 0}
-.dotfield-ctl{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.3);color:#fff;cursor:pointer;display:inline-grid;place-items:center}
 @media (max-width:860px){.hub-end .end .copy{min-height:560px;max-width:none;padding-top:72px;padding-bottom:72px}.hub-end .end .end-shade{background:linear-gradient(180deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,.9) 60%)}}
-</style><link rel="stylesheet" href="assets/hub.css?v=1208b">
+</style><link rel="stylesheet" href="assets/hub.css?v=1208d">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
@@ -191,9 +190,10 @@ svg.ti{flex:none}
 </div>
 
 <main id="main">
-  <!-- 첫 화면 — 어두운 추상 핀 배경 + 연락처(왼쪽) + 양식(오른쪽). 배경은 장식(aria-hidden), 움직임 멈춤 버튼 있음 -->
-  <section class="chero night" data-tone="dark" aria-labelledby="cTitle">
-    <canvas class="dotfield" aria-hidden="true"></canvas>
+  <!-- 첫 화면(<ContactHero>) — 밝은 바탕 + 큰 점자 칸 추상(점 여섯 중 1·4·5 점이 솟은 «d» = Dot). 제목·연락처(왼쪽) + 흰 판 양식(오른쪽).
+       배경은 장식(aria-hidden) · 들어올 때 한 번만 떠오름(움직임 줄이기면 없음) -->
+  <section class="chero2" aria-labelledby="cTitle">
+    <div class="cbraille" aria-hidden="true"><i class="b1 on"></i><i class="b2"></i><i class="b3"></i><i class="b4 on"></i><i class="b5 on"></i><i class="b6"></i></div>
     <div class="rail">
       <div class="l">
         <span class="chip-o">Contact</span>
@@ -201,7 +201,7 @@ svg.ti{flex:none}
         <p>구매와 프로젝트 문의 모두 빠르게 답변드리겠습니다. 닷과 함께 다양한 프로젝트를 만들 수 있습니다.</p>
         <ul class="cways" aria-label="바로 연락하기"><li><a href="tel:+8228641113"><span class="k">Tel</span><b>02-864-1113</b></a></li><li><a href="mailto:info@dotincorp.com"><span class="k">Email</span><b>info@dotincorp.com</b></a></li><li><span class="v"><span class="k">Fax</span><b>02-864-1989</b></span></li></ul>
       </div>
-      <form class="cform" novalidate aria-labelledby="formTitle">
+      <form class="cform" novalidate aria-labelledby="formTitle" data-q="type" data-done="입력하신 내용을 확인했습니다. 지금은 시안 페이지라 실제로 보내지지 않습니다. 정식 페이지에서는 담당자에게 바로 전달됩니다.">
         <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2 id="formTitle">문의 내용을 알려 주세요</h2><span class="draft">시안 · 실제로 보내지지 않습니다</span></div>
         <p class="req-note"><span aria-hidden="true">*</span> 표시는 꼭 써야 하는 항목입니다.</p>
         <div class="esum" tabindex="-1" hidden><h3></h3><ul></ul></div>
@@ -214,7 +214,7 @@ svg.ti{flex:none}
           <div data-field><label class="lb" for="fEmail">이메일<span class="req" aria-hidden="true">*</span></label><input id="fEmail" name="email" type="email" required autocomplete="email" data-name="이메일" aria-describedby="eEmail"><span class="err" id="eEmail"></span></div>
           <div data-field><label class="lb" for="fTel">연락처</label><input id="fTel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
         </div>
-        <div data-field><label class="lb" for="fRegion">국가 · 지역</label><select id="fRegion" name="region" autocomplete="country-name"><option>대한민국</option><option>미국 · 캐나다</option><option>유럽</option><option>일본</option><option>중국</option><option>그 밖의 지역</option></select></div>
+        <div data-field><label class="lb" for="fRegion">국가 · 지역</label><select id="fRegion" name="region" class="csel" autocomplete="country-name"><option>대한민국</option><option>미국 · 캐나다</option><option>유럽</option><option>일본</option><option>중국</option><option>그 밖의 지역</option></select></div>
         <fieldset data-field><legend>관심 제품 · 서비스</legend><div class="prods"><label class="ck"><input type="checkbox" name="product" value="닷 패드 X"><span>닷 패드 X</span></label><label class="ck"><input type="checkbox" name="product" value="닷 패드"><span>닷 패드</span></label><label class="ck"><input type="checkbox" name="product" value="닷 셀"><span>닷 셀</span></label><label class="ck"><input type="checkbox" name="product" value="닷 모듈 2.0"><span>닷 모듈 2.0</span></label><label class="ck"><input type="checkbox" name="product" value="네모닉 닷"><span>네모닉 닷</span></label><label class="ck"><input type="checkbox" name="product" value="배리어프리 키오스크"><span>배리어프리 키오스크</span></label><label class="ck"><input type="checkbox" name="product" value="Tactile Worlds"><span>Tactile Worlds</span></label><label class="ck"><input type="checkbox" name="product" value="베로니카"><span>베로니카</span></label></div></fieldset>
         <div data-field><label class="lb" for="fMsg">문의 내용<span class="req" aria-hidden="true">*</span></label><textarea id="fMsg" name="message" required minlength="10" maxlength="2000" data-name="문의 내용" aria-describedby="eMsg fMsgHint"></textarea><span class="hint" id="fMsgHint"><span>쓰실 곳, 수량, 일정처럼 알려 주시면 더 빨리 답변드릴 수 있습니다.</span><span data-count aria-hidden="true"></span></span><span class="err" id="eMsg"></span></div>
         <div class="agree" data-field><label class="ck"><input id="fAgree" name="agree" type="checkbox" required data-name="개인정보 수집 · 이용" aria-describedby="eAgree fAgreeD"><span>개인정보 수집 · 이용에 동의합니다. (필수)</span></label>
@@ -223,7 +223,6 @@ svg.ti{flex:none}
         <div class="done" role="status" tabindex="-1"></div>
       </form>
     </div>
-    <button class="dotfield-ctl" type="button" data-dotfield-ctl aria-label="배경 움직임 멈춤"></button>
   </section>
 
   <!-- 다른 길 — 도입 · 구매처 -->
@@ -291,6 +290,6 @@ svg.ti{flex:none}
 
 <script src="assets/site.js?v=1205e" defer></script>
 <script src="assets/mega.js?v=1208r" defer></script>
-<script src="assets/hub.js?v=1208b" defer></script>
+<script src="assets/hub.js?v=1208d" defer></script>
 </body>
 </html>

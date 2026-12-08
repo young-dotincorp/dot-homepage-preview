@@ -7,7 +7,7 @@ import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OLD = 'https://www.dotincorp.com/ko/'
 TW = 'https://tactileworlds.com'
-V_CSS, V_JS = '1208b', '1208b'
+V_CSS, V_JS = '1208d', '1208d'
 
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 BASE_HEAD = src[:src.index('<main')]
@@ -31,6 +31,7 @@ IC = {
  'send': ['M10 14l11 -11', 'M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5'],
  'pause': ['M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z', 'M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z'],
  'plus': ['M12 5l0 14', 'M5 12l14 0'],
+ 'clip': ['M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3l6.5 -6.5a3 3 0 0 0 -6 -6l-6.5 6.5a4.5 4.5 0 0 0 9 9l6.5 -6.5'],
  'users': ['M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0', 'M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2', 'M16 3.13a4 4 0 0 1 0 7.75', 'M21 21v-2a4 4 0 0 0 -3 -3.85'],
  'target': ['M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0', 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0'],
  'heart': ['M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572'],
@@ -100,7 +101,6 @@ HUB_CSS_PAGE = '''
 .hub-ql{padding:0 var(--g) clamp(72px,11vh,128px)}
 .k-top{padding-bottom:clamp(56px,9vh,104px)}
 .k-top .ticker{padding-block:clamp(8px,2vh,24px) 0}
-.dotfield-ctl{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.3);color:#fff;cursor:pointer;display:inline-grid;place-items:center}
 @media (max-width:860px){.hub-end .end .copy{min-height:560px;max-width:none;padding-top:72px;padding-bottom:72px}.hub-end .end .end-shade{background:linear-gradient(180deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,.9) 60%)}}
 '''
 def page(name, title, desc, main):
@@ -131,7 +131,7 @@ def ContactForm():                                                     # <Contac
     prods = ''.join(f'<label class="ck"><input type="checkbox" name="product" value="{e(p)}"><span>{e(p)}</span></label>' for p in PRODS)
     regs = ''.join(f'<option>{r}</option>' for r in REGIONS)
     R = '<span class="req" aria-hidden="true">*</span>'
-    return f'''      <form class="cform" novalidate aria-labelledby="formTitle">
+    return f'''      <form class="cform" novalidate aria-labelledby="formTitle" data-q="type" data-done="입력하신 내용을 확인했습니다. 지금은 시안 페이지라 실제로 보내지지 않습니다. 정식 페이지에서는 담당자에게 바로 전달됩니다.">
         <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2 id="formTitle">문의 내용을 알려 주세요</h2>{'<span class="draft">시안 · 실제로 보내지지 않습니다</span>'}</div>
         <p class="req-note"><span aria-hidden="true">*</span> 표시는 꼭 써야 하는 항목입니다.</p>
         <div class="esum" tabindex="-1" hidden><h3></h3><ul></ul></div>
@@ -144,7 +144,7 @@ def ContactForm():                                                     # <Contac
           <div data-field><label class="lb" for="fEmail">이메일{R}</label><input id="fEmail" name="email" type="email" required autocomplete="email" data-name="이메일" aria-describedby="eEmail"><span class="err" id="eEmail"></span></div>
           <div data-field><label class="lb" for="fTel">연락처</label><input id="fTel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
         </div>
-        <div data-field><label class="lb" for="fRegion">국가 · 지역</label><select id="fRegion" name="region" autocomplete="country-name">{regs}</select></div>
+        <div data-field><label class="lb" for="fRegion">국가 · 지역</label><select id="fRegion" name="region" class="csel" autocomplete="country-name">{regs}</select></div>
         <fieldset data-field><legend>관심 제품 · 서비스</legend><div class="prods">{prods}</div></fieldset>
         <div data-field><label class="lb" for="fMsg">문의 내용{R}</label><textarea id="fMsg" name="message" required minlength="10" maxlength="2000" data-name="문의 내용" aria-describedby="eMsg fMsgHint"></textarea><span class="hint" id="fMsgHint"><span>쓰실 곳, 수량, 일정처럼 알려 주시면 더 빨리 답변드릴 수 있습니다.</span><span data-count aria-hidden="true"></span></span><span class="err" id="eMsg"></span></div>
         <div class="agree" data-field><label class="ck"><input id="fAgree" name="agree" type="checkbox" required data-name="개인정보 수집 · 이용" aria-describedby="eAgree fAgreeD"><span>개인정보 수집 · 이용에 동의합니다. (필수)</span></label>
@@ -162,9 +162,10 @@ def contact():
     ]
     tl = ''.join(f'<a class="tile up" href="{h}"{link_attrs(h)}><h3>{t}</h3><p>{d}</p><span class="go">{go("바로 가기", h)}</span></a>' for t, d, h in tiles)
     main = f'''<main id="main">
-  <!-- 첫 화면 — 어두운 추상 핀 배경 + 연락처(왼쪽) + 양식(오른쪽). 배경은 장식(aria-hidden), 움직임 멈춤 버튼 있음 -->
-  <section class="chero night" data-tone="dark" aria-labelledby="cTitle">
-    <canvas class="dotfield" aria-hidden="true"></canvas>
+  <!-- 첫 화면(<ContactHero>) — 밝은 바탕 + 큰 점자 칸 추상(점 여섯 중 1·4·5 점이 솟은 «d» = Dot). 제목·연락처(왼쪽) + 흰 판 양식(오른쪽).
+       배경은 장식(aria-hidden) · 들어올 때 한 번만 떠오름(움직임 줄이기면 없음) -->
+  <section class="chero2" aria-labelledby="cTitle">
+    <div class="cbraille" aria-hidden="true"><i class="b1 on"></i><i class="b2"></i><i class="b3"></i><i class="b4 on"></i><i class="b5 on"></i><i class="b6"></i></div>
     <div class="rail">
       <div class="l">
         <span class="chip-o">Contact</span>
@@ -174,7 +175,6 @@ def contact():
       </div>
 {ContactForm()}
     </div>
-    <button class="dotfield-ctl" type="button" data-dotfield-ctl aria-label="배경 움직임 멈춤"></button>
   </section>
 
   <!-- 다른 길 — 도입 · 구매처 -->
@@ -230,20 +230,23 @@ VTABS = [
                        ('book', 'Learning', '배움 지원', '교육과 학회, 전시 참여를 돕습니다.'),
                        ('clock', 'Flexible', '유연한 근무', '팀과 맞춰 일하는 시간을 조정합니다.')]),
 ]
-ROLE_TEAMS = [('all', '전체'), ('hw', '하드웨어'), ('sw', '소프트웨어'), ('design', '디자인'), ('biz', '사업'), ('ops', '경영지원')]
-ROLES = [  # 시안용 예시 — 실제 공고로 바꿀 것
- ('임베디드 펌웨어 엔지니어', 'hw', 'Hardware', '정규직', '경력'),
- ('기구 설계 엔지니어', 'hw', 'Hardware', '정규직', '경력'),
- ('프론트엔드 엔지니어 (React)', 'sw', 'Software', '정규직', '경력'),
- ('AI 엔지니어', 'sw', 'Software', '정규직', '경력 · 신입'),
- ('프로덕트 디자이너', 'design', 'Design', '정규직', '경력'),
- ('해외 영업 (교육 시장)', 'biz', 'Business', '정규직', '경력'),
+# 지원 분야 = dotincorp.com/ko/career 지원하기 양식의 분야 그대로(BXT · Hardware Engineer · Software Engineer · International Sales)
+TEAMS = [('bxt', 'BXT'), ('hw', 'Hardware Engineer'), ('sw', 'Software Engineer'), ('sales', 'International Sales')]
+LOCS = [('seoul', '서울')]
+ROLES = [  # 시안용 예시 공고 — 실제 공고로 바꿀 것 (제목, 분야, 형태, 경력, 근무지)
+ ('브랜드 경험 디자이너', 'bxt', '정규직', '경력', 'seoul'),
+ ('임베디드 펌웨어 엔지니어', 'hw', '정규직', '경력', 'seoul'),
+ ('기구 설계 엔지니어', 'hw', '정규직', '경력', 'seoul'),
+ ('프론트엔드 엔지니어 (React)', 'sw', '정규직', '경력', 'seoul'),
+ ('AI 엔지니어', 'sw', '정규직', '경력 · 신입', 'seoul'),
+ ('해외 영업 (교육 시장)', 'sales', '정규직', '경력', 'seoul'),
 ]
+ROLE_TEAMS = TEAMS
 STEPS = [('서류 검토', '이력서와 포트폴리오를 보고 결과를 메일로 알려 드립니다.'),
          ('실무 인터뷰', '함께 일할 팀과 해 온 일, 하고 싶은 일을 이야기합니다.'),
          ('최종 인터뷰', '닷이 가는 방향과 일하는 방식을 함께 나눕니다.'),
          ('처우 협의 · 입사', '조건을 맞추고 첫 출근을 준비합니다.')]
-CONTENT['careers'] = {'photos': PHOTOS, 'pillars': PILLARS, 'statements': STMT, 'tabs': VTABS, 'teams': ROLE_TEAMS, 'roles_example': ROLES, 'steps': STEPS}
+CONTENT['careers'] = {'photos': PHOTOS, 'pillars': PILLARS, 'statements': STMT, 'tabs': VTABS, 'teams': TEAMS, 'locations': LOCS, 'roles_example': ROLES, 'steps': STEPS}
 
 def careers():
     strip = ''.join(f'<figure class="ticker-item{" big" if b else ""}" style="--w:{w}px;--h:{h}px;margin:0"><img src="{src}" alt="{e(a)}" loading="lazy" decoding="async"></figure>' for (src, a), (w, h, b) in zip(PHOTOS, SIZES))
@@ -253,10 +256,17 @@ def careers():
     panels = ''.join(f'<div role="tabpanel" id="vp-{k}" aria-labelledby="vt-{k}" tabindex="0"{"" if i == 0 else " hidden"}><ul class="vgrid">' +
                      ''.join(f'<li>{I(ic, 26)}<span class="tg">{tg}</span><h3>{t}</h3><p>{d}</p></li>' for ic, tg, t, d in cards) + '</ul></div>'
                      for i, (k, n, cards) in enumerate(VTABS))
-    def cnt(k): return len(ROLES) if k == 'all' else sum(1 for r in ROLES if r[1] == k)
-    chips = ''.join(f'<li><button type="button" data-f="{k}" data-label="{n}" aria-pressed="{"true" if k == "all" else "false"}">{n}<span class="n" aria-hidden="true">{cnt(k)}</span><span class="sr"> ({cnt(k)}개)</span></button></li>' for k, n in ROLE_TEAMS)
-    tname = dict(ROLE_TEAMS)
-    roles = ''.join(f'<li data-filter-item="roles" data-key="{k}"><a href="{OLD}career" target="_blank" rel="noopener"><span class="t">{e(t)}<small>{en} · {tname[k]} · 예시</small></span><span class="m">{ty}</span><span class="m x">{lv}</span><span class="m x">서울</span><span class="arw">{EXT}</span><span class="sr">(인재채용 페이지 새 창)</span></a></li>' for t, k, en, ty, lv in ROLES)
+    tname, lname = dict(TEAMS), dict(LOCS)
+    opt_t = '<option value="all">전체</option>' + ''.join(f'<option value="{k}">{n}</option>' for k, n in TEAMS)
+    opt_l = '<option value="all">전체</option>' + ''.join(f'<option value="{k}">{n}</option>' for k, n in LOCS)
+    groups = ''
+    for k, n in TEAMS:
+        rs = [r for r in ROLES if r[1] == k]
+        if not rs: continue
+        cards = ''.join(f'<li data-role data-team="{k}" data-loc="{lo}"><a class="rcard" href="#apply" data-pick="{k}"><span class="t">{e(t)}</span><span class="m">{ty} · {lv} · {lname[lo]} <span class="ex">예시</span></span><span class="ap">지원하기 {I("arr")}</span></a></li>' for t, kk, ty, lv, lo in rs)
+        groups += f'<section class="rgroup" data-rgroup="{k}" aria-labelledby="rg-{k}"><h3 id="rg-{k}">{n}</h3><ul>{cards}</ul></section>'
+    R = '<span class="req" aria-hidden="true">*</span>'
+    teams_r = ''.join(f'<label class="ck rad"><input type="radio" name="team" value="{k}" required data-name="지원 분야"><span>{n}</span></label>' for k, n in TEAMS)
     steps = ''.join(f'<li class="up"><h3>{t}</h3><p>{d}</p></li>' for t, d in STEPS)
     main = f'''<main id="main">
   <!-- 첫 화면 — 큰 제목 + 세로선 + 설명(<PageTitle>). 비전 문장은 dotincorp.com 회사소개 -->
@@ -266,7 +276,7 @@ def careers():
     <div class="rail pt-in">
       <div><span class="chip-o">Careers</span><h1 id="kTitle" data-words>함께 만들 사람을 찾습니다</h1></div>
       <div class="r lined"><p>닷은 세상의 모든 이가 동등하게 경험할 수 있는 미래를 꿈꿉니다. 손끝으로 읽는 기술과 콘텐츠를 함께 만들어 갈 동료를 기다립니다.</p>
-        <div class="actions"><a class="pbtn" href="#roles">채용 중인 자리 {I('down')}</a><a class="obtn" href="{OLD}career" target="_blank" rel="noopener">현재 채용 공고 {EXT}<span class="sr">(새 창)</span></a></div></div>
+        <div class="actions"><a class="pbtn" href="#roles">채용 중인 자리 {I('down')}</a><a class="obtn" href="#apply">지원하기 {I('arr')}</a></div></div>
     </div>
   </section>
 
@@ -291,15 +301,51 @@ def careers():
     <div class="vtabs" data-tabs><div role="tablist" aria-label="닷에서 일한다는 것">{tablist}</div>{panels}</div>
   </section>
 
-  <!-- 채용 중인 자리(<RoleList> + <FilterChips>) — 지금은 예시, 실제 공고는 dotincorp.com/ko/career -->
+  <!-- 채용 중인 자리(<RoleGroups> + <SelectFilter>) — 분야 · 근무지로 거르고, 분야별로 묶음. 지금 공고는 예시 -->
   <section class="rail hsec" id="roles" aria-labelledby="roleTitle">
-{SectionHead('Open roles', 'roleTitle', '채용 중인 자리', '아래 공고는 시안용 예시입니다. 실제 공고는 인재채용 페이지에서 확인해 주세요.')}
-    <div class="roles-bar" data-filter="roles" data-param="team" data-status="roleStatus" data-empty="roleEmpty" data-unit="개 자리">
-      <ul class="chips" aria-label="직군으로 거르기">{chips}</ul>
+{SectionHead('Job openings', 'roleTitle', '채용 중인 자리', '아래 공고는 시안용 예시입니다. 지원하기를 누르면 분야가 골라진 지원서로 이동합니다.')}
+    <div class="rsel" data-rolefilter data-status="roleStatus" data-empty="roleEmpty">
+      <div><label class="lb" for="rsTeam">지원 분야</label><select id="rsTeam" class="csel" data-by="team">{opt_t}</select></div>
+      <div><label class="lb" for="rsLoc">근무지</label><select id="rsLoc" class="csel" data-by="loc">{opt_l}</select></div>
       <p role="status" aria-live="polite" id="roleStatus">전체 · {len(ROLES)}개 자리</p>
     </div>
-    <ul class="roles">{roles}</ul>
-    <p class="roles-empty" id="roleEmpty" hidden>지금 이 직군에서 채용 중인 자리가 없습니다. 아래 인재 등록으로 관심 분야를 알려 주세요.</p>
+    <div class="rgroups">{groups}</div>
+    <p class="roles-empty" id="roleEmpty" hidden>조건에 맞는 자리가 없습니다. 아래 지원서로 관심 분야를 알려 주세요.</p>
+  </section>
+
+  <!-- 지원하기(<ApplyForm>) — dotincorp.com 지원 양식과 같은 항목(분야 · 이름 · 이메일 · 연락처 · 이력서 · 포트폴리오 · 개인정보 동의). 시안이라 보내지 않음 -->
+  <section class="rail hsec" id="apply" aria-labelledby="apTitle">
+    <div class="apply">
+      <div class="apply-l">
+        <span class="chip-o">Apply</span>
+        <h2 id="apTitle">지원하기</h2>
+        <p class="tag">Making the world accessible, dot by Dot.</p>
+      </div>
+      <form class="cform apply-f" novalidate aria-labelledby="apTitle" data-q="team" data-done="입력하신 지원서를 확인했습니다. 지금은 시안 페이지라 실제로 보내지지 않습니다. 정식 페이지에서는 채용 담당자에게 바로 전달됩니다.">
+        <span class="draft">시안 · 실제로 보내지지 않습니다</span>
+        <p class="req-note"><span aria-hidden="true">*</span> 표시는 꼭 써야 하는 항목입니다.</p>
+        <div class="esum" tabindex="-1" hidden><h3></h3><ul></ul></div>
+        <fieldset id="aTeam" data-field><legend>지원 분야{R}</legend><div class="teams">{teams_r}</div><span class="err" aria-live="polite"></span></fieldset>
+        <div data-field><label class="lb" for="aName">이름{R}</label><input id="aName" name="name" type="text" required autocomplete="name" data-name="이름"><span class="err"></span></div>
+        <div class="row2">
+          <div data-field><label class="lb" for="aEmail">이메일{R}</label><input id="aEmail" name="email" type="email" required autocomplete="email" data-name="이메일"><span class="err"></span></div>
+          <div data-field><label class="lb" for="aTel">연락처{R}</label><input id="aTel" name="tel" type="tel" required autocomplete="tel" inputmode="tel" data-name="연락처"><span class="err"></span></div>
+        </div>
+        <div data-field><label class="lb" for="aCv">이력서{R}</label><div class="fpick"><input id="aCv" name="cv" type="file" required accept=".pdf,.doc,.docx,.hwp" data-max-mb="20" data-name="이력서" aria-describedby="aCvN aFileNote" class="fin"><label class="fbtn" for="aCv" aria-hidden="true">{I("clip", 18)}파일 선택</label><span class="fname" id="aCvN">선택된 파일 없음</span></div><span class="err"></span></div>
+        <div data-field><label class="lb" for="aPf">포트폴리오 (해당하는 경우)</label><div class="fpick"><input id="aPf" name="portfolio" type="file" accept=".pdf,.ppt,.pptx,.zip" data-max-mb="20" data-name="포트폴리오" aria-describedby="aPfN aFileNote" class="fin"><label class="fbtn" for="aPf" aria-hidden="true">{I("clip", 18)}파일 선택</label><span class="fname" id="aPfN">선택된 파일 없음</span></div><span class="err"></span></div>
+        <p class="fnote" id="aFileNote">첨부 파일은 하나에 20MB까지 올릴 수 있습니다. 더 큰 파일은 dot@dotincorp.com으로 보내 주세요.</p>
+        <div class="consent" role="region" aria-label="개인정보 동의서" tabindex="0">
+          <h3>개인정보 동의서</h3>
+          <p>닷은 개인정보보호법 등 관련 법령을 지키며, 지원자의 개인정보와 권익을 보호하기 위해 아래와 같이 개인정보를 처리합니다.</p>
+          <h4>1. 수집 · 이용 목적</h4><p>입사 지원, 전형 진행과 안내, 앞으로의 채용 기회 안내와 본인 확인</p>
+          <h4>2. 수집 항목</h4><p>필수: 이메일, 이름, 휴대폰 번호, 이력서 · 선택: 포트폴리오</p>
+          <h4>3. 보유 · 이용 기간</h4><p>보유 기간과 파기 절차는 <a href="{OLD}privacy" target="_blank" rel="noopener">개인정보처리방침<span class="sr">(새 창)</span></a>을 따릅니다.</p>
+        </div>
+        <div class="agree" data-field><label class="ck"><input id="aAgree" name="agree" type="checkbox" required data-name="개인정보 동의서"><span>위 개인정보 동의서의 내용에 모두 동의합니다. (필수)</span></label><span class="err"></span></div>
+        <div class="sub"><button type="submit">지원서 보내기 {I('send')}</button></div>
+        <div class="done" role="status" tabindex="-1"></div>
+      </form>
+    </div>
   </section>
 
   <!-- 채용 과정(<Steps>) -->
@@ -356,7 +402,7 @@ def guides():
                 cards.append(f'<li class="gcard soon up"><span>{viz}<h3>{e(t)}</h3><p>{e(dd)}</p><span class="go">준비 중입니다</span></span></li>')
         secs.append(f'''      <section class="lib-sec" data-filter-item="guides" data-key="{k}" aria-labelledby="g-{k}">
         <span class="chip-o">{en}</span>
-        <h2 id="g-{k}" style="margin-top:16px">{n}</h2><p>{d}</p>
+        <h2 id="g-{k}" tabindex="-1" style="margin-top:16px">{n}</h2><p>{d}</p>
         <ul class="cgrid{' c2' if len(items) % 3 else ''}">{''.join(cards)}</ul>
       </section>''')
     main = f'''<main id="main">
@@ -368,13 +414,12 @@ def guides():
     </div>
   </section>
 
-  <!-- 왼쪽 유형 거르기 + 오른쪽 묶음. ?type= 으로 바로 열 수 있음 -->
+  <!-- 왼쪽 목차(<SideNav>) + 오른쪽 묶음. 누르면 그 묶음으로 내려가고, 내리면 목차 표시가 따라 움직임. ?type= 으로 바로 감 -->
   <div class="rail lib">
     <aside class="lib-side" aria-label="자료 유형">
-      <div class="in" data-filter="guides" data-param="type" data-status="gStatus" data-unit="개 자료" data-count-sel=".gcard">
+      <div class="in" data-filter="guides" data-spy data-param="type">
         <span class="lab" id="gLab">Guide type</span>
         <ul aria-labelledby="gLab">{side}</ul>
-        <p role="status" aria-live="polite" id="gStatus" class="sr">전체 · {total}개 자료</p>
       </div>
     </aside>
     <div class="lib-main">
@@ -415,14 +460,15 @@ def code_block(key, v=None, hidden=False):
     fn, src = CODE[key]
     va = f' data-v="{v}"' if v else ''
     return (f'<div class="code"{va}{" hidden" if hidden else ""}><div class="fn"><span>{e(fn)}</span>'
-            f'<button type="button" class="copy">{I("copy")}<span class="t">복사</span></button></div><pre><code>{code_lines(src)}</code></pre></div>')
+            f'<button type="button" class="cbtn">{I("copy")}<span class="t">복사</span></button></div><pre><code>{code_lines(src)}</code></pre></div>')
 
 def developers():
     stats = [('2,400', '핀', '닷 패드 60×40', '셀 300개로 그리는 기본 화면'),
              ('6,144', '핀', '96×64 큰 화면', '더 자세한 그림과 지도'),
              ('21', '도구', 'Tactile Worlds MCP', '찾기 · 만들기 · 놀이 · 보내기'),
              ('3', '가지', '연결 방식', '블루투스 · USB · Dot Tunes')]
-    st = ''.join(f'<li><b>{n}<small>{u}</small></b><span>{l}</span><em>{d}</em></li>' for n, u, l, d in stats)
+    # 숫자 = 메인 스펙 숫자와 같은 카운트업(0 → 값, 1.3초) 뒤 그라데이션 빛 띠가 한 번 지나감(<CountUp>, hub.js countUp)
+    st = ''.join(f'<li class="up"><b><span class="cnt" data-count>{n}</span><small>{u}</small></b><span>{l}</span><em>{d}</em></li>' for i, (n, u, l, d) in enumerate(stats))
     ql = [('AI 연결 안내', TW + '/ai'), ('닷패드 받기 화면', TW + '/dotpad'), ('촉각 그래픽 둘러보기', TW + '/browse'), ('가이드와 자료', 'guides.html'), ('개발 협력 문의', 'contact.html?type=dev')]
     qrow = ''.join(f'<li><a href="{h}"{link_attrs(h)}>{e(t)} {EXT if h.startswith("http") else ARR}{"<span class=sr>(새 창)</span>" if h.startswith("http") else ""}</a></li>' for t, h in ql)
     tabs = [('mcp', 'AI 앱에 연결', 'AI 앱 설정의 연결(커넥터)에 주소를 넣습니다. 찾기와 만들기는 로그인 없이, 닷패드로 보내기와 저장은 로그인 주소로 연결합니다.'),
