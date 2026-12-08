@@ -434,3 +434,11 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 .seg-pill.on-dark.on-dark button:is([aria-pressed="true"],[aria-selected="true"]){color:var(--ink)}
 .seg-pill button:focus-visible{outline:2px solid #f15b2b;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.seg-pill::before,.seg-pill button{transition:none}}
+
+/* ── 더 보기(Load More) 공용 — 회사소식 언론 보도 · 회사 소개 연혁 (12/08) ── */
+.lm{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:clamp(40px,6vh,56px)}
+.lm[hidden]{display:none}
+.lm-n{font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+@keyframes lmIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.lm-in{animation:lmIn .6s var(--ease-out) both;animation-delay:calc(var(--i,0) * 80ms)}
+@media (prefers-reduced-motion:reduce){.lm-in{animation:none}}
