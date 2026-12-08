@@ -1,6 +1,6 @@
 /* 지원·회사 허브 동작 (contact · careers · guides · developers) — 12/08
    모든 동작은 data-* 속성으로 켠다. React 때: 아래 함수 하나 = 훅/컴포넌트 하나.
-   filterGroup → <FilterChips>/<SideFilter> + useQueryParam · tabs → <Tabs> · copy → <CopyButton>
+   filterGroup → <FilterChips> + useQueryParam · spyNav → <SideNav>(따라가는 목차) · countUp → <CountUp> · tabs → <Tabs> · copy → <CopyButton>
    contactForm → <ContactForm> · roleFilter → <SelectFilter> · pick → 지원 분야 미리 고르기 */
 (function(){
 'use strict';
@@ -13,6 +13,7 @@ function pauseBtn(btn,on,label){btn.innerHTML=on?I_PLAY:I_PAUSE;btn.setAttribute
 /* ---- 거르기: [data-filter="이름"] 안의 button[data-f] 가 [data-filter-item="이름"] 들을 거른다.
    묶음(section)을 통째로 거를 때는 data-f 값과 data-key 를 맞춘다. ?type= 로 처음 값을 받는다. ---- */
 function filterGroup(box){
+  if(box.hasAttribute('data-spy'))return spyNav(box);
   var name=box.getAttribute('data-filter'),param=box.getAttribute('data-param');
   var btns=$$('button[data-f]',box),items=$$('[data-filter-item="'+name+'"]');
   var status=document.getElementById(box.getAttribute('data-status')||'');
@@ -35,6 +36,64 @@ function filterGroup(box){
   btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-f'),true)})});
   var start=param&&new URLSearchParams(location.search).get(param);
   if(start&&btns.some(function(b){return b.getAttribute('data-f')===start}))apply(start,false);
+}
+
+/* ---- 따라가는 목차(<SideNav>): [data-filter][data-spy] 안의 button[data-f] = 오른쪽 묶음 [data-key].
+   누르면 그 묶음으로 부드럽게 내려가고(제목에 초점), 내리면 지금 보는 묶음에 표시 막대가 미끄러져 따라간다. ---- */
+function spyNav(box){
+  var name=box.getAttribute('data-filter'),param=box.getAttribute('data-param');
+  var btns=$$('button[data-f]',box),secs=$$('[data-filter-item="'+name+'"]'),ul=box.querySelector('ul');
+  var wrap=document.createElement('div');wrap.className='lib-nav';ul.parentNode.insertBefore(wrap,ul);wrap.appendChild(ul);
+  var ind=document.createElement('span');ind.className='lib-ind';ind.setAttribute('aria-hidden','true');wrap.appendChild(ind);
+  var root=box.closest('.lib')||document.body,cur=null;
+  btns.forEach(function(b){b.removeAttribute('aria-pressed')});
+  function place(){var b=btns.filter(function(x){return x.getAttribute('data-f')===cur})[0];if(!b)return;
+    ind.style.width=b.offsetWidth+'px';ind.style.height=b.offsetHeight+'px';
+    ind.style.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)'}
+  function mark(v){if(v===cur)return;cur=v;
+    btns.forEach(function(b){if(b.getAttribute('data-f')===v)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+    place();
+    /* 좁은 화면(가로 줄)에서는 지금 표시가 보이게 줄을 옆으로 민다 */
+    var b=btns.filter(function(x){return x.getAttribute('data-f')===v})[0];
+    if(b&&wrap.scrollWidth>wrap.clientWidth+2)wrap.scrollTo({left:b.offsetLeft-24,behavior:reduce?'auto':'smooth'})}
+  function at(){var line=innerHeight*.36,v='all';
+    secs.forEach(function(s){if(!s.hidden&&s.getBoundingClientRect().top<=line)v=s.getAttribute('data-key')});
+    var last=secs[secs.length-1];
+    if(last&&innerHeight+scrollY>=document.documentElement.scrollHeight-4&&last.getBoundingClientRect().top<innerHeight)v=last.getAttribute('data-key');
+    mark(v)}
+  var tick=false;function onS(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;at()})}
+  window.addEventListener('scroll',onS,{passive:true});window.addEventListener('resize',function(){place();onS()});
+  function go(v,smooth){var t=v==='all'?root:secs.filter(function(s){return s.getAttribute('data-key')===v})[0];if(!t)return;
+    var head=document.querySelector('.fhead'),off=(head?head.offsetHeight:72)+8;
+    window.scrollTo({top:v==='all'?0:Math.max(0,t.getBoundingClientRect().top+scrollY-off+24),behavior:smooth&&!reduce?'smooth':'auto'});
+    var h=v==='all'?null:t.querySelector('h2');if(h)h.focus({preventScroll:true})}
+  btns.forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-f');go(v,true);
+    if(param&&history.replaceState){var u=new URL(location.href);if(v==='all')u.searchParams.delete(param);else u.searchParams.set(param,v);history.replaceState(null,'',u)}})});
+  ind.classList.add('still');at();place();
+  requestAnimationFrame(function(){requestAnimationFrame(function(){ind.classList.remove('still')})});
+  var start=param&&new URLSearchParams(location.search).get(param);
+  if(start&&btns.some(function(b){return b.getAttribute('data-f')===start}))window.addEventListener('load',function(){go(start,false)});
+}
+
+/* ---- 숫자 카운트업(<CountUp>): [data-count] — 메인 스펙 숫자와 같은 방식(0 → 값, 1.3초, 차례로 90ms).
+   다 세면 .lit 를 붙여 그라데이션 빛 띠가 한 번 지나간다. 움직임 줄이기 = 값 그대로. ---- */
+function countUp(list){
+  var els=$$('[data-count]',list);if(!els.length)return;
+  if(reduce||typeof IntersectionObserver!=='function')return;
+  els.forEach(function(el){el.style.minWidth=el.getBoundingClientRect().width+'px'});
+  function run(){els.forEach(function(el,idx){
+    var fin=el.textContent,parts=fin.split(/(\d[\d,]*(?:\.\d+)?)/);if(parts.length<2)return;
+    var nums=parts.map(function(p,i){if(i%2===0)return null;return{v:parseFloat(p.replace(/,/g,'')),dec:(p.split('.')[1]||'').length,comma:p.indexOf(',')>=0}});
+    var fmt=function(n,o){var s=n.toFixed(o.dec);if(o.comma)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return s};
+    var dur=1300,t0=null,delay=idx*90;
+    el.textContent=parts.map(function(p,i){return i%2?fmt(0,nums[i]):p}).join('');
+    function step(t){if(t0===null)t0=t;var k=Math.min(1,Math.max(0,(t-t0-delay)/dur)),e=k===1?1:1-Math.pow(2,-10*k);
+      el.textContent=parts.map(function(p,i){return i%2?fmt(nums[i].v*e,nums[i]):p}).join('');
+      if(k<1)requestAnimationFrame(step);else{el.textContent=fin;setTimeout(function(){el.classList.add('lit')},idx*120)}}
+    requestAnimationFrame(step)})}
+  /* 보이기 전엔 0으로 두지 않는다(글자 읽기 프로그램·검색이 실제 값을 읽도록) */
+  var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();run()}},{threshold:.4});
+  io.observe(list);
 }
 
 /* ---- 탭: [data-tabs] 안의 role=tab / role=tabpanel. 화살표 · Home · End 로 옮긴다. ---- */
@@ -201,6 +260,7 @@ function init(){
   $$('input.fin').forEach(filePick);
   $$('[data-faq]').forEach(faq);
   $$('[data-filter]').forEach(filterGroup);
+  $$('.stat4').forEach(countUp);
   $$('[data-tabs]').forEach(tabs);
   $$('[data-variants]').forEach(variants);
   $$('.code .cbtn').forEach(copy);

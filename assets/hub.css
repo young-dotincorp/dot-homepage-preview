@@ -35,7 +35,17 @@
 .lib-side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .lib-side button{display:flex;align-items:center;justify-content:space-between;width:100%;height:52px;padding:0 18px;border:0;border-radius:14px;background:transparent;color:var(--ink-2);font:400 17px/1 var(--f-body);text-align:left;cursor:pointer;transition:background .25s,color .25s}
 .lib-side button:hover{background:rgba(14,17,19,.04);color:var(--ink)}
-.lib-side button[aria-pressed=true]{background:rgba(14,17,19,.06);color:var(--ink);font-weight:500}
+.lib-side button[aria-pressed=true],.lib-side button[aria-current=true]{color:var(--ink);font-weight:500}
+.lib-side button[aria-pressed=true]{background:rgba(14,17,19,.06)}
+/* 따라가는 목차 — 표시 막대(.lib-ind)가 지금 보는 묶음으로 미끄러진다. 글자는 막대 위에 */
+.lib-nav{position:relative}
+.lib-nav ul{position:relative;z-index:1}
+.lib-ind{position:absolute;left:0;top:0;border-radius:14px;background:rgba(14,17,19,.06);pointer-events:none;transition:transform .45s var(--ease-out),width .45s var(--ease-out),height .45s var(--ease-out)}
+.lib-ind.still{transition:none}
+.lib-side button[aria-current=true] .n{color:var(--ink)}
+.lib-side button[aria-current=true]:hover{background:transparent}
+.lib-sec h2:focus{outline:none}
+.lib-sec h2:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:4px}
 .lib-side .n{font:500 12px/1 var(--f-mono);color:var(--muted)}
 .lib-main{min-width:0}
 .lib-sec{padding:clamp(40px,6vh,72px) var(--g);border-bottom:1px solid var(--line)}
@@ -288,6 +298,16 @@
   .lib-side button{width:auto;height:40px;padding:0 16px;border:1px solid rgba(14,17,19,.14);border-radius:999px;font-size:14px;gap:8px}
   .lib-side button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
   .lib-side button[aria-pressed=true] .n{color:rgba(255,255,255,.7)}
+  /* 좁은 화면: 목차 = 위에 붙는 가로 줄(옆으로 밀기), 표시 = 검은 알약이 미끄러짐 */
+  .lib-side:has([data-spy]){position:sticky;top:0;z-index:5;background:var(--paper);padding-top:12px;padding-bottom:12px}
+  .lib-side [data-spy] .lab{display:none}
+  .lib-side [data-spy] ul{flex-wrap:nowrap;width:max-content}
+  .lib-nav{overflow-x:auto;scrollbar-width:none}
+  .lib-nav::-webkit-scrollbar{display:none}
+  .lib-side [data-spy] li{flex:none}
+  .lib-side button[aria-current=true]{color:#fff;border-color:transparent}
+  .lib-side button[aria-current=true] .n{color:rgba(255,255,255,.7)}
+  .lib-ind{border-radius:999px;background:var(--ink)}
   .cgrid,.mcard,.vgrid,.pill3,.steps,.stmt{grid-template-columns:1fr}
   .stmt li{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
   .stat4 li{padding-left:var(--g);padding-right:var(--g)}
@@ -359,3 +379,11 @@
 /* 어두운 구역의 구역 머리 — 설명 글자 밝게, 아래 간격 넓게 */
 .night .split p,.night .split .lined{color:var(--on-night-2)}
 .night .split{padding-bottom:clamp(36px,6vh,64px)}
+
+/* ---------- <CountUp> 숫자(developers) — 다 센 뒤 빛 띠 한 번(메인 fx-sweep 과 같은 색) ---------- */
+.stat4 .cnt{display:inline-block}
+.stat4 .cnt.lit{color:transparent;background:linear-gradient(100deg,var(--on-night) 0%,var(--on-night) 39%,#f77745 44%,#b462f3 50%,#fb8e60 56%,var(--on-night) 61%,var(--on-night) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;animation:cntsweep 2.2s cubic-bezier(.45,0,.25,1) both}
+@keyframes cntsweep{to{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){.stat4 .cnt.lit{animation:none;background:none;color:inherit}}
+/* 바로가기 줄 — 넓은 화면에서 다섯 링크를 같은 간격으로 고르게 */
+@media (min-width:900px){.qrow{justify-content:space-between;gap:8px 24px}}
