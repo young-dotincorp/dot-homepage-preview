@@ -30,7 +30,20 @@ var MENU={
         {t:'Tactile Worlds',d:'손끝으로 읽는 촉각 학습 자료 플랫폼',h:'tactileworlds.html'},
         {t:'베로니카',d:'시각장애인을 위한 촉각 AI 에이전트',h:'software.html'},
         {t:'스크린리더',d:'센스리더, JAWS, NVDA, VoiceOver와 함께 쓰기',h:OLD+'service/sr'}]}],
-    feature:{img:'assets/co-tib.webp',t:'Tactile Worlds',d:'촉각 그래픽, 점자 도서, 게임을 한곳에서',h:'tactileworlds.html'}}
+    feature:{img:'assets/co-tib.webp',t:'Tactile Worlds',d:'촉각 그래픽, 점자 도서, 게임을 한곳에서',h:'tactileworlds.html'}},
+  'company.html':{key:'company',label:'Company',
+    groups:[
+      {t:'회사',items:[
+        {t:'회사 소개',d:'모두가 동등하게 경험하는 미래를 꿈꿉니다',h:'company.html'},
+        {t:'회사소식',d:'닷의 새 소식과 언론 보도',h:'news.html'},
+        {t:'IR',d:'공시와 투자 정보',h:'ir.html'},
+        {t:'인재채용',d:'함께 만들 사람을 찾습니다',h:'careers.html'}]},
+      {t:'지원',items:[
+        {t:'문의하기',d:'구매, 시연, 도입, 개발 협력 문의',h:'contact.html'},
+        {t:'가이드와 자료',d:'사용 안내, 교육 자료, 백서',h:'guides.html'},
+        {t:'개발자 허브',d:'MCP 연결과 핀 데이터',h:'developers.html'},
+        {t:'파트너 · 구매처',d:'함께하는 기관과 공식 구매처',h:'partners.html'}]}],
+    feature:{img:'assets/co-two-people.webp',t:'인재채용',d:'손끝으로 읽는 기술을 함께 만들 동료',h:'careers.html'}}
 };
 var EXT='<svg class="mg-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg>';
 var ARW='<svg class="mg-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg>';

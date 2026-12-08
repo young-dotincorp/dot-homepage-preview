@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>가이드와 자료 · Dot Inc. (시안)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=1208f">
+<style>
+/* 페이지 공통 바탕 — 모든 시안 페이지 <style> 맨 앞에 넣음(build-*.py). solutions.html · tactileworlds 와 같은 값.
+   assets/site.css 가 머리·바닥·.rail·.split·.chip-o·.obtn·.btn·.idx·.tile·.up·글자 효과·마무리 띠(.end)를 맡고, 여기는 바탕·변수·공통 작은 부품만. */
+:root{--line:rgba(14,17,19,.1);--ease-out:cubic-bezier(.22,1,.36,1);--g:var(--gut)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid #2f7bff;outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{left:8px}
+svg.ti{flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 나뉜 첫 화면(.sh) — solutions 와 같은 값 */
+.sh{padding-top:72px}
+.sh .rail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--g);padding:clamp(56px,8vh,96px) var(--g) clamp(48px,7vh,80px)}
+.sh h1{margin:20px 0 0;font:400 clamp(36px,4.4vw,64px)/1.1 var(--f-display);letter-spacing:-.025em;word-break:keep-all;text-wrap:balance}
+.sh .r{align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:28px;max-width:460px}
+.sh .r p{margin:0;font-size:clamp(16px,1.2vw,18px);color:var(--ink-2);word-break:keep-all}
+/* 화면 가득 영상 · 멈춤 단추 */
+.media{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+.media video{width:100%;height:100%;object-fit:cover}
+.vctl{position:absolute;right:var(--g);bottom:24px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.28);color:#fff;font:600 12px/1 var(--f-body);cursor:pointer}
+/* 진한 알약 단추 · 설명 왼편 세로선 */
+.pbtn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 22px 0 26px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font:500 16px/1 var(--f-body);transition:background-color .2s ease}
+.pbtn:hover{background:#000}
+.pbtn svg,.obtn svg{width:16px;height:16px}
+.lined{border-left:1px solid rgba(29,29,31,.18);padding-left:clamp(20px,2vw,28px);align-self:end}
+[data-tone=dark] .lined{border-left-color:rgba(255,255,255,.2)}
+/* 구역 제목(나뉜 틀) 공통 크기 */
+.sec-split{padding-top:clamp(72px,11vh,128px);padding-bottom:clamp(40px,6vh,64px)}
+.sec-split h2{margin:18px 0 0;font:400 clamp(30px,3.4vw,52px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.sec-split p{margin:0;max-width:46ch;color:var(--ink-2);word-break:keep-all}
+/* FAQ — 나뉜 틀, 하나만 열림, +/× */
+.faq{border-top:1px solid rgba(14,17,19,.18)}
+.fq{border-bottom:1px solid var(--line)}
+.fq h3{margin:0}
+.fq button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;cursor:pointer;font:400 clamp(18px,1.5vw,22px)/1.35 var(--f-display);word-break:keep-all}
+.fq button:focus-visible{outline:2px solid #2f7bff;outline-offset:2px;border-radius:6px}
+.pm{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(14,17,19,.18);border-radius:50%;transition:transform .35s cubic-bezier(.65,0,.35,1),background-color .2s,color .2s}
+.pm svg{width:18px;height:18px}
+.fq button[aria-expanded="true"] .pm{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
+.fa p{margin:0;padding:0 64px 28px 0;color:var(--ink-2);word-break:keep-all}
+/* 마무리 띠 */
+.sol-end{padding:clamp(48px,8vh,96px) 0 0}
+.sol-end .end{max-width:none;margin:0;border-radius:0}
+@media (max-width:860px){.sh .rail{grid-template-columns:1fr}.media{height:72svh}.fa p{padding-right:0}}
+@media (prefers-reduced-motion:reduce){.pm{transition:none}}
+.split h2.fx-sweep{display:block;width:fit-content}
+
+/* 제품 페이지(닷 패드 X) — v3 기준 «제품 페이지»: Figure 03 제품 페이지 짜임을 우리 부품·글자 크기로.
+   바탕·변수·.sh·.media·.vctl·.pbtn·.lined·.sec-split·.faq·.sol-end 는 work/page-base.css, 머리·바닥·.rail·.split·.chip-o·.obtn·.idx·.tile·.up·글자 효과는 assets/site.css. 여기는 이 페이지 짜임만. */
+/* 1 첫 화면 */
+.pd-hero{padding-top:72px;border-bottom:1px solid var(--line)}
+.pd-hero-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:var(--g);padding:clamp(40px,6vh,72px) var(--g) clamp(48px,8vh,96px)}
+.pd-shot{margin:0;border-radius:var(--r-media);overflow:hidden;background:#e9e8e5;aspect-ratio:3/2}
+.pd-shot img{width:100%;height:100%;object-fit:cover}
+.pd-copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.pd-copy h1{margin:0;font:400 clamp(48px,6vw,96px)/1 var(--f-display);letter-spacing:-.035em;white-space:nowrap}
+.pd-copy p{margin:0;max-width:32ch;font-size:clamp(16px,1.2vw,18px);color:var(--ink-2);word-break:keep-all}
+.pd-copy .actions{display:flex;flex-wrap:wrap;gap:12px}
+/* 2 큰 숫자 사양 (Figure Height·Payload 줄) */
+.pd-spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);padding:clamp(72px,11vh,128px) var(--g)}
+.pd-spec-img{position:sticky;top:104px;align-self:start}
+.pd-spec-img img{width:100%;height:auto}
+.pd-spec dl{margin:0;border-top:1px solid rgba(14,17,19,.18)}
+.pd-spec dl>div{display:flex;flex-direction:column;align-items:flex-end;padding:clamp(20px,3vh,36px) 0;border-bottom:1px solid var(--line)}
+.pd-spec dt{font-size:14px;color:var(--muted)}
+.pd-spec dd{margin:6px 0 0;display:flex;align-items:baseline;gap:8px}
+.pd-spec dd b{font:400 clamp(56px,6.4vw,104px)/.95 var(--f-display);letter-spacing:-.035em}
+/* 큰 숫자 — 사이트 빛 띠(fx-sweep) 그라데이션이 차례로 지나감 */
+.pd-spec dd b{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 39%,#f77745 44%,#b462f3 50%,#fb8e60 56%,var(--ink) 61%,var(--ink) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep2 5s cubic-bezier(.45,0,.25,1) infinite;padding-right:.04em}
+.pd-spec dl>div:nth-child(2) dd b{animation-delay:.5s}
+.pd-spec dl>div:nth-child(3) dd b{animation-delay:1s}
+.pd-spec dl>div:nth-child(4) dd b{animation-delay:1.5s}
+@media (prefers-reduced-motion:reduce){.vq{transition:none}.pd-spec dd b{animation:none;background:none;color:var(--ink)}}
+.pd-spec dd span{font:400 clamp(18px,1.6vw,24px)/1 var(--f-display);color:var(--ink-2)}
+/* 3 화면 가득 영상 + 왼쪽 아래 제목 */
+.pd-film{color:var(--on-night)}
+.pd-film video{position:absolute;inset:0}
+.pd-film-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%)}
+.pd-film-copy{position:absolute;left:0;right:0;bottom:0;padding:0 var(--g) clamp(48px,9vh,104px)}
+.pd-film h2{margin:0;font:400 clamp(30px,3.4vw,52px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all}
+.pd-film p{margin:16px 0 0;max-width:44ch;color:rgba(243,244,242,.82);word-break:keep-all}
+/* 4 누구에게 */
+.pd-who{border-bottom:1px solid var(--line)}
+.pd-who .idx-head .chip-o{align-self:flex-start}
+.pd-who .idx-body{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pd-who .tile{border-radius:var(--r-card)}
+.pd-who .tile h3{margin-top:auto;padding-top:28px}
+/* 5 주요 기능 */
+.pd-feat-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g);padding:0 var(--g) clamp(72px,11vh,128px)}
+.pd-feat-img{margin:0;position:sticky;top:104px;align-self:start;border-radius:var(--r-card);overflow:hidden}
+.pd-feat-img img{display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:calc(100vh - 140px);object-fit:cover;object-position:79% 50%}
+.pd-feat-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,48px)}
+.pd-feat-list li{padding:28px 0;border-top:1px solid var(--line)}
+.pd-feat-list svg{width:34px;height:34px;padding:7px;border:1px solid rgba(14,17,19,.22);border-radius:8px;stroke-width:1.5}
+.pd-feat-list h3{margin:16px 0 8px;font:400 clamp(18px,1.5vw,22px)/1.3 var(--f-display)}
+.pd-feat-list p{margin:0;color:var(--ink-2);word-break:keep-all}
+/* 6 사양 표 */
+.pd-table{border-top:1px solid var(--line)}
+.pd-table-in{padding-bottom:clamp(72px,11vh,128px)}
+.pd-table table{width:100%;border-collapse:collapse;align-self:start}
+.pd-table th,.pd-table td{padding:18px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;word-break:keep-all}
+.pd-table tr:first-child th,.pd-table tr:first-child td{border-top:1px solid rgba(14,17,19,.18)}
+.pd-table th{width:36%;font-weight:500;padding-right:24px}
+.pd-table td{color:var(--ink-2)}
+/* 7 이야기 — 어두운 구역 #1d1c1b + 구역 선 */
+.pd-voice{background:#1d1c1b;color:var(--on-night)}
+.pd-voice .chip-o{color:rgba(243,244,242,.88)}
+.pd-voice .split h2{color:var(--on-night)}
+.pd-voice-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g);padding:clamp(88px,13vh,152px) var(--g)}
+.pd-voice-side h2{margin:18px 0 0;font:400 clamp(30px,3.4vw,52px)/1.18 var(--f-display);color:var(--on-night);word-break:keep-all}
+.pd-voice-lead{margin:20px 0 0;font-size:16px;line-height:1.6;color:rgba(243,244,242,.64);word-break:keep-all}
+.pd-voice-tabs{list-style:none;margin:clamp(40px,6vh,64px) 0 0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.pd-voice-tabs button{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;padding:18px 0;border:0;border-bottom:1px solid rgba(255,255,255,.14);background:none;color:rgba(243,244,242,.5);font:inherit;text-align:left;cursor:pointer;transition:color .3s}
+.pd-voice-tabs .vn{font:400 18px/1.3 var(--f-display)}
+.pd-voice-tabs .vr{font-size:14px}
+.pd-voice-tabs button:hover,.pd-voice-tabs button[aria-selected=true]{color:var(--on-night)}
+.pd-voice-tabs button:focus-visible{outline:2px solid #f77745;outline-offset:4px}
+.vbar{position:absolute;left:0;bottom:-1px;height:1px;width:0;background:linear-gradient(90deg,#f77745,#b462f3)}
+.pd-voice-stage{position:relative;align-self:center;display:grid;padding-left:clamp(0px,4vw,64px);border-left:1px solid rgba(255,255,255,.14)}
+.pd-voice-mark svg{width:44px;height:44px;stroke:#f77745;stroke-width:1.25}
+.vq{grid-area:2/1;margin:28px 0 0;transition:opacity .5s ease,transform .5s ease}
+.vq[hidden]{display:block;visibility:hidden;opacity:0;transform:translateY(10px)}
+.pd-voice blockquote{margin:0;font:400 clamp(24px,2.5vw,40px)/1.4 var(--f-display);color:var(--on-night);word-break:keep-all}
+.vq figcaption{margin-top:32px;font-size:15px;color:#8e8d8d}
+/* 8 FAQ · 9 구성품 */
+.pd-faq,.pd-box{border-top:1px solid var(--line)}
+.pd-pad{padding-bottom:clamp(72px,11vh,128px)}
+.pd-box-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,48px);border-top:1px solid rgba(14,17,19,.18)}
+.pd-box-list li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);word-break:keep-all}
+.pd-box-name{font-size:16px;color:var(--ink)}
+.pd-box-qty{flex:none;font:400 16px/1 var(--f-display);color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:860px){
+  .pd-hero-in,.pd-spec,.pd-feat-in{grid-template-columns:1fr}
+  .pd-spec-img,.pd-feat-img{position:static}
+  .pd-feat-img img{aspect-ratio:4/3;max-height:none;object-position:90% 50%}
+  .pd-who .idx-body,.pd-feat-list{grid-template-columns:1fr}
+  .pd-voice-in{grid-template-columns:1fr}
+  .pd-voice-stage{border-left:0;padding-left:0}
+  .pd-box-list{grid-template-columns:1fr}
+  .pd-copy h1{white-space:normal}
+}
+
+/* 허브 네 페이지 공통 — 마무리 띠 높이는 메인 기준(680 · 560), 바로가기 판 간격 */
+.hub-end{padding-top:0;padding-bottom:0}
+.hub-end .end .copy{min-height:680px;max-width:min(820px,58vw);justify-content:center;padding-top:clamp(80px,11vh,120px);padding-bottom:clamp(80px,11vh,120px)}
+.hub-end .end h2{font-size:clamp(40px,4.6vw,76px)}
+.hub-end .end p{max-width:46ch}
+.hub-end .end .end-shade{background:linear-gradient(90deg,rgba(11,13,14,.94) 0%,rgba(11,13,14,.78) 38%,rgba(11,13,14,.25) 72%,rgba(11,13,14,.1) 100%)}
+.hub-ql{padding:0 var(--g) clamp(72px,11vh,128px)}
+.pstrip .vctl{border-color:rgba(14,17,19,.3);background:rgba(255,255,255,.85);color:var(--ink);width:44px;height:44px;border-radius:50%;border-style:solid;border-width:1px;cursor:pointer}
+.dotfield-ctl{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.3);color:#fff;cursor:pointer;display:inline-grid;place-items:center}
+@media (max-width:860px){.hub-end .end .copy{min-height:560px;max-width:none;padding-top:72px;padding-bottom:72px}.hub-end .end .end-shade{background:linear-gradient(180deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,.9) 60%)}}
+</style><link rel="stylesheet" href="assets/hub.css?v=1208a">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로 가기</a>
+<header class="fhead" id="top">
+  <a class="flogo" href="index.html" aria-label="Dot Inc. 홈"><img src="assets/dot_logo_noaccent.svg" alt=""></a>
+  <nav class="flinks" aria-label="주 메뉴">
+    <a href="products.html">Products</a>
+    <a href="software.html">Software</a>
+    <a href="tactileworlds.html">Tactile Worlds</a>
+    <a href="solutions.html">Impact</a>
+    <a href="company.html">Company</a>
+    <a href="#contact">KO / EN</a>
+  </nav>
+  <button class="fburger" type="button" aria-expanded="false" aria-label="전체 메뉴 열기" aria-controls="fmenu">
+    <span class="bl" aria-hidden="true"><i></i><i></i></span>
+  </button>
+</header>
+<div class="fmenu" id="fmenu" hidden role="dialog" aria-modal="true" aria-label="전체 메뉴"><div class="fm-top"><a class="flogo" href="index.html" aria-label="Dot Inc. 홈"><img src="assets/dot_logo_noaccent.svg" alt=""></a><button type="button" class="fm-x" aria-label="메뉴 닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/> <path d="M6 6l12 12"/></svg></button></div>
+  <ol class="f-nav">
+    <li style="--i:1"><a href="products.html"><span class="n">01</span><span class="t">Products</span><span class="k">제품</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+    <li style="--i:2"><a href="software.html"><span class="n">02</span><span class="t">Software</span><span class="k">소프트웨어 · AI</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+    <li style="--i:3"><a href="tactileworlds.html"><span class="n">03</span><span class="t">Tactile Worlds</span><span class="k">촉각 콘텐츠</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+    <li style="--i:4"><a href="solutions.html"><span class="n">04</span><span class="t">Impact</span><span class="k">활용 사례</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+    <li style="--i:5"><a href="company.html"><span class="n">05</span><span class="t">Company</span><span class="k">회사 · 뉴스</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+    <li style="--i:6"><a href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener"><span class="n">06</span><span class="t">Support</span><span class="k">고객지원</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+  </ol>
+  <div class="fmenu-foot"><a class="f-contact" href="contact.html">도입·제휴 문의<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></a><a href="#" class="lang">KO / EN</a></div>
+</div>
+
+<main id="main">
+  <!-- 첫 화면 — 큰 제목 | 세로선 | 설명(<PageTitle>) -->
+  <section class="ptitle" aria-labelledby="gTitle">
+    <div class="rail pt-in">
+      <div><span class="chip-o">Guides · 16</span><h1 id="gTitle" data-words>가이드와 자료</h1></div>
+      <div class="r lined"><p>닷 제품과 Tactile Worlds를 처음 쓰는 방법부터 교실에서 쓰는 교육 자료까지 한곳에 모았습니다.</p></div>
+    </div>
+  </section>
+
+  <!-- 왼쪽 유형 거르기 + 오른쪽 묶음. ?type= 으로 바로 열 수 있음 -->
+  <div class="rail lib">
+    <aside class="lib-side" aria-label="자료 유형">
+      <div class="in" data-filter="guides" data-param="type" data-status="gStatus" data-unit="개 자료" data-count-sel=".gcard">
+        <span class="lab" id="gLab">Guide type</span>
+        <ul aria-labelledby="gLab"><li><button type="button" data-f="all" data-label="전체" aria-pressed="true">전체<span class="n" aria-hidden="true">16</span><span class="sr"> (16개)</span></button></li><li><button type="button" data-f="start" data-label="시작하기" aria-pressed="false">시작하기<span class="n" aria-hidden="true">4</span><span class="sr"> (4개)</span></button></li><li><button type="button" data-f="use" data-label="사용 안내" aria-pressed="false">사용 안내<span class="n" aria-hidden="true">4</span><span class="sr"> (4개)</span></button></li><li><button type="button" data-f="edu" data-label="교육 자료" aria-pressed="false">교육 자료<span class="n" aria-hidden="true">4</span><span class="sr"> (4개)</span></button></li><li><button type="button" data-f="paper" data-label="백서 · 연구" aria-pressed="false">백서 · 연구<span class="n" aria-hidden="true">2</span><span class="sr"> (2개)</span></button></li><li><button type="button" data-f="video" data-label="영상" aria-pressed="false">영상<span class="n" aria-hidden="true">2</span><span class="sr"> (2개)</span></button></li></ul>
+        <p role="status" aria-live="polite" id="gStatus" class="sr">전체 · 16개 자료</p>
+      </div>
+    </aside>
+    <div class="lib-main">
+      <section class="lib-sec" data-filter-item="guides" data-key="start" aria-labelledby="g-start">
+        <span class="chip-o">Getting started</span>
+        <h2 id="g-start" style="margin-top:16px">시작하기</h2><p>처음 연결하고 써 보는 순서를 단계별로 안내합니다.</p>
+        <ul class="cgrid c2"><li class="gcard up"><a href="https://tactileworlds.com/ai" target="_blank" rel="noopener"><span class="gviz gv1"><span class="kind">How-to</span><b>내 AI로 Tactile Worlds 쓰기</b></span><h3>내 AI로 Tactile Worlds 쓰기</h3><p>Claude, ChatGPT 같은 내 AI에 연결해 말로 찾고 만들고 닷패드로 보냅니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="https://tactileworlds.com/dotpad" target="_blank" rel="noopener"><span class="gviz gv2"><span class="kind">How-to</span><b>닷패드 연결하기</b></span><h3>닷패드 연결하기</h3><p>블루투스, USB, Dot Tunes로 닷패드를 연결하고 그림을 받습니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="https://tactileworlds.com/browse" target="_blank" rel="noopener"><span class="gviz gv3"><span class="kind">How-to</span><b>촉각 그래픽 찾아 보내기</b></span><h3>촉각 그래픽 찾아 보내기</h3><p>주제와 크기로 찾고, 미리 보기를 확인한 뒤 닷패드로 바로 보냅니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="https://tactileworlds.com/studio" target="_blank" rel="noopener"><span class="gviz gv4"><span class="kind">How-to</span><b>Tactile Studio로 직접 만들기</b></span><h3>Tactile Studio로 직접 만들기</h3><p>사진과 그림을 불러와 촉각 그래픽으로 바꾸고 펜과 지우개로 다듬습니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li></ul>
+      </section>
+      <section class="lib-sec" data-filter-item="guides" data-key="use" aria-labelledby="g-use">
+        <span class="chip-o">Product guides</span>
+        <h2 id="g-use" style="margin-top:16px">사용 안내</h2><p>제품별 기능과 함께 쓰는 소프트웨어를 확인합니다.</p>
+        <ul class="cgrid c2"><li class="gcard up"><a href="dotpadx.html"><span class="gviz gv5"><span class="kind">Product</span><b>닷 패드 X 알아보기</b></span><h3>닷 패드 X 알아보기</h3><p>300셀 촉각 그래픽과 20셀 점자 디스플레이의 기능과 사양입니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></span></a></li><li class="gcard up"><a href="https://www.dotincorp.com/ko/product/pad" target="_blank" rel="noopener"><span class="gviz gv6"><span class="kind">Product</span><b>닷 패드 알아보기</b></span><h3>닷 패드 알아보기</h3><p>점자와 촉각 그래픽을 동시에 구현하는 스마트 촉각 디스플레이입니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="dotcell.html"><span class="gviz gv1"><span class="kind">Product</span><b>닷 셀 알아보기</b></span><h3>닷 셀 알아보기</h3><p>세계에서 가장 작고 가벼운 액추에이터의 구조와 쓰임새입니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></span></a></li><li class="gcard up"><a href="https://www.dotincorp.com/ko/service/sr" target="_blank" rel="noopener"><span class="gviz gv2"><span class="kind">Guide</span><b>스크린리더와 함께 쓰기</b></span><h3>스크린리더와 함께 쓰기</h3><p>센스리더, JAWS, NVDA, VoiceOver와 닷 제품을 함께 쓰는 방법입니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li></ul>
+      </section>
+      <section class="lib-sec" data-filter-item="guides" data-key="edu" aria-labelledby="g-edu">
+        <span class="chip-o">For classrooms</span>
+        <h2 id="g-edu" style="margin-top:16px">교육 자료</h2><p>교실과 집에서 바로 쓰는 촉각 학습 자료입니다.</p>
+        <ul class="cgrid c2"><li class="gcard up"><a href="https://tactileworlds.com/edu" target="_blank" rel="noopener"><span class="gviz gv3"><span class="kind">Library</span><b>Dot Library for Education</b></span><h3>Dot Library for Education</h3><p>교육 기관을 위한 점자 도서와 교재를 한곳에서 씁니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="https://tactileworlds.com/games" target="_blank" rel="noopener"><span class="gviz gv4"><span class="kind">Play</span><b>촉각 놀이</b></span><h3>촉각 놀이</h3><p>도형, 숫자, 한글, 국기를 손끝으로 맞히는 놀이입니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="https://tactileworlds.com/dotlibrary/kids" target="_blank" rel="noopener"><span class="gviz gv5"><span class="kind">Books</span><b>어린이 그림책</b></span><h3>어린이 그림책</h3><p>동화와 웹툰을 한 쪽씩 닷패드로 읽습니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="https://tactileworlds.com/prep" target="_blank" rel="noopener"><span class="gviz gv6"><span class="kind">Practice</span><b>Dot Prep</b></span><h3>Dot Prep</h3><p>공인 시험 문항을 점자와 촉각 도표로 옮겨 연습합니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li></ul>
+      </section>
+      <section class="lib-sec" data-filter-item="guides" data-key="paper" aria-labelledby="g-paper">
+        <span class="chip-o">Whitepapers</span>
+        <h2 id="g-paper" style="margin-top:16px">백서 · 연구</h2><p>촉각 그래픽과 촉각 기술에 대한 닷의 연구를 정리합니다.</p>
+        <ul class="cgrid c2"><li class="gcard soon up"><span><span class="gviz gv1"><span class="kind">Whitepaper</span><b>60×40 핀으로 읽히는 촉각 그래픽</b></span><h3>60×40 핀으로 읽히는 촉각 그래픽</h3><p>제한된 핀 안에서 손끝으로 의미가 읽히도록 다듬는 기준을 정리합니다.</p><span class="go">준비 중입니다</span></span></li><li class="gcard soon up"><span><span class="gviz gv2"><span class="kind">Whitepaper</span><b>닷 셀 액추에이터 기술 개요</b></span><h3>닷 셀 액추에이터 기술 개요</h3><p>작고 가벼운 촉각 셀의 구조와 쓰임새를 정리합니다.</p><span class="go">준비 중입니다</span></span></li></ul>
+      </section>
+      <section class="lib-sec" data-filter-item="guides" data-key="video" aria-labelledby="g-video">
+        <span class="chip-o">Videos</span>
+        <h2 id="g-video" style="margin-top:16px">영상</h2><p>제품과 서비스를 영상으로 살펴봅니다.</p>
+        <ul class="cgrid c2"><li class="gcard up"><a href="https://www.youtube.com/@DotIncorporation" target="_blank" rel="noopener"><span class="gviz gv3"><span class="kind">Video</span><b>닷 유튜브 채널</b></span><h3>닷 유튜브 채널</h3><p>제품 소개와 사용 이야기를 영상으로 봅니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="tactileworlds.html"><span class="gviz gv4"><span class="kind">Video</span><b>Tactile Worlds 둘러보기</b></span><h3>Tactile Worlds 둘러보기</h3><p>촉각 그래픽을 찾고 만들고 닷패드로 보내는 모습을 봅니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></span></a></li></ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="sol-end hub-end" aria-labelledby="gEnd">
+    <div class="end media">
+      <div class="copy">
+        <h2 id="gEnd">찾는 자료가 없나요?</h2>
+        <p>필요한 자료를 알려 주시면 함께 찾고, 없으면 만들어 보겠습니다.</p>
+        <div class="actions"><a class="btn btn-light" href="contact.html?type=etc">문의하기</a><a class="btn btn-ghost" href="developers.html">개발자 허브</a></div>
+        <span class="contact">TEL 02-864-1113 · info@dotincorp.com</span>
+      </div>
+      <img class="end-bg" src="assets/pad-life.webp" alt="" aria-hidden="true" loading="lazy" width="1920" height="1080" style="object-position:60% 50%">
+      <div class="end-blur" aria-hidden="true"></div>
+      <div class="end-shade" aria-hidden="true"></div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="site-foot wrap" aria-labelledby="footTitle">
+  <img class="bg" src="assets/pad-front-alpha.webp" alt="">
+  <div class="in">
+    <div>
+      <img class="mark" src="assets/dot_logo_noaccent.svg" alt="Dot Inc.">
+      <h2 id="footTitle">닷에서 전하는 ‘우리들이 사는 세상’</h2>
+      <p class="hint">팟캐스트를 구독하고 흥미로운 에피소드들을 만나보세요.</p>
+      <form class="sub-form" novalidate>
+        <label for="subEmail">이메일 주소</label>
+        <input id="subEmail" type="email" placeholder="이메일 주소*" autocomplete="email">
+        <button type="submit">구독하기</button>
+      </form>
+      <p class="sub-msg" role="status"></p>
+      <div class="social" aria-label="소셜 채널">
+        <a href="https://www.youtube.com/@DotIncorporation" target="_blank" rel="noopener" aria-label="유튜브"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z"/> <path d="M10 9l5 3l-5 3z"/></svg></a>
+        <a href="https://www.instagram.com/dot__inc" target="_blank" rel="noopener" aria-label="인스타그램"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z"/> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/> <path d="M16.5 7.5v.01"/></svg></a>
+        <a href="https://www.linkedin.com/company/dotinc" target="_blank" rel="noopener" aria-label="링크드인"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11v5"/> <path d="M8 8v.01"/> <path d="M12 16v-5"/> <path d="M16 16v-3a2 2 0 1 0 -4 0"/> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"/></svg></a>
+        <a href="https://www.facebook.com/dotincorporation" target="_blank" rel="noopener" aria-label="페이스북"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"/></svg></a>
+        <a href="https://twitter.com/dot_incorp" target="_blank" rel="noopener" aria-label="엑스(트위터)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a>
+        <a href="https://blog.naver.com/dotteam" target="_blank" rel="noopener" aria-label="네이버 블로그"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/> <path d="M7 8h10"/> <path d="M7 12h10"/> <path d="M7 16h10"/></svg></a>
+      </div>
+      <a class="f-contact" href="contact.html">고객지원<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></a>
+      <span class="f-tel">TEL 02-864-1113 · FAX 02-864-1989</span>
+    </div>
+    <nav aria-label="사이트 메뉴">
+      <ol class="f-nav">
+        <li><a href="products.html"><span class="n">01</span><span class="t">Products</span><span class="k">제품</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+        <li><a href="software.html"><span class="n">02</span><span class="t">Software</span><span class="k">소프트웨어 · AI</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+        <li><a href="tactileworlds.html"><span class="n">03</span><span class="t">Tactile Worlds</span><span class="k">촉각 콘텐츠</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+        <li><a href="solutions.html"><span class="n">04</span><span class="t">Impact</span><span class="k">활용 사례</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+        <li><a href="company.html"><span class="n">05</span><span class="t">Company</span><span class="k">회사 · 뉴스</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+        <li><a href="contact.html"><span class="n">06</span><span class="t">Support</span><span class="k">고객지원</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></a></li>
+      </ol>
+    </nav>
+    <div class="f-legal">
+      <span>© Dot Inc. 2026.</span>
+      <nav aria-label="약관"><a href="news.html">회사소식</a><a href="ir.html">IR</a><a href="partners.html">파트너 · 구매처</a><a href="careers.html">인재채용</a><a href="guides.html">가이드</a><a href="developers.html">개발자</a><a href="https://www.dotincorp.com/ko/terms" target="_blank" rel="noopener">이용약관</a><a href="https://www.dotincorp.com/ko/privacy" target="_blank" rel="noopener">개인정보처리방침</a><a href="#">접근성 정책</a></nav>
+    </div>
+  </div>
+</footer>
+<a href="#main" class="to-top" aria-label="맨 위로" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/> <path d="M18 11l-6 -6"/> <path d="M6 11l6 -6"/></svg></a>
+
+<script src="assets/site.js?v=1205e" defer></script>
+<script src="assets/mega.js?v=1208r" defer></script>
+<script src="assets/hub.js?v=1208a" defer></script>
+</body>
+</html>
