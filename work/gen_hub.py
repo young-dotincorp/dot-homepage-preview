@@ -481,12 +481,12 @@ def developers():
               ('촉각 놀이와 그림책', 'Play', '아이와 그림을 손끝으로 맞히고, 그림책을 한 쪽씩 닷패드로 읽습니다.', TW + '/games', 'assets/co-two-people.webp', '두 사람이 닷 패드를 함께 만지며 웃는 모습.'),
               ('수식 그래프와 차트', 'Learn', '수식과 숫자를 넣으면 축과 눈금이 있는 촉각 그래프로 바꿉니다.', TW + '/ai', 'assets/iai-desk-v4.webp', '노트북 옆 닷 패드에 손을 올려 그림을 읽는 모습.')]
     def mc(items):
-        return ''.join(f'<li class="up"><a href="{h}"{link_attrs(h)}><span class="ph"><img src="{img}" alt="{e(alt)}" loading="lazy" decoding="async"></span><span class="bd"><span class="en">{en}</span><h3>{t}</h3><p>{d}</p><span class="go">{go("자세히 보기", h)}</span></span></a></li>' for t, en, d, h, img, alt in items)
+        return ''.join(f'<li class="up"><a href="{h}"{link_attrs(h)}><span class="ph{' fit' if '/prd-' in img else ''}"><img src="{img}" alt="{e(alt)}" loading="lazy" decoding="async"></span><span class="bd"><span class="en">{en}</span><h3>{t}</h3><p>{d}</p><span class="go">{go("자세히 보기", h)}</span></span></a></li>' for t, en, d, h, img, alt in items)
     conns = [('bt', 'Bluetooth', '블루투스', '브라우저에서 바로 닷패드를 찾아 연결합니다.'),
              ('usb', 'USB', 'USB 케이블', '케이블로 연결해 안정적으로 보냅니다.'),
              ('desktop', 'Dot Tunes', 'Dot Tunes', '데스크톱 앱으로 여러 닷패드를 관리하고 하나를 골라 보냅니다.')]
     cn = ''.join(f'<li class="up">{I(ic, 26)}<span class="tg">{tg}</span><h3>{t}</h3><p>{d}</p></li>' for ic, tg, t, d in conns)
-    prods = [('닷 패드 X', 'Dot Pad X', '300셀 촉각 그래픽과 20셀 점자. 앱과 서비스를 연결하는 기본 화면입니다.', 'dotpadx.html', 'assets/padx-front-hd.webp', '닷 패드 X 정면.'),
+    prods = [('닷 패드 X', 'Dot Pad X', '300셀 촉각 그래픽과 20셀 점자. 앱과 서비스를 연결하는 기본 화면입니다.', 'dotpadx.html', 'assets/prd-padx.webp', '닷 패드 X 정면.'),
              ('닷 셀', 'Dot Cell', '가로와 세로 배열을 자유롭게 구성하는 작은 액추에이터. 새 기기에 넣을 수 있습니다.', 'dotcell.html', 'assets/dotcell-act-poster.jpg', '검은 바탕 위 닷 셀 촉각 셀 배열.'),
              ('닷 모듈 2.0', 'Dot Module 2.0', '데이터를 점자로 출력하는 디지털 점자 안내판. ATM과 키오스크에 넣습니다.', OLD + 'product/module', 'assets/prd-module.webp', '가로로 긴 닷 모듈 2.0.')]
     main = f'''<main id="main">
