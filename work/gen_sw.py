@@ -129,7 +129,7 @@ end_media = sol[sol.index('<section class="sol-end"'):sol.index('</section>', so
 end_html = end_media.replace('aria-labelledby="endTitle"', 'aria-labelledby="sEnd"').replace('id="endTitle"', 'id="sEnd"')
 end_html = re.sub(r'(<h2 id="sEnd">.*?</h2>\s*)<p>.*?</p>', r'\1<p>우리에게 맞는 길이 궁금하다면 문의해 주세요. 베로니카 도입과 Tactile Worlds 연결을 함께 안내해 드립니다.</p>', end_html, flags=re.S)
 
-sw_main = f"""  <section class="sh aura p-hero" aria-labelledby="sTitle">
+sw_main = f"""  <section class="sh p-hero" aria-labelledby="sTitle">
     <div class="rail">
       <div class="split"><div><span class="chip-o">Software</span><h1 id="sTitle" data-words>기관에는 베로니카, 개인에게는 <em>내 AI</em></h1></div><div class="r"><p>닷 패드를 움직이는 소프트웨어는 두 갈래입니다. 학교와 기관은 음성 AI 에이전트 베로니카로, 개인과 가정은 지금 쓰는 AI를 Tactile Worlds에 연결해 촉각 자료를 만들고 닷 패드로 읽습니다.</p><a class="obtn" href="#how">연결 방법 보기 {EXT}</a></div></div>
     </div>
