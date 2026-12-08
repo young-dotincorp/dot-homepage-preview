@@ -8,7 +8,7 @@ src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
 # 제품 페이지 전용 스크립트(FAQ·이야기 탭)는 빼고 site.js 만 남긴다
-FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1205e" defer></script>\n<script src="assets/iso-ill.js?v=1208a"></script>\n<script src="assets/dotcell-ill.js?v=1208a"></script>\n<script src="assets/mega.js?v=1208a" defer></script>\n</body>\n</html>\n'
+FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1205e" defer></script>\n<script src="assets/iso-ill.js?v=1208a"></script>\n<script src="assets/dotcell-ill.js?v=1208b"></script>\n<script src="assets/mega.js?v=1208a" defer></script>\n</body>\n</html>\n'
 HEAD = re.sub(r'<title>.*?</title>', '<title>닷 셀 · Dot Inc. (시안)</title>', HEAD)
 HEAD = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="소재의 혁신으로 사이즈도 줄이고 가격까지 낮춘 차세대 촉각 셀, 닷 셀."', HEAD)
 
@@ -25,6 +25,11 @@ CSS = '''
 .dc-hero .chip-o{color:#fff;border-color:rgba(255,255,255,.5)}
 .dc-spec .pd-spec-img img{border-radius:var(--r-media);background:#000}
 .pd-spec dd b.w{font-size:clamp(34px,3.6vw,56px);line-height:1.05;letter-spacing:-.02em;text-align:right;word-break:keep-all}
+/* 마무리 띠 — 셀을 오른쪽으로(4K 원본에서 만든 dotcell-cta.webp), 글은 왼쪽 가운데 + 아래 여백 넉넉히 */
+.sol-end .dc-end-bg{object-position:50% 50%}
+.sol-end .end .copy{min-height:100vh;min-height:100svh;max-width:640px;justify-content:center;padding-bottom:clamp(88px,14vh,160px)}
+.sol-end{padding-bottom:clamp(48px,8vh,96px)}
+@media (max-width:860px){.sol-end .end .copy{min-height:0;padding-bottom:clamp(56px,9vh,88px)}}
 /* 활용 사례 — tactileworlds 선화 타일과 같은 판 */
 .dc-use{border-top:1px solid var(--line);padding-bottom:clamp(72px,11vh,128px)}
 .dc-use .ill-head{padding-top:clamp(72px,11vh,128px);padding-bottom:clamp(48px,7vh,80px)}
@@ -97,7 +102,7 @@ MAIN = f'''<main id="main">
         <div class="actions"><a class="btn btn-light" href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener">구매 문의</a><a class="btn btn-ghost" href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener">프로젝트 문의</a></div>
         <span class="contact">TEL 02-864-1113 · FAX 02-864-1989</span>
       </div>
-      <img class="end-bg" src="assets/dotcell-act-poster.jpg" alt="" aria-hidden="true" loading="lazy">
+      <picture><source media="(max-width:860px)" srcset="assets/dotcell-act-poster.jpg"><img class="end-bg dc-end-bg" src="assets/dotcell-cta.webp" alt="" aria-hidden="true" loading="lazy" width="3840" height="2160"></picture>
       <div class="end-blur" aria-hidden="true"></div>
       <div class="end-shade" aria-hidden="true"></div>
     </div>
