@@ -7,7 +7,7 @@ import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OLD = 'https://www.dotincorp.com/ko/'
 TW = 'https://tactileworlds.com'
-V_CSS, V_JS = '1208h', '1208h'
+V_CSS, V_JS = '1208i', '1208h'
 
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 BASE_HEAD = src[:src.index('<main')]
@@ -176,8 +176,8 @@ def contact():
     main = f'''<main id="main">
   <!-- 첫 화면(<ContactHero>) — 밝은 바탕 + 큰 점자 칸 추상(점 여섯 중 1·4·5 점이 솟은 «d» = Dot). 제목·연락처(왼쪽) + 흰 판 양식(오른쪽).
        배경은 장식(aria-hidden) · 들어올 때 한 번만 떠오름(움직임 줄이기면 없음) -->
-  <section class="chero2" aria-labelledby="cTitle">
-    <div class="cbraille" aria-hidden="true"><i class="b1 on"></i><i class="b2"></i><i class="b3"></i><i class="b4 on"></i><i class="b5 on"></i><i class="b6"></i></div>
+  <section class="chero2 aura" aria-labelledby="cTitle">
+    <!-- 12/08: 점자 칸 큰 번짐(.cbraille) 대신 다른 페이지와 같은 .aura 그라데이션 -->
     <div class="rail">
       <div class="l">
         <span class="chip-o">Contact</span>

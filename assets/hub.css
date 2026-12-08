@@ -220,7 +220,7 @@
 
 /* ---------- <ContactHero> 밝은 바탕 + 큰 점자 칸 추상 (contact) ----------
    점 여섯(2열×3행) 중 1·4·5 가 솟은 «d»(Dot). 솟은 점은 강조색 그라데이션, 나머지는 옅은 점. 들어올 때 한 번만 떠오름 */
-.chero2{position:relative;padding-top:72px;overflow:hidden;isolation:isolate;background:var(--paper)}
+.chero2{position:relative;padding-top:72px;overflow:hidden;isolation:isolate;background:var(--aura);background-color:var(--paper)}
 .chero2 .rail{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--g);padding:clamp(56px,10vh,120px) var(--g) clamp(64px,10vh,120px);border-color:transparent}
 .chero2 .l{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
 .chero2 h1{margin:0;font:400 clamp(44px,5.6vw,88px)/1.02 var(--f-display);letter-spacing:-.035em;word-break:keep-all}

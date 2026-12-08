@@ -304,7 +304,8 @@ footer .inner { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content:
 .obtn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .on-dark .obtn:hover,.ch .obtn:hover,.duo-i:hover .obtn{background:#fff;color:var(--ink);border-color:#fff}
 /* 배경 그라데이션 띠(TwelveLabs 방식, 우리 색) — 카드가 아니라 구역 배경에. 위·아래는 바탕색으로 녹는다 */
-:root{--aura:linear-gradient(186deg,var(--paper) -6%,var(--paper) 22%,rgba(246,246,244,0) 50%,var(--paper) 78%,var(--paper) 106%),linear-gradient(270deg,rgba(180,98,243,.46) 1%,rgba(251,142,96,.46) 16%,rgba(247,119,69,.30) 34%,rgba(250,206,160,.34) 62%,rgba(236,226,206,.5) 100%)}
+/* 12/08 — 위·아래 끝은 어느 쪽이든 바탕색으로 끝나게(구역 경계선이 안 보이게). 예전 186deg 는 오른쪽 아래가 색으로 잘려 선이 보였음 */
+:root{--aura:linear-gradient(180deg,var(--paper) 0%,var(--paper) 14%,rgba(246,246,244,0) 48%,var(--paper) 86%,var(--paper) 100%),linear-gradient(270deg,rgba(180,98,243,.46) 1%,rgba(251,142,96,.46) 16%,rgba(247,119,69,.30) 34%,rgba(250,206,160,.34) 62%,rgba(236,226,206,.5) 100%)}
 .aura{background:var(--aura);background-color:var(--paper)}
 /* 유리 카드(TwelveLabs .ind-box: 흰 50% + 흐림 2px + 아주 큰 둥글기) — .aura 위에서만 */
 /* 【12/07】 둥글기 두 단계로 통일(메인과 같게): 카드·사진 20(--r-card) · 큰 판·틀 28(--r-frame). 옛 이름은 그대로 두고 값만 맞춤 */
