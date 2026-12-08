@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>회사 소개 · Dot Inc. (시안)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1207t">
+<link rel="stylesheet" href="assets/site.css?v=1208a">
 <style>
 /* 회사 소개 — Figure /company 식: 화면 가득 영상 장(챕터) + 큰 글자 + 번호 줄. 내용은 dotincorp.com/ko/company 그대로.
    모션 기준 v1: 영상 장에는 글자 효과 없음 · 번호 줄과 이야기만 떠오름(0.6s, --ease-out) · 움직임 줄이기면 영상 정지. */
@@ -69,14 +69,6 @@ img,video{display:block;max-width:100%}
 .rows ul{margin:0;padding:0;list-style:none;font-size:clamp(17px,1.4vw,21px);line-height:1.9;color:var(--ink-2)}
 
 
-/* 연혁 */
-.hist{border-top:1px solid var(--line)}
-.hist .yr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);padding:clamp(36px,5vh,60px) 0;border-bottom:1px solid var(--line)}
-.hist .y{font:400 clamp(48px,5.4vw,88px)/.85 var(--f-display);letter-spacing:-.04em}
-.hist ol{list-style:none;margin:0;padding:0}
-.hist li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:10px 0;font-size:clamp(17px,1.35vw,20px);color:var(--ink-2)}
-.hist li b{font:500 15px/1.9 var(--f-display);color:var(--muted)}
-.hist .more{display:inline-flex;margin-top:36px;font:500 15px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:6px}
 
 
 @media (max-width:860px){
@@ -99,7 +91,22 @@ img,video{display:block;max-width:100%}
 .duo-i .obtn{flex:none}
 @media (max-width:860px){.duo{grid-template-columns:1fr}.duo-i{min-height:70vh;flex-direction:column;align-items:flex-start;justify-content:flex-end}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ch .poster{transition:none;transform:none}}
-.esg-hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center}.esg-hd .lede{margin-bottom:64px}.esg-br{margin:0 0 64px;display:flex;flex-direction:column;align-items:flex-end;gap:14px}.esg-br svg{width:clamp(260px,26vw,400px);height:auto;overflow:visible}.esg-br .f{fill:var(--faint);opacity:.55}.esg-br .r{fill:url(#esgG);transform-box:fill-box;transform-origin:center;transform:scale(.32);opacity:.35;transition:transform .7s cubic-bezier(.34,1.56,.64,1) calc(var(--d)*90ms + .2s),opacity .5s ease calc(var(--d)*90ms + .2s)}.esg-br.rv-in .r{transform:none;opacity:1}.esg-br figcaption{font:500 13px/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.08em;color:var(--muted)}@media (max-width:860px){.esg-hd{grid-template-columns:1fr;gap:0}.esg-hd .lede{margin-bottom:28px}.esg-br{align-items:flex-start;margin-bottom:48px}.esg-br svg{width:240px}}@media (prefers-reduced-motion:reduce){.esg-br .r{transition:none;transform:none;opacity:1}}</style></head>
+.esg-hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center}.esg-hd .lede{margin-bottom:64px}.esg-br{margin:0 0 64px;display:flex;flex-direction:column;align-items:flex-end;gap:14px}.esg-br svg{width:clamp(260px,26vw,400px);height:auto;overflow:visible}.esg-br .f{fill:var(--faint);opacity:.55}.esg-br .r{fill:url(#esgG);transform-box:fill-box;transform-origin:center;transform:scale(.32);opacity:.35;transition:transform .7s cubic-bezier(.34,1.56,.64,1) calc(var(--d)*90ms + .2s),opacity .5s ease calc(var(--d)*90ms + .2s)}.esg-br.rv-in .r{transform:none;opacity:1}.esg-br figcaption{font:500 13px/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.08em;color:var(--muted)}@media (max-width:860px){.esg-hd{grid-template-columns:1fr;gap:0}.esg-hd .lede{margin-bottom:28px}.esg-br{align-items:flex-start;margin-bottom:48px}.esg-br svg{width:240px}}@media (prefers-reduced-motion:reduce){.esg-br .r{transition:none;transform:none;opacity:1}}/* 연혁 (gen_history.py) */
+.hist-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:0 0 clamp(24px,4vh,36px)}
+.hist-top .chips{margin:0}
+.hist-span{margin:0;font:500 13px/1 var(--f-mono);letter-spacing:.06em;color:var(--muted)}
+.hist{border-top:1px solid var(--line)}
+.hist .yr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);padding:clamp(36px,5vh,60px) 0;border-bottom:1px solid var(--line)}
+.hist .yr[hidden]{display:none}
+.hist .y{position:sticky;top:clamp(84px,12vh,110px);align-self:start;margin:0;font:400 clamp(48px,5.4vw,88px)/.85 var(--f-display);letter-spacing:-.04em;outline:none}
+.hist .y:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:6px}
+.hist ol{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:12px;padding:10px 0;font-size:clamp(17px,1.35vw,20px);color:var(--ink-2)}
+.hist li[hidden]{display:none}
+.hist li b{font:500 15px/1.9 var(--f-display);color:var(--muted)}
+.hist li .tag{font:500 11px/1 var(--f-mono);font-style:normal;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap}
+@media (max-width:860px){.hist .yr{grid-template-columns:1fr;gap:18px}.hist .y{position:static}.hist li{grid-template-columns:44px 1fr}.hist li .tag{grid-column:2;justify-self:start}}
+</style></head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
 <header class="fhead dark" id="top">
@@ -207,22 +214,15 @@ img,video{display:block;max-width:100%}
     </div></div>
   </section>
 
-  <!-- 07 연혁 -->
+  <!-- 07 연혁 (work/gen_history.py 로 만든다 — 직접 고치지 말 것) -->
   <section class="sec" aria-labelledby="hi" style="padding-top:clamp(40px,6vh,80px)">
     <h2 class="big fx-sweep" id="hi" data-words>Our History</h2>
-    <div class="hist">
-      <div class="yr up"><span class="y">2024</span><ol>
-        <li><b>10</b>닷패드 웹툰 협업을 통한 웹코믹 서비스 런칭</li>
-        <li><b>03</b>제25회 사우스바이사우스웨스트(SXSW) 혁신상 부문 최우수상 수상</li>
-        <li><b>02</b>Apple 보조기기 부문 'Tactile Graphics Display'의 공식 서드파티 파트너사로 등록</li>
-        <li><b>01</b>CES 2024 혁신상 수상 (Dot Canvas - Accessibility, 접근성 분야)</li></ol></div>
-      <div class="yr up"><span class="y">2023</span><ol>
-        <li><b>09</b>제3회 조달의 날 유공 포상 대통령상 수상</li>
-        <li><b>06</b>도요타 모빌리티 재단(TMF) 프로젝트 선정 (시각장애인 관련 보조기술 분야)</li>
-        <li><b>02</b>Series B 134억 투자 유치 완료</li>
-        <li><b>01</b>LG 라이프즈 굿어워드(LG Life's Good Award) 우승</li></ol></div>
+    <div class="hist-top"><ul class="chips hist-chips" role="group" aria-label="연혁 분류 거르기"><li><button type="button" data-c="all" aria-pressed="true">전체<span class="n">33</span></button></li><li><button type="button" data-c="award" aria-pressed="false">수상<span class="n">16</span></button></li><li><button type="button" data-c="invest" aria-pressed="false">투자<span class="n">3</span></button></li><li><button type="button" data-c="biz" aria-pressed="false">협력·사업<span class="n">11</span></button></li><li><button type="button" data-c="cert" aria-pressed="false">인증<span class="n">3</span></button></li></ul><p class="hist-span" aria-label="2016년부터 2024년까지">2016 — 2024</p></div>
+    <div class="hist" id="hist" data-step="3">
+      <div class="yr" data-y="2024"><h3 class="y" tabindex="-1">2024</h3><ol><li data-c="biz"><b>10</b><span class="tx">닷패드 웹툰 협업을 통한 웹코믹 서비스 런칭</span><i class="tag">협력·사업</i></li><li data-c="award"><b>03</b><span class="tx">제25회 사우스바이사우스웨스트(SXSW) 혁신상 부문 최우수상 수상</span><i class="tag">수상</i></li><li data-c="biz"><b>02</b><span class="tx">Apple 보조기기 부문 &#x27;Tactile Graphics Display&#x27;의 공식 서드파티 파트너사로 등록</span><i class="tag">협력·사업</i></li><li data-c="award"><b>01</b><span class="tx">CES 2024 혁신상 수상 (Dot Canvas - Accessibility, 접근성 분야)</span><i class="tag">수상</i></li></ol></div><div class="yr" data-y="2023"><h3 class="y" tabindex="-1">2023</h3><ol><li data-c="award"><b>09</b><span class="tx">제3회 조달의 날 유공 포상 대통령상 수상</span><i class="tag">수상</i></li><li data-c="biz"><b>06</b><span class="tx">도요타 모빌리티 재단(TMF) 프로젝트 선정 (시각장애인 관련 보조기술 분야)</span><i class="tag">협력·사업</i></li><li data-c="invest"><b>02</b><span class="tx">Series B 134억 투자 유치 완료</span><i class="tag">투자</i></li><li data-c="award"><b>01</b><span class="tx">LG 라이프즈 굿어워드(LG Life&#x27;s Good Award) 우승</span><i class="tag">수상</i></li></ol></div><div class="yr" data-y="2022"><h3 class="y" tabindex="-1">2022</h3><ol><li data-c="award"><b>11</b><span class="tx">CES 2023 최고혁신상 수상 (Accessibility, 접근성 분야)</span><i class="tag">수상</i></li><li data-c="biz"><b>11</b><span class="tx">상주박물관 업무협약 체결, 배리어프리 키오스크 박물관 공식 도입</span><i class="tag">협력·사업</i></li><li data-c="award"><b>07</b><span class="tx">닷 패드, 칸 라이언즈 2022 한국 최초 두 번째 &#x27;티타늄&#x27; 수상</span><i class="tag">수상</i></li><li data-c="biz"><b>01</b><span class="tx">애플(Apple.Inc)와 닷의 프로젝트 iOS 15.2에서 공개 및 공식 협업 착수</span><i class="tag">협력·사업</i></li></ol></div><div class="yr" data-y="2021" hidden><h3 class="y" tabindex="-1">2021</h3><ol><li data-c="award"><b>08</b><span class="tx">익스트림 테크챌린지(XTC: extreme Tech Challenge) 최종 우승</span><i class="tag">수상</i></li><li data-c="cert"><b>07</b><span class="tx">배리어프리 키오스크 유니버설제품 인증 획득</span><i class="tag">인증</i></li><li data-c="award"><b>03</b><span class="tx">해외조달시장 진출 활성화 공로 조달청장 표창</span><i class="tag">수상</i></li><li data-c="biz"><b>02</b><span class="tx">국토부 부산스마트시티 챌린지 사업 수주</span><i class="tag">협력·사업</i></li></ol></div><div class="yr" data-y="2020" hidden><h3 class="y" tabindex="-1">2020</h3><ol><li data-c="award"><b>11</b><span class="tx">삼성전자 벤처 육성 프로그램 C-lab Outside 수상</span><i class="tag">수상</i></li><li data-c="award"><b>06</b><span class="tx">벤처기업협회 선정 - 소셜벤처 부문 최우수벤처기업</span><i class="tag">수상</i></li><li data-c="award"><b>03</b><span class="tx">WorldSummitAward-SDG의 Empowerment 부문, 아시아 최초 우승</span><i class="tag">수상</i></li></ol></div><div class="yr" data-y="2019" hidden><h3 class="y" tabindex="-1">2019</h3><ol><li data-c="biz"><b>12</b><span class="tx">국토부 스마트시티챌린지 프로젝트, 배리어프리 키오스크 부산 지하철 도입</span><i class="tag">협력·사업</i></li><li data-c="award"><b>10</b><span class="tx">중국 구이린시 스타트업 경진대회 한국 스타트업 부문 대상</span><i class="tag">수상</i></li><li data-c="biz"><b>08</b><span class="tx">부산국제영화제 배리어프리 영화부문 후원, 닷 미니 시네마 런칭</span><i class="tag">협력·사업</i></li><li data-c="invest"><b>08</b><span class="tx">Series B 60억 투자 유치 완료</span><i class="tag">투자</i></li></ol></div><div class="yr" data-y="2018" hidden><h3 class="y" tabindex="-1">2018</h3><ol><li data-c="cert"><b>12</b><span class="tx">기술혁신 중소기업 INNOBIZ 취득</span><i class="tag">인증</i></li><li data-c="award"><b>05</b><span class="tx">Cannes Film Festival 수상 (혁신 부분, 제품 부문 금사자상 수상)</span><i class="tag">수상</i></li><li data-c="biz"><b>02</b><span class="tx">중소벤처기업부 평창동계올림픽 강릉 명품관 입점</span><i class="tag">협력·사업</i></li></ol></div><div class="yr" data-y="2017" hidden><h3 class="y" tabindex="-1">2017</h3><ol><li data-c="biz"><b>09</b><span class="tx">교육부 국립특수교육원 장애학생 보조공학기기 개발 용역 사업 수주</span><i class="tag">협력·사업</i></li><li data-c="biz"><b>05</b><span class="tx">한국정보화진흥원 정보통신보조기기 보급사업 선정기업 협약</span><i class="tag">협력·사업</i></li><li data-c="cert"><b>04</b><span class="tx">신기술(NET) 인증</span><i class="tag">인증</i></li></ol></div><div class="yr" data-y="2016" hidden><h3 class="y" tabindex="-1">2016</h3><ol><li data-c="invest"><b>09</b><span class="tx">Series A 50억 투자 유치 완료</span><i class="tag">투자</i></li><li data-c="award"><b>05</b><span class="tx">Cannes Film Festival 수상 (혁신 부분, 제품 부문 금사자상 수상)</span><i class="tag">수상</i></li><li data-c="award"><b>04</b><span class="tx">Get in the ring 최종 우승 (전세계 최종 본선)</span><i class="tag">수상</i></li><li data-c="award"><b>03</b><span class="tx">IF2016 디자인 어워드 수상</span><i class="tag">수상</i></li></ol></div>
     </div>
-    <a class="more" href="https://www.dotincorp.com/ko/company" target="_blank" rel="noopener">연혁 자세히 보기 <svg class="i-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/> <path d="M8 7l9 0l0 9"/></svg></a>
+    <div class="lm"><button type="button" class="obtn lm-btn" aria-controls="hist">더 보기</button><span class="lm-n" aria-hidden="true"></span></div>
+    <p class="sr" id="histLive" role="status"></p>
   </section>
   <!-- 두 갈래 (Figure CULTURE · MASTER PLAN 식) -->
   <section class="duo" aria-label="더 알아보기">
@@ -274,4 +274,18 @@ img,video{display:block;max-width:100%}
 <a href="#main" class="to-top" aria-label="맨 위로" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/> <path d="M18 11l-6 -6"/> <path d="M6 11l6 -6"/></svg></a>
 
 <script src="assets/site.js?v=1205e" defer></script>
+<script>/* 연혁: 분류 거르기 + 더 보기(3개 해씩) — gen_history.py */
+(function(){var box=document.getElementById('hist');if(!box)return;var step=+box.dataset.step||3,yrs=[].slice.call(box.querySelectorAll('.yr')),btn=document.querySelector('#hist ~ .lm .lm-btn'),wrap=btn.parentNode,cnt=wrap.querySelector('.lm-n'),live=document.getElementById('histLive'),bar=document.querySelector('.hist-chips'),cat='all',shown=0,
+NAME={all:'전체'};[].forEach.call(bar.querySelectorAll('button'),function(b){NAME[b.dataset.c]=b.firstChild.textContent;});
+function match(){return yrs.filter(function(y){return [].some.call(y.querySelectorAll('li'),function(li){return cat==='all'||li.dataset.c===cat;});});}
+function render(add){var m=match(),prev=shown;shown=add?Math.min(m.length,shown+step):Math.min(m.length,step);
+ yrs.forEach(function(y){y.hidden=true;y.classList.remove('lm-in');});
+ m.forEach(function(y,i){if(i<shown){y.hidden=false;[].forEach.call(y.querySelectorAll('li'),function(li){li.hidden=!(cat==='all'||li.dataset.c===cat);});if(add&&i>=prev){y.style.setProperty('--i',i-prev);y.classList.add('lm-in');}}});
+ wrap.hidden=shown>=m.length;cnt.textContent=shown+' / '+m.length;
+ if(add&&m[prev]){m[prev].querySelector('.y').focus({preventScroll:false});live.textContent=(shown-prev)+'개 해를 더 보여 드립니다. '+m.length+'개 해 중 '+shown+'개';}}
+btn.addEventListener('click',function(){render(true);});
+bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cat=b.dataset.c;[].forEach.call(bar.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render(false);
+ var n=yrs.reduce(function(t,y){return t+[].filter.call(y.querySelectorAll('li'),function(li){return cat==='all'||li.dataset.c===cat;}).length;},0);live.textContent=NAME[cat]+' '+n+'건';});
+render(false);})();
+</script>
 </body></html>
