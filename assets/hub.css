@@ -419,3 +419,16 @@
 .mcard .ph.fit{background:#fff}
 .mcard .ph.fit img{object-fit:contain;padding:4% 6%}
 .mcard a:hover .ph.fit img{transform:scale(1.02)}
+/* 함께하는 곳 로고 띠(<LogoWall>) — 메인·파트너와 같은 .marquee/.track(site.css). 여기는 머리 줄·로고 크기·멈춤 버튼만 */
+.ctrust{padding-top:clamp(56px,8vh,96px);padding-bottom:clamp(40px,6vh,72px)}
+.ctrust .trust-head{padding:0 var(--g);align-items:center}
+.ctrust .trust-head p{margin-right:auto}
+.ctrust .marquee .logo{display:flex;align-items:center;height:80px}
+.ctrust .marquee .logo img{height:calc(var(--h,32px) * .72);width:auto;max-width:none;filter:grayscale(1);opacity:.72;transition:filter .3s,opacity .3s}
+.ctrust .marquee .logo:hover img{filter:none;opacity:1}
+.marquee.paused .track,.marquee:focus-within .track{animation-play-state:paused}
+.mq-ctl{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(14,17,19,.18);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s}
+.mq-ctl:hover{border-color:var(--ink)}
+.mq-ctl:focus-visible{outline:2px solid var(--dot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.mq-ctl{display:none}.ctrust .marquee .logo img{transition:none}}
+@media (max-width:860px){.ctrust .marquee .logo{height:64px}}

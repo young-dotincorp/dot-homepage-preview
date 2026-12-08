@@ -277,6 +277,8 @@ function init(){
   $$('.code .cbtn').forEach(copy);
   $$('[data-rolefilter]').forEach(roleFilter);
   $$('a[data-pick]').forEach(pick);
+  /* 로고 띠 멈춤(<LogoWall>) — 5초 넘게 움직이는 것은 멈출 수 있어야 함 */
+  $$('[data-mq-ctl]').forEach(function(b){var m=b.closest('section').querySelector('.marquee');if(!m)return;pauseBtn(b,false,'로고 흐름');b.addEventListener('click',function(){var p=!m.classList.contains('paused');m.classList.toggle('paused',p);pauseBtn(b,p,'로고 흐름')})});
   $$('form.cform').forEach(contactForm);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
