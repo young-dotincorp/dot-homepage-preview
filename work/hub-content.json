@@ -1,0 +1,479 @@
+{
+ "contact": {
+  "types": [
+   [
+    "purchase",
+    "구매 · 견적"
+   ],
+   [
+    "demo",
+    "시연 요청"
+   ],
+   [
+    "b2b",
+    "기업 · 공공 도입"
+   ],
+   [
+    "dev",
+    "개발 · 제휴"
+   ],
+   [
+    "press",
+    "언론 · IR"
+   ],
+   [
+    "etc",
+    "기타"
+   ]
+  ],
+  "products": [
+   "닷 패드 X",
+   "닷 패드",
+   "닷 셀",
+   "닷 모듈 2.0",
+   "네모닉 닷",
+   "배리어프리 키오스크",
+   "Tactile Worlds",
+   "베로니카"
+  ],
+  "regions": [
+   "대한민국",
+   "미국 · 캐나다",
+   "유럽",
+   "일본",
+   "중국",
+   "그 밖의 지역"
+  ],
+  "ways": [
+   [
+    "Tel",
+    "02-864-1113",
+    "tel:+8228641113"
+   ],
+   [
+    "Email",
+    "info@dotincorp.com",
+    "mailto:info@dotincorp.com"
+   ],
+   [
+    "Fax",
+    "02-864-1989",
+    ""
+   ]
+  ],
+  "faq": [
+   [
+    "제품을 직접 써 볼 수 있나요?",
+    "문의 유형에서 시연 요청을 골라 주세요. 일정과 장소를 맞춰 안내해 드립니다."
+   ],
+   [
+    "닷 패드 외 다른 제품도 이 양식으로 문의하나요?",
+    "네. 모든 제품을 이 양식으로 문의할 수 있습니다. 메일로 보내시려면 info@dotincorp.com으로 보내 주세요."
+   ],
+   [
+    "개발이나 SDK 협력은 어디로 문의하나요?",
+    "문의 유형에서 개발 · 제휴를 골라 주세요. <a href=\"developers.html\">개발자 허브</a>에서 연결 방법을 먼저 살펴볼 수 있습니다."
+   ],
+   [
+    "쓰고 있는 제품의 사용법이 궁금합니다.",
+    "<a href=\"guides.html\">가이드와 자료</a>에서 사용 안내를 먼저 확인해 주세요. 해결되지 않으면 기타 유형으로 문의해 주세요."
+   ]
+  ]
+ },
+ "careers": {
+  "photos": [
+   [
+    "assets/co-two-people.webp",
+    "두 사람이 책상에 앉아 닷 패드를 함께 만지며 웃고 있습니다."
+   ],
+   [
+    "assets/co-story-0.webp",
+    "선글라스를 쓴 사람이 소파에 앉아 노트북 옆 닷 패드를 읽고 있습니다."
+   ],
+   [
+    "assets/pins-graph.webp",
+    "닷 패드 핀으로 솟은 그림을 손가락으로 읽고 있습니다."
+   ],
+   [
+    "assets/co-story-1.webp",
+    "한 사람이 두 손으로 닷 패드를 읽고 있습니다."
+   ],
+   [
+    "assets/co-people.jpg",
+    "여러 사람이 닷 패드를 둘러싸고 시연을 보고 있습니다."
+   ],
+   [
+    "assets/iai-desk-v4.webp",
+    "노트북 옆 닷 패드에 손을 올려 그림을 읽고 있습니다."
+   ],
+   [
+    "assets/co-story-2.webp",
+    "대회 상패와 닷 제품 상자를 든 학생이 웃고 있습니다."
+   ],
+   [
+    "assets/co-demo.webp",
+    "탁자 위 닷 패드를 두 손으로 읽고 있습니다."
+   ]
+  ],
+  "pillars": [
+   [
+    "사용자 곁에서 시작합니다",
+    "시각장애 사용자와 교사, 점역사와 함께 만들고 손끝으로 직접 확인합니다.",
+    "assets/co-two-people.webp"
+   ],
+   [
+    "작게 만들고 빨리 확인합니다",
+    "작은 팀이 기획부터 출시까지 함께 움직입니다. 빠르게 만들어 보고 확인한 것을 바로 고칩니다.",
+    "assets/iai-desk-v4.webp"
+   ],
+   [
+    "기술로 새로운 기준을 만듭니다",
+    "점자 셀과 액추에이터, 촉각 콘텐츠까지 직접 만들며 접근성의 기준을 넓힙니다.",
+    "assets/dotcell-act-poster.jpg"
+   ]
+  ],
+  "statements": [
+   [
+    "Vision",
+    "세상의 모든 이가 동등하게 경험할 수 있는 미래를 꿈꿉니다",
+    false
+   ],
+   [
+    "Mission",
+    "손끝으로 읽는 기술과 콘텐츠로 정보 접근의 차이를 줄입니다",
+    true
+   ],
+   [
+    "Foundation",
+    "기술 특허 110개, 세계 무대에서 인정받은 촉각 기술",
+    false
+   ]
+  ],
+  "tabs": [
+   [
+    "values",
+    "가치",
+    [
+     [
+      "heart",
+      "Accessibility",
+      "접근성을 먼저 생각합니다",
+      "모든 결정에서 손끝으로 쓰는 사람을 먼저 생각합니다."
+     ],
+     [
+      "target",
+      "Evidence",
+      "확인한 것으로 판단합니다",
+      "말보다 사용자와 함께한 시험 결과로 판단합니다."
+     ],
+     [
+      "users",
+      "Together",
+      "경계 없이 함께 풉니다",
+      "직군의 경계 없이 같은 문제를 함께 풉니다."
+     ]
+    ]
+   ],
+   [
+    "ways",
+    "일하는 방식",
+    [
+     [
+      "bulb",
+      "AI",
+      "AI와 함께 일합니다",
+      "반복 작업은 AI에게 맡기고 사람은 판단과 품질에 집중합니다."
+     ],
+     [
+      "file",
+      "Open",
+      "기록하고 나눕니다",
+      "진행 상황과 결정을 문서로 남겨 누구나 이어서 일할 수 있게 합니다."
+     ],
+     [
+      "users",
+      "Test",
+      "함께 써 보고 고칩니다",
+      "출시 전 시각장애 사용자와 함께 직접 써 보고 고칩니다."
+     ]
+    ]
+   ],
+   [
+    "grow",
+    "성장과 복지",
+    [
+     [
+      "laptop",
+      "Tools",
+      "장비와 도구",
+      "일에 필요한 장비와 소프트웨어를 지원합니다."
+     ],
+     [
+      "book",
+      "Learning",
+      "배움 지원",
+      "교육과 학회, 전시 참여를 돕습니다."
+     ],
+     [
+      "clock",
+      "Flexible",
+      "유연한 근무",
+      "팀과 맞춰 일하는 시간을 조정합니다."
+     ]
+    ]
+   ]
+  ],
+  "teams": [
+   [
+    "all",
+    "전체"
+   ],
+   [
+    "hw",
+    "하드웨어"
+   ],
+   [
+    "sw",
+    "소프트웨어"
+   ],
+   [
+    "design",
+    "디자인"
+   ],
+   [
+    "biz",
+    "사업"
+   ],
+   [
+    "ops",
+    "경영지원"
+   ]
+  ],
+  "roles_example": [
+   [
+    "임베디드 펌웨어 엔지니어",
+    "hw",
+    "Hardware",
+    "정규직",
+    "경력"
+   ],
+   [
+    "기구 설계 엔지니어",
+    "hw",
+    "Hardware",
+    "정규직",
+    "경력"
+   ],
+   [
+    "프론트엔드 엔지니어 (React)",
+    "sw",
+    "Software",
+    "정규직",
+    "경력"
+   ],
+   [
+    "AI 엔지니어",
+    "sw",
+    "Software",
+    "정규직",
+    "경력 · 신입"
+   ],
+   [
+    "프로덕트 디자이너",
+    "design",
+    "Design",
+    "정규직",
+    "경력"
+   ],
+   [
+    "해외 영업 (교육 시장)",
+    "biz",
+    "Business",
+    "정규직",
+    "경력"
+   ]
+  ],
+  "steps": [
+   [
+    "서류 검토",
+    "이력서와 포트폴리오를 보고 결과를 메일로 알려 드립니다."
+   ],
+   [
+    "실무 인터뷰",
+    "함께 일할 팀과 해 온 일, 하고 싶은 일을 이야기합니다."
+   ],
+   [
+    "최종 인터뷰",
+    "닷이 가는 방향과 일하는 방식을 함께 나눕니다."
+   ],
+   [
+    "처우 협의 · 입사",
+    "조건을 맞추고 첫 출근을 준비합니다."
+   ]
+  ]
+ },
+ "guides": {
+  "types": [
+   [
+    "start",
+    "시작하기",
+    "Getting started",
+    "처음 연결하고 써 보는 순서를 단계별로 안내합니다.",
+    [
+     [
+      "내 AI로 Tactile Worlds 쓰기",
+      "Claude, ChatGPT 같은 내 AI에 연결해 말로 찾고 만들고 닷패드로 보냅니다.",
+      "https://tactileworlds.com/ai",
+      "How-to"
+     ],
+     [
+      "닷패드 연결하기",
+      "블루투스, USB, Dot Tunes로 닷패드를 연결하고 그림을 받습니다.",
+      "https://tactileworlds.com/dotpad",
+      "How-to"
+     ],
+     [
+      "촉각 그래픽 찾아 보내기",
+      "주제와 크기로 찾고, 미리 보기를 확인한 뒤 닷패드로 바로 보냅니다.",
+      "https://tactileworlds.com/browse",
+      "How-to"
+     ],
+     [
+      "Tactile Studio로 직접 만들기",
+      "사진과 그림을 불러와 촉각 그래픽으로 바꾸고 펜과 지우개로 다듬습니다.",
+      "https://tactileworlds.com/studio",
+      "How-to"
+     ]
+    ]
+   ],
+   [
+    "use",
+    "사용 안내",
+    "Product guides",
+    "제품별 기능과 함께 쓰는 소프트웨어를 확인합니다.",
+    [
+     [
+      "닷 패드 X 알아보기",
+      "300셀 촉각 그래픽과 20셀 점자 디스플레이의 기능과 사양입니다.",
+      "dotpadx.html",
+      "Product"
+     ],
+     [
+      "닷 패드 알아보기",
+      "점자와 촉각 그래픽을 동시에 구현하는 스마트 촉각 디스플레이입니다.",
+      "https://www.dotincorp.com/ko/product/pad",
+      "Product"
+     ],
+     [
+      "닷 셀 알아보기",
+      "세계에서 가장 작고 가벼운 액추에이터의 구조와 쓰임새입니다.",
+      "dotcell.html",
+      "Product"
+     ],
+     [
+      "스크린리더와 함께 쓰기",
+      "센스리더, JAWS, NVDA, VoiceOver와 닷 제품을 함께 쓰는 방법입니다.",
+      "https://www.dotincorp.com/ko/service/sr",
+      "Guide"
+     ]
+    ]
+   ],
+   [
+    "edu",
+    "교육 자료",
+    "For classrooms",
+    "교실과 집에서 바로 쓰는 촉각 학습 자료입니다.",
+    [
+     [
+      "Dot Library for Education",
+      "교육 기관을 위한 점자 도서와 교재를 한곳에서 씁니다.",
+      "https://tactileworlds.com/edu",
+      "Library"
+     ],
+     [
+      "촉각 놀이",
+      "도형, 숫자, 한글, 국기를 손끝으로 맞히는 놀이입니다.",
+      "https://tactileworlds.com/games",
+      "Play"
+     ],
+     [
+      "어린이 그림책",
+      "동화와 웹툰을 한 쪽씩 닷패드로 읽습니다.",
+      "https://tactileworlds.com/dotlibrary/kids",
+      "Books"
+     ],
+     [
+      "Dot Prep",
+      "공인 시험 문항을 점자와 촉각 도표로 옮겨 연습합니다.",
+      "https://tactileworlds.com/prep",
+      "Practice"
+     ]
+    ]
+   ],
+   [
+    "paper",
+    "백서 · 연구",
+    "Whitepapers",
+    "촉각 그래픽과 촉각 기술에 대한 닷의 연구를 정리합니다.",
+    [
+     [
+      "60×40 핀으로 읽히는 촉각 그래픽",
+      "제한된 핀 안에서 손끝으로 의미가 읽히도록 다듬는 기준을 정리합니다.",
+      "",
+      "Whitepaper"
+     ],
+     [
+      "닷 셀 액추에이터 기술 개요",
+      "작고 가벼운 촉각 셀의 구조와 쓰임새를 정리합니다.",
+      "",
+      "Whitepaper"
+     ]
+    ]
+   ],
+   [
+    "video",
+    "영상",
+    "Videos",
+    "제품과 서비스를 영상으로 살펴봅니다.",
+    [
+     [
+      "닷 유튜브 채널",
+      "제품 소개와 사용 이야기를 영상으로 봅니다.",
+      "https://www.youtube.com/@DotIncorporation",
+      "Video"
+     ],
+     [
+      "Tactile Worlds 둘러보기",
+      "촉각 그래픽을 찾고 만들고 닷패드로 보내는 모습을 봅니다.",
+      "tactileworlds.html",
+      "Video"
+     ]
+    ]
+   ]
+  ]
+ },
+ "developers": {
+  "code": {
+   "claude": [
+    "Terminal",
+    "# 찾기 · 만들기 · 놀이 · 그림책 (로그인 없이)\nclaude mcp add --transport http tactile-worlds https://tactileworlds.com/mcp\n\n# 닷패드로 보내기 · 저장까지 (로그인 연결)\nclaude mcp add --transport http tactile-worlds-me https://tactileworlds.com/mcp/me"
+   ],
+   "gemini": [
+    "~/.gemini/settings.json",
+    "{\n  \"mcpServers\": {\n    \"tactile-worlds\": { \"httpUrl\": \"https://tactileworlds.com/mcp\" }\n  }\n}"
+   ],
+   "codex": [
+    "~/.codex/config.toml",
+    "[mcp_servers.tactile_worlds]\nurl = \"https://tactileworlds.com/mcp/me\""
+   ],
+   "http": [
+    "Terminal",
+    "# MCP는 JSON-RPC입니다. 도구 이름과 인자만 바꿔 부릅니다.\ncurl -s https://tactileworlds.com/mcp \\\n  -H \"content-type: application/json\" \\\n  -H \"accept: application/json, text/event-stream\" \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\n       \"params\":{\"name\":\"search_graphics\",\n                 \"arguments\":{\"query\":\"world map\",\"limit\":3}}}'"
+   ],
+   "pins": [
+    "pins.js",
+    "// 닷패드 60×40 핀 = 30×10 셀, 셀 하나(2×4 핀) = 1바이트\n// 그래픽 한 장은 600자리 16진수(300바이트)로 오갑니다.\nconst hex = \"…\";  // 600자리\nconst cells = Uint8Array.from(hex.match(/../g), (h) => parseInt(h, 16));\nconsole.log(cells.length);  // 300\n\n// 큰 화면(96×64) = 48×16 셀 = 768바이트"
+   ]
+  }
+ }
+}
