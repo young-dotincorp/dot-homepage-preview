@@ -389,3 +389,33 @@
 @media (min-width:900px){.qrow{justify-content:space-between;gap:8px 24px}}
 /* 구역 제목 빛 띠 한 번(.fx-once) — 한 페이지 여러 제목에 같은 효과를 줄 때. 계속 도는 빛 띠는 페이지에 한 곳만 */
 .fx-sweep.fx-once.lit{animation-iteration-count:1;animation-fill-mode:both}
+/* 지원하기 — 바깥 회색 판을 없애고 왼쪽 글(따라오는 고정) + 오른쪽 양식 카드로. 지원 분야는 2×2 선택 칸 */
+.apply{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:clamp(40px,6vw,112px);align-items:start;background:none;border-radius:0;overflow:visible;margin-inline:var(--g)}
+.apply-l{position:sticky;top:120px;padding:8px 0 0;gap:20px}
+.apply-f{margin:0;padding:clamp(28px,3.6vw,56px);gap:28px;box-shadow:0 48px 96px -56px rgba(14,17,19,.38),0 0 0 1px rgba(14,17,19,.06)}
+.ap-steps{margin-top:clamp(20px,4vh,40px);width:100%}
+.ap-steps h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px;font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ap-steps ol{list-style:none;margin:0;padding:0;counter-reset:aps}
+.ap-steps li{counter-increment:aps;display:grid;grid-template-columns:36px 1fr;column-gap:8px;row-gap:4px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ap-steps li::before{content:"0" counter(aps);grid-row:span 2;font:500 13px/1.6 var(--f-mono);color:var(--muted)}
+.ap-steps b{font-weight:500;font-size:16px}
+.ap-steps span{color:var(--ink-2);font-size:14px;line-height:1.55;word-break:keep-all}
+.cform .teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.cform .teams .ck{min-height:56px;padding:0 16px;border:1px solid rgba(14,17,19,.14);border-radius:14px;background:#fff;transition:border-color .2s,background .2s}
+.cform .teams .ck:hover{border-color:rgba(14,17,19,.4)}
+.cform .teams .ck:has(input:checked){border-color:var(--ink);background:rgba(14,17,19,.03)}
+.cform .teams .ck:has(input:focus-visible){outline:2px solid var(--dot);outline-offset:2px}
+.cform .teams .ck input:focus-visible{outline:none}
+@media (max-width:1080px){.apply{grid-template-columns:1fr;gap:40px}.apply-l{position:static}}
+@media (max-width:560px){.cform .teams{grid-template-columns:1fr}}
+/* 공고 묶음 선 정리 — 세로선과 끝까지 닿는 가로선을 없애고, 묶음마다 위쪽 가는 선 하나만(글 폭 안쪽) */
+.rgroups{border-top:0;margin:0 var(--g);display:flex;flex-direction:column}
+.rgroup{border-bottom:0;border-top:1px solid var(--line);gap:clamp(20px,3vw,48px);padding:clamp(28px,4vh,40px) 0}
+.rgroup h3{border-right:0;padding:18px 0 0}
+.rgroup ul{padding:0}
+.rsel{padding-bottom:clamp(28px,4.5vh,48px)}
+@media (max-width:1080px){.rgroup{gap:16px}.rgroup h3{padding:0}}
+/* 제품 사진(흰 바탕 누끼)은 잘리지 않게 통째로 보이기 — 기기 전체가 보여야 무엇인지 알 수 있음 */
+.mcard .ph.fit{background:#fff}
+.mcard .ph.fit img{object-fit:contain;padding:4% 6%}
+.mcard a:hover .ph.fit img{transform:scale(1.02)}

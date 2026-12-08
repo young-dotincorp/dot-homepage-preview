@@ -30,9 +30,10 @@
 .f-nav li:last-child { border-bottom: 0px; }
 .f-nav a { display: flex; align-items: baseline; gap: clamp(14px, 2vw, 28px); padding: clamp(14px, 1.6vw, 22px) 0px; text-decoration: none; }
 .f-nav .n { font-style: ; font-variant-ligatures: ; font-variant-caps: ; font-variant-east-asian: ; font-variant-alternates: ; font-variant-position: ; font-variant-emoji: ; font-weight: ; font-stretch: ; font-size: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 2ch; }
-.f-nav .t { font: 400 calc(clamp(34px,4.4vw,64px) - 2pt)/1 var(--f-display); letter-spacing: -0.01em; text-transform: uppercase; background: linear-gradient(currentcolor, currentcolor) 0px 100% / 0px 3px no-repeat; padding-bottom: 6px; transition: background-size 0.3s ease-out; word-break: keep-all; }
+.f-nav .t { font: 400 calc(clamp(34px,4.4vw,64px) - 2pt)/1.08 var(--f-display); letter-spacing: -0.01em; text-transform: uppercase; padding-bottom: 6px; word-break: keep-all; text-decoration: underline 3px transparent; text-underline-offset: 8px; text-decoration-skip-ink: none; transition: text-decoration-color 0.3s ease-out; }
 .f-nav .k { margin-left: auto; font-size: 14px; color: var(--ink-2); }
-.f-nav a:hover .t, .f-nav a:focus-visible .t { background-size: 100% 3px; }
+/* 밑줄은 글자 줄마다 글자 폭만큼(두 줄로 꺾여도 칸 끝까지 늘어나지 않게) */
+.f-nav a:hover .t, .f-nav a:focus-visible .t { text-decoration-color: currentcolor; }
 .f-legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 40px; font-size: 14px; color: var(--ink-2); }
 .f-legal nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
 .f-legal a { text-underline-offset: 3px; }
