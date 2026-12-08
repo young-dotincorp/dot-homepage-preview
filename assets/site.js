@@ -57,6 +57,8 @@
     burger.addEventListener('click',function(){menu.hidden?openM():closeM();});
     menu.addEventListener('click',function(e){if(e.target.closest('a,.fm-x'))closeM();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});}
+  /* 바닥글 큰 메뉴: 글자를 span 으로 감싸 밑줄이 왼쪽→오른쪽으로 그어지게(두 줄로 꺾여도 글자 폭만큼) */
+  [].forEach.call(document.querySelectorAll('.f-nav .t'),function(t){if(t.querySelector('.tu'))return;var u=document.createElement('span');u.className='tu';while(t.firstChild)u.appendChild(t.firstChild);t.appendChild(u);t.classList.add('has-tu');});
   /* 구독 칸(시안 — 저장하지 않음) */
   var sf=document.querySelector('.sub-form'),sm=document.querySelector('.sub-msg');
   if(sf)sf.addEventListener('submit',function(e){e.preventDefault();var inp=sf.querySelector('input');if(!inp.value||!inp.checkValidity()){sm.textContent='이메일 주소를 확인해 주세요. 예: name@example.com';inp.focus();return;}sm.textContent='시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.';});
