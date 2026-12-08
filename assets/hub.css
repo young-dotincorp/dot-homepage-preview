@@ -381,9 +381,11 @@
 .night .split{padding-bottom:clamp(36px,6vh,64px)}
 
 /* ---------- <CountUp> 숫자(developers) — 다 센 뒤 빛 띠 한 번(메인 fx-sweep 과 같은 색) ---------- */
-.stat4 .cnt{display:inline-block}
-.stat4 .cnt.lit{color:transparent;background:linear-gradient(100deg,var(--on-night) 0%,var(--on-night) 39%,#f77745 44%,#b462f3 50%,#fb8e60 56%,var(--on-night) 61%,var(--on-night) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;animation:cntsweep 2.2s cubic-bezier(.45,0,.25,1) both}
+.stat4 .cnt{display:inline-block;font-variant-numeric:tabular-nums}
+.stat4 .cnt.lit{color:transparent;background:linear-gradient(100deg,var(--on-night) 0%,var(--on-night) 39%,#f77745 44%,#b462f3 50%,#fb8e60 56%,var(--on-night) 61%,var(--on-night) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;animation:cntsweep 1.8s cubic-bezier(.45,0,.25,1) both;will-change:background-position}
 @keyframes cntsweep{to{background-position:0% 0}}
 @media (prefers-reduced-motion:reduce){.stat4 .cnt.lit{animation:none;background:none;color:inherit}}
 /* 바로가기 줄 — 넓은 화면에서 다섯 링크를 같은 간격으로 고르게 */
 @media (min-width:900px){.qrow{justify-content:space-between;gap:8px 24px}}
+/* 구역 제목 빛 띠 한 번(.fx-once) — 한 페이지 여러 제목에 같은 효과를 줄 때. 계속 도는 빛 띠는 페이지에 한 곳만 */
+.fx-sweep.fx-once.lit{animation-iteration-count:1;animation-fill-mode:both}

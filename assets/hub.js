@@ -80,19 +80,30 @@ function spyNav(box){
 function countUp(list){
   var els=$$('[data-count]',list);if(!els.length)return;
   if(reduce||typeof IntersectionObserver!=='function')return;
-  els.forEach(function(el){el.style.minWidth=el.getBoundingClientRect().width+'px'});
-  function run(){els.forEach(function(el,idx){
-    var fin=el.textContent,parts=fin.split(/(\d[\d,]*(?:\.\d+)?)/);if(parts.length<2)return;
+  /* 숫자 폭이 매 프레임 바뀌지 않게: 고정폭 숫자 + 최종 폭으로 자리 고정 */
+  els.forEach(function(el){el.style.fontVariantNumeric='tabular-nums';el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+'px'});
+  var jobs=els.map(function(el,idx){
+    var fin=el.textContent,parts=fin.split(/(\d[\d,]*(?:\.\d+)?)/);
     var nums=parts.map(function(p,i){if(i%2===0)return null;return{v:parseFloat(p.replace(/,/g,'')),dec:(p.split('.')[1]||'').length,comma:p.indexOf(',')>=0}});
-    var fmt=function(n,o){var s=n.toFixed(o.dec);if(o.comma)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return s};
-    var dur=1300,t0=null,delay=idx*90;
-    el.textContent=parts.map(function(p,i){return i%2?fmt(0,nums[i]):p}).join('');
-    function step(t){if(t0===null)t0=t;var k=Math.min(1,Math.max(0,(t-t0-delay)/dur)),e=k===1?1:1-Math.pow(2,-10*k);
-      el.textContent=parts.map(function(p,i){return i%2?fmt(nums[i].v*e,nums[i]):p}).join('');
-      if(k<1)requestAnimationFrame(step);else{el.textContent=fin;setTimeout(function(){el.classList.add('lit')},idx*120)}}
-    requestAnimationFrame(step)})}
-  /* 보이기 전엔 0으로 두지 않는다(글자 읽기 프로그램·검색이 실제 값을 읽도록) */
-  var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();run()}},{threshold:.4});
+    return{el:el,fin:fin,parts:parts,nums:nums,delay:idx*90,last:'',done:parts.length<2};
+  });
+  function fmt(n,o){var s=n.toFixed(o.dec);if(o.comma)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return s}
+  function txt(j,e){return j.parts.map(function(p,i){return i%2?fmt(j.nums[i].v*e,j.nums[i]):p}).join('')}
+  function sweep(j,idx){setTimeout(function(){var el=j.el;el.classList.add('lit');
+    el.addEventListener('animationend',function f(){el.removeEventListener('animationend',f);el.classList.remove('lit')})},idx*120)}
+  function run(){
+    var dur=1300,t0=null;
+    jobs.forEach(function(j){if(!j.done)j.el.textContent=txt(j,0)});
+    /* 하나의 rAF 로 네 숫자를 함께 — 글자가 바뀔 때만 DOM 을 건드린다 */
+    function step(t){if(t0===null)t0=t;var left=0;
+      jobs.forEach(function(j,idx){if(j.done)return;
+        var k=Math.min(1,Math.max(0,(t-t0-j.delay)/dur)),e=k===1?1:1-Math.pow(2,-10*k);
+        var s=k===1?j.fin:txt(j,e);if(s!==j.last){j.el.textContent=s;j.last=s}
+        if(k===1){j.done=true;sweep(j,idx)}else left++});
+      if(left)requestAnimationFrame(step)}
+    requestAnimationFrame(step)}
+  /* 구역이 다 떠오른 뒤(.up 0.6초) 시작 — 움직임 둘이 겹치지 않게 */
+  var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();setTimeout(run,650)}},{threshold:.5});
   io.observe(list);
 }
 
