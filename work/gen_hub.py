@@ -7,7 +7,7 @@ import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OLD = 'https://www.dotincorp.com/ko/'
 TW = 'https://tactileworlds.com'
-V_CSS, V_JS = '1208c', '1208c'
+V_CSS, V_JS = '1208d', '1208d'
 
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 BASE_HEAD = src[:src.index('<main')]
@@ -402,7 +402,7 @@ def guides():
                 cards.append(f'<li class="gcard soon up"><span>{viz}<h3>{e(t)}</h3><p>{e(dd)}</p><span class="go">준비 중입니다</span></span></li>')
         secs.append(f'''      <section class="lib-sec" data-filter-item="guides" data-key="{k}" aria-labelledby="g-{k}">
         <span class="chip-o">{en}</span>
-        <h2 id="g-{k}" style="margin-top:16px">{n}</h2><p>{d}</p>
+        <h2 id="g-{k}" tabindex="-1" style="margin-top:16px">{n}</h2><p>{d}</p>
         <ul class="cgrid{' c2' if len(items) % 3 else ''}">{''.join(cards)}</ul>
       </section>''')
     main = f'''<main id="main">
@@ -414,13 +414,12 @@ def guides():
     </div>
   </section>
 
-  <!-- 왼쪽 유형 거르기 + 오른쪽 묶음. ?type= 으로 바로 열 수 있음 -->
+  <!-- 왼쪽 목차(<SideNav>) + 오른쪽 묶음. 누르면 그 묶음으로 내려가고, 내리면 목차 표시가 따라 움직임. ?type= 으로 바로 감 -->
   <div class="rail lib">
     <aside class="lib-side" aria-label="자료 유형">
-      <div class="in" data-filter="guides" data-param="type" data-status="gStatus" data-unit="개 자료" data-count-sel=".gcard">
+      <div class="in" data-filter="guides" data-spy data-param="type">
         <span class="lab" id="gLab">Guide type</span>
         <ul aria-labelledby="gLab">{side}</ul>
-        <p role="status" aria-live="polite" id="gStatus" class="sr">전체 · {total}개 자료</p>
       </div>
     </aside>
     <div class="lib-main">
@@ -468,8 +467,8 @@ def developers():
              ('6,144', '핀', '96×64 큰 화면', '더 자세한 그림과 지도'),
              ('21', '도구', 'Tactile Worlds MCP', '찾기 · 만들기 · 놀이 · 보내기'),
              ('3', '가지', '연결 방식', '블루투스 · USB · Dot Tunes')]
-    # 숫자 그라데이션 = Impact 숫자 줄과 같은 .fx-sweep(보일 때 lit · 차례로 0.25초씩)
-    st = ''.join(f'<li class="up"><b><span class="fx-sweep" data-words style="animation-delay:{i*.25:.2f}s">{n}</span><small>{u}</small></b><span>{l}</span><em>{d}</em></li>' for i, (n, u, l, d) in enumerate(stats))
+    # 숫자 = 메인 스펙 숫자와 같은 카운트업(0 → 값, 1.3초) 뒤 그라데이션 빛 띠가 한 번 지나감(<CountUp>, hub.js countUp)
+    st = ''.join(f'<li class="up"><b><span class="cnt" data-count>{n}</span><small>{u}</small></b><span>{l}</span><em>{d}</em></li>' for i, (n, u, l, d) in enumerate(stats))
     ql = [('AI 연결 안내', TW + '/ai'), ('닷패드 받기 화면', TW + '/dotpad'), ('촉각 그래픽 둘러보기', TW + '/browse'), ('가이드와 자료', 'guides.html'), ('개발 협력 문의', 'contact.html?type=dev')]
     qrow = ''.join(f'<li><a href="{h}"{link_attrs(h)}>{e(t)} {EXT if h.startswith("http") else ARR}{"<span class=sr>(새 창)</span>" if h.startswith("http") else ""}</a></li>' for t, h in ql)
     tabs = [('mcp', 'AI 앱에 연결', 'AI 앱 설정의 연결(커넥터)에 주소를 넣습니다. 찾기와 만들기는 로그인 없이, 닷패드로 보내기와 저장은 로그인 주소로 연결합니다.'),
