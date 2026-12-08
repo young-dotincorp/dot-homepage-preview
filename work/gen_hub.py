@@ -7,7 +7,7 @@ import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OLD = 'https://www.dotincorp.com/ko/'
 TW = 'https://tactileworlds.com'
-V_CSS, V_JS = '1208f', '1208f'
+V_CSS, V_JS = '1208g', '1208g'
 
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 BASE_HEAD = src[:src.index('<main')]
@@ -154,6 +154,17 @@ def ContactForm():                                                     # <Contac
         <div class="done" role="status" tabindex="-1"></div>
       </form>'''
 
+# 함께하는 곳 로고 띠(<LogoWall>) — gen_np.py 의 LOGOS 와 같은 목록·높이(눈에 보이는 크기 × .72). 승인된 문구만 씀
+LOGOS = [('google','Google',39),('apple','Apple',42),('microsoft','Microsoft',33),('aph','APH (American Printing House)',50),('johns_hopkins','Johns Hopkins University',42),('columbia','Columbia University',43),('hanyang_erica','한양대학교 ERICA',33),('dongascience','동아사이언스',46),('motrex','모트렉스',29),('mangoslab','망고슬래브',28),('nmk','국립중앙박물관',46),('pps','조달청',56)]
+def LogoWall(hid):
+    tr = lambda alt: ''.join(f'<li class="logo"><img src="assets/partners/{k}.svg" alt="{n if alt else ""}" style="--h:{h}px" loading="lazy"></li>' for k, n, h in LOGOS)
+    return f'''  <section class="rail hsec ctrust" aria-labelledby="{hid}">
+    <div class="trust-head"><h2 id="{hid}">함께하는 곳</h2><p>기업 · 대학 · 기관 파트너</p><button class="mq-ctl" type="button" data-mq-ctl aria-pressed="false" aria-label="로고 흐름 멈춤">{I('pause', 18)}</button></div>
+    <div class="marquee"><ul class="track" aria-label="함께하는 곳">{tr(True)}</ul><ul class="track" aria-hidden="true">{tr(False)}</ul></div>
+  </section>
+
+'''
+
 def contact():
     ways = ''.join((f'<li><a href="{h}"><span class="k">{k}</span><b>{v}</b></a></li>' if h else f'<li><span class="v"><span class="k">{k}</span><b>{v}</b></span></li>') for k, v, h in CWAYS)
     tiles = [
@@ -178,7 +189,8 @@ def contact():
     </div>
   </section>
 
-  <!-- 다른 길 — 도입 · 구매처 -->
+  <!-- 함께하는 곳 로고 띠 -->
+{LogoWall('ctTitle')}  <!-- 다른 길 — 도입 · 구매처 -->
   <section class="rail idx hsec" aria-labelledby="wayTitle" style="padding-top:clamp(72px,11vh,128px)">
     <div class="idx-head"><span class="chip-o">Other ways</span><h2 id="wayTitle" data-words>도입과 구매</h2><p>도입 방법과 구매처를 먼저 확인할 수 있습니다.</p></div>
     <div class="idx-body">{tl}</div>
