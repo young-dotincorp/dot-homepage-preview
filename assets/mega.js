@@ -1,4 +1,4 @@
-/* 메가 메뉴 (12/08) — Products · Software 를 눌러(또는 올려) 여는 넓은 판. 업계 방식: Apple 머리 메뉴 · Stripe · Vercel · Linear.
+/* 메가 메뉴 (12/08 · 12/08 오후: Products 맨 위 링크와 «제품 전체 보기» 는 products.html, 햅틱스 랩 주소 바로잡음) — Products · Software 를 눌러(또는 올려) 여는 넓은 판. 업계 방식: Apple 머리 메뉴 · Stripe · Vercel · Linear.
    메뉴는 2단계까지, 3단계(제품 사양·사례)는 각 페이지 안으로.
    접근성: W3C APG «Disclosure Navigation» — 단추 aria-expanded/aria-controls, Esc 로 닫고 단추로 초점, 판 밖으로 초점이 나가면 닫힘.
    마우스는 올리면 열리고 0.2초 여유 뒤 닫힘. 휴대폰 전체 메뉴(#fmenu)에는 같은 목록을 작은 줄로 붙인다.
@@ -6,7 +6,7 @@
 (function(){
 var OLD='https://www.dotincorp.com/ko/';
 var MENU={
-  'dotpadx.html':{key:'products',label:'Products',all:{t:'제품 전체 보기',h:OLD+'product'},
+  'products.html':{key:'products',label:'Products',all:{t:'제품 전체 보기',h:'products.html'},
     groups:[
       {t:'촉각 디스플레이',items:[
         {t:'닷패드 X',d:'300셀 촉각 그래픽과 20셀 점자 디스플레이',h:'dotpadx.html'},
@@ -14,7 +14,8 @@ var MENU={
       {t:'촉각 기술',items:[
         {t:'닷 셀',d:'세계에서 가장 작고 가벼운 액추에이터',h:'dotcell.html'},
         {t:'닷 모듈 2.0',d:'데이터를 점자로 출력하는 디지털 점자 안내판',h:OLD+'product/module'},
-        {t:'닷 햅틱스 랩',d:'햅틱 기술의 새로운 가능성을 탐구하는 연구 센터',h:OLD+'product/robotics'}]},
+        {t:'로보틱스 액추에이터 랩',d:'정밀 액추에이터로 만드는 로봇의 손과 촉각 인터페이스',h:OLD+'product/robotics'},
+        {t:'닷 햅틱스 랩',d:'햅틱 기술의 새로운 가능성을 탐구하는 연구 센터',h:OLD+'product/haptics'}]},
       {t:'생활 · 공공',items:[
         {t:'네모닉 닷',d:'음성으로 말하면 점자 라벨을 출력하는 프린터',h:OLD+'product/nemonic-dot'},
         {t:'배리어프리 키오스크',d:'촉각·점자, 수어와 음성 안내를 갖춘 키오스크',h:OLD+'product/kiosk'}]},
@@ -32,13 +33,14 @@ var MENU={
     feature:{img:'assets/co-tib.webp',t:'Tactile Worlds',d:'촉각 그래픽, 점자 도서, 게임을 한곳에서',h:'tactileworlds.html'}}
 };
 var EXT='<svg class="mg-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg>';
+var ARW='<svg class="mg-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg>';
 var CHEV='<svg class="mg-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg>';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function isExt(h){return /^https?:/.test(h)}
 function link(it,cls){var x=isExt(it.h);return '<a class="'+cls+'" href="'+esc(it.h)+'"'+(x?' target="_blank" rel="noopener"':'')+'><span class="mg-t">'+esc(it.t)+(x?EXT+'<span class="sr">(새 창)</span>':'')+'</span>'+(it.d?'<span class="mg-d">'+esc(it.d)+'</span>':'')+'</a>'}
 function panelHTML(m,id){var g=m.groups.map(function(gr){return '<div class="mg-col"><p class="mg-h">'+esc(gr.t)+'</p><ul>'+gr.items.map(function(it){return '<li>'+link(it,'mg-a')+'</li>'}).join('')+'</ul></div>'}).join('');
   var f=m.feature?'<a class="mg-feat" href="'+esc(m.feature.h)+'"><span class="mg-fimg"><img src="'+esc(m.feature.img)+'" alt="" loading="lazy"></span>'+(m.feature.chip?'<span class="mg-chip">'+esc(m.feature.chip)+'</span>':'')+'<span class="mg-t">'+esc(m.feature.t)+'</span><span class="mg-d">'+esc(m.feature.d)+'</span></a>':'';
-  var all=m.all?'<a class="mg-all" href="'+esc(m.all.h)+'"'+(isExt(m.all.h)?' target="_blank" rel="noopener"':'')+'>'+esc(m.all.t)+EXT+'</a>':'';
+  var all=m.all?'<a class="mg-all" href="'+esc(m.all.h)+'"'+(isExt(m.all.h)?' target="_blank" rel="noopener"':'')+'>'+esc(m.all.t)+(isExt(m.all.h)?EXT:ARW)+'</a>':'';
   return '<div class="mg-panel'+(m.groups.length===1?' mg-one':'')+'" id="'+id+'" hidden><div class="mg-in"><div class="mg-cols">'+g+'</div>'+f+'</div>'+all+'</div>'}
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function init(){
