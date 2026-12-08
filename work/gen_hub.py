@@ -7,7 +7,7 @@ import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OLD = 'https://www.dotincorp.com/ko/'
 TW = 'https://tactileworlds.com'
-V_CSS, V_JS = '1208a', '1208a'
+V_CSS, V_JS = '1208b', '1208b'
 
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 BASE_HEAD = src[:src.index('<main')]
@@ -98,7 +98,8 @@ HUB_CSS_PAGE = '''
 .hub-end .end p{max-width:46ch}
 .hub-end .end .end-shade{background:linear-gradient(90deg,rgba(11,13,14,.94) 0%,rgba(11,13,14,.78) 38%,rgba(11,13,14,.25) 72%,rgba(11,13,14,.1) 100%)}
 .hub-ql{padding:0 var(--g) clamp(72px,11vh,128px)}
-.pstrip .vctl{border-color:rgba(14,17,19,.3);background:rgba(255,255,255,.85);color:var(--ink);width:44px;height:44px;border-radius:50%;border-style:solid;border-width:1px;cursor:pointer}
+.k-top{padding-bottom:clamp(56px,9vh,104px)}
+.k-top .ticker{padding-block:clamp(8px,2vh,24px) 0}
 .dotfield-ctl{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.3);color:#fff;cursor:pointer;display:inline-grid;place-items:center}
 @media (max-width:860px){.hub-end .end .copy{min-height:560px;max-width:none;padding-top:72px;padding-bottom:72px}.hub-end .end .end-shade{background:linear-gradient(180deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,.9) 60%)}}
 '''
@@ -197,6 +198,9 @@ def contact():
 # ======================================================================
 # 2. 인재채용 careers.html
 # ======================================================================
+# 사진 띠 = Impact(solutions.html) 와 같은 공용 부품 .ticker(site.css · site.js 가 복제·속도·초점 멈춤 처리)
+# 크기 리듬도 Impact 와 같게: (가로, 세로, 큰 판 여부)
+SIZES = [(560, 600, 1), (420, 480, 0), (640, 420, 0), (540, 560, 1), (400, 460, 0), (460, 400, 0), (600, 440, 0), (420, 520, 1)]
 PHOTOS = [
  ('assets/co-two-people.webp', '두 사람이 책상에 앉아 닷 패드를 함께 만지며 웃고 있습니다.'),
  ('assets/co-story-0.webp', '선글라스를 쓴 사람이 소파에 앉아 노트북 옆 닷 패드를 읽고 있습니다.'),
@@ -242,8 +246,7 @@ STEPS = [('서류 검토', '이력서와 포트폴리오를 보고 결과를 메
 CONTENT['careers'] = {'photos': PHOTOS, 'pillars': PILLARS, 'statements': STMT, 'tabs': VTABS, 'teams': ROLE_TEAMS, 'roles_example': ROLES, 'steps': STEPS}
 
 def careers():
-    strip = ''.join(f'<li><img src="{s}" alt="{e(a)}" loading="lazy" decoding="async"></li>' for s, a in PHOTOS)
-    strip2 = ''.join(f'<li aria-hidden="true"><img src="{s}" alt="" loading="lazy" decoding="async"></li>' for s, a in PHOTOS)
+    strip = ''.join(f'<figure class="ticker-item{" big" if b else ""}" style="--w:{w}px;--h:{h}px;margin:0"><img src="{src}" alt="{e(a)}" loading="lazy" decoding="async"></figure>' for (src, a), (w, h, b) in zip(PHOTOS, SIZES))
     pills = ''.join(f'<li class="up"><span class="no">0{i}</span><h3>{t}</h3><p>{d}</p><span class="ph"><img src="{img}" alt="" loading="lazy" decoding="async"></span></li>' for i, (t, d, img) in enumerate(PILLARS, 1))
     stmt = ''.join(f'<li><span class="lab">{l}{" · 시안" if dr else ""}</span><b>{t}</b></li>' for l, t, dr in STMT)
     tablist = ''.join(f'<button type="button" role="tab" id="vt-{k}" aria-controls="vp-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{n}</button>' for i, (k, n, _) in enumerate(VTABS))
@@ -257,6 +260,8 @@ def careers():
     steps = ''.join(f'<li class="up"><h3>{t}</h3><p>{d}</p></li>' for t, d in STEPS)
     main = f'''<main id="main">
   <!-- 첫 화면 — 큰 제목 + 세로선 + 설명(<PageTitle>). 비전 문장은 dotincorp.com 회사소개 -->
+  <!-- 첫 화면 + 사진 띠를 한 오로라 바탕(.aura) 안에 — Impact 와 같은 기준 -->
+  <div class="aura k-top">
   <section class="ptitle" aria-labelledby="kTitle">
     <div class="rail pt-in">
       <div><span class="chip-o">Careers</span><h1 id="kTitle" data-words>함께 만들 사람을 찾습니다</h1></div>
@@ -265,11 +270,9 @@ def careers():
     </div>
   </section>
 
-  <!-- 사진 띠 — 실제 사진만, 천천히 흐름 · 멈춤 버튼 · 마우스나 초점이 오면 멈춤 -->
-  <section class="pstrip" aria-label="닷 제품을 쓰는 사람들">
-    <ul>{strip}{strip2}</ul>
-    <button class="vctl" type="button" aria-label="사진 띠 움직임 멈춤"></button>
-  </section>
+  <!-- 사진 띠(<Ticker>) — Impact 와 같은 공용 부품. 실제 사진만, 키보드 초점이 오면 멈춤 -->
+  <div class="ticker" tabindex="0" aria-label="닷 제품을 쓰는 사람들 사진 — 키보드 초점을 두면 멈춥니다"><div class="ticker-track">{strip}</div></div>
+  </div>
 
   <!-- 일하는 방식 01–03(<Pillars>) -->
   <section class="rail hsec" aria-labelledby="howTitle">
