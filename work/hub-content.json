@@ -225,72 +225,70 @@
   ],
   "teams": [
    [
-    "all",
-    "전체"
+    "bxt",
+    "BXT"
    ],
    [
     "hw",
-    "하드웨어"
+    "Hardware Engineer"
    ],
    [
     "sw",
-    "소프트웨어"
+    "Software Engineer"
    ],
    [
-    "design",
-    "디자인"
-   ],
+    "sales",
+    "International Sales"
+   ]
+  ],
+  "locations": [
    [
-    "biz",
-    "사업"
-   ],
-   [
-    "ops",
-    "경영지원"
+    "seoul",
+    "서울"
    ]
   ],
   "roles_example": [
    [
+    "브랜드 경험 디자이너",
+    "bxt",
+    "정규직",
+    "경력",
+    "seoul"
+   ],
+   [
     "임베디드 펌웨어 엔지니어",
     "hw",
-    "Hardware",
     "정규직",
-    "경력"
+    "경력",
+    "seoul"
    ],
    [
     "기구 설계 엔지니어",
     "hw",
-    "Hardware",
     "정규직",
-    "경력"
+    "경력",
+    "seoul"
    ],
    [
     "프론트엔드 엔지니어 (React)",
     "sw",
-    "Software",
     "정규직",
-    "경력"
+    "경력",
+    "seoul"
    ],
    [
     "AI 엔지니어",
     "sw",
-    "Software",
     "정규직",
-    "경력 · 신입"
-   ],
-   [
-    "프로덕트 디자이너",
-    "design",
-    "Design",
-    "정규직",
-    "경력"
+    "경력 · 신입",
+    "seoul"
    ],
    [
     "해외 영업 (교육 시장)",
-    "biz",
-    "Business",
+    "sales",
     "정규직",
-    "경력"
+    "경력",
+    "seoul"
    ]
   ],
   "steps": [
