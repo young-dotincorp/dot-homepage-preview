@@ -51,7 +51,7 @@ A('car',function(svg,K){K.bg(svg);
     ang=(-30-a*7+60)*Math.PI/180;R.push(K.E('circle',{cx:Math.cos(ang)*rad,cy:Math.sin(ang)*rad,r:1.2,fill:K.OFF},g1))}}
   var ch=K.chip(svg,210,384,'');
   function put(arr,v){arr.forEach(function(e){e.setAttribute('fill',v===2?K.DOT:v?K.INK:K.OFF);e.setAttribute('r',v?2.2:1.2)})}
-  return function(t){var warn=t>1.4&&t<7.8,blink=warn&&Math.floor((t-1.4)/.3)%2===0;put(L,warn?(blink?2:1):0);put(R,0);ch.set(t<.4?'':warn?'차선 이탈 경고':'주행 중')}});
+  return function(t){var warn=t>1.4&&t<7.8,blink=warn&&Math.floor((t-1.4)/.3)%2===0;put(L,warn?(blink?2:1):0);put(R,warn?(blink?2:1):0);ch.set(t<.4?'':warn?'차선 이탈 경고':'주행 중')}});
 
 /* 미디어 — 넓은 촉각 화면 · 물결 무늬가 흐름 */
 A('media',function(svg,K){K.bg(svg);
