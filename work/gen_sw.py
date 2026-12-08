@@ -120,7 +120,7 @@ col.c1{width:30%}
 .ai-row a{margin-left:auto}
 .s-how .nums{margin-left:var(--g);margin-right:var(--g)}
 .sol-end{padding:0}
-.sol-end .end{max-width:none;margin:0;border-radius:0;min-height:100vh;min-height:100svh}
+.sol-end .end{max-width:none;margin:0;border-radius:0}
 @media (max-width:860px){.ai-row a{margin-left:0}}
 """
 

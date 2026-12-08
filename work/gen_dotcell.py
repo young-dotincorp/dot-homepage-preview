@@ -28,10 +28,10 @@ CSS = '''
 /* 마무리 띠 — 셀을 오른쪽으로(4K 원본에서 만든 dotcell-cta.webp), 글은 왼쪽 가운데. 위아래 여백 같게, 바닥 메뉴와 사이 빈 띠 없음 */
 .sol-end{padding-top:0;padding-bottom:0}
 .sol-end .dc-end-bg{object-position:50% 50%}
-.sol-end .end .copy{min-height:100vh;min-height:100svh;max-width:min(820px,58vw);justify-content:center;padding-top:clamp(88px,13vh,150px);padding-bottom:clamp(88px,13vh,150px)}
+.sol-end .end .copy{min-height:680px;max-width:min(820px,58vw);justify-content:center;padding-top:clamp(80px,11vh,120px);padding-bottom:clamp(80px,11vh,120px)}
 .sol-end .end h2{font-size:clamp(40px,4.6vw,76px)}
 .sol-end .end p{max-width:46ch}
-@media (max-width:860px){.sol-end .end .copy{min-height:0;max-width:none;padding-top:clamp(56px,9vh,88px);padding-bottom:clamp(56px,9vh,88px)}}
+@media (max-width:860px){.sol-end .end .copy{min-height:560px;max-width:none;padding-top:72px;padding-bottom:72px}}
 /* 활용 사례 — tactileworlds 선화 타일과 같은 판 */
 .dc-use{border-top:1px solid var(--line);padding-bottom:clamp(72px,11vh,128px)}
 .dc-use .ill-head{padding-top:clamp(72px,11vh,128px);padding-bottom:clamp(48px,7vh,80px)}
