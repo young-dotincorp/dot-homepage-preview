@@ -159,7 +159,7 @@ svg.ti{flex:none}
 .k-top{padding-bottom:clamp(56px,9vh,104px)}
 .k-top .ticker{padding-block:clamp(8px,2vh,24px) 0}
 @media (max-width:860px){.hub-end .end .copy{min-height:560px;max-width:none;padding-top:72px;padding-bottom:72px}.hub-end .end .end-shade{background:linear-gradient(180deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,.9) 60%)}}
-</style><link rel="stylesheet" href="assets/hub.css?v=1208c">
+</style><link rel="stylesheet" href="assets/hub.css?v=1208d">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로 가기</a>
@@ -198,39 +198,38 @@ svg.ti{flex:none}
     </div>
   </section>
 
-  <!-- 왼쪽 유형 거르기 + 오른쪽 묶음. ?type= 으로 바로 열 수 있음 -->
+  <!-- 왼쪽 목차(<SideNav>) + 오른쪽 묶음. 누르면 그 묶음으로 내려가고, 내리면 목차 표시가 따라 움직임. ?type= 으로 바로 감 -->
   <div class="rail lib">
     <aside class="lib-side" aria-label="자료 유형">
-      <div class="in" data-filter="guides" data-param="type" data-status="gStatus" data-unit="개 자료" data-count-sel=".gcard">
+      <div class="in" data-filter="guides" data-spy data-param="type">
         <span class="lab" id="gLab">Guide type</span>
         <ul aria-labelledby="gLab"><li><button type="button" data-f="all" data-label="전체" aria-pressed="true">전체<span class="n" aria-hidden="true">16</span><span class="sr"> (16개)</span></button></li><li><button type="button" data-f="start" data-label="시작하기" aria-pressed="false">시작하기<span class="n" aria-hidden="true">4</span><span class="sr"> (4개)</span></button></li><li><button type="button" data-f="use" data-label="사용 안내" aria-pressed="false">사용 안내<span class="n" aria-hidden="true">4</span><span class="sr"> (4개)</span></button></li><li><button type="button" data-f="edu" data-label="교육 자료" aria-pressed="false">교육 자료<span class="n" aria-hidden="true">4</span><span class="sr"> (4개)</span></button></li><li><button type="button" data-f="paper" data-label="백서 · 연구" aria-pressed="false">백서 · 연구<span class="n" aria-hidden="true">2</span><span class="sr"> (2개)</span></button></li><li><button type="button" data-f="video" data-label="영상" aria-pressed="false">영상<span class="n" aria-hidden="true">2</span><span class="sr"> (2개)</span></button></li></ul>
-        <p role="status" aria-live="polite" id="gStatus" class="sr">전체 · 16개 자료</p>
       </div>
     </aside>
     <div class="lib-main">
       <section class="lib-sec" data-filter-item="guides" data-key="start" aria-labelledby="g-start">
         <span class="chip-o">Getting started</span>
-        <h2 id="g-start" style="margin-top:16px">시작하기</h2><p>처음 연결하고 써 보는 순서를 단계별로 안내합니다.</p>
+        <h2 id="g-start" tabindex="-1" style="margin-top:16px">시작하기</h2><p>처음 연결하고 써 보는 순서를 단계별로 안내합니다.</p>
         <ul class="cgrid c2"><li class="gcard up"><a href="https://tactileworlds.com/ai" target="_blank" rel="noopener"><span class="gviz gv1"><span class="kind">How-to</span><b>내 AI로 Tactile Worlds 쓰기</b></span><h3>내 AI로 Tactile Worlds 쓰기</h3><p>Claude, ChatGPT 같은 내 AI에 연결해 말로 찾고 만들고 닷패드로 보냅니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="https://tactileworlds.com/dotpad" target="_blank" rel="noopener"><span class="gviz gv2"><span class="kind">How-to</span><b>닷패드 연결하기</b></span><h3>닷패드 연결하기</h3><p>블루투스, USB, Dot Tunes로 닷패드를 연결하고 그림을 받습니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="https://tactileworlds.com/browse" target="_blank" rel="noopener"><span class="gviz gv3"><span class="kind">How-to</span><b>촉각 그래픽 찾아 보내기</b></span><h3>촉각 그래픽 찾아 보내기</h3><p>주제와 크기로 찾고, 미리 보기를 확인한 뒤 닷패드로 바로 보냅니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="https://tactileworlds.com/studio" target="_blank" rel="noopener"><span class="gviz gv4"><span class="kind">How-to</span><b>Tactile Studio로 직접 만들기</b></span><h3>Tactile Studio로 직접 만들기</h3><p>사진과 그림을 불러와 촉각 그래픽으로 바꾸고 펜과 지우개로 다듬습니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li></ul>
       </section>
       <section class="lib-sec" data-filter-item="guides" data-key="use" aria-labelledby="g-use">
         <span class="chip-o">Product guides</span>
-        <h2 id="g-use" style="margin-top:16px">사용 안내</h2><p>제품별 기능과 함께 쓰는 소프트웨어를 확인합니다.</p>
+        <h2 id="g-use" tabindex="-1" style="margin-top:16px">사용 안내</h2><p>제품별 기능과 함께 쓰는 소프트웨어를 확인합니다.</p>
         <ul class="cgrid c2"><li class="gcard up"><a href="dotpadx.html"><span class="gviz gv5"><span class="kind">Product</span><b>닷 패드 X 알아보기</b></span><h3>닷 패드 X 알아보기</h3><p>300셀 촉각 그래픽과 20셀 점자 디스플레이의 기능과 사양입니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></span></a></li><li class="gcard up"><a href="https://www.dotincorp.com/ko/product/pad" target="_blank" rel="noopener"><span class="gviz gv6"><span class="kind">Product</span><b>닷 패드 알아보기</b></span><h3>닷 패드 알아보기</h3><p>점자와 촉각 그래픽을 동시에 구현하는 스마트 촉각 디스플레이입니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="dotcell.html"><span class="gviz gv1"><span class="kind">Product</span><b>닷 셀 알아보기</b></span><h3>닷 셀 알아보기</h3><p>세계에서 가장 작고 가벼운 액추에이터의 구조와 쓰임새입니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></span></a></li><li class="gcard up"><a href="https://www.dotincorp.com/ko/service/sr" target="_blank" rel="noopener"><span class="gviz gv2"><span class="kind">Guide</span><b>스크린리더와 함께 쓰기</b></span><h3>스크린리더와 함께 쓰기</h3><p>센스리더, JAWS, NVDA, VoiceOver와 닷 제품을 함께 쓰는 방법입니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li></ul>
       </section>
       <section class="lib-sec" data-filter-item="guides" data-key="edu" aria-labelledby="g-edu">
         <span class="chip-o">For classrooms</span>
-        <h2 id="g-edu" style="margin-top:16px">교육 자료</h2><p>교실과 집에서 바로 쓰는 촉각 학습 자료입니다.</p>
+        <h2 id="g-edu" tabindex="-1" style="margin-top:16px">교육 자료</h2><p>교실과 집에서 바로 쓰는 촉각 학습 자료입니다.</p>
         <ul class="cgrid c2"><li class="gcard up"><a href="https://tactileworlds.com/edu" target="_blank" rel="noopener"><span class="gviz gv3"><span class="kind">Library</span><b>Dot Library for Education</b></span><h3>Dot Library for Education</h3><p>교육 기관을 위한 점자 도서와 교재를 한곳에서 씁니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="https://tactileworlds.com/games" target="_blank" rel="noopener"><span class="gviz gv4"><span class="kind">Play</span><b>촉각 놀이</b></span><h3>촉각 놀이</h3><p>도형, 숫자, 한글, 국기를 손끝으로 맞히는 놀이입니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="https://tactileworlds.com/dotlibrary/kids" target="_blank" rel="noopener"><span class="gviz gv5"><span class="kind">Books</span><b>어린이 그림책</b></span><h3>어린이 그림책</h3><p>동화와 웹툰을 한 쪽씩 닷패드로 읽습니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="https://tactileworlds.com/prep" target="_blank" rel="noopener"><span class="gviz gv6"><span class="kind">Practice</span><b>Dot Prep</b></span><h3>Dot Prep</h3><p>공인 시험 문항을 점자와 촉각 도표로 옮겨 연습합니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li></ul>
       </section>
       <section class="lib-sec" data-filter-item="guides" data-key="paper" aria-labelledby="g-paper">
         <span class="chip-o">Whitepapers</span>
-        <h2 id="g-paper" style="margin-top:16px">백서 · 연구</h2><p>촉각 그래픽과 촉각 기술에 대한 닷의 연구를 정리합니다.</p>
+        <h2 id="g-paper" tabindex="-1" style="margin-top:16px">백서 · 연구</h2><p>촉각 그래픽과 촉각 기술에 대한 닷의 연구를 정리합니다.</p>
         <ul class="cgrid c2"><li class="gcard soon up"><span><span class="gviz gv1"><span class="kind">Whitepaper</span><b>60×40 핀으로 읽히는 촉각 그래픽</b></span><h3>60×40 핀으로 읽히는 촉각 그래픽</h3><p>제한된 핀 안에서 손끝으로 의미가 읽히도록 다듬는 기준을 정리합니다.</p><span class="go">준비 중입니다</span></span></li><li class="gcard soon up"><span><span class="gviz gv2"><span class="kind">Whitepaper</span><b>닷 셀 액추에이터 기술 개요</b></span><h3>닷 셀 액추에이터 기술 개요</h3><p>작고 가벼운 촉각 셀의 구조와 쓰임새를 정리합니다.</p><span class="go">준비 중입니다</span></span></li></ul>
       </section>
       <section class="lib-sec" data-filter-item="guides" data-key="video" aria-labelledby="g-video">
         <span class="chip-o">Videos</span>
-        <h2 id="g-video" style="margin-top:16px">영상</h2><p>제품과 서비스를 영상으로 살펴봅니다.</p>
+        <h2 id="g-video" tabindex="-1" style="margin-top:16px">영상</h2><p>제품과 서비스를 영상으로 살펴봅니다.</p>
         <ul class="cgrid c2"><li class="gcard up"><a href="https://www.youtube.com/@DotIncorporation" target="_blank" rel="noopener"><span class="gviz gv3"><span class="kind">Video</span><b>닷 유튜브 채널</b></span><h3>닷 유튜브 채널</h3><p>제품 소개와 사용 이야기를 영상으로 봅니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg><span class="sr">(새 창)</span></span></a></li><li class="gcard up"><a href="tactileworlds.html"><span class="gviz gv4"><span class="kind">Video</span><b>Tactile Worlds 둘러보기</b></span><h3>Tactile Worlds 둘러보기</h3><p>촉각 그래픽을 찾고 만들고 닷패드로 보내는 모습을 봅니다.</p><span class="go">보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></span></a></li></ul>
       </section>
     </div>
@@ -297,6 +296,6 @@ svg.ti{flex:none}
 
 <script src="assets/site.js?v=1205e" defer></script>
 <script src="assets/mega.js?v=1208r" defer></script>
-<script src="assets/hub.js?v=1208c" defer></script>
+<script src="assets/hub.js?v=1208d" defer></script>
 </body>
 </html>
