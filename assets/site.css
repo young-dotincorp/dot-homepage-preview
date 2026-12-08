@@ -250,8 +250,8 @@ footer .inner { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content:
 /* 배경 그라데이션 토큰(12/04 · TwelveLabs 솔루션 카드 참고, 우리 색으로) — 필요한 곳에 같은 값을 쓴다.
    --grad-soft : 밝은 면 카드(단계 카드 · 이야기 카드). 왼쪽 아래 복숭아 + 오른쪽 위 연보라.
    --grad-deep / --grad-band : 메인에 이미 있는 어두운 면.
-   글자 그라데이션은 fx-grad(#f08a63 → #c48af0)와 같은 두 색. */
-:root{--peach:#f6d3c2;--lilac:#e3dcf7;--grad-soft:radial-gradient(70% 90% at 0% 100%,var(--peach) 0%,rgba(246,211,194,0) 60%),radial-gradient(60% 80% at 100% 0%,var(--lilac) 0%,rgba(227,220,247,0) 60%),#f7f4f1;--grad-text:linear-gradient(90deg,#f08a63,#c48af0)}
+   글자 그라데이션은 fx-grad(#f77745 → #b462f3)와 같은 두 색. */
+:root{--peach:#f6d3c2;--lilac:#e3dcf7;--grad-soft:radial-gradient(70% 90% at 0% 100%,var(--peach) 0%,rgba(246,211,194,0) 60%),radial-gradient(60% 80% at 100% 0%,var(--lilac) 0%,rgba(227,220,247,0) 60%),#f7f4f1;--grad-text:linear-gradient(90deg,#f77745,#b462f3)}
 .bg-soft{background:var(--grad-soft)}
 
 /* ═════════ 디자인 기준 v2 (12/04) — Figure × TwelveLabs × 메인 ═════════
@@ -264,11 +264,11 @@ footer .inner { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content:
 .hrv-auto.rv-in .hw { animation-duration: 0.95s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: hwin; animation-timeline: auto; animation-range: normal; animation-delay: calc(var(--i) * 90ms); }
 @media (prefers-reduced-motion: reduce){.hrv-auto .hw, .reveal .w { clip-path: none !important; opacity: 1 !important; filter: none !important; transform: none !important; animation: auto ease 0s 1 normal none running none !important; transition: none !important; }}
 .fx-sweep { display: inline-block; max-width: 100%; }
-.fx-sweep.lit{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 39%,#f08a63 44%,#c48af0 50%,#f6a27f 56%,var(--ink) 61%,var(--ink) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;animation:sweep2 5s cubic-bezier(.45,0,.25,1) infinite}
+.fx-sweep.lit{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 39%,#f77745 44%,#b462f3 50%,#fb8e60 56%,var(--ink) 61%,var(--ink) 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;animation:sweep2 5s cubic-bezier(.45,0,.25,1) infinite}
 .fx-sweep.lit .hw { color: transparent; clip-path: none; opacity: 1; filter: none; transform: none; will-change: auto; animation: auto ease 0s 1 normal none running none !important; }
 @media (prefers-reduced-motion: reduce){.fx-sweep.lit { animation: auto ease 0s 1 normal none running none; background: none; }
 .fx-sweep.lit .hw { color: inherit; }}
-.hrv .hw.fx-grad { color: transparent; -webkit-background-clip: text; background-image: linear-gradient(90deg, rgb(240, 138, 99) 0%, rgb(196, 138, 240) 35%, rgb(246, 162, 127) 65%, rgb(196, 138, 240) 100%); background-size: 250% 100%; background-position: 0% 50%; background-clip: text; }
+.hrv .hw.fx-grad { color: transparent; -webkit-background-clip: text; background-image: linear-gradient(90deg, rgb(247, 119, 69) 0%, rgb(180, 98, 243) 35%, rgb(251, 142, 96) 65%, rgb(180, 98, 243) 100%); background-size: 250% 100%; background-position: 0% 50%; background-clip: text; }
 .hrv-auto.rv-in .hw.fx-grad { animation: hwin .95s cubic-bezier(.22,1,.36,1) calc(var(--i) * 90ms) both,gtflow 6s ease-in-out 1.4s infinite alternate; }
 @media (prefers-reduced-motion: reduce){.hrv .hw.fx-grad { clip-path: none; opacity: 1; filter: none; transform: none; animation: auto ease 0s 1 normal none running none !important; }}
 @keyframes gtflow { 
@@ -293,7 +293,7 @@ footer .inner { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content:
 .obtn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .on-dark .obtn:hover,.ch .obtn:hover,.duo-i:hover .obtn{background:#fff;color:var(--ink);border-color:#fff}
 /* 배경 그라데이션 띠(TwelveLabs 방식, 우리 색) — 카드가 아니라 구역 배경에. 위·아래는 바탕색으로 녹는다 */
-:root{--aura:linear-gradient(186deg,var(--paper) -6%,var(--paper) 22%,rgba(246,246,244,0) 50%,var(--paper) 78%,var(--paper) 106%),linear-gradient(270deg,rgba(196,138,240,.46) 1%,rgba(246,162,127,.46) 16%,rgba(240,138,99,.30) 34%,rgba(250,206,160,.34) 62%,rgba(236,226,206,.5) 100%)}
+:root{--aura:linear-gradient(186deg,var(--paper) -6%,var(--paper) 22%,rgba(246,246,244,0) 50%,var(--paper) 78%,var(--paper) 106%),linear-gradient(270deg,rgba(180,98,243,.46) 1%,rgba(251,142,96,.46) 16%,rgba(247,119,69,.30) 34%,rgba(250,206,160,.34) 62%,rgba(236,226,206,.5) 100%)}
 .aura{background:var(--aura);background-color:var(--paper)}
 /* 유리 카드(TwelveLabs .ind-box: 흰 50% + 흐림 2px + 아주 큰 둥글기) — .aura 위에서만 */
 /* 【12/07】 둥글기 두 단계로 통일(메인과 같게): 카드·사진 20(--r-card) · 큰 판·틀 28(--r-frame). 옛 이름은 그대로 두고 값만 맞춤 */
@@ -370,7 +370,7 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 
 /* 흐름 그림(.flowmap) — TwelveLabs 제품 그림 식 가는 선 도해. Tabler 아이콘(MIT) 1.5px 선.
    칩·중심 판은 % 위치, 선은 SVG(가는 선 유지), 점선이 아래로 흐름. 움직임 줄이기면 정지 */
-.flowmap{position:relative;margin:0;aspect-ratio:6/5;border-radius:var(--r-card);background:radial-gradient(70% 60% at 50% 50%,rgba(240,138,99,.10),rgba(196,138,240,.06) 55%,rgba(255,255,255,0) 80%),rgba(255,255,255,.55);border:1px solid rgba(14,17,19,.06);overflow:hidden}
+.flowmap{position:relative;margin:0;aspect-ratio:6/5;border-radius:var(--r-card);background:radial-gradient(70% 60% at 50% 50%,rgba(247,119,69,.10),rgba(180,98,243,.06) 55%,rgba(255,255,255,0) 80%),rgba(255,255,255,.55);border:1px solid rgba(14,17,19,.06);overflow:hidden}
 .fm-lines{position:absolute;inset:0;width:100%;height:100%}
 .fm-lines path{fill:none;stroke:rgba(14,17,19,.28);stroke-width:1.25;vector-effect:non-scaling-stroke;stroke-dasharray:4 6;animation:fmflow 1.6s linear infinite}
 .fm-lines path.out{stroke:rgba(241,91,43,.55)}
@@ -410,7 +410,7 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 .chips button:hover{border-color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chips .n{margin-left:6px;font:500 12px/1 var(--f-mono);opacity:.6}
-.pinart{display:block;width:100%;height:100%;background:radial-gradient(70% 70% at 70% 40%,rgba(240,138,99,.12),rgba(196,138,240,.08) 55%,rgba(255,255,255,0) 80%),#fff}
+.pinart{display:block;width:100%;height:100%;background:radial-gradient(70% 70% at 70% 40%,rgba(247,119,69,.12),rgba(180,98,243,.08) 55%,rgba(255,255,255,0) 80%),#fff}
 .pinart .ln{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .pinart .ar{fill:none;stroke:rgba(14,17,19,.3);stroke-width:1.25;stroke-dasharray:4 6;animation:fmflow 1.6s linear infinite}
 .pinart .f{fill:#d9dcdf}
