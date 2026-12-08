@@ -26,6 +26,7 @@ CSS = '''
 .dc-spec .pd-spec-img img{border-radius:var(--r-media);background:#000}
 .pd-spec dd b.w{font-size:clamp(34px,3.6vw,56px);line-height:1.05;letter-spacing:-.02em;text-align:right;word-break:keep-all}
 /* 마무리 띠 — 셀을 오른쪽으로(4K 원본에서 만든 dotcell-cta.webp), 글은 왼쪽 가운데. 위아래 여백 같게, 바닥 메뉴와 사이 빈 띠 없음 */
+.sol-end{padding-top:0;padding-bottom:0}
 .sol-end .dc-end-bg{object-position:50% 50%}
 .sol-end .end .copy{min-height:100vh;min-height:100svh;max-width:min(820px,58vw);justify-content:center;padding-top:clamp(88px,13vh,150px);padding-bottom:clamp(88px,13vh,150px)}
 .sol-end .end h2{font-size:clamp(40px,4.6vw,76px)}
