@@ -415,3 +415,7 @@
 .rgroup ul{padding:0}
 .rsel{padding-bottom:clamp(28px,4.5vh,48px)}
 @media (max-width:1080px){.rgroup{gap:16px}.rgroup h3{padding:0}}
+/* 제품 사진(흰 바탕 누끼)은 잘리지 않게 통째로 보이기 — 기기 전체가 보여야 무엇인지 알 수 있음 */
+.mcard .ph.fit{background:#fff}
+.mcard .ph.fit img{object-fit:contain;padding:4% 6%}
+.mcard a:hover .ph.fit img{transform:scale(1.02)}
