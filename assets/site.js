@@ -57,15 +57,7 @@
     burger.addEventListener('click',function(){menu.hidden?openM():closeM();});
     menu.addEventListener('click',function(e){if(e.target.closest('a,.fm-x'))closeM();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});}
-  /* 바닥글 큰 메뉴: 글자를 span 으로 감싸 밑줄이 왼쪽→오른쪽으로 그어지게(두 줄로 꺾여도 글자 폭만큼) */
-  /* 푸터 큰 링크 밑줄: 여러 줄로 꺾이면 마지막 줄 아래에만 그음 */
-  var fts=[].slice.call(document.querySelectorAll('.f-nav .t'));
-  function tuLay(t){var txt=t.getAttribute('data-txt');if(txt==null){txt=t.textContent.replace(/\s+/g,' ').trim();t.setAttribute('data-txt',txt);}
-    var ws=txt.split(' ');t.textContent='';var sp=ws.map(function(w,i){var e=document.createElement('span');e.textContent=w;t.appendChild(e);if(i<ws.length-1)t.appendChild(document.createTextNode(' '));return e;});
-    var top=sp[sp.length-1].offsetTop,k=sp.length-1;while(k>0&&Math.abs(sp[k-1].offsetTop-top)<2)k--;
-    t.textContent='';if(k>0)t.appendChild(document.createTextNode(ws.slice(0,k).join(' ')+' '));var u=document.createElement('span');u.className='tu';u.textContent=ws.slice(k).join(' ');t.appendChild(u);t.classList.add('has-tu');}
-  function tuAll(){fts.forEach(tuLay);}
-  if(fts.length){tuAll();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tuAll);var tuT,tuW=innerWidth;addEventListener('resize',function(){if(innerWidth===tuW)return;tuW=innerWidth;clearTimeout(tuT);tuT=setTimeout(tuAll,150);});}
+  /* 바닥글 큰 메뉴 밑줄은 assets/footer.js(<SiteFooter>) 에서 */
   /* 구독 칸(시안 — 저장하지 않음) */
   var sf=document.querySelector('.sub-form'),sm=document.querySelector('.sub-msg');
   if(sf)sf.addEventListener('submit',function(e){e.preventDefault();var inp=sf.querySelector('input');if(!inp.value||!inp.checkValidity()){sm.textContent='이메일 주소를 확인해 주세요. 예: name@example.com';inp.focus();return;}sm.textContent='시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.';});

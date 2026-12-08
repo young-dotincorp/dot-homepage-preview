@@ -74,6 +74,7 @@ sw_css = """
 .wf-card .pts{list-style:none;margin:24px 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .wf-card .pts li{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.7);font-size:14px;color:var(--ink-2)}
 .wf-card.glass{border-radius:var(--r-frame)}.wf-vis{border-radius:var(--r-card)}
+.p-biz .wf-card.glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-left:0;padding-right:0}
 .s-can .idx{padding:clamp(80px,12vh,140px) 0}
 .s-can .tile{border-radius:var(--r-card)}
 .s-can .tile h3{margin:8px 0 0;font:500 19px/1.35 var(--f-body);word-break:keep-all}

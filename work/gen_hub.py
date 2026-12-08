@@ -14,7 +14,7 @@ BASE_HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
 FOOT = FOOT[:FOOT.index('<script src="assets/site.js')]
 MEGA_V = re.search(r'mega\.js\?v=([0-9a-z]+)', src).group(1)
-FOOT += f'<script src="assets/site.js?v=1208t" defer></script>\n<script src="assets/mega.js?v={MEGA_V}" defer></script>\n<script src="assets/hub.js?v={V_JS}" defer></script>\n</body>\n</html>\n'
+FOOT += f'<script src="assets/site.js?v=1208u" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v={MEGA_V}" defer></script>\n<script src="assets/hub.js?v={V_JS}" defer></script>\n</body>\n</html>\n'
 
 def head(title, desc):
     h = re.sub(r'<title>.*?</title>', f'<title>{title} · Dot Inc. (시안)</title>', BASE_HEAD)
@@ -230,7 +230,7 @@ PILLARS = [
  ('기술로 새로운 기준을 만듭니다', '점자 셀과 액추에이터, 촉각 콘텐츠까지 직접 만들며 접근성의 기준을 넓힙니다.', 'assets/dotcell-act-poster.jpg'),
 ]
 STMT = [('Vision', '세상의 모든 이가 동등하게 경험할 수 있는 미래를 꿈꿉니다', False),
-        ('Mission', '손끝으로 읽는 기술과 콘텐츠로 정보 접근의 차이를 줄입니다', True),
+        ('Mission', '손끝으로 읽는 기술과 콘텐츠로 정보 접근의 차이를 줄입니다', False),  # 12/08 확정
         ('Foundation', '기술 특허 110개, 세계 무대에서 인정받은 촉각 기술', False)]
 VTABS = [
  ('values', '가치', [('heart', 'Accessibility', '접근성을 먼저 생각합니다', '모든 결정에서 손끝으로 쓰는 사람을 먼저 생각합니다.'),
