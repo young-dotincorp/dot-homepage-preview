@@ -55,6 +55,11 @@ def build(f):
         for a, b in INDEX_MENU:
             assert a in menu, a
             menu = menu.replace(a, b)
+        # 같은 페이지 안으로 바뀐 문의 버튼은 화살표도 ↓ (sync-arrows.py 기준과 같게 — 되풀이해도 같은 결과)
+        i = menu.find('<a class="f-contact" href="#contact"')
+        if i >= 0:
+            j = menu.find('</a>', i)
+            menu = menu[:i] + menu[i:j].replace('#i-arrow-right"', '#i-arrow-down"') + menu[j:]
         # 전체 메뉴 안 갈래 링크는 누르면 메뉴를 닫는다
         menu = re.sub(r'(<li style="--i:\d+"><a href="[^"]+")', r'\1 onClick="{{ closeMenu }}"', menu)
     return head, menu

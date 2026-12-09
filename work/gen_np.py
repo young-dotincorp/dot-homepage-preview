@@ -48,7 +48,7 @@ def page(title, cur_href, css, main, extra=''):
     top = TOP.replace(f'href="{cur_href}"', f'href="{cur_href}" aria-current="page"') if cur_href else TOP
     foot = FOOT.replace(f'href="{cur_href}"', f'href="{cur_href}" aria-current="page"') if cur_href else FOOT
     h = HEAD.replace(re.search(r'<title>.*?</title>', HEAD).group(0), f'<title>{title} · Dot Inc. (시안)</title>')
-    h = h.replace('assets/site.css?v=1209b', 'assets/site.css?v=1209b')
+    h = h.replace('assets/site.css?v=1209c', 'assets/site.css?v=1209c')
     return h + '<style>\n' + BASE_CSS + css + '\n</style></head>\n' + top + '<main id="main">\n' + main + '\n</main>' + foot.replace('</body>', extra + '\n</body>')
 
 # ─────────────────────────── 뉴스룸 ───────────────────────────
