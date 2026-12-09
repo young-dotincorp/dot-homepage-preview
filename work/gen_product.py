@@ -11,10 +11,14 @@ import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_hub as H
 e, DRAFT, ROOT, CtaBand, SectionHead = H.e, H.DRAFT, H.ROOT, H.CtaBand, H.SectionHead
-ILL_V = '1209c'
+ILL_V = '1209e'
 
 # Tabler 아이콘(이 생성기에서만 쓰는 것 · path 그대로). 공용 스프라이트(assets/icons.svg)에 없는 것만 여기
 TI = {
+ 'pill': '<path d="M4.5 12.5l8 -8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1 -7 -7" /> <path d="M8.5 8.5l7 7" />',
+ 'book': '<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /> <path d="M3 6l0 13" /> <path d="M12 6l0 13" /> <path d="M21 6l0 13" />',
+ 'file-text': '<path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /> <path d="M9 9l1 0" /> <path d="M9 13l6 0" /> <path d="M9 17l6 0" />',
+ 'sign-right': '<path d="M8 21h4" /> <path d="M10 21v-10" /> <path d="M10 6v-3" /> <path d="M6 6h10l2 2.5l-2 2.5h-10z" />',
  'braille': '<path d="M15 5a1 1 0 1 0 2 0a1 1 0 0 0 -2 0z" /> <path d="M7 5a1 1 0 1 0 2 0a1 1 0 0 0 -2 0z" /> <path d="M7 19a1 1 0 1 0 2 0a1 1 0 0 0 -2 0z" /> <path d="M16 12h.01" /> <path d="M8 12h.01" /> <path d="M16 19h.01" />',
  'grid-dots': '<path d="M5 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M5 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />',
  'hand-love-you': '<path d="M11 11.5v-1a1.5 1.5 0 0 1 3 0v1.5" /> <path d="M17 12v-6.5a1.5 1.5 0 0 1 3 0v10.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" /> <path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5" /> <path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5" />',
@@ -74,14 +78,14 @@ def Intro(p):                                                          # <Statem
     <p class="sub">{i['sub']}</p>
   </section>'''
     acc = ''.join(f'<li><span class="n">{n:02d}</span><span class="ic">{ti(ic, 26)}</span><b>{k}</b><span class="en">{en}</span></li>' for n, (ic, k, en) in enumerate(i['access'], 1))
-    who = ''.join(f'<li>{ti(ic, 18)}{k}</li>' for ic, k in i['who'])
+    who = ''.join(f'<li>{ti(ic, 18)}{k}</li>' for ic, k in i.get('who', []))
     return f'''  <section class="rail pdx-intro is-split" aria-labelledby="introTitle">
     <div class="pdx-intro-in">
       <div class="st">
         <span class="chip-o">{i['chip']}</span>
         <h2 id="introTitle" class="head" data-words>{i['head']}</h2>
         <p class="body">{i['text']}</p>
-        <ul class="who" aria-label="함께 쓰는 사람">{who}</ul>
+        {f'<ul class="who" aria-label="함께 쓰는 사람">{who}</ul>' if who else ''}
       </div>
       <div class="acc-box">
         <p class="acc-k">{i['acc_title']}</p>
@@ -230,9 +234,9 @@ PRODUCTS = {
    ('guide', '안내 키오스크', '길 안내와 출구 번호를 점자로 알려 줍니다.'),
   ],
   'related': [
-   ('닷 셀', 'Dot Cell', '세계에서 가장 작고 가벼운 촉각 액추에이터.', 'dotcell.html', 'assets/dotcell-act-poster.jpg'),
+   ('닷 셀', 'Dot Cell', '세계에서 가장 작고 가벼운 촉각 액추에이터.', 'dotcell.html', 'assets/dotcell-iso.svg'),
    ('배리어프리 키오스크', 'Barrier-free Kiosk', '점자로 읽는 무인 안내 단말기.', 'kiosk.html', 'assets/kiosk-iso.svg'),
-   ('개발자 허브', 'Developers', '연결 방식과 데이터 형식 안내.', 'developers.html', 'icon:code'),
+   ('개발자 허브', 'Developers', '연결 방식과 데이터 형식 안내.', 'developers.html', 'assets/dev-iso.svg'),
   ],
  },
  'kiosk': {
@@ -266,8 +270,8 @@ PRODUCTS = {
   'ills': ['module', 'kiosk'],
   'related': [
    ('닷 모듈 2.0', 'Dot Module 2.0', '키오스크에 넣는 디지털 점자 부품.', 'module.html', 'assets/module-iso.svg'),
-   ('Tactile Worlds', 'Tactile Worlds', '촉각 그래픽을 찾고 만들고 나누는 곳.', 'tactileworlds.html', 'assets/tw-frame-tib.webp'),
-   ('설치 사례', 'Use cases', '전국에 설치된 닷 배리어프리 키오스크.', 'https://www.dotincorp.com/ko/usecase', 'icon:map-pin'),
+   ('Tactile Worlds', 'Tactile Worlds', '촉각 그래픽을 찾고 만들고 나누는 곳.', 'tactileworlds.html', 'assets/tw-iso.svg'),
+   ('설치 사례', 'Use cases', '전국에 설치된 닷 배리어프리 키오스크.', 'https://www.dotincorp.com/ko/usecase', 'assets/usecase-iso.svg'),
   ],
  },
 
@@ -281,8 +285,10 @@ PRODUCTS = {
   'cta': ('시연 신청', 'demo'), 'jump': ('기능 보기', '#features'),
   'facts': [('점자', '<b>6 · 8</b><small>점</small>'), ('크기', '<b>4.5</b><small>인치</small>'), ('카트리지당', '<b>3</b><small>m</small>'), ('수상', '<b class="t">CES 2026 Best of Innovation</b>')],
   'intro': {'chip': 'Why it matters', 'title': '네모닉 닷이 필요한 이유',
-            'text': '네모닉 닷은 음성으로 말하면 점자 라벨을 바로 만들어 주는 세계 최초의 음성 점자 라벨 제작기입니다.',
-            'sub': '전 세계 약 2.2억 명의 시각장애인에게 맞춤 처방전, 수업 · 업무 자료, 임시 표지판처럼 가장 필요한 정보에는 대부분 점자가 없습니다. 네모닉 닷은 직원과 사용자 누구나 쉽고 빠르게 라벨을 만들어, 더 안전하고 당당하게 길을 찾고 구분하게 합니다.'},
+            'head': '네모닉 닷은 음성으로 말하면 점자 라벨을 바로 만들어 주는 세계 최초의 음성 점자 라벨 제작기입니다.',
+            'acc_title': '점자가 빠지기 쉬운 정보',
+            'access': [('pill', '맞춤 처방전', 'Prescriptions'), ('book', '수업 자료', 'Class materials'), ('file-text', '업무 자료', 'Work documents'), ('sign-right', '임시 표지판', 'Temporary signs')],
+            'text': '전 세계 약 2.2억 명의 시각장애인에게 맞춤 처방전, 수업 · 업무 자료, 임시 표지판처럼 가장 필요한 정보에는 대부분 점자가 없습니다. 네모닉 닷은 직원과 사용자 누구나 쉽고 빠르게 라벨을 만들어, 더 안전하고 당당하게 길을 찾고 구분하게 합니다.'},
   'stat': {'id': 'pharmacy', 'chip': 'Healthcare &amp; Pharmacy', 'title': '더 안전한 복약,<br>내가 확인하는 복용 정보', 'scene': 'pharmacy',
            'lead': '모든 환자는 약을 제대로 이해할 권리가 있습니다. 시각장애가 있는 환자에게는 개인별 복용량 안내가 빠지기 쉬워, 더 확실한 안내가 필요합니다.',
            'k': '약물 오류율', 'from': '46%', 'to': '5%', 'aria': '약물 오류율 46%에서 5%로',
@@ -312,9 +318,9 @@ PRODUCTS = {
            'note': '기존 점자 라벨 프린터와 달리 네모닉 닷의 엠보싱 방식은 점자의 촉각 표준을 충족합니다. 읽기 쉽고, 까다로운 환경에서도 오래갑니다.'},
   'ills': ['nemonic'],
   'related': [
-   ('닷 셀', 'Dot Cell', '세계에서 가장 작고 가벼운 촉각 액추에이터.', 'dotcell.html', 'assets/dotcell-act-poster.jpg'),
+   ('닷 셀', 'Dot Cell', '세계에서 가장 작고 가벼운 촉각 액추에이터.', 'dotcell.html', 'assets/dotcell-iso.svg'),
    ('닷 모듈 2.0', 'Dot Module 2.0', '키오스크에 넣는 디지털 점자 부품.', 'module.html', 'assets/module-iso.svg'),
-   ('배리어프리 키오스크', 'Barrier-free Kiosk', '점자로 읽는 무인 안내 단말기.', 'kiosk.html', 'assets/prd-kiosk.webp'),
+   ('배리어프리 키오스크', 'Barrier-free Kiosk', '점자로 읽는 무인 안내 단말기.', 'kiosk.html', 'assets/kiosk-iso.svg'),
   ],
  },
 }
@@ -341,7 +347,7 @@ def build(key):
     path = ROOT + p['file']
     s = open(path, encoding='utf-8').read()
     ills = ''.join(f'<script src="assets/{n}-ill.js?v={ILL_V}"></script>\n' for n in p.get('ills', [key]))
-    s = s.replace('<script src="assets/site.js', '<script src="assets/iso-ill.js?v=1208a"></script>\n' + ills + '<script src="assets/site.js', 1)
+    s = s.replace('<script src="assets/site.js', '<script src="assets/iso-ill.js?v=1209d"></script>\n' + ills + '<script src="assets/site.js', 1)
     open(path, 'w', encoding='utf-8').write(s)
     return n
 
