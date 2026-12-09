@@ -502,9 +502,9 @@
 .pdx-copy .lead{margin:24px 0 0;color:var(--ink);font-size:clamp(19px,1.5vw,24px);line-height:1.45;word-break:keep-all;max-width:26ch}
 .pdx-copy p{margin:12px 0 0;max-width:40ch;color:var(--ink-2);word-break:keep-all}
 .pdx-copy .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
-.pdx-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(36px,6vh,56px) 0 0;border-top:1px solid var(--line)}
-.pdx-facts div{padding:18px 14px 0 0}
-.pdx-facts dt{font:500 12px/1.3 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.pdx-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);margin:clamp(36px,6vh,56px) 0 0;border-top:1px solid var(--line)}
+.pdx-facts div{padding:18px 0 0;min-width:0}
+.pdx-facts dt{font:500 13px/1.3 var(--f-body);letter-spacing:0;color:var(--muted)}
 .pdx-facts dd{margin:10px 0 0;display:flex;align-items:baseline;gap:3px}
 .pdx-facts b{font:400 clamp(28px,2.6vw,40px)/1 var(--f-display);letter-spacing:-.02em}
 .pdx-facts b.t{font:500 clamp(15px,1.1vw,17px)/1.35 var(--f-body);letter-spacing:0;word-break:keep-all}
@@ -557,6 +557,7 @@
 @media (max-width:1080px){.pdx-ben-list{grid-template-columns:repeat(2,minmax(0,1fr))}.pdx-use .ill-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
   .pdx-hero-in{grid-template-columns:minmax(0,1fr)}
+  .pdx-facts{row-gap:8px}
   .pdx-shot{order:-1}
   .pdx-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pdx-spec-in{grid-template-columns:minmax(0,1fr)}
@@ -588,3 +589,31 @@
 .pdx-model .ex{margin:22px 0 0;font:500 13px/1.4 var(--f-mono);color:var(--muted)}
 @media (max-width:860px){.pdx-model{grid-template-columns:minmax(0,1fr)}.pdx-model.rev .ill{order:0}.pdx-model .ill{max-width:420px}}
 @media (max-width:560px){.pdx-model .feat{grid-template-columns:minmax(0,1fr)}}
+/* 제품 상세 — 큰 숫자(<StatFeature>) · 함께 만든 회사(<PartnerPair>) · 3열 기능 (12/09 네모닉 닷)
+   Twelve Labs 식 숫자 한 개 강조(전 → 후) + Figure 식 큰 장면 · Zapier 식 두 칸 카드 */
+.pdx-ben-list.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pdx-stat,.pdx-tech{border-top:1px solid var(--line);padding-bottom:clamp(72px,11vh,128px);scroll-margin-top:72px}
+.pdx-stat .split,.pdx-tech .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
+.pdx-stat-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center;padding:0 var(--g)}
+.pdx-stat .ill{aspect-ratio:1;border-radius:var(--r-card,20px);background:rgba(14,17,19,.04);overflow:hidden}
+.pdx-stat .ill svg{display:block;width:100%;height:100%}
+.pdx-stat .k{margin:0;font:500 12px/1.3 var(--f-mono);letter-spacing:.08em;color:var(--muted)}
+.pdx-stat .big{margin:14px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:clamp(10px,1.4vw,20px);font:400 clamp(56px,7vw,112px)/1 var(--f-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pdx-stat .big .from{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+.pdx-stat .big .to{color:#f15b2b}
+.pdx-stat .big svg{width:clamp(28px,3vw,44px);height:auto;color:var(--ink-2)}
+.pdx-stat .cap{margin:18px 0 0;max-width:40ch;color:var(--ink-2);word-break:keep-all}
+.pdx-stat .pts{list-style:none;margin:clamp(28px,4vh,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.pdx-stat .pts li{padding-top:16px;border-top:1px solid var(--line)}
+.pdx-stat .pts h3{margin:0;font:500 17px/1.4 var(--f-body);word-break:keep-all}
+.pdx-stat .pts p{margin:8px 0 0;color:var(--ink-2);font-size:15px;line-height:1.6;word-break:keep-all}
+.pdx-tech-in{padding:0 var(--g)}
+.pdx-tech .pair{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.pdx-tech .pair li{display:flex;flex-direction:column;gap:10px;padding:clamp(28px,3vw,40px);border-radius:var(--r-card,20px);background:#fff;box-shadow:0 0 0 1px rgba(14,17,19,.06)}
+.pdx-tech .pair .k{font:500 12px/1.3 var(--f-mono);letter-spacing:.08em;color:var(--muted)}
+.pdx-tech .pair h3{margin:6px 0 0;font:400 clamp(26px,2.4vw,36px)/1.15 var(--f-display);letter-spacing:-.015em}
+.pdx-tech .pair p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.6;word-break:keep-all;max-width:44ch}
+.pdx-tech .note{margin:clamp(28px,4vh,40px) 0 0;max-width:60ch;font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:var(--ink);word-break:keep-all}
+@media (max-width:1080px){.pdx-ben-list.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.pdx-stat-in{grid-template-columns:minmax(0,1fr)}.pdx-stat .ill{max-width:420px}.pdx-tech .pair{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.pdx-ben-list.c3{grid-template-columns:minmax(0,1fr)}.pdx-stat .pts{grid-template-columns:minmax(0,1fr)}}

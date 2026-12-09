@@ -2,7 +2,8 @@
 #   문의(/ko/contact)는 유형을 고르는 일이 있어 link-contact.py 가 따로 맡는다.
 #   우리 페이지로 바뀐 링크는 같은 창: target · rel · (새 창) 읽기 글자를 빼고 ↗ 화살표를 → 로.
 #   예외: 양식 안 동의 문구의 개인정보처리방침 링크는 쓰던 내용을 잃지 않게 새 창을 그대로 둔다(KEEP_NEW).
-#   아직 우리 페이지가 없는 링크(네모닉 닷 · 로보틱스 · 햅틱스 · 닷 패드 · 베로니카 · 스크린리더 · B2G · 사례 · 스토리 · IR/뉴스 상세)는 그대로 — HP-next 3-A 표.
+#   아직 우리 페이지가 없는 링크(로보틱스 · 햅틱스 · 닷 패드 · 베로니카 · 스크린리더 · B2G · 사례 · 스토리 · IR/뉴스 상세)는 그대로 — HP-next 3-A 표.
+#   전체 메뉴(assets/mega.js)의 h:OLD+'경로' 도 같은 MAP 으로 바꾼다 — 새 페이지를 MAP 에 넣으면 메뉴가 저절로 따라간다.
 #   python3 work/link-old.py           # 바꾸기
 #   python3 work/link-old.py --check   # 바꿀 것이 남았으면 종료 코드 1
 import glob, re, os, sys
@@ -16,6 +17,7 @@ MAP = {  # 옛 주소 → 우리 주소. 페이지별 예외는 PAGE 에
     '/ko/service/veronica': 'software.html',
     '/ko/product/module': 'module.html',
     '/ko/product/kiosk': 'kiosk.html',
+    '/ko/product/nemonic-dot': 'nemonic.html',
 }
 PAGE = {  # (파일, 옛 주소) → 우리 주소 · None 이면 그대로 둠
     ('careers.html', '/ko/career'): '#apply',              # 채용 페이지 안에서는 지원서로
@@ -48,6 +50,16 @@ def fixer(f):
     return fix
 
 
+MEGA = re.compile(r"h:OLD\+'([^']*)'")
+
+
+def mega(s):                                                          # assets/mega.js — {t:…,h:OLD+'product/x'} → h:'x.html'
+    def fix(m):
+        new = MAP.get('/ko/' + m.group(1))
+        return f"h:'{new}'" if new else m.group(0)
+    return MEGA.sub(fix, s)
+
+
 def main():
     check = '--check' in sys.argv
     files = sorted(set(glob.glob('*.html') + glob.glob('work/*.html') + glob.glob('work/parts/*.html')))
@@ -60,6 +72,14 @@ def main():
             print(('다름 ' if check else 'old-link ') + f)
             if not check:
                 open(f, 'w', encoding='utf8').write(t)
+    f = 'assets/mega.js'
+    s = open(f, encoding='utf8').read()
+    t = mega(s)
+    if t != s:
+        n += 1
+        print(('다름 ' if check else 'old-link ') + f)
+        if not check:
+            open(f, 'w', encoding='utf8').write(t)
     sys.exit(1 if (check and n) else 0)
 
 

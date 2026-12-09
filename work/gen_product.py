@@ -11,7 +11,7 @@ import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_hub as H
 e, DRAFT, ROOT, CtaBand, SectionHead = H.e, H.DRAFT, H.ROOT, H.CtaBand, H.SectionHead
-ILL_V = '1209a'
+ILL_V = '1209b'
 
 
 def ProductHero(p):                                                     # <ProductHero> — 왼쪽 이름 · 한 문장 · 버튼 · 핵심 숫자 / 오른쪽 제품 한 장
@@ -23,7 +23,7 @@ def ProductHero(p):                                                     # <Produ
         <h1 id="pTitle" data-words>{p['name']}</h1>
         <p class="lead">{p['lead']}</p>
         <p>{p['sub']}</p>
-        <div class="actions"><a class="btn btn-ink" href="contact.html?type={p.get('cta', ('구매 문의', 'purchase'))[1]}">{p.get('cta', ('구매 문의', 'purchase'))[0]}</a><a class="obtn" href="{p.get('jump', ('사양 보기', '#spec'))[1]}">{p.get('jump', ('사양 보기', '#spec'))[0]} <svg aria-hidden="true" class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-down"/></svg></a></div>
+        <div class="actions"><a class="btn btn-ink" href="contact.html?type={p.get('cta', ('구매 문의', 'purchase'))[1]}">{p.get('cta', ('구매 문의', 'purchase'))[0]}</a><a class="obtn" href="{p.get('jump', ('사양 보기', '#spec'))[1]}">{p.get('jump', ('사양 보기', '#spec'))[0]} <svg aria-hidden="true" class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-{'down' if p.get('jump', ('', '#'))[1].startswith('#') else 'right'}"/></svg></a></div>
         <dl class="pdx-facts">{facts}</dl>
       </div>
       <figure class="pdx-shot"><img src="{p['img']}" alt="{e(p['img_alt'])}" width="1200" height="900" fetchpriority="high"></figure>
@@ -79,6 +79,35 @@ def ModelRows(p):                                                      # <ModelR
   </section>'''
 
 
+def StatFeature(p):                                                    # <StatFeature> — 큰 숫자 하나(전 → 후) + 장면 + 요점 셋 (Twelve Labs 식 숫자 강조 · Figure 식 큰 장면)
+    f = p['stat']
+    pts = ''.join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in f['points'])
+    return f'''  <section class="rail pdx-stat" id="{f['id']}" aria-labelledby="statTitle">
+{SectionHead(f['chip'], 'statTitle', f['title'], f['lead'], sweep='once')}
+    <div class="pdx-stat-in">
+      <div class="ill" data-ill="{f['scene']}"></div>
+      <div class="num">
+        <p class="k">{f['k']}</p>
+        <p class="big" aria-label="{e(f['aria'])}"><span class="from">{f['from']}</span><svg aria-hidden="true" class="ti" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg><span class="to">{f['to']}</span></p>
+        <p class="cap">{f['cap']}</p>
+        <ul class="pts">{pts}</ul>
+      </div>
+    </div>
+  </section>'''
+
+
+def PartnerPair(p):                                                    # <PartnerPair> — 함께 만든 두 회사 + 기술 한 문단
+    t = p['tech']
+    cards = ''.join(f'<li><span class="k">{k}</span><h3>{n}</h3><p>{d}</p></li>' for n, k, d in t['partners'])
+    return f'''  <section class="rail pdx-tech" aria-labelledby="techTitle">
+{SectionHead(t['chip'], 'techTitle', t['title'], t['lead'], sweep='once')}
+    <div class="pdx-tech-in">
+      <ul class="pair">{cards}</ul>
+      <p class="note">{t['note']}</p>
+    </div>
+  </section>'''
+
+
 def SpecSheet(p):                                                      # <SpecSheet> — 묶음마다 한 칸 표, 용어는 이름 아래 작은 풀이
     groups = []
     for g, rows in p['spec']:
@@ -94,21 +123,22 @@ def SpecSheet(p):                                                      # <SpecSh
   </section>'''
 
 
-def BenefitGrid(p):                                                    # <BenefitGrid> — 번호 · 제목 · 요점 · 설명
+def BenefitGrid(p):                                                    # <BenefitGrid> — 번호 · 제목 · 요점 · 설명 (ben_head 로 제목 바꿈 · 6개면 3열)
     lis = []
+    chip, title = p.get('ben_head', ('Benefits', '기대 효과'))
     for i, (t, pts, d) in enumerate(p['benefits'], 1):
         ul = ('<ul>' + ''.join(f'<li>{x}</li>' for x in pts) + '</ul>') if pts else ''
         lis.append(f'<li class="up"><span class="no">{i:02d}</span><h3>{t}</h3>{ul}<p>{d}</p></li>')
-    return f'''  <section class="rail pdx-ben" aria-labelledby="benTitle">
-{SectionHead('Benefits', 'benTitle', '기대 효과', p['ben_lead'], sweep='once')}
-    <ol class="pdx-ben-list">{''.join(lis)}</ol>
+    return f'''  <section class="rail pdx-ben" id="{p.get('ben_id', 'benefits')}" aria-labelledby="benTitle">
+{SectionHead(chip, 'benTitle', title, p['ben_lead'], sweep='once')}
+    <ol class="pdx-ben-list{' c3' if len(p['benefits']) % 3 == 0 else ''}">{''.join(lis)}</ol>
   </section>'''
 
 
 def UseTiles(p):                                                       # <IsoTile> 목록 — 장면 파일 assets/<제품>-ill.js
     tiles = '\n'.join(f'      <li class="up"><div class="ill" data-ill="{k}"></div><span class="k">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (k, t, d) in enumerate(p['uses']))
     return f'''  <section class="rail pdx-use" aria-labelledby="useTitle">
-{SectionHead(f'Use cases · {len(p["uses"])}', 'useTitle', '활용 사례', p['use_lead'], sweep='once')}
+{SectionHead(p.get('use_chip', f'Use cases · {len(p["uses"])}'), 'useTitle', p.get('use_title', '활용 사례'), p['use_lead'], sweep='once')}
     <ul class="ill-list">
 {tiles}
     </ul>
@@ -198,6 +228,53 @@ PRODUCTS = {
   'end_img': 'assets/pad-life.webp',
  },
 
+
+ 'nemonic': {
+  'file': 'nemonic.html', 'name': '네모닉 닷', 'en': 'Nemonic Dot', 'old': 'https://www.dotincorp.com/ko/product/nemonic-dot',
+  'desc': '음성으로 말하면 AI가 점자로 바꿔, 휴대용으로 라벨을 간편하게 출력하는 점자 프린터 네모닉 닷. 약국 · 길안내 · 학교에서 바로 쓰는 점자 라벨.',
+  'lead': '음성으로 말하면 AI가 점자로 바꿔, 휴대용으로 라벨을 간편하게 출력하는 점자 프린터',
+  'sub': '누구나 지금 바로 전문적인 촉각 라벨을 만들 수 있습니다. 복잡한 점자 지식 없이도 쉽고 빠르게 출력해 보세요.',
+  'img': 'assets/prd-nemonic.webp', 'img_alt': '네모닉 닷. 흰 정육면체 모양 프린터의 윗면 버튼을 손가락으로 누르자, 옆 출구로 점자가 찍힌 라벨이 나옵니다.',
+  'cta': ('시연 신청', 'demo'), 'jump': ('기능 보기', '#features'),
+  'facts': [('점자', '<b>6 · 8</b><small>점</small>'), ('크기', '<b>4.5</b><small>인치</small>'), ('카트리지당', '<b>3</b><small>m</small>'), ('수상', '<b class="t">CES 2026 Best of Innovation</b>')],
+  'intro': {'chip': 'Why it matters', 'title': '네모닉 닷이 필요한 이유',
+            'text': '네모닉 닷은 음성으로 말하면 점자 라벨을 바로 만들어 주는 세계 최초의 음성 점자 라벨 제작기입니다.',
+            'sub': '전 세계 약 2.2억 명의 시각장애인에게 맞춤 처방전, 수업 · 업무 자료, 임시 표지판처럼 가장 필요한 정보에는 대부분 점자가 없습니다. 네모닉 닷은 직원과 사용자 누구나 쉽고 빠르게 라벨을 만들어, 더 안전하고 당당하게 길을 찾고 구분하게 합니다.'},
+  'stat': {'id': 'pharmacy', 'chip': 'Healthcare &amp; Pharmacy', 'title': '더 안전한 복약,<br>내가 확인하는 복용 정보', 'scene': 'pharmacy',
+           'lead': '모든 환자는 약을 제대로 이해할 권리가 있습니다. 시각장애가 있는 환자에게는 개인별 복용량 안내가 빠지기 쉬워, 더 확실한 안내가 필요합니다.',
+           'k': '약물 오류율', 'from': '46%', 'to': '5%', 'aria': '약물 오류율 46%에서 5%로',
+           'cap': '연구 결과, 점자 라벨링은 약물 오류를 46%에서 5%로 낮출 수 있는 것으로 나타났습니다.',
+           'points': [('현장에서 바로 쓰는 라벨링', '전문 지식 없이도 필요한 정보는 빠르게. 복잡한 절차 없이 투약 정보부터 챙깁니다.'),
+                      ('더 안전한 개인정보 보호', '민감한 의료 안내를 다른 사람의 도움 없이 직접 확인합니다.')]},
+  'uses_first': True, 'use_chip': 'Spaces · 3', 'use_title': '포용이 곧 자립으로 이어지는 공간',
+  'use_lead': '약국에서 강의실, 회의장까지 누구나 쉽게 찾을 수 있도록 점자 라벨을 붙입니다.',
+  'uses': [
+   ('counter', '약국 카운터', '복용량 · 빈도 · 경고 문구를 몇 초 만에 바로 인쇄합니다.'),
+   ('wayfinding', '길안내와 공간 탐색', '관람객이 오가는 곳에는 표준 접착 테이프와 내구성 높은 금속 테이프 중 목적에 맞게 고릅니다.'),
+   ('school', '학교 · 교육기관', '교실 장비, 도서관 서가, 개인 소지품까지 한 번에 깔끔하게 라벨을 붙입니다.'),
+  ],
+  'ben_head': ('Key features', '당신이 느낄 수 있는 혁신'), 'ben_id': 'features',
+  'ben_lead': '최첨단 AI와 직관적인 디자인, 촉각 기술을 누구나 어디서나 쓸 수 있는 기기 하나에 담았습니다.',
+  'benefits': [
+   ('음성 → 점자 변환', [], 'iOS · Android 앱에서 라벨을 말하거나 입력하면, AI가 6점 또는 8점 점자 표준으로 바꿉니다.'),
+   ('손쉬운 연동', [], '기업 사용자를 위한 오픈 SDK로 기존 시스템과 업무에 쉽게 붙입니다.'),
+   ('휴대성 · 무선', [], '배터리나 전원으로 쓰고 블루투스로 연결합니다. 4.5인치 크기라 주머니에도, 약국 카운터에도 자리를 차지하지 않습니다.'),
+   ('다양한 소재 인쇄', [], '실내외에 맞게 고품질 플라스틱이나 내구성 있는 금속 테이프에 인쇄합니다. 여러 색도 고를 수 있습니다.'),
+   ('교체형 카트리지', [], '카트리지를 쉽게 갈아 끼웁니다. 카트리지 하나로 최대 3 m(10피트)까지 인쇄합니다.'),
+   ('글로벌 표준', [], '여러 언어와 지역별 점자 규칙을 지원해, 각 지역의 규정을 지킵니다.'),
+  ],
+  'tech': {'chip': 'The Technology', 'title': '탁월한 협업', 'lead': 'Mangoslab 과 닷의 전략적 파트너십으로 2026년 수상 경력의 네모닉 닷을 만들었습니다.',
+           'partners': [('Mangoslab', '라벨 소프트웨어 · 하드웨어', '직관적인 라벨 제작 소프트웨어와 하드웨어의 선구자로, 사용자 친화적인 디자인과 앱 연동을 맡습니다.'),
+                        ('Dot Inc.', '촉각 디스플레이 기술', '촉각 디스플레이 기술의 세계적 리더로, 시각장애인을 위한 넓은 글로벌 유통 파트너 네트워크를 갖추고 있습니다.')],
+           'note': '기존 점자 라벨 프린터와 달리 네모닉 닷의 엠보싱 방식은 점자의 촉각 표준을 충족합니다. 읽기 쉽고, 까다로운 환경에서도 오래갑니다.'},
+  'ills': ['nemonic'],
+  'related': [
+   ('닷 셀', 'Dot Cell', '세계에서 가장 작고 가벼운 촉각 액추에이터.', 'dotcell.html', 'assets/dotcell-act-poster.jpg'),
+   ('닷 모듈 2.0', 'Dot Module 2.0', '키오스크에 넣는 디지털 점자 부품.', 'module.html', 'assets/prd-module.webp'),
+   ('배리어프리 키오스크', 'Barrier-free Kiosk', '점자로 읽는 무인 안내 단말기.', 'kiosk.html', 'assets/prd-kiosk.webp'),
+  ],
+  'end_img': 'assets/pad-life.webp',
+ },
 }
 CONTENT = {}
 
@@ -208,9 +285,12 @@ def build(key):
     secs = [ProductHero(p)]
     if p.get('intro'): secs.append(Intro(p))
     if p.get('models'): secs.append(ModelRows(p))
+    if p.get('stat'): secs.append(StatFeature(p))
+    if p.get('uses') and p.get('uses_first'): secs.append(UseTiles(p))   # 쓰임이 이야기의 앞에 오는 제품(네모닉 닷)
     if p.get('spec'): secs.append(SpecSheet(p))
     if p.get('benefits'): secs.append(BenefitGrid(p))
-    if p.get('uses'): secs.append(UseTiles(p))
+    if p.get('uses') and not p.get('uses_first'): secs.append(UseTiles(p))
+    if p.get('tech'): secs.append(PartnerPair(p))
     secs.append(Related(p['related']))
     secs.append(CtaBand('pEnd', '차이를 느껴 보고,<br>직접 차이를 만드세요', '구매와 프로젝트 문의 모두 빠르게 답변드리겠습니다. 닷과 함께 다양한 프로젝트를 만들 수 있습니다.', [('구매 문의', 'contact.html?type=purchase'), ('프로젝트 문의', 'contact.html?type=b2b')], p['end_img'], '60% 50%'))
     main = '<main id="main">\n' + '\n\n'.join(secs) + '\n'
