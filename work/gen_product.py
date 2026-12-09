@@ -11,7 +11,7 @@ import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_hub as H
 e, DRAFT, ROOT, CtaBand, SectionHead = H.e, H.DRAFT, H.ROOT, H.CtaBand, H.SectionHead
-ILL_V = '1209b'
+ILL_V = '1209c'
 
 
 def ProductHero(p):                                                     # <ProductHero> — 왼쪽 이름 · 한 문장 · 버튼 · 핵심 숫자 / 오른쪽 제품 한 장
