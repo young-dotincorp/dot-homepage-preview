@@ -1,0 +1,8 @@
+# work/sync-all.py — 공통 부품을 모든 페이지에 다시 넣는다(12/09). 생성기(build.py · gen_*.py)를 돌린 뒤 이것 하나만 돌린다.
+#   순서: 머리말(sync-header) → 바닥글(sync-footer) → 아이콘(sync-icons, 머리말·바닥글 안 아이콘까지 바꾸므로 마지막)
+#   python3 work/sync-all.py
+import subprocess, sys, os
+here = os.path.dirname(os.path.abspath(__file__))
+for name in ('sync-header.py', 'sync-footer.py', 'sync-icons.py'):
+    print('▶', name)
+    subprocess.run([sys.executable, os.path.join(here, name)], check=True)
