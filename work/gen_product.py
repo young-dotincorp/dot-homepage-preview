@@ -185,6 +185,8 @@ def Related(items):                                                    # <Relate
     def ph(img):                                                       # 사진이 없는 곳은 빌린 사진 대신 아이콘 판(12/09 · 같은 사진 되풀이 줄이기)
         if img.startswith('icon:'):
             return f'<span class="ph ic">{ti(img[5:], 44)}</span>'
+        if img.endswith('.svg'):                                       # 제품 선화(work/iso/*) — 사진과 섞어 쓴다
+            return f'<span class="ph ill"><img src="{img}" alt="" loading="lazy"></span>'
         return f'<span class="ph"><img src="{img}" alt="" loading="lazy"></span>'
     lis = ''.join(f'<li><a href="{h}"{H.link_attrs(h)}>{ph(img)}<span class="k">{k}</span><b>{t}</b><span class="d">{d}</span><span class="go">{H.go("자세히", h)}</span></a></li>' for t, k, d, h, img in items)
     return f'''  <section class="rail pdx-rel" aria-labelledby="relTitle">
@@ -229,7 +231,7 @@ PRODUCTS = {
   ],
   'related': [
    ('닷 셀', 'Dot Cell', '세계에서 가장 작고 가벼운 촉각 액추에이터.', 'dotcell.html', 'assets/dotcell-act-poster.jpg'),
-   ('배리어프리 키오스크', 'Barrier-free Kiosk', '점자로 읽는 무인 안내 단말기.', 'kiosk.html', 'assets/prd-kiosk.webp'),
+   ('배리어프리 키오스크', 'Barrier-free Kiosk', '점자로 읽는 무인 안내 단말기.', 'kiosk.html', 'assets/kiosk-iso.svg'),
    ('개발자 허브', 'Developers', '연결 방식과 데이터 형식 안내.', 'developers.html', 'icon:code'),
   ],
  },
@@ -263,7 +265,7 @@ PRODUCTS = {
   ],
   'ills': ['module', 'kiosk'],
   'related': [
-   ('닷 모듈 2.0', 'Dot Module 2.0', '키오스크에 넣는 디지털 점자 부품.', 'module.html', 'assets/prd-module.webp'),
+   ('닷 모듈 2.0', 'Dot Module 2.0', '키오스크에 넣는 디지털 점자 부품.', 'module.html', 'assets/module-iso.svg'),
    ('Tactile Worlds', 'Tactile Worlds', '촉각 그래픽을 찾고 만들고 나누는 곳.', 'tactileworlds.html', 'assets/tw-frame-tib.webp'),
    ('설치 사례', 'Use cases', '전국에 설치된 닷 배리어프리 키오스크.', 'https://www.dotincorp.com/ko/usecase', 'icon:map-pin'),
   ],
@@ -311,7 +313,7 @@ PRODUCTS = {
   'ills': ['nemonic'],
   'related': [
    ('닷 셀', 'Dot Cell', '세계에서 가장 작고 가벼운 촉각 액추에이터.', 'dotcell.html', 'assets/dotcell-act-poster.jpg'),
-   ('닷 모듈 2.0', 'Dot Module 2.0', '키오스크에 넣는 디지털 점자 부품.', 'module.html', 'assets/prd-module.webp'),
+   ('닷 모듈 2.0', 'Dot Module 2.0', '키오스크에 넣는 디지털 점자 부품.', 'module.html', 'assets/module-iso.svg'),
    ('배리어프리 키오스크', 'Barrier-free Kiosk', '점자로 읽는 무인 안내 단말기.', 'kiosk.html', 'assets/prd-kiosk.webp'),
   ],
  },
