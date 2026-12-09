@@ -170,7 +170,7 @@
     "Dot Cell",
     "세계에서 가장 작고 가벼운 촉각 액추에이터.",
     "dotcell.html",
-    "assets/dotcell-iso.svg"
+    "assets/dotcell-iso.svg?v=1209b"
    ],
    [
     "배리어프리 키오스크",
@@ -184,7 +184,7 @@
     "Developers",
     "연결 방식과 데이터 형식 안내.",
     "developers.html",
-    "assets/dev-iso.svg"
+    "assets/dev-iso.svg?v=1209b"
    ]
   ]
  },
@@ -340,14 +340,14 @@
     "Tactile Worlds",
     "촉각 그래픽을 찾고 만들고 나누는 곳.",
     "tactileworlds.html",
-    "assets/tw-iso.svg"
+    "assets/tw-iso.svg?v=1209b"
    ],
    [
     "설치 사례",
     "Use cases",
     "전국에 설치된 닷 배리어프리 키오스크.",
     "https://www.dotincorp.com/ko/usecase",
-    "assets/usecase-iso.svg"
+    "assets/usecase-iso.svg?v=1209b"
    ]
   ]
  },
@@ -524,7 +524,7 @@
     "Dot Cell",
     "세계에서 가장 작고 가벼운 촉각 액추에이터.",
     "dotcell.html",
-    "assets/dotcell-iso.svg"
+    "assets/dotcell-iso.svg?v=1209b"
    ],
    [
     "닷 모듈 2.0",
