@@ -184,10 +184,9 @@
     "Developers",
     "연결 방식과 데이터 형식 안내.",
     "developers.html",
-    "assets/prd-padx.webp"
+    "icon:code"
    ]
-  ],
-  "end_img": "assets/pad-life.webp"
+  ]
  },
  "kiosk": {
   "file": "kiosk.html",
@@ -228,8 +227,50 @@
   "intro": {
    "chip": "What it is",
    "title": "배리어프리 키오스크란",
+   "head": "닷 키오스크를 통해 장벽 없이<br>다양한 정보에 접근할 수 있는<br>포용적인 세상으로",
    "text": "사회적 약자(장애인, 휠체어 사용자, 노약자 등)를 포함한 모든 사용자들의 장벽을 없애고자 점자, 촉각 그래픽, 수어, 음성 안내, 큰글씨 기능 등을 포함한 정보접근성을 높여줄 수 있는 배리어프리 키오스크입니다.",
-   "sub": "닷 키오스크를 통해 장벽 없이 다양한 정보에 접근할 수 있는 포용적인 세상으로!"
+   "acc_title": "정보 접근 5가지",
+   "access": [
+    [
+     "braille",
+     "점자",
+     "Braille"
+    ],
+    [
+     "grid-dots",
+     "촉각 그래픽",
+     "Tactile graphics"
+    ],
+    [
+     "hand-love-you",
+     "수어",
+     "Sign language"
+    ],
+    [
+     "volume",
+     "음성 안내",
+     "Voice guide"
+    ],
+    [
+     "text-size",
+     "큰 글씨",
+     "Large text"
+    ]
+   ],
+   "who": [
+    [
+     "users-group",
+     "장애인"
+    ],
+    [
+     "wheelchair",
+     "휠체어 사용자"
+    ],
+    [
+     "old",
+     "노약자"
+    ]
+   ]
   },
   "models_title": "쓰임에 맞는 세 가지 키오스크",
   "models_lead": "건물 길안내, 박물관 · 미술관 촉각 전시, 매장 주문 · 결제에 맞춰 만듭니다.",
@@ -299,17 +340,16 @@
     "Tactile Worlds",
     "촉각 그래픽을 찾고 만들고 나누는 곳.",
     "tactileworlds.html",
-    "assets/pad-life.webp"
+    "assets/tw-frame-tib.webp"
    ],
    [
     "설치 사례",
     "Use cases",
     "전국에 설치된 닷 배리어프리 키오스크.",
     "https://www.dotincorp.com/ko/usecase",
-    "assets/co-demo.webp"
+    "icon:map-pin"
    ]
-  ],
-  "end_img": "assets/pad-life.webp"
+  ]
  },
  "nemonic": {
   "file": "nemonic.html",
@@ -477,7 +517,6 @@
     "kiosk.html",
     "assets/prd-kiosk.webp"
    ]
-  ],
-  "end_img": "assets/pad-life.webp"
+  ]
  }
 }

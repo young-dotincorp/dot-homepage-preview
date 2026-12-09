@@ -13,6 +13,25 @@ import gen_hub as H
 e, DRAFT, ROOT, CtaBand, SectionHead = H.e, H.DRAFT, H.ROOT, H.CtaBand, H.SectionHead
 ILL_V = '1209c'
 
+# Tabler 아이콘(이 생성기에서만 쓰는 것 · path 그대로). 공용 스프라이트(assets/icons.svg)에 없는 것만 여기
+TI = {
+ 'braille': '<path d="M15 5a1 1 0 1 0 2 0a1 1 0 0 0 -2 0z" /> <path d="M7 5a1 1 0 1 0 2 0a1 1 0 0 0 -2 0z" /> <path d="M7 19a1 1 0 1 0 2 0a1 1 0 0 0 -2 0z" /> <path d="M16 12h.01" /> <path d="M8 12h.01" /> <path d="M16 19h.01" />',
+ 'grid-dots': '<path d="M5 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M5 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />',
+ 'hand-love-you': '<path d="M11 11.5v-1a1.5 1.5 0 0 1 3 0v1.5" /> <path d="M17 12v-6.5a1.5 1.5 0 0 1 3 0v10.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" /> <path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5" /> <path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5" />',
+ 'volume': '<path d="M15 8a5 5 0 0 1 0 8" /> <path d="M17.7 5a9 9 0 0 1 0 14" /> <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" />',
+ 'text-size': '<path d="M3 7v-2h13v2" /> <path d="M10 5v14" /> <path d="M12 19h-4" /> <path d="M15 13v-1h6v1" /> <path d="M18 12v7" /> <path d="M17 19h2" />',
+ 'wheelchair': '<path d="M8 16m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" /> <path d="M19 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M19 17a3 3 0 0 0 -3 -3h-3.4" /> <path d="M3 3h1a2 2 0 0 1 2 2v6" /> <path d="M6 8h11" /> <path d="M15 8v6" />',
+ 'old': '<path d="M11 21l-1 -4l-2 -3v-6" /> <path d="M5 14l-1 -3l4 -3l3 2l3 .5" /> <path d="M8 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M7 17l-2 4" /> <path d="M16 21v-8.5a1.5 1.5 0 0 1 3 0v.5" />',
+ 'eye-off': '<path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" /> <path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87" /> <path d="M3 3l18 18" />',
+ 'code': '<path d="M7 8l-4 4l4 4" /> <path d="M17 8l4 4l-4 4" /> <path d="M14 4l-4 16" />',
+ 'map-pin': '<path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z" />',
+ 'users-group': '<path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1" /> <path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M17 10h2a2 2 0 0 1 2 2v1" /> <path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M3 13v-1a2 2 0 0 1 2 -2h2" />',
+}
+
+
+def ti(n, w=24):
+    return f'<svg aria-hidden="true" class="ti" width="{w}" height="{w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{TI[n]}</svg>'
+
 
 def ProductHero(p):                                                     # <ProductHero> — 왼쪽 이름 · 한 문장 · 버튼 · 핵심 숫자 / 오른쪽 제품 한 장
     facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{v}</dd></div>' for k, v in p['facts'])
@@ -45,13 +64,30 @@ def CellAnatomy(c):                                                     # <CellA
       </figure>'''
 
 
-def Intro(p):                                                          # <Statement> — «무엇인가» 한 문단을 크게(Twelve Labs 식 선언 구역)
+def Intro(p):                                                          # <Statement> — «무엇인가»(Twelve Labs 식: 짧은 선언 한 줄 크게 + 설명 작게 + 오른쪽 근거 목록)
     i = p['intro']
-    return f'''  <section class="rail pdx-intro" aria-labelledby="introTitle">
+    if not i.get('access'):
+        return f'''  <section class="rail pdx-intro" aria-labelledby="introTitle">
     <span class="chip-o">{i['chip']}</span>
     <h2 id="introTitle" class="sr">{i['title']}</h2>
     <p class="big">{i['text']}</p>
     <p class="sub">{i['sub']}</p>
+  </section>'''
+    acc = ''.join(f'<li><span class="n">{n:02d}</span><span class="ic">{ti(ic, 26)}</span><b>{k}</b><span class="en">{en}</span></li>' for n, (ic, k, en) in enumerate(i['access'], 1))
+    who = ''.join(f'<li>{ti(ic, 18)}{k}</li>' for ic, k in i['who'])
+    return f'''  <section class="rail pdx-intro is-split" aria-labelledby="introTitle">
+    <div class="pdx-intro-in">
+      <div class="st">
+        <span class="chip-o">{i['chip']}</span>
+        <h2 id="introTitle" class="head" data-words>{i['head']}</h2>
+        <p class="body">{i['text']}</p>
+        <ul class="who" aria-label="함께 쓰는 사람">{who}</ul>
+      </div>
+      <div class="acc-box">
+        <p class="acc-k">{i['acc_title']}</p>
+        <ol class="acc">{acc}</ol>
+      </div>
+    </div>
   </section>'''
 
 
@@ -146,7 +182,11 @@ def UseTiles(p):                                                       # <IsoTil
 
 
 def Related(items):                                                    # <RelatedProducts>
-    lis = ''.join(f'<li><a href="{h}"{H.link_attrs(h)}><span class="ph"><img src="{img}" alt="" loading="lazy"></span><span class="k">{k}</span><b>{t}</b><span class="d">{d}</span><span class="go">{H.go("자세히", h)}</span></a></li>' for t, k, d, h, img in items)
+    def ph(img):                                                       # 사진이 없는 곳은 빌린 사진 대신 아이콘 판(12/09 · 같은 사진 되풀이 줄이기)
+        if img.startswith('icon:'):
+            return f'<span class="ph ic">{ti(img[5:], 44)}</span>'
+        return f'<span class="ph"><img src="{img}" alt="" loading="lazy"></span>'
+    lis = ''.join(f'<li><a href="{h}"{H.link_attrs(h)}>{ph(img)}<span class="k">{k}</span><b>{t}</b><span class="d">{d}</span><span class="go">{H.go("자세히", h)}</span></a></li>' for t, k, d, h, img in items)
     return f'''  <section class="rail pdx-rel" aria-labelledby="relTitle">
     <h2 id="relTitle">함께 보면 좋은 것</h2>
     <ul>{lis}</ul>
@@ -190,9 +230,8 @@ PRODUCTS = {
   'related': [
    ('닷 셀', 'Dot Cell', '세계에서 가장 작고 가벼운 촉각 액추에이터.', 'dotcell.html', 'assets/dotcell-act-poster.jpg'),
    ('배리어프리 키오스크', 'Barrier-free Kiosk', '점자로 읽는 무인 안내 단말기.', 'kiosk.html', 'assets/prd-kiosk.webp'),
-   ('개발자 허브', 'Developers', '연결 방식과 데이터 형식 안내.', 'developers.html', 'assets/prd-padx.webp'),
+   ('개발자 허브', 'Developers', '연결 방식과 데이터 형식 안내.', 'developers.html', 'icon:code'),
   ],
-  'end_img': 'assets/pad-life.webp',
  },
  'kiosk': {
   'file': 'kiosk.html', 'name': '배리어프리 키오스크', 'en': 'Barrier-free Kiosk', 'old': 'https://www.dotincorp.com/ko/product/kiosk',
@@ -203,8 +242,11 @@ PRODUCTS = {
   'cta': ('도입 문의', 'b2b'), 'jump': ('종류 보기', '#models'),
   'facts': [('종류', '<b>3</b><small>가지</small>'), ('정보 접근', '<b>5</b><small>가지</small>'), ('화면 높이', '<b class="t">사용자에 맞게 조절</b>'), ('수상', '<b class="t">유니버설 디자인 대상</b>')],
   'intro': {'chip': 'What it is', 'title': '배리어프리 키오스크란',
+            'head': '닷 키오스크를 통해 장벽 없이<br>다양한 정보에 접근할 수 있는<br>포용적인 세상으로',
             'text': '사회적 약자(장애인, 휠체어 사용자, 노약자 등)를 포함한 모든 사용자들의 장벽을 없애고자 점자, 촉각 그래픽, 수어, 음성 안내, 큰글씨 기능 등을 포함한 정보접근성을 높여줄 수 있는 배리어프리 키오스크입니다.',
-            'sub': '닷 키오스크를 통해 장벽 없이 다양한 정보에 접근할 수 있는 포용적인 세상으로!'},
+            'acc_title': '정보 접근 5가지',
+            'access': [('braille', '점자', 'Braille'), ('grid-dots', '촉각 그래픽', 'Tactile graphics'), ('hand-love-you', '수어', 'Sign language'), ('volume', '음성 안내', 'Voice guide'), ('text-size', '큰 글씨', 'Large text')],
+            'who': [('users-group', '장애인'), ('wheelchair', '휠체어 사용자'), ('old', '노약자')]},
   'models_title': '쓰임에 맞는 세 가지 키오스크', 'models_lead': '건물 길안내, 박물관 · 미술관 촉각 전시, 매장 주문 · 결제에 맞춰 만듭니다.',
   'models': [
    {'key': 'wayfinding', 'en': 'Barrier-free kiosk for wayfinding', 'name': '길안내용 배리어프리 키오스크', 'scene': 'guide',
@@ -222,10 +264,9 @@ PRODUCTS = {
   'ills': ['module', 'kiosk'],
   'related': [
    ('닷 모듈 2.0', 'Dot Module 2.0', '키오스크에 넣는 디지털 점자 부품.', 'module.html', 'assets/prd-module.webp'),
-   ('Tactile Worlds', 'Tactile Worlds', '촉각 그래픽을 찾고 만들고 나누는 곳.', 'tactileworlds.html', 'assets/pad-life.webp'),
-   ('설치 사례', 'Use cases', '전국에 설치된 닷 배리어프리 키오스크.', 'https://www.dotincorp.com/ko/usecase', 'assets/co-demo.webp'),
+   ('Tactile Worlds', 'Tactile Worlds', '촉각 그래픽을 찾고 만들고 나누는 곳.', 'tactileworlds.html', 'assets/tw-frame-tib.webp'),
+   ('설치 사례', 'Use cases', '전국에 설치된 닷 배리어프리 키오스크.', 'https://www.dotincorp.com/ko/usecase', 'icon:map-pin'),
   ],
-  'end_img': 'assets/pad-life.webp',
  },
 
 
@@ -273,7 +314,6 @@ PRODUCTS = {
    ('닷 모듈 2.0', 'Dot Module 2.0', '키오스크에 넣는 디지털 점자 부품.', 'module.html', 'assets/prd-module.webp'),
    ('배리어프리 키오스크', 'Barrier-free Kiosk', '점자로 읽는 무인 안내 단말기.', 'kiosk.html', 'assets/prd-kiosk.webp'),
   ],
-  'end_img': 'assets/pad-life.webp',
  },
 }
 CONTENT = {}
@@ -292,7 +332,7 @@ def build(key):
     if p.get('uses') and not p.get('uses_first'): secs.append(UseTiles(p))
     if p.get('tech'): secs.append(PartnerPair(p))
     secs.append(Related(p['related']))
-    secs.append(CtaBand('pEnd', '차이를 느껴 보고,<br>직접 차이를 만드세요', '구매와 프로젝트 문의 모두 빠르게 답변드리겠습니다. 닷과 함께 다양한 프로젝트를 만들 수 있습니다.', [('구매 문의', 'contact.html?type=purchase'), ('프로젝트 문의', 'contact.html?type=b2b')], p['end_img'], '60% 50%'))
+    secs.append(CtaBand('pEnd', '차이를 느껴 보고,<br>직접 차이를 만드세요', '구매와 프로젝트 문의 모두 빠르게 답변드리겠습니다. 닷과 함께 다양한 프로젝트를 만들 수 있습니다.', [('구매 문의', 'contact.html?type=purchase'), ('프로젝트 문의', 'contact.html?type=b2b')], p.get('end_img'), '60% 50%'))
     main = '<main id="main">\n' + '\n\n'.join(secs) + '\n'
     n = H.page(p['file'], p['name'], p['desc'], main)
     # 장면 파일: iso-ill.js(공용) 다음에 이 제품 장면
