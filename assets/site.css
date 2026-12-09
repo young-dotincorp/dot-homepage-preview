@@ -451,7 +451,15 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 .seg-pill.on-dark.on-dark button{color:rgba(243,244,242,.68)}
 .seg-pill.on-dark.on-dark button:is([aria-pressed="true"],[aria-selected="true"]){color:var(--ink)}
 .seg-pill button:focus-visible{outline:2px solid #f15b2b;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.seg-pill::before,.seg-pill button{transition:none}}
+/* 링크판(12/09) — 문서 사이 이동(약관 DocSwitch 등): a[aria-current=page] 가 진한 알약. 누르면 site.js 가 알약을 먼저 미끄러뜨린 뒤 이동 */
+.seg-pill:has(> a:nth-child(2)[aria-current="page"])::before,.seg-pill.seg-pill.seg-pill.seg-pill.to-1::before{transform:translateX(100%)}
+.seg-pill.seg-pill.seg-pill.seg-pill.to-0::before{transform:none}
+.seg-pill.seg-pill a{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 22px;border-radius:999px;color:var(--ink-2);font:500 15px/1 var(--f-body);text-decoration:none;white-space:nowrap;transition:color .3s ease}
+.seg-pill.seg-pill a:hover{color:var(--ink)}
+.seg-pill.seg-pill a[aria-current="page"],.seg-pill.seg-pill a.is-on{color:#fff}
+.seg-pill.seg-pill.to-0 a[aria-current="page"]:nth-child(2),.seg-pill.seg-pill.to-1 a[aria-current="page"]:nth-child(1){color:var(--ink-2)}
+.seg-pill a:focus-visible{outline:2px solid #f15b2b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.seg-pill::before,.seg-pill button,.seg-pill a{transition:none}}
 
 /* ── 더 보기(Load More) 공용 — 회사소식 언론 보도 · 회사 소개 연혁 (12/08) ── */
 .lm{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:clamp(40px,6vh,56px)}

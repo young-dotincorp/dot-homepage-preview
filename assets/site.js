@@ -67,3 +67,17 @@
   var sf=document.querySelector('.sub-form'),sm=document.querySelector('.sub-msg');
   if(sf)sf.addEventListener('submit',function(e){e.preventDefault();var inp=sf.querySelector('input');if(!inp.value||!inp.checkValidity()){sm.textContent='이메일 주소를 확인해 주세요. 예: name@example.com';inp.focus();return;}sm.textContent='시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.';});
 })();
+/* 두 칸 전환 링크판(.seg-pill > a) — 누르면 진한 알약을 먼저 미끄러뜨리고(0.5초 중 0.32초) 그 문서로 간다. 새 탭·움직임 줄이기는 바로 이동 */
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('.seg-pill'),function(box){
+    var links=[].slice.call(box.querySelectorAll(':scope > a'));if(links.length!==2)return;
+    links.forEach(function(a,i){a.addEventListener('click',function(e){
+      if(a.getAttribute('aria-current')==='page'){e.preventDefault();return}
+      if(reduce||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+      e.preventDefault();box.classList.add('to-'+i);a.classList.add('is-on');
+      setTimeout(function(){location.href=a.href},320)})});
+  });
+  /* 뒤로 가기로 돌아왔을 때(bfcache) 미끄러진 상태를 되돌린다 */
+  window.addEventListener('pageshow',function(){[].forEach.call(document.querySelectorAll('.seg-pill'),function(b){b.classList.remove('to-0','to-1');[].forEach.call(b.querySelectorAll('a.is-on'),function(a){a.classList.remove('is-on')})})});
+})();

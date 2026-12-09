@@ -33,7 +33,7 @@ def ol(items): return '<ol>' + ''.join(f'<li>{i}</li>' for i in items) + '</ol>'
 
 def DocSwitch(cur):                                                    # <DocSwitch> — 약관 문서 사이 이동(지금 문서 aria-current)
     a = ''.join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}>{t}</a>' for h, t in DOCS)
-    return f'<nav class="lg-switch" aria-label="약관 문서">{a}</nav>'
+    return f'<nav class="seg-pill" aria-label="약관 문서">{a}</nav>'   # 모양 · 움직임: site.css .seg-pill(메인 News / IR 와 같은 것) · 이동 전 미끄러짐 site.js
 
 def LegalMeta():                                                       # <LegalMeta> — 시행일 · 마지막 수정
     return (f'<dl class="lg-meta"><div><dt>시행일</dt><dd><time datetime="{UPDATED_ISO}">{UPDATED}</time></dd></div>'
