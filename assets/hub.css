@@ -567,3 +567,24 @@
 }
 @media (max-width:560px){.pdx-ben-list,.pdx-use .ill-list{grid-template-columns:minmax(0,1fr)}.pdx-tbl th,.pdx-tbl td{display:block;width:auto;padding:12px 0 0}.pdx-tbl td{padding:4px 0 12px;border-top:0}.pdx-tbl tr:last-child th{border-bottom:0}}
 @media (prefers-reduced-motion:reduce){.pdx-rel .ph img{transition:none}}
+/* 제품 상세 — 소개 문장(<Statement>) · 종류별 줄(<ModelRows>) (12/09 키오스크)
+   Twelve Labs 식 큰 문장 한 덩어리 · Figure 식 큰 장면 + Zapier 식 기능 체크 목록, 줄마다 좌우 번갈아 */
+.pdx-intro{border-top:1px solid var(--line);padding:clamp(72px,11vh,128px) var(--g)}
+.pdx-intro .big{margin:24px 0 0;max-width:30ch;font:400 clamp(26px,2.8vw,44px)/1.35 var(--f-display);letter-spacing:-.015em;color:var(--ink);word-break:keep-all;text-wrap:pretty}
+.pdx-intro .sub{margin:24px 0 0;max-width:46ch;color:var(--ink-2);font-size:clamp(16px,1.2vw,18px);word-break:keep-all}
+.pdx-models{border-top:1px solid var(--line);padding-bottom:clamp(72px,11vh,128px)}
+.pdx-models .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
+.pdx-model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center;padding:clamp(32px,5vh,56px) var(--g);scroll-margin-top:96px}
+.pdx-model + .pdx-model{border-top:1px solid var(--line)}
+.pdx-model.rev .ill{order:2}
+.pdx-model .ill{aspect-ratio:1;border-radius:var(--r-card,20px);background:rgba(14,17,19,.04);overflow:hidden}
+.pdx-model .ill svg{display:block;width:100%;height:100%}
+.pdx-model .k{font:500 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pdx-model h3{margin:14px 0 0;font:400 clamp(26px,2.4vw,38px)/1.2 var(--f-display);letter-spacing:-.015em;word-break:keep-all}
+.pdx-model .txt > p{margin:16px 0 0;max-width:46ch;color:var(--ink-2);word-break:keep-all}
+.pdx-model .feat{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.pdx-model .feat li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--ink);word-break:keep-all}
+.pdx-model .feat svg{flex:none;margin-top:2px;color:#f15b2b}
+.pdx-model .ex{margin:22px 0 0;font:500 13px/1.4 var(--f-mono);color:var(--muted)}
+@media (max-width:860px){.pdx-model{grid-template-columns:minmax(0,1fr)}.pdx-model.rev .ill{order:0}.pdx-model .ill{max-width:420px}}
+@media (max-width:560px){.pdx-model .feat{grid-template-columns:minmax(0,1fr)}}
