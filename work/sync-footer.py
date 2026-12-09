@@ -9,7 +9,7 @@ FOOT_V = '1208a'
 PART = re.sub(r'^<!--.*?-->\s*', '', open('work/parts/footer.html', encoding='utf8').read()).strip()
 TAG = f'<script src="assets/footer.js?v={FOOT_V}" defer></script>'
 SECTION = {  # 페이지 → 큰 목록 갈래
-    'products.html': 'products.html', 'dotpadx.html': 'products.html', 'dotcell.html': 'products.html',
+    'products.html': 'products.html', 'dotpadx.html': 'products.html', 'dotcell.html': 'products.html', 'module.html': 'products.html',
     'software.html': 'software.html', 'tactileworlds.html': 'tactileworlds.html', 'solutions.html': 'solutions.html',
     'company.html': 'company.html', 'news.html': 'company.html', 'ir.html': 'company.html',
     'partners.html': 'company.html', 'careers.html': 'company.html',
