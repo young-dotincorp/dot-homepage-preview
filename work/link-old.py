@@ -2,7 +2,7 @@
 #   문의(/ko/contact)는 유형을 고르는 일이 있어 link-contact.py 가 따로 맡는다.
 #   우리 페이지로 바뀐 링크는 같은 창: target · rel · (새 창) 읽기 글자를 빼고 ↗ 화살표를 → 로.
 #   예외: 양식 안 동의 문구의 개인정보처리방침 링크는 쓰던 내용을 잃지 않게 새 창을 그대로 둔다(KEEP_NEW).
-#   아직 우리 페이지가 없는 링크(제품 상세 · 베로니카 · 스크린리더 · B2G · 사례 · 스토리 · IR/뉴스 상세)는 그대로 — HP-next 3-A 표.
+#   아직 우리 페이지가 없는 링크(키오스크 · 네모닉 닷 · 로보틱스 · 햅틱스 · 닷 패드 · 베로니카 · 스크린리더 · B2G · 사례 · 스토리 · IR/뉴스 상세)는 그대로 — HP-next 3-A 표.
 #   python3 work/link-old.py           # 바꾸기
 #   python3 work/link-old.py --check   # 바꿀 것이 남았으면 종료 코드 1
 import glob, re, os, sys
@@ -14,6 +14,7 @@ MAP = {  # 옛 주소 → 우리 주소. 페이지별 예외는 PAGE 에
     '/ko/career': 'careers.html',
     '/ko/customer/reseller': 'partners.html#resellers',
     '/ko/service/veronica': 'software.html',
+    '/ko/product/module': 'module.html',
 }
 PAGE = {  # (파일, 옛 주소) → 우리 주소 · None 이면 그대로 둠
     ('careers.html', '/ko/career'): '#apply',              # 채용 페이지 안에서는 지원서로
