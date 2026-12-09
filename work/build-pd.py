@@ -21,6 +21,6 @@ out=out.replace('<a href="dotpadx.html">Products</a>','<a href="dotpadx.html" ar
 out=out.replace('<a href="dotpadx.html"><span class="n">01</span><span class="t">Products</span>','<a href="dotpadx.html" aria-current="page"><span class="n">01</span><span class="t">Products</span>')
 out=out.replace('<script src="assets/site.js?v=1209a" defer></script>','<script src="assets/site.js?v=1209a" defer></script>\n<script>\n'+js+'</script>')
 a=out.index('<h2 id="endTitle">');b=out.index('<span class="contact">',a)
-out=out[:a]+'<h2 id="endTitle">차이를 느껴 보고,<br>직접 차이를 만드세요</h2>\n        <p>구매와 시연, 기관 도입은 닷이 빠르게 답변합니다.</p>\n        <div class="actions"><a class="btn btn-light" href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener">구매 문의</a><a class="btn btn-ghost" href="https://www.dotincorp.com/ko/customer/reseller" target="_blank" rel="noopener">제품 구매처</a></div>\n        '+out[b:]
+out=out[:a]+'<h2 id="endTitle">차이를 느껴 보고,<br>직접 차이를 만드세요</h2>\n        <p>구매와 시연, 기관 도입은 닷이 빠르게 답변합니다.</p>\n        <div class="actions"><a class="btn btn-light" href="contact.html?type=purchase">구매 문의</a><a class="btn btn-ghost" href="https://www.dotincorp.com/ko/customer/reseller" target="_blank" rel="noopener">제품 구매처</a></div>\n        '+out[b:]
 open('dotpadx.html','w').write(out)
 print(len(out), out.count('aria-current="page"'), out.count('{{'))

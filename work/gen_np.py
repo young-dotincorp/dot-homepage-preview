@@ -463,7 +463,7 @@ end_html = end_html.replace('>도입 문의</a>', '>제휴 문의</a>')
 
 part_main = f"""  <section class="sh aura p-hero" aria-labelledby="pTitle">
     <div class="rail">
-      <div class="split"><div><span class="chip-o">Partnership</span><h1 id="pTitle" data-words>하드웨어 유통부터 기술 솔루션 연동까지</h1></div><div class="r"><p>닷의 B2B 유통 파트너 프로그램은 파트너사의 수익성 높은 비즈니스를 위해 설계되었습니다. 매력적인 B2B 단가(MOQ 기반)를 제공하며, 즉각적인 판매 활동을 위한 전문 영업 및 마케팅 키트를 지원합니다.</p><a class="obtn" href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener">제휴 문의 {EXT}</a></div></div>
+      <div class="split"><div><span class="chip-o">Partnership</span><h1 id="pTitle" data-words>하드웨어 유통부터 기술 솔루션 연동까지</h1></div><div class="r"><p>닷의 B2B 유통 파트너 프로그램은 파트너사의 수익성 높은 비즈니스를 위해 설계되었습니다. 매력적인 B2B 단가(MOQ 기반)를 제공하며, 즉각적인 판매 활동을 위한 전문 영업 및 마케팅 키트를 지원합니다.</p><a class="obtn" href="contact.html?type=dev">제휴 문의 <svg aria-hidden="true" class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg></a></div></div>
       <div class="panel glass up">{flow}</div>
     </div>
   </section>

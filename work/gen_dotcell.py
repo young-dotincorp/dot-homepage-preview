@@ -101,7 +101,7 @@ MAIN = f'''<main id="main">
       <div class="copy">
         <h2 id="endTitle">차이를 느껴 보고,<br>직접 차이를 만드세요</h2>
         <p>구매와 프로젝트 문의 모두 빠르게 답변드리겠습니다. 닷과 함께 다양한 프로젝트를 만들 수 있습니다.</p>
-        <div class="actions"><a class="btn btn-light" href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener">구매 문의</a><a class="btn btn-ghost" href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener">프로젝트 문의</a></div>
+        <div class="actions"><a class="btn btn-light" href="contact.html?type=purchase">구매 문의</a><a class="btn btn-ghost" href="contact.html?type=b2b">프로젝트 문의</a></div>
         <span class="contact">TEL 02-864-1113 · FAX 02-864-1989</span>
       </div>
       <picture><source media="(max-width:860px)" srcset="assets/dotcell-act-poster.jpg"><img class="end-bg dc-end-bg" src="assets/dotcell-cta.webp" alt="" aria-hidden="true" loading="lazy" width="3840" height="2160"></picture>

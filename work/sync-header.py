@@ -11,11 +11,12 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 RAW = open('work/parts/header.html', encoding='utf8').read()
 HEAD = RAW.split('<!-- header-inner -->', 1)[1].lstrip('\n').split('<!-- /header-inner -->', 1)[0].rstrip() + '\n'
 FMENU = RAW.split('<!-- fmenu -->\n', 1)[1].split('\n<!-- /fmenu -->', 1)[0]
-SECTION = {  # 페이지 → 주 메뉴 갈래 (sync-footer.py 의 SECTION 과 같게. 머리말에 없는 갈래(contact)는 표시하지 않는다)
+SECTION = {  # 페이지 → 주 메뉴 갈래 (sync-footer.py 의 SECTION 과 같게. 주 메뉴에 없는 contact 는 전체 메뉴 Support 에만 표시)
     'products.html': 'products.html', 'dotpadx.html': 'products.html', 'dotcell.html': 'products.html',
     'software.html': 'software.html', 'tactileworlds.html': 'tactileworlds.html', 'solutions.html': 'solutions.html',
     'company.html': 'company.html', 'news.html': 'company.html', 'ir.html': 'company.html',
     'partners.html': 'company.html', 'careers.html': 'company.html',
+    'contact.html': 'contact.html',  # 전체 메뉴 06 Support(고객지원) — 12/09 부터 우리 문의 페이지
 }
 # index.html 만 다른 곳 — runtime.js 묶음
 INDEX_HEAD = [
@@ -27,7 +28,7 @@ INDEX_MENU = [
     ('<div class="fmenu" id="fmenu" hidden role="dialog"', '<div class="fmenu {{ menuFx }}" role="dialog"'),
     ('<a class="flogo" href="index.html" aria-label="Dot Inc. 홈">', '<a class="flogo" href="#top" onClick="{{ closeMenu }}" aria-label="Dot Inc. 홈">'),
     ('<button type="button" class="fm-x" aria-label="메뉴 닫기">', '<button type="button" class="fm-x" onClick="{{ closeMenu }}" aria-label="메뉴 닫기">'),
-    ('<a href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener">', '<a href="#contact">'),
+    ('<li style="--i:6"><a href="contact.html">', '<li style="--i:6"><a href="#contact">'),
     ('<a class="f-contact" href="contact.html">', '<a class="f-contact" href="#contact" onClick="{{ closeMenu }}">'),
 ]
 
