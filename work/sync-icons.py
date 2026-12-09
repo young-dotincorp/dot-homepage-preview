@@ -120,7 +120,7 @@ def main():
     check = '--check' in sys.argv
     (ROOT / SPRITE).write_text(sprite(), encoding='utf-8') if not check else None
     total = 0
-    for p in sorted(ROOT.glob('*.html')):
+    for p in sorted(ROOT.glob('*.html')) + sorted(ROOT.glob('work/parts/*.html')):   # 부품 원본도 같게(바닥글·머리말)
         s = p.read_text(encoding='utf-8')
         t, n = convert(s)
         if p.name == 'styleguide.html':
