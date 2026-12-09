@@ -653,3 +653,5 @@
 /* 줄바꿈 기준(12/09): 손으로 끊지 않고, 낱말 단위(keep-all)로 화면 폭에 맞춰 넘기되 줄 끝을 고르게(pretty) — TW 기준 1,581 과 같음 */
 .rail p,.rail li,.rail h2,.rail h3{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
 .pdx-tech .note,.pdx-stat .cap,.pdx-intro .sub,.pdx-intro .body{text-wrap:balance}
+/* 바로가기 판이 본문 끝일 때 바닥글과 붙지 않게(12/09) — 다른 마지막 구역과 같은 아래 여백 */
+main > .hub-ql:last-child{padding-bottom:clamp(72px,11vh,128px)}
