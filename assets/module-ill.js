@@ -1,5 +1,5 @@
 /* 닷 모듈 2.0 활용 사례 6장면 — assets/iso-ill.js 공용 부품(닷 셀 · Tactile Worlds 와 같은 화풍).
-   공통 줄거리: 무인 단말기 앞판에 닷 모듈(8점 점자 칸 줄)이 있고, 화면의 정보가 점자로 한 칸씩 올라온다. 강조는 주황 하나.
+   공통 줄거리: 바닥에 선 무인 단말기 앞판에 닷 모듈(8점 점자 칸 줄)이 있고, 화면의 정보가 점자로 한 칸씩 올라온다. 강조는 주황 하나.
    점자는 실제 점형(수표 ⠼ + a–j 숫자). 8점 칸의 7 · 8번 점은 쓰지 않으면 내려 둔다. */
 (function(){
 if(!window.IsoIll)return;
@@ -11,18 +11,26 @@ function pos(n){return n===7?[0,3]:n===8?[1,3]:[n>3?1:0,(n-1)%3]}
 function cells8(K,g,ox,oy,n,cw,d){var out=[];for(var i=0;i<n;i++){var c=[];for(var col=0;col<2;col++)for(var row=0;row<4;row++){var e=K.E('circle',{cx:ox+i*cw+col*d,cy:oy+row*d,r:1,fill:K.OFF},g);e._k=col+','+row;c.push(e)}out.push(c)}return out}
 function show(K,cell,ch,hot){var on={};(BR[ch]||[]).forEach(function(n){var p=pos(n);on[p[0]+','+p[1]]=1});cell.forEach(function(e){var v=on[e._k];e.setAttribute('fill',v?(hot?K.DOT:K.INK):K.OFF);e.setAttribute('r',v?1.9:1)})}
 /* 단말기 앞판(눕힌 판) + 화면 + 아래쪽 닷 모듈 띠. 반환: 판 g · 칸 줄 · 화면 g */
+/* 단말기: 바닥 판 위에 «서 있는» 앞판(네모닉 닷 장면과 같은 화법 — 세운 면 + 바닥).
+   앞판 좌표는 가운데가 0(가로 -w/2…w/2, 세로 -h/2…h/2, 아래로 +), 장면들은 이 좌표로 그린다.
+   두께: 같은 판을 뒤로 10 밀어 회색으로 먼저 그림 → 위 · 오른쪽 옆면이 보인다. 크기는 화면에 맞게 줄임(s). */
 function kiosk(svg,K,o){K.bg(svg);
-  var top=K.slab(svg,210,o.cy||224,-o.w/2,-o.h/2,o.w,o.h,16,12,18,'#fff');
-  var sx=-o.w/2+16,sy=-o.h/2+16,sw=o.w-32,sh=o.sh;
-  var scr=K.rr(top,sx,sy,sw,sh,8,{stroke:K.SOFT});
-  /* 닷 모듈 띠 — 위아래 버튼 둘 + 칸 줄 */
-  var my=sy+sh+14,mw=o.n*16+20;K.rr(top,-mw/2,my,mw,30,6,{});
+  var w=o.w,h=o.h,s=Math.min(1,290/(h+.5*w)),cx=210,cy=178,y0=-20,fy=cy+.5*s*h-y0,d=12;
+  K.slab(svg,210,fy,-s*w/2+y0-26,-36,s*w+44,62,14,0,10,'#fff');
+  function face(dx,dy){return K.E('g',{transform:'translate('+(cx+dx)+' '+(cy+dy)+') matrix('+(.866*s)+' '+(.5*s)+' 0 '+s+' 0 0)'},svg)}
+  K.rr(face(.866*d,-.5*d),-w/2,-h/2,w,h,10,{fill:K.FILL});
+  var top=face(0,0);K.rr(top,-w/2,-h/2,w,h,10,{fill:'#fff'});
+  var sx=-w/2+16,sy=-h/2+16,sw=w-32,sh=o.sh;
+  K.rr(top,sx,sy,sw,sh,6,{stroke:K.SOFT});
+  /* 닷 모듈 띠 — 칸 줄 */
+  var my=sy+sh+14,mw=o.n*16+20;if(o.n)K.rr(top,-mw/2,my,mw,30,6,{});
   var C=cells8(K,top,-mw/2+12,my+7,o.n,16,5);
   return {top:top,C:C,sx:sx,sy:sy,sw:sw,sh:sh,my:my}}
+IsoIll.kiosk=function(svg,K,o){return kiosk(svg,K,o)};   /* 다른 장면 파일(kiosk-ill.js)도 같은 단말기를 쓴다 */
 function play(K,k,code,t,t0,step){var n=Math.floor((t-t0)/step);k.C.forEach(function(c,i){if(n>=0&&i<=n&&i<code.length)show(K,c,code[i],i===n);else show(K,c,'')});return Math.min(code.length,Math.max(0,n+1))}
 
 /* 인증서 자동발급기 — 종이가 나오고, 발급 매수가 점자로 */
-A('cert',function(svg,K){var k=kiosk(svg,K,{w:220,h:190,sh:84,n:5});
+A('cert',function(svg,K){var k=kiosk(svg,K,{w:220,h:220,sh:84,n:5});
   K.rr(k.top,k.sx+14,k.sy+14,k.sw-28,12,4,{stroke:K.SOFT});K.rr(k.top,k.sx+14,k.sy+34,(k.sw-28)*.6,12,4,{stroke:K.SOFT});
   var slot=K.rr(k.top,-40,k.my+44,80,8,4,{}),paper=K.rr(k.top,-30,k.my+48,60,0,2,{fill:'#fff'});
   var ch=K.chip(svg,210,384,'');
