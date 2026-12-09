@@ -12,8 +12,16 @@ function iso(g,cx,cy,z){g.setAttribute('transform','translate('+cx+' '+(cy-(z||0
 function rr(p,x,y,w,h,r,a){var o={x:x,y:y,width:w,height:h,rx:r,fill:'none',stroke:INK,'stroke-width':1,'vector-effect':'non-scaling-stroke'};for(var k in a)o[k]=a[k];return E('rect',o,p)}
 function sx(cx,x,y){return cx+(x-y)*.866}function sy(cy,x,y,z){return cy+(x+y)*.5-z}
 /* 판 두께: 아래 판 + 실루엣 세로선(왼·앞·오른) + 위 판 */
-function slab(svg,cx,cy,x,y,w,h,r,z,th,topFill,botFill){var gb=iso(E('g',{},svg),cx,cy,z-th);rr(gb,x,y,w,h,r,{fill:botFill||FILL});
+var SID=0;
+function slab(svg,cx,cy,x,y,w,h,r,z,th,topFill,botFill){
   var k=1.2247*r,e=E('g',{},svg),L=[[sx(cx,x+r,y+h-r)-k,sy(cy,x+r,y+h-r,0)],[sx(cx,x+w-r,y+h-r),sy(cy,x+w-r,y+h-r,0)+.7071*r],[sx(cx,x+w-r,y+r)+k,sy(cy,x+w-r,y+r,0)]];
+  /* 옆면을 채워 속이 비쳐 보이지 않게(12/09): 앞 두 면 = 흰 면 · 모래색 면, 아래 테두리는 앞쪽 반만 */
+  var b=function(q){return q[0]+' '+(q[1]-z+th)},t=function(q){return q[0]+' '+(q[1]-z)};
+  var gb=iso(E('g',{},svg),cx,cy,z-th);rr(gb,x,y,w,h,r,{fill:botFill||FILL,stroke:'none'});
+  E('path',{d:'M'+b(L[0])+' L'+b(L[1])+' L'+t(L[1])+' L'+t(L[0])+'Z',fill:'#fff'},e);
+  E('path',{d:'M'+b(L[1])+' L'+b(L[2])+' L'+t(L[2])+' L'+t(L[1])+'Z',fill:FILL},e);
+  var id='slc'+(++SID),cp=E('clipPath',{id:id},svg);E('path',{d:'M'+(L[0][0]-2)+' '+(L[0][1]-z+th-1)+' L'+b(L[1])+' L'+(L[2][0]+2)+' '+(L[2][1]-z+th-1)+' V2000 H-2000Z'},cp);
+  var go=iso(E('g',{},E('g',{'clip-path':'url(#'+id+')'},svg)),cx,cy,z-th);rr(go,x,y,w,h,r,{fill:'none'});
   L.forEach(function(q){E('line',{x1:q[0],y1:q[1]-z+th,x2:q[0],y2:q[1]-z,stroke:INK,'stroke-width':1},e)});
   var gt=iso(E('g',{},svg),cx,cy,z);rr(gt,x,y,w,h,r,{fill:topFill});return gt}
 function post(svg,cx,cy,x,y,z0,z1){E('line',{x1:sx(cx,x,y),y1:sy(cy,x,y,z0),x2:sx(cx,x,y),y2:sy(cy,x,y,z1),stroke:INK,'stroke-width':1},svg)}

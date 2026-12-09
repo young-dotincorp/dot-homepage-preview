@@ -16,9 +16,9 @@ function show(K,cell,ch,hot,r1){var on={};(BR[ch]||[]).forEach(function(n){var p
 function play(K,C,code,t,t0,step,r1){var n=Math.floor((t-t0)/step);C.forEach(function(c,i){if(n>=0&&i<=n&&i<code.length)show(K,c,code[i],i===n,r1);else show(K,c,'',false,r1)});return n}
 /* 세운 벽 면: 평면 좌표(u 오른쪽 아래로 · v 아래로) → 화면. 왼쪽 벽(x 축 방향) */
 function wall(K,svg,cx,cy){return K.E('g',{transform:'translate('+cx+' '+cy+') matrix(0.866 0.5 0 1 0 0)'},svg)}
-/* 바닥 판 + 그 뒤쪽 가장자리 안에 선 벽(폭 W · 높이 H). 벽 밑변 = 바닥 평면의 y=-20 선(x -110 … -110+W) */
+/* 바닥 판 + 그 가운데 선 벽(폭 W · 높이 H). 벽 밑변 = 바닥 평면의 y=25 선(판 가운데, x 5-W/2 … 5+W/2) */
 function room(K,svg,W,H){K.slab(svg,210,260,-120,-40,250,130,14,0,10,'#fff');
-  var bx=K.sx(210,-110,-20),by=K.sy(260,-110,-20,0);var w=wall(K,svg,bx,by-H);K.rr(w,0,0,W,H,0,{fill:'#fff'});return w}
+  var x0=5-W/2,bx=K.sx(210,x0,25),by=K.sy(260,x0,25,0);  /* 벽을 판 가운데 줄에 세움(12/09) */var w=wall(K,svg,bx,by-H);K.rr(w,0,0,W,H,0,{fill:'#fff'});return w}
 
 /* 약국 카운터 — 휴대폰에 말하면, 기기 출구로 라벨 띠가 나온다 */
 A('counter',function(svg,K){K.bg(svg);
@@ -46,7 +46,7 @@ A('counter',function(svg,K){K.bg(svg);
     ch.set(t<.2?'':t<1.4?'하루 두 번':t<3.3?'점자로 바꾸는 중':'라벨 완성')}});
 
 /* 약병 — 띠 라벨에 복용 횟수가 올라온다(화면 좌표로 그린 세운 원기둥) */
-A('pharmacy',function(svg,K){K.bg(svg);
+A('pharmacy',function(svg,K){K.bg(svg);var root=svg;svg=K.E('g',{transform:'translate(210 186) scale(.82) translate(-210 -200)'},root);  /* 판 · 약병을 조금 작게 올려 아래 이름표와 띄움 */
   var E=K.E,cx=210,top=118,bot=300,rx=58,ry=22,S={fill:'none',stroke:K.INK,'stroke-width':1};
   function o(a,b){var r={};for(var k in a)r[k]=a[k];for(k in b)r[k]=b[k];return r}
   /* 바닥 그림자 판 */
@@ -66,7 +66,7 @@ A('pharmacy',function(svg,K){K.bg(svg);
   /* 글자 줄(눈으로 읽는 처방 줄 — 회색) */
   E('line',{x1:cx-rx+14,y1:262,x2:cx+rx-30,y2:262+8,stroke:K.SOFT,'stroke-width':1},svg);
   E('line',{x1:cx-rx+14,y1:276,x2:cx+rx-46,y2:276+7,stroke:K.SOFT,'stroke-width':1},svg);
-  var ch=K.chip(svg,210,386,'');
+  var ch=K.chip(root,210,386,'');
   return function(t){var a=Math.max(0,Math.min(1,(t-.6)/.6));lab.setAttribute('opacity',a);
     play(K,C,a>=1?'#2':'',t,1.4,.55,2.4);ch.set(t<.6?'':t<1.4?'라벨 붙이기':'하루 2번')}});
 
