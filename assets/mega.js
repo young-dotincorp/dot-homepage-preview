@@ -13,16 +13,16 @@ var MENU={
         {t:'닷 패드',d:'점자와 촉각 그래픽을 동시에 구현',h:OLD+'product/pad'}]},
       {t:'촉각 기술',items:[
         {t:'닷 셀',d:'세계에서 가장 작고 가벼운 액추에이터',h:'dotcell.html'},
-        {t:'닷 모듈 2.0',d:'데이터를 점자로 출력하는 디지털 점자 안내판',h:OLD+'product/module'},
+        {t:'닷 모듈 2.0',d:'데이터를 점자로 출력하는 디지털 점자 안내판',h:'module.html'},
         {t:'로보틱스 액추에이터 랩',d:'정밀 액추에이터로 만드는 로봇의 손과 촉각 인터페이스',h:OLD+'product/robotics'},
         {t:'닷 햅틱스 랩',d:'햅틱 기술의 새로운 가능성을 탐구하는 연구 센터',h:OLD+'product/haptics'}]},
       {t:'생활 · 공공',items:[
         {t:'네모닉 닷',d:'음성으로 말하면 점자 라벨을 출력하는 프린터',h:OLD+'product/nemonic-dot'},
-        {t:'배리어프리 키오스크',d:'촉각·점자, 수어와 음성 안내를 갖춘 키오스크',h:OLD+'product/kiosk'}]},
+        {t:'배리어프리 키오스크',d:'촉각·점자, 수어와 음성 안내를 갖춘 키오스크',h:'kiosk.html'}]},
       {t:'도입',items:[
         {t:'기업 도입 (B2B)',h:'partners.html'},
         {t:'공공 도입 (B2G)',h:OLD+'sales/b2g'},
-        {t:'제품 구매처',h:OLD+'customer/reseller'}]}],
+        {t:'제품 구매처',h:'partners.html#resellers'}]}],
     feature:{img:'assets/dotcell-act-poster.jpg',chip:'New',t:'닷 셀',d:'20분의 1로 작아진 차세대 촉각 셀',h:'dotcell.html'}},
   'software.html':{key:'software',label:'Software',
     groups:[
