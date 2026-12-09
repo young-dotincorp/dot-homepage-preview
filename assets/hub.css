@@ -617,3 +617,31 @@
 @media (max-width:1080px){.pdx-ben-list.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.pdx-stat-in{grid-template-columns:minmax(0,1fr)}.pdx-stat .ill{max-width:420px}.pdx-tech .pair{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.pdx-ben-list.c3{grid-template-columns:minmax(0,1fr)}.pdx-stat .pts{grid-template-columns:minmax(0,1fr)}}
+/* 제품 상세 — <Statement> 나눔형(12/09 키오스크 · Twelve Labs «Built for real-world video» 구역 분석)
+   왼쪽: 칩 → 짧은 선언(크게) → 설명(작게, 회색) → 대상 칩 / 오른쪽: 근거 목록(번호 · 아이콘 · 이름 · 영문). 강약 = 선언 > 목록 > 설명 */
+.pdx-intro.is-split{padding:clamp(72px,11vh,128px) var(--g)}
+.pdx-intro-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,112px);align-items:start}
+.pdx-intro .head{margin:22px 0 0;font:400 clamp(30px,3.2vw,50px)/1.18 var(--f-display);letter-spacing:-.025em;word-break:keep-all;text-wrap:balance}
+.pdx-intro .body{margin:24px 0 0;max-width:44ch;color:var(--ink-2);font-size:clamp(16px,1.15vw,18px);line-height:1.7;word-break:keep-all}
+.pdx-intro .who{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pdx-intro .who li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(14,17,19,.05);font-size:15px;color:var(--ink)}
+.pdx-intro .who svg{color:var(--ink-2)}
+.pdx-intro .acc-box{border-radius:var(--r-card,20px);background:#fff;box-shadow:0 0 0 1px rgba(14,17,19,.06);padding:clamp(20px,2.4vw,32px)}
+.pdx-intro .acc-k{margin:0 0 8px;font:500 13px/1 var(--f-mono);letter-spacing:.06em;color:var(--muted)}
+.pdx-intro .acc{list-style:none;margin:0;padding:0}
+.pdx-intro .acc li{display:grid;grid-template-columns:2.4em 44px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.pdx-intro .acc li:first-child{border-top:0}
+.pdx-intro .acc .n{font:500 13px/1 var(--f-mono);color:var(--muted)}
+.pdx-intro .acc .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff1ea;color:#f15b2b}
+.pdx-intro .acc b{font:400 clamp(20px,1.7vw,26px)/1.2 var(--f-display);letter-spacing:-.01em}
+.pdx-intro .acc .en{font:500 12px/1.2 var(--f-mono);letter-spacing:.04em;color:var(--muted);text-align:right}
+@media (max-width:860px){.pdx-intro-in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.pdx-intro .acc li{grid-template-columns:44px minmax(0,1fr);gap:12px}.pdx-intro .acc .n{display:none}.pdx-intro .acc .en{grid-column:2;text-align:left;margin-top:-8px}}
+/* 함께 보면 좋은 것 — 사진이 없는 곳은 아이콘 판 */
+.pdx-rel .ph.ic{display:grid;place-items:center;background:#fbf8f2;color:#f15b2b}
+.pdx-rel .ph.ic svg{width:52px;height:52px}
+/* 마무리 띠 — 사진 대신 핀 격자(<EndPins>) */
+.end.pins{background:#0b0d0e}
+.end .end-pins{position:absolute;inset:0;width:100%;height:100%}
+.end.pins .end-blur{display:none}
+.pdx-intro .acc .ic svg{stroke-width:2.2}

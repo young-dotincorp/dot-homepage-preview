@@ -7,7 +7,7 @@ import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OLD = 'https://www.dotincorp.com/ko/'
 TW = 'https://tactileworlds.com'
-V_CSS, V_JS = '1209e', '1208h'
+V_CSS, V_JS = '1209f', '1208h'
 
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 BASE_HEAD = src[:src.index('<main')]
@@ -63,17 +63,30 @@ def SectionHead(chip, hid, title, lead='', sweep=False, extra=''):   # <SectionH
       {lead_html}
     </div>'''
 
-def CtaBand(hid, title, lead, buttons, img, pos='70% 50%'):         # <CtaBand>
+def EndPins(word='dot'):                                             # <EndPins> — 사진이 없는 마무리 띠 바탕: 핀 격자 + 주황으로 올라온 점자(⠙⠕⠞ dot)
+    BR = {'d': (1, 4, 5), 'o': (1, 3, 5), 't': (2, 3, 4, 5)}
+    s, ox, oy, dots = 24, 46, 9, []
+    for i, ch in enumerate(word):
+        for n in BR[ch]:
+            col, row = (0 if n <= 3 else 1), (n - 1) % 3
+            dots.append(f'<circle cx="{(ox + i * 3 + col) * s + 12}" cy="{(oy + row) * s + 12}" r="6"/>')
+    return ('<svg class="end-bg end-pins" viewBox="0 0 1600 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+            '<defs><pattern id="endPin" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="2.2" fill="#fff" fill-opacity=".14"/></pattern></defs>'
+            f'<rect width="1600" height="680" fill="url(#endPin)"/><g fill="#ff4f00">{"".join(dots)}</g></svg>')
+
+
+def CtaBand(hid, title, lead, buttons, img, pos='70% 50%'):         # <CtaBand> — img=None 이면 사진 대신 핀 격자(EndPins). 같은 사진을 여러 쪽에 되풀이하지 않기 위해(12/09)
     bs = ''.join(f'<a class="btn {"btn-light" if i == 0 else "btn-ghost"}" href="{h}"{link_attrs(h)}>{e(t)}{"<span class=sr>(새 창)</span>" if h.startswith("http") else ""}</a>' for i, (t, h) in enumerate(buttons))
+    bg = EndPins() if img is None else f'<img class="end-bg" src="{img}" alt="" aria-hidden="true" loading="lazy" width="1920" height="1080" style="object-position:{pos}">'
     return f'''  <section class="sol-end hub-end" aria-labelledby="{hid}">
-    <div class="end media">
+    <div class="end media{' pins' if img is None else ''}">
       <div class="copy">
         <h2 id="{hid}">{title}</h2>
         <p>{lead}</p>
         <div class="actions">{bs}</div>
         <span class="contact">TEL 02-864-1113 · info@dotincorp.com</span>
       </div>
-      <img class="end-bg" src="{img}" alt="" aria-hidden="true" loading="lazy" width="1920" height="1080" style="object-position:{pos}">
+      {bg}
       <div class="end-blur" aria-hidden="true"></div>
       <div class="end-shade" aria-hidden="true"></div>
     </div>
