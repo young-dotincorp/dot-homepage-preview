@@ -8,7 +8,7 @@ src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
 # 제품 페이지 전용 스크립트(FAQ·이야기 탭)는 빼고 site.js 만 남긴다
-FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1209b" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/iso-ill.js?v=1208a"></script>\n<script src="assets/dotcell-ill.js?v=1208b"></script>\n<script src="assets/mega.js?v=1208r" defer></script>\n</body>\n</html>\n'
+FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1209b" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/iso-ill.js?v=1208a"></script>\n<script src="assets/dotcell-ill.js?v=1208b"></script>\n<script src="assets/mega.js?v=1209a" defer></script>\n</body>\n</html>\n'
 HEAD = re.sub(r'<title>.*?</title>', '<title>닷 셀 · Dot Inc. (시안)</title>', HEAD)
 HEAD = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="소재의 혁신으로 사이즈도 줄이고 가격까지 낮춘 차세대 촉각 셀, 닷 셀."', HEAD)
 
