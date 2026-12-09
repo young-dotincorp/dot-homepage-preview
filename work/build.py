@@ -33,5 +33,5 @@ print(len(out), out.count('aria-current="page"'), out.count('{{'))
 
 s=open('tactileworlds.html').read()
 a=s.index('<h2 id="endTitle">');e=s.index('<span class="contact">',a)
-s=s[:a]+'<h2 id="endTitle">세상의 모든 그림을<br>손끝으로</h2>\n        <p>Tactile Worlds 사용료는 없습니다. AI는 이미 쓰고 있는 것을 그대로 씁니다.</p>\n        <div class="actions"><a class="btn btn-light" href="https://tactileworlds.com" target="_blank" rel="noopener">Tactile Worlds 가기</a><a class="btn btn-ghost" href="https://www.dotincorp.com/ko/contact" target="_blank" rel="noopener">도입 문의</a></div>\n        '+s[e:]
+s=s[:a]+'<h2 id="endTitle">세상의 모든 그림을<br>손끝으로</h2>\n        <p>Tactile Worlds 사용료는 없습니다. AI는 이미 쓰고 있는 것을 그대로 씁니다.</p>\n        <div class="actions"><a class="btn btn-light" href="https://tactileworlds.com" target="_blank" rel="noopener">Tactile Worlds 가기</a><a class="btn btn-ghost" href="contact.html?type=b2b">도입 문의</a></div>\n        '+s[e:]
 open('tactileworlds.html','w').write(s)
