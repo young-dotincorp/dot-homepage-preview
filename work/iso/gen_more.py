@@ -32,10 +32,7 @@ SYM = ('<polygon points="38.3 17.05 38.3 39.65 55.3 39.65 55.3 62.25 77.9 62.25 
 I = Iso(4.2)
 W, D, Hh = 24, 44, 26
 I.poly([(-4, -4, 0), (W + 4, -4, 0), (W + 4, D + 6, 0), (-4, D + 6, 0)], '#ebe8e2', 'none', 0)
-for xx in (5, W - 5):                                        # 아래 다리(핀 단자)
-    for yy in (D - 3,):
-        I.line((xx, yy + 2, 0), (xx, yy + 2, 2.5), INK, 1.6)
-I.box(0, W, 0, D, 2.5, Hh, top=DARK2, front=DARK, side='#1f1f21')
+I.box(0, W, 0, D, 0, Hh, top=DARK2, front=DARK, side='#1f1f21')
 raised = {(0, 0), (1, 1), (0, 2)}
 for j in range(4):
     for i in range(2):
@@ -85,8 +82,7 @@ for c in range(14):
     for r in range(2):
         hot = c in (6, 7) and r == 0
         I.dot((60 + c * 6, 100 + r * 4, 8), 1.5 if hot else .8, ACC if hot else '#9a9893')
-I.line((150, 62, 10), (160, 92, 4), INK, 1.2)
-open('dev-iso.svg', 'w').write(svg(I, '개발자 허브 선화. 세워 둔 코드 창에 주황 꺾쇠 기호가 있고, 앞에 놓인 닷 모듈과 선으로 이어져 있습니다.'))
+open('dev-iso.svg', 'w').write(svg(I, '개발자 허브 선화. 세워 둔 코드 창에 주황 꺾쇠 기호가 있고, 앞에 닷 모듈이 놓여 있습니다.'))
 
 # 4) 설치 사례 — 바닥 판(동네 지도) 위에 키오스크 세 대와 주황 위치 핀
 I = Iso(1.55)
