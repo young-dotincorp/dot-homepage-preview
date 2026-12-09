@@ -291,7 +291,7 @@
 }
 @media (max-width:860px){
   .ptitle .rail.pt-in,.chero2 .rail{grid-template-columns:1fr}
-  .lib{grid-template-columns:1fr}
+  .lib{grid-template-columns:minmax(0,1fr)}.lib-side{min-width:0}
   .lib-side{border-right:0;border-bottom:1px solid var(--line);padding-top:24px;padding-bottom:16px}
   .lib-side .in{position:static}
   .lib-side ul{flex-direction:row;flex-wrap:wrap;gap:8px}
