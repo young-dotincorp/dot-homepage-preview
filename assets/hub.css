@@ -655,3 +655,5 @@
 .pdx-tech .note,.pdx-stat .cap,.pdx-intro .sub,.pdx-intro .body{text-wrap:balance}
 /* 바로가기 판이 본문 끝일 때 바닥글과 붙지 않게(12/09) — 다른 마지막 구역과 같은 아래 여백 */
 main > .hub-ql:last-child{padding-bottom:clamp(72px,11vh,128px)}
+/* 세로로 긴 선화(키오스크)는 판 높이를 더 써서 다른 카드와 크기를 맞춤(12/09) */
+.pdx-rel .ph.ill img[src*="kiosk-iso"]{top:3%;height:94%}
