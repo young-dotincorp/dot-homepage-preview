@@ -17,7 +17,7 @@ var MENU={
         {t:'로보틱스 액추에이터 랩',d:'정밀 액추에이터로 만드는 로봇의 손과 촉각 인터페이스',h:OLD+'product/robotics'},
         {t:'닷 햅틱스 랩',d:'햅틱 기술의 새로운 가능성을 탐구하는 연구 센터',h:OLD+'product/haptics'}]},
       {t:'생활 · 공공',items:[
-        {t:'네모닉 닷',d:'음성으로 말하면 점자 라벨을 출력하는 프린터',h:OLD+'product/nemonic-dot'},
+        {t:'네모닉 닷',d:'음성으로 말하면 점자 라벨을 출력하는 프린터',h:'nemonic.html'},
         {t:'배리어프리 키오스크',d:'촉각·점자, 수어와 음성 안내를 갖춘 키오스크',h:'kiosk.html'}]},
       {t:'도입',items:[
         {t:'기업 도입 (B2B)',h:'partners.html'},

@@ -60,15 +60,30 @@ A('signage',function(svg,K){var k=kiosk(svg,K,{w:170,h:250,sh:150,n:2,cy:216});
   return function(t){var hi=Math.floor(Math.max(0,t-.3)/.35)%5;rows.forEach(function(e,i){var on=t>.3&&t<1.9&&i===hi;e.setAttribute('stroke',on?K.DOT:K.SOFT)});
     play(K,k,'#3',t,1.9,.5);ch.set(t<.3?'':t<1.9?'층별 안내':'3층')}});
 
-/* 안내 키오스크 — 지도에서 길을 찾고 출구 번호가 점자로 */
+/* 안내 키오스크 — 층 안내도에서 지금 위치 → 출구까지 길이 그려지고, 출구 번호가 점자로.
+   안내도는 화면 안 여백 8 안쪽에만(방 5칸 · 복도 2줄). 길은 복도 가운데 선을 그대로 따라간다. */
 A('guide',function(svg,K){var k=kiosk(svg,K,{w:230,h:210,sh:100,n:2});
-  var g=k.top,x0=k.sx+16,y0=k.sy+14;
-  [[0,30,80,30],[80,30,80,70],[80,70,170,70],[40,0,40,30],[130,70,130,90]].forEach(function(l){K.E('line',{x1:x0+l[0],y1:y0+l[1],x2:x0+l[2],y2:y0+l[3],stroke:K.SOFT,'stroke-width':1,'vector-effect':'non-scaling-stroke'},g)});
-  var dot=K.E('circle',{cx:x0,cy:y0+30,r:5,fill:'none',stroke:K.DOT,'stroke-width':1.5,'vector-effect':'non-scaling-stroke'},g);
-  var path=[[0,30],[80,30],[80,70],[170,70]];
+  var g=k.top,x0=k.sx,y0=k.sy,W=k.sw,H=k.sh,pad=8,cy=y0+48,cx=x0+104;
+  function ln(a,b,c,d,o){return K.E('line',Object.assign({x1:a,y1:b,x2:c,y2:d,stroke:K.SOFT,'stroke-width':1,'vector-effect':'non-scaling-stroke'},o||{}),g)}
+  /* 방: 위 3칸 · 아래 2칸(복도 너비 14) */
+  [[pad,pad,56,cy-7-y0-pad],[pad+62,pad,62,cy-7-y0-pad],[pad+130,pad,W-pad*2-130,cy-7-y0-pad],
+   [pad,cy+7-y0,cx-7-x0-pad,H-pad-(cy+7-y0)],[cx+7-x0,cy+7-y0,W-pad-(cx+7-x0),H-pad-(cy+7-y0)]]
+   .forEach(function(r){K.rr(g,x0+r[0],y0+r[1],r[2],r[3],4,{stroke:K.SOFT})});
+  /* 출구 표시(아래 복도 끝) */
+  var ex=K.rr(g,cx-8,y0+H-pad-2,16,4,2,{stroke:K.INK});
+  /* 길: 지금 위치(왼쪽 복도) → 갈림길 → 아래 출구 */
+  var P=[[x0+pad+10,cy],[cx,cy],[cx,y0+H-pad-4]],L=0,seg=[];for(var i=1;i<P.length;i++){var d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(d);L+=d}
+  var route=K.E('polyline',{points:'',fill:'none',stroke:K.DOT,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'},g);
+  K.E('circle',{cx:P[0][0],cy:P[0][1],r:3.5,fill:K.INK},g);
+  var head=K.E('circle',{cx:P[0][0],cy:P[0][1],r:4.5,fill:'#fff',stroke:K.DOT,'stroke-width':1.5,'vector-effect':'non-scaling-stroke'},g);
   var ch=K.chip(svg,210,384,'');
-  return function(t){var p=Math.max(0,Math.min(1,(t-.3)/1.5))*3,i=Math.min(2,Math.floor(p)),f=p-i,a=path[i],b=path[i+1];
-    dot.setAttribute('cx',x0+a[0]+(b[0]-a[0])*f);dot.setAttribute('cy',y0+a[1]+(b[1]-a[1])*f);
+  return function(t){var p=Math.max(0,Math.min(1,(t-.3)/1.5)),d=p*L,a=0,i=0;
+    while(i<seg.length-1&&d>a+seg[i]){a+=seg[i];i++}var f=seg[i]?Math.min(1,(d-a)/seg[i]):0;
+    /* 지나온 길만 그린다(점선 길이 계산은 눕힌 좌표에서 어긋나서 점을 직접 잇는다) */
+    var hx=P[i][0]+(P[i+1][0]-P[i][0])*f,hy=P[i][1]+(P[i+1][1]-P[i][1])*f;
+    route.setAttribute('points',P.slice(0,i+1).concat([[hx,hy]]).map(function(q){return q.join(',')}).join(' '));
+    head.setAttribute('cx',hx);head.setAttribute('cy',hy);
+    ex.setAttribute('stroke',p>=1?K.DOT:K.INK);
     play(K,k,'#2',t,1.9,.5);ch.set(t<.3?'':t<1.9?'길 찾는 중':'2번 출구')}});
 
 IsoIll.run();
