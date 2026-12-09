@@ -7,7 +7,7 @@ import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OLD = 'https://www.dotincorp.com/ko/'
 TW = 'https://tactileworlds.com'
-V_CSS, V_JS = '1209f', '1208h'
+V_CSS, V_JS = '1209g', '1208h'
 
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 BASE_HEAD = src[:src.index('<main')]

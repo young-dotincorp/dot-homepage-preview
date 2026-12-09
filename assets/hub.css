@@ -645,3 +645,7 @@
 .end .end-pins{position:absolute;inset:0;width:100%;height:100%}
 .end.pins .end-blur{display:none}
 .pdx-intro .acc .ic svg{stroke-width:2.2}
+/* 함께 보면 좋은 것 — 제품 선화(work/iso) 판: 사진과 섞어 쓰는 일러스트(12/09 사진 · 일러스트 병행 기준) */
+.pdx-rel .ph.ill{position:relative;background:#f6f5f2}
+.pdx-rel .ph.ill img{position:absolute;left:8%;top:8%;width:84%;height:84%;object-fit:contain}
+.pdx-rel a:hover .ph.ill img{transform:scale(1.04)}

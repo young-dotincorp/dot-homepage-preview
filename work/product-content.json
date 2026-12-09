@@ -177,7 +177,7 @@
     "Barrier-free Kiosk",
     "점자로 읽는 무인 안내 단말기.",
     "kiosk.html",
-    "assets/prd-kiosk.webp"
+    "assets/kiosk-iso.svg"
    ],
    [
     "개발자 허브",
@@ -333,7 +333,7 @@
     "Dot Module 2.0",
     "키오스크에 넣는 디지털 점자 부품.",
     "module.html",
-    "assets/prd-module.webp"
+    "assets/module-iso.svg"
    ],
    [
     "Tactile Worlds",
@@ -508,7 +508,7 @@
     "Dot Module 2.0",
     "키오스크에 넣는 디지털 점자 부품.",
     "module.html",
-    "assets/prd-module.webp"
+    "assets/module-iso.svg"
    ],
    [
     "배리어프리 키오스크",

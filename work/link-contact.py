@@ -12,6 +12,10 @@ TYPE = [  # 버튼 글자 → 문의 유형(contact.html 의 radio value)
 ]
 ARROW = '<svg aria-hidden="true" class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg>'
 A = re.compile(r'<a([^>]*?) href="' + re.escape(OLD) + r'"([^>]*)>(.*?)</a>', re.S)
+# 메인(index) 안 «도입 문의 · 파트너십 문의» 버튼(class btn)도 같은 페이지 #contact 대신 문의 페이지로(12/09 영훈 님).
+#   전체 메뉴 «도입·제휴 문의»(f-contact) · KO / EN 은 메인 맨 아래 문의 구역으로 두는 것이라 그대로.
+B = re.compile(r'<a class="(btn [^"]*)" href="#contact">([^<]*)</a>')
+TYPE.insert(0, ('파트너십', 'dev'))
 
 
 def kind(text):
@@ -42,6 +46,8 @@ def main():
     for f in files:
         s = open(f, encoding='utf8').read()
         n = A.sub(fix, s)
+        if f.endswith('index.html'):
+            n = B.sub(lambda m: f'<a class="{m.group(1)}" href="contact.html' + (f'?type={kind(m.group(2))}' if kind(m.group(2)) else '') + f'">{m.group(2)}</a>', n)
         if OLD + '"' in n:
             print('남음', f); left += 1
         if n != s:
