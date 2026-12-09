@@ -657,3 +657,5 @@
 main > .hub-ql:last-child{padding-bottom:clamp(72px,11vh,128px)}
 /* 세로로 긴 선화(키오스크)는 판 높이를 더 써서 다른 카드와 크기를 맞춤(12/09) */
 .pdx-rel .ph.ill img[src*="kiosk-iso"]{top:3%;height:94%}
+/* 제품 페이지 구역 머리 오른쪽 설명: 460px 상한을 풀어 단 폭만큼 한 줄로 쓰고, 좁아지면 낱말 단위로 넘김(12/09) */
+[class*="pdx-"] .split > :last-child{max-width:none}
