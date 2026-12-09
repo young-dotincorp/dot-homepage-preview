@@ -1,0 +1,65 @@
+# work/link-old.py — 옛 홈페이지(dotincorp.com) 링크 중 우리 페이지가 생긴 것을 우리 페이지로 돌린다(12/09). 되풀이해도 안전.
+#   문의(/ko/contact)는 유형을 고르는 일이 있어 link-contact.py 가 따로 맡는다.
+#   우리 페이지로 바뀐 링크는 같은 창: target · rel · (새 창) 읽기 글자를 빼고 ↗ 화살표를 → 로.
+#   예외: 양식 안 동의 문구의 개인정보처리방침 링크는 쓰던 내용을 잃지 않게 새 창을 그대로 둔다(KEEP_NEW).
+#   아직 우리 페이지가 없는 링크(제품 상세 · 베로니카 · 스크린리더 · B2G · 사례 · 스토리 · IR/뉴스 상세)는 그대로 — HP-next 3-A 표.
+#   python3 work/link-old.py           # 바꾸기
+#   python3 work/link-old.py --check   # 바꿀 것이 남았으면 종료 코드 1
+import glob, re, os, sys
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+OLD = 'https://www.dotincorp.com'
+MAP = {  # 옛 주소 → 우리 주소. 페이지별 예외는 PAGE 에
+    '/ko/privacy': 'privacy.html',
+    '/ko/terms': 'terms.html',
+    '/ko/career': 'careers.html',
+    '/ko/customer/reseller': 'partners.html#resellers',
+    '/ko/service/veronica': 'software.html',
+}
+PAGE = {  # (파일, 옛 주소) → 우리 주소 · None 이면 그대로 둠
+    ('careers.html', '/ko/career'): '#apply',              # 채용 페이지 안에서는 지원서로
+    ('partners.html', '/ko/customer/reseller'): None,       # 구매처 연락처(전화 · 메일)는 아직 옛 페이지에만 있음
+    ('software.html', '/ko/service/veronica'): None,       # 베로니카 상세 페이지는 아직 없음
+}
+LABEL = {('careers.html', '#apply'): ('인재채용 페이지', '지원서 쓰기')}  # 같은 쪽으로 바뀌어 뜻이 달라진 버튼 이름(시안 문구)
+A = re.compile(r'<a([^>]*?) href="' + re.escape(OLD) + r'(/[a-z]{2}/[^"#?]*)"([^>]*)>(.*?)</a>', re.S)
+
+
+def fixer(f):
+    page = os.path.basename(f)
+    def fix(m):
+        pre, path, post, inner = m.groups()
+        if path not in MAP:
+            return m.group(0)
+        new = PAGE.get((page, path), MAP[path])
+        if new is None:
+            return m.group(0)
+        attrs = pre + post
+        keep = path == '/ko/privacy' and '(새 창)' in inner
+        if not keep:
+            attrs = attrs.replace(' target="_blank"', '').replace(' rel="noopener"', '')
+            inner = re.sub(r'\s*<span class="?sr"?>\(새 창\)</span>', '', inner)
+            inner = inner.replace('#i-arrow-up-right', '#i-arrow-right')
+        if (page, new) in LABEL:
+            a, b = LABEL[(page, new)]
+            inner = inner.replace(a, b)
+        return f'<a{attrs} href="{new}">{inner}</a>'
+    return fix
+
+
+def main():
+    check = '--check' in sys.argv
+    files = sorted(set(glob.glob('*.html') + glob.glob('work/*.html') + glob.glob('work/parts/*.html')))
+    n = 0
+    for f in files:
+        s = open(f, encoding='utf8').read()
+        t = A.sub(fixer(f), s)
+        if t != s:
+            n += 1
+            print(('다름 ' if check else 'old-link ') + f)
+            if not check:
+                open(f, 'w', encoding='utf8').write(t)
+    sys.exit(1 if (check and n) else 0)
+
+
+if __name__ == '__main__':
+    main()
