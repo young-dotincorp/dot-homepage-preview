@@ -12,7 +12,7 @@ RAW = open('work/parts/header.html', encoding='utf8').read()
 HEAD = RAW.split('<!-- header-inner -->', 1)[1].lstrip('\n').split('<!-- /header-inner -->', 1)[0].rstrip() + '\n'
 FMENU = RAW.split('<!-- fmenu -->\n', 1)[1].split('\n<!-- /fmenu -->', 1)[0]
 SECTION = {  # 페이지 → 주 메뉴 갈래 (sync-footer.py 의 SECTION 과 같게. 주 메뉴에 없는 contact 는 전체 메뉴 Support 에만 표시)
-    'products.html': 'products.html', 'dotpadx.html': 'products.html', 'dotcell.html': 'products.html', 'module.html': 'products.html',
+    'products.html': 'products.html', 'dotpadx.html': 'products.html', 'dotcell.html': 'products.html', 'module.html': 'products.html', 'kiosk.html': 'products.html',
     'software.html': 'software.html', 'tactileworlds.html': 'tactileworlds.html', 'solutions.html': 'solutions.html',
     'company.html': 'company.html', 'news.html': 'company.html', 'ir.html': 'company.html',
     'partners.html': 'company.html', 'careers.html': 'company.html',
