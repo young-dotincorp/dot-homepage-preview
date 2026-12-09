@@ -170,7 +170,7 @@
     "Dot Cell",
     "세계에서 가장 작고 가벼운 촉각 액추에이터.",
     "dotcell.html",
-    "assets/dotcell-act-poster.jpg"
+    "assets/dotcell-iso.svg"
    ],
    [
     "배리어프리 키오스크",
@@ -184,7 +184,7 @@
     "Developers",
     "연결 방식과 데이터 형식 안내.",
     "developers.html",
-    "icon:code"
+    "assets/dev-iso.svg"
    ]
   ]
  },
@@ -340,14 +340,14 @@
     "Tactile Worlds",
     "촉각 그래픽을 찾고 만들고 나누는 곳.",
     "tactileworlds.html",
-    "assets/tw-frame-tib.webp"
+    "assets/tw-iso.svg"
    ],
    [
     "설치 사례",
     "Use cases",
     "전국에 설치된 닷 배리어프리 키오스크.",
     "https://www.dotincorp.com/ko/usecase",
-    "icon:map-pin"
+    "assets/usecase-iso.svg"
    ]
   ]
  },
@@ -390,8 +390,31 @@
   "intro": {
    "chip": "Why it matters",
    "title": "네모닉 닷이 필요한 이유",
-   "text": "네모닉 닷은 음성으로 말하면 점자 라벨을 바로 만들어 주는 세계 최초의 음성 점자 라벨 제작기입니다.",
-   "sub": "전 세계 약 2.2억 명의 시각장애인에게 맞춤 처방전, 수업 · 업무 자료, 임시 표지판처럼 가장 필요한 정보에는 대부분 점자가 없습니다. 네모닉 닷은 직원과 사용자 누구나 쉽고 빠르게 라벨을 만들어, 더 안전하고 당당하게 길을 찾고 구분하게 합니다."
+   "head": "네모닉 닷은 음성으로 말하면 점자 라벨을 바로 만들어 주는 세계 최초의 음성 점자 라벨 제작기입니다.",
+   "acc_title": "점자가 빠지기 쉬운 정보",
+   "access": [
+    [
+     "pill",
+     "맞춤 처방전",
+     "Prescriptions"
+    ],
+    [
+     "book",
+     "수업 자료",
+     "Class materials"
+    ],
+    [
+     "file-text",
+     "업무 자료",
+     "Work documents"
+    ],
+    [
+     "sign-right",
+     "임시 표지판",
+     "Temporary signs"
+    ]
+   ],
+   "text": "전 세계 약 2.2억 명의 시각장애인에게 맞춤 처방전, 수업 · 업무 자료, 임시 표지판처럼 가장 필요한 정보에는 대부분 점자가 없습니다. 네모닉 닷은 직원과 사용자 누구나 쉽고 빠르게 라벨을 만들어, 더 안전하고 당당하게 길을 찾고 구분하게 합니다."
   },
   "stat": {
    "id": "pharmacy",
@@ -501,7 +524,7 @@
     "Dot Cell",
     "세계에서 가장 작고 가벼운 촉각 액추에이터.",
     "dotcell.html",
-    "assets/dotcell-act-poster.jpg"
+    "assets/dotcell-iso.svg"
    ],
    [
     "닷 모듈 2.0",
@@ -515,7 +538,7 @@
     "Barrier-free Kiosk",
     "점자로 읽는 무인 안내 단말기.",
     "kiosk.html",
-    "assets/prd-kiosk.webp"
+    "assets/kiosk-iso.svg"
    ]
   ]
  }
