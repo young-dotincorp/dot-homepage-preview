@@ -39,6 +39,10 @@
 .f-nav .t .tu { background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 3px no-repeat; padding-bottom: 4px; transition: background-size .45s cubic-bezier(.22,1,.36,1); }
 .f-nav a:hover .t .tu, .f-nav a:focus-visible .t .tu { background-size: 100% 3px; }
 @media (prefers-reduced-motion: reduce){ .f-nav .t .tu { transition: none; } }
+/* <Media> 멈춤 버튼(.vctl) 기본 — 유리 원 44px, 영상 틀 오른쪽 아래(12/09 · 한 벌). 마무리 띠는 아래 .end > .vctl 이 위치만 바꾼다 */
+.vctl { position: absolute; right: var(--g); bottom: 24px; z-index: 2; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); background: rgba(0,0,0,.28); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.vctl:hover { background: rgba(0,0,0,.45); }
+.vctl:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 /* 마무리 띠 영상 멈춤 버튼 — 페이지마다 같은 모양(유리 원) */
 .end > .vctl { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); background: rgba(0,0,0,.28); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .end > .vctl:hover { background: rgba(0,0,0,.45); }
