@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>디자인 기준 · Dot Inc. (시안)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1208v">
+<link rel="stylesheet" href="assets/site.css?v=1209a">
 <style>
 /* 디자인 기준 안내 페이지 — 이 페이지만의 보조 스타일(견본 칸·표). 부품 자체는 모두 site.css */
 :root{--g:var(--gut)}
@@ -130,7 +130,7 @@ a{color:inherit}
   <!-- 레이아웃: 화면 가득 영상(Figure) -->
   <section id="p-layout" aria-labelledby="h-la" style="border-top:1px solid rgba(14,17,19,.08)">
     <div class="rail"><div class="split" style="padding-top:clamp(56px,9vh,112px);padding-bottom:clamp(32px,5vh,56px)"><div><span class="chip-o">Layout</span><h2 id="h-la" data-words>레이아웃 다섯 가지</h2></div><p>① 나뉜 머리(.split) ② 색인 구역(.idx — 지금 이 페이지) ③ 화면 가득 사진·영상(Figure 장) ④ aura 배경 위 판 ⑤ 사진 띠. 모두 가는 세로선 틀(.rail, 최대 1408) 안에 섭니다.</p></div></div>
-    <figure class="sg-full"><video src="assets/kv-clip.mp4" muted loop playsinline preload="none" data-auto aria-label="닷패드를 읽는 학생 영상"></video><figcaption>③ 화면 가득 영상 — 글자 효과 없음, 보일 때만 재생</figcaption></figure>
+    <figure class="sg-full"><video src="assets/kv-clip.mp4" muted loop playsinline preload="none" data-auto aria-label="닷패드를 읽는 학생 영상"></video><button class="vctl" type="button" aria-label="견본 영상 멈춤"></button><figcaption>③ 화면 가득 영상(&lt;Media&gt;) — 글자 효과 없음, 보일 때만 재생, 오른쪽 아래 멈춤 버튼</figcaption></figure>
   </section>
 
   <!-- 부품 -->
@@ -224,7 +224,7 @@ a{color:inherit}
 box.getAttribute('data-sw').split(' ').forEach(function(v){var val=cs.getPropertyValue(v).trim(),d=document.createElement('div'),i=document.createElement('i');i.style.background='var('+v+')';
 var b=document.createElement('b');b.textContent=v;var s=document.createElement('span');s.textContent=val.length>40?val.slice(0,40)+'…':val;d.append(i,b,s);box.appendChild(d);});})();
 </script>
-<script src="assets/site.js?v=1208u" defer></script>
+<script src="assets/site.js?v=1209a" defer></script>
 <script src="assets/footer.js?v=1208a" defer></script>
 <script src="assets/mega.js?v=1208r" defer></script>
 </body></html>
