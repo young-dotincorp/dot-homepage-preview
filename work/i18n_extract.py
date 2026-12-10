@@ -29,6 +29,7 @@ RAW = {'script', 'style'}
 INLINE = {'a', 'b', 'strong', 'em', 'span', 'br', 'sup', 'sub', 'small', 'mark', 'u', 's', 'code', 'abbr', 'time', 'kbd', 'q', 'cite', 'dfn', 'wbr', 'bdi'}
 ATTRS = ('alt', 'aria-label', 'title', 'placeholder')
 META_NAMES = {'description', 'og:title', 'og:description', 'twitter:title', 'twitter:description'}
+SKIP = {'admin.html'}           # 관리자 시안 — 사이트 페이지가 아니다
 HANGUL = re.compile(r'[가-힣ㄱ-ㅎㅏ-ㅣ]')
 TEMPLATE = re.compile(r'^\s*\{\{.*\}\}\s*$', re.S)
 WORDY = re.compile(r'[^\W\d_]', re.U)          # 글자(어느 말이든)가 하나라도 있어야 문구로 친다
@@ -305,7 +306,7 @@ def script_hangul(tree, src):
 
 
 def pages():
-    return sorted(f for f in os.listdir(ROOT) if f.endswith('.html'))
+    return sorted(f for f in os.listdir(ROOT) if f.endswith('.html') and f not in SKIP)
 
 
 def main():
