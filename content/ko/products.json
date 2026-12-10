@@ -14,7 +14,7 @@
  "find.1": "<span class=\"chip-o\">Find a product</span>",
  "findTitle.1": "쓰임새로 찾기",
  "find.2": "교실과 집, 일터와 공공시설까지. 쓰임새를 고르면 맞는 제품만 남습니다.",
- "find@data-noun.1": "제품 ",
+ "find@data-fmt.1": "제품 {n}개",
  "find@aria-label.1": "쓰임새로 거르기",
  "find.3": "전체<span class=\"n\" aria-hidden=\"true\">8</span><span class=\"sr\"> (8개)</span>",
  "find.4": "교육<span class=\"n\" aria-hidden=\"true\">3</span><span class=\"sr\"> (3개)</span>",
