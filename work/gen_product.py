@@ -11,7 +11,7 @@ import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_hub as H
 e, DRAFT, ROOT, CtaBand, SectionHead = H.e, H.DRAFT, H.ROOT, H.CtaBand, H.SectionHead
-ILL_V = '1209e'
+ILL_V = '1210a'
 
 # Tabler 아이콘(이 생성기에서만 쓰는 것 · path 그대로). 공용 스프라이트(assets/icons.svg)에 없는 것만 여기
 TI = {

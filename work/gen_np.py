@@ -204,15 +204,15 @@ news_main = f"""  <section class="nh" aria-labelledby="nTitle">
   </section>"""
 news_js = """<script>
 /* 더 보기(Load More) — 6장씩. 연도 거르기를 바꾸면 처음 6장부터 */
-(function(){var list=document.getElementById('arch');if(!list)return;var step=+list.dataset.step||6,items=[].slice.call(list.children),btn=document.querySelector('.lm-btn'),wrap=btn.parentNode,cnt=wrap.querySelector('.lm-n'),live=document.getElementById('archLive'),bar=document.querySelector('.yr-chips'),year='all',shown=0;
+(function(){function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}var list=document.getElementById('arch');if(!list)return;var step=+list.dataset.step||6,items=[].slice.call(list.children),btn=document.querySelector('.lm-btn'),wrap=btn.parentNode,cnt=wrap.querySelector('.lm-n'),live=document.getElementById('archLive'),bar=document.querySelector('.yr-chips'),year='all',shown=0;
 function pool(){return items.filter(function(li){return year==='all'||li.dataset.y===year;});}
 function render(add){var p=pool(),from=shown;shown=Math.min(p.length,add?shown+step:step);
   items.forEach(function(li){li.hidden=true;li.classList.remove('in');});
   p.slice(0,shown).forEach(function(li,i){li.hidden=false;if(add&&i>=from){li.style.setProperty('--i',i-from);li.classList.add('in');}});
   wrap.hidden=shown>=p.length;cnt.textContent=shown+' / '+p.length;
-  if(add&&p[from]){p[from].querySelector('a').focus({preventScroll:true});live.textContent=(shown-from)+'건을 더 보여 드립니다. '+p.length+'건 중 '+shown+'건';}}
+  if(add&&p[from]){p[from].querySelector('a').focus({preventScroll:true});live.textContent=T('{a}건을 더 보여 드립니다. {b}건 중 {c}건',{a:shown-from,b:p.length,c:shown});}}
 btn.addEventListener('click',function(){render(true);});
-bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});year=b.dataset.y;shown=0;render(false);live.textContent=b.firstChild.textContent.trim()+' '+pool().length+'건';});
+bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});year=b.dataset.y;shown=0;render(false);live.textContent=T('{c} {n}건',{c:b.firstChild.textContent.trim(),n:pool().length});});
 render(false);})();
 </script>"""
 
@@ -513,12 +513,12 @@ part_main = f"""  <section class="sh aura p-hero" aria-labelledby="pTitle">
 {end_html}"""
 
 res_js = """<script>
-(function(){
+(function(){function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
   var bar=document.querySelector('[data-filter="#ctys"]'),q=document.getElementById('rsQ'),items=[].slice.call(document.querySelectorAll('#ctys .rc')),groupsEl=[].slice.call(document.querySelectorAll('#ctys .rg')),live=document.getElementById('rLive'),none=document.getElementById('rsNone'),reg='all';
   items.forEach(function(it){it._t=it.textContent.toLowerCase();});
   function run(){var s=(q.value||'').trim().toLowerCase(),n=0,c=0;
     items.forEach(function(it){var on=(reg==='all'||it.dataset.k===reg)&&(!s||it._t.indexOf(s)>-1);it.hidden=!on;if(on){c+=+(it.dataset.n||1);n+=+(it.dataset.c||1);}});
-    groupsEl.forEach(function(g){g.hidden=!g.querySelector('.rc:not([hidden])');});none.hidden=c>0;live.textContent=c?('나라 '+c+'곳, 유통사 '+n+'곳'):'찾는 구매처가 없습니다';}
+    groupsEl.forEach(function(g){g.hidden=!g.querySelector('.rc:not([hidden])');});none.hidden=c>0;live.textContent=c?T('나라 {c}곳, 유통사 {n}곳',{c:c,n:n}):T('찾는 구매처가 없습니다');}
   bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});reg=b.dataset.k;run();});
   q.addEventListener('input',run);
