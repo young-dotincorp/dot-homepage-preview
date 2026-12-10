@@ -536,3 +536,53 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 @media (prefers-reduced-motion:reduce){.mg-panel,.mg-panel .mg-col,.mg-panel .mg-feat,.mg-panel .mg-all,.mg-panel.mg-out{animation:none}.fhead{transition:none}}
 /* 12/08 — 쪽 머리 오른쪽 글 앞 세로선(.lined) 없앰: 글만 남김 */
 html .lined{border-left:0;padding-left:0}
+/* ▼ 페이지 공통 바탕(<body class="pb"> 페이지만) — 생성됨: 원본 work/page-base.css 를 고치고 python3 work/sync-all.py 를 돌린다. 여기서 고치지 않는다. */
+/* 페이지 공통 바탕 — 모든 시안 페이지 <style> 맨 앞에 넣음(build-*.py). solutions.html · tactileworlds 와 같은 값.
+   assets/site.css 가 머리·바닥·.rail·.split·.chip-o·.obtn·.btn·.idx·.tile·.up·글자 효과·마무리 띠(.end)를 맡고, 여기는 바탕·변수·공통 작은 부품만. */
+:root:where(:has(> body.pb)){--line:rgba(14,17,19,.1);--ease-out:cubic-bezier(.22,1,.36,1);--g:var(--gut)}
+:where(.pb, .pb *){box-sizing:border-box}
+html:where(:has(> body.pb)){scroll-behavior:smooth}
+body:where(.pb){margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+:where(.pb) img,:where(.pb) video{display:block;max-width:100%}
+:where(.pb) a{color:inherit}
+:where(.pb) :focus-visible{outline:2px solid #2f7bff;outline-offset:3px;border-radius:6px}
+:where(.pb) .skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:50}:where(.pb) .skip:focus{left:8px}
+:where(.pb) svg.ti{flex:none}
+:where(.pb) .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 나뉜 첫 화면(.sh) — solutions 와 같은 값 */
+:where(.pb) .sh{padding-top:72px}
+:where(.pb) .sh .rail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--g);padding:clamp(56px,8vh,96px) var(--g) clamp(48px,7vh,80px)}
+:where(.pb) .sh h1{margin:20px 0 0;font:400 clamp(36px,4.4vw,64px)/1.1 var(--f-display);letter-spacing:-.025em;word-break:keep-all;text-wrap:balance}
+:where(.pb) .sh .r{align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:28px;max-width:460px}
+:where(.pb) .sh .r p{margin:0;font-size:clamp(16px,1.2vw,18px);color:var(--ink-2);word-break:keep-all}
+/* 화면 가득 영상 · 멈춤 단추 */
+:where(.pb) .media{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+:where(.pb) .media video{width:100%;height:100%;object-fit:cover}
+:where(.pb) .vctl{position:absolute;right:var(--g);bottom:24px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.28);color:#fff;font:600 12px/1 var(--f-body);cursor:pointer}
+/* 진한 알약 단추 · 설명 왼편 세로선 */
+:where(.pb) .pbtn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 22px 0 26px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font:500 16px/1 var(--f-body);transition:background-color .2s ease}
+:where(.pb) .pbtn:hover{background:#000}
+:where(.pb) .pbtn svg,:where(.pb) .obtn svg{width:16px;height:16px}
+:where(.pb) .lined{border-left:1px solid rgba(29,29,31,.18);padding-left:clamp(20px,2vw,28px);align-self:end}
+:where(.pb) [data-tone=dark] .lined{border-left-color:rgba(255,255,255,.2)}
+/* 구역 제목(나뉜 틀) 공통 크기 */
+:where(.pb) .sec-split{padding-top:clamp(72px,11vh,128px);padding-bottom:clamp(40px,6vh,64px)}
+:where(.pb) .sec-split h2{margin:18px 0 0;font:400 clamp(30px,3.4vw,52px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+:where(.pb) .sec-split p{margin:0;max-width:46ch;color:var(--ink-2);word-break:keep-all}
+/* FAQ — 나뉜 틀, 하나만 열림, +/× */
+:where(.pb) .faq{border-top:1px solid rgba(14,17,19,.18)}
+:where(.pb) .fq{border-bottom:1px solid var(--line)}
+:where(.pb) .fq h3{margin:0}
+:where(.pb) .fq button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;cursor:pointer;font:400 clamp(18px,1.5vw,22px)/1.35 var(--f-display);word-break:keep-all}
+:where(.pb) .fq button:focus-visible{outline:2px solid #2f7bff;outline-offset:2px;border-radius:6px}
+:where(.pb) .pm{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(14,17,19,.18);border-radius:50%;transition:transform .35s cubic-bezier(.65,0,.35,1),background-color .2s,color .2s}
+:where(.pb) .pm svg{width:18px;height:18px}
+:where(.pb) .fq button[aria-expanded="true"] .pm{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
+:where(.pb) .fa p{margin:0;padding:0 64px 28px 0;color:var(--ink-2);word-break:keep-all}
+/* 마무리 띠 */
+:where(.pb) .sol-end{padding:clamp(48px,8vh,96px) 0 0}
+:where(.pb) .sol-end .end{max-width:none;margin:0;border-radius:0}
+@media (max-width:860px){:where(.pb) .sh .rail{grid-template-columns:1fr}:where(.pb) .media{height:72svh}:where(.pb) .fa p{padding-right:0}}
+@media (prefers-reduced-motion:reduce){:where(.pb) .pm{transition:none}}
+:where(.pb) .split h2.fx-sweep{display:block;width:fit-content}
+/* ▲ 페이지 공통 바탕 끝 */
