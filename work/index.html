@@ -1679,13 +1679,14 @@ html,body{background:#d9dcdf}
 <div id="dc-root"></div>
 <script src="assets/runtime.js"></script>
 <script>
+function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
 var self = this;
 this.COLS = 60; this.ROWS = 40;
 this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-this.state = { menuOpen: false, menuMount: false, menuFx: '', tab: 'pad', sample: 'sine', pins: 0, boardLabel: '사인 그래프', q: 0, vidPaused: this.reduce, sec: 0, seen: [false, false, false], subMsg: '', endPaused: this.reduce, nt: 'news', tstep: -1, rb: 0, tplay: !this.reduce, tintro: !this.reduce };
+this.state = { menuOpen: false, menuMount: false, menuFx: '', tab: 'pad', sample: 'sine', pins: 0, boardLabel: T('사인 그래프'), q: 0, vidPaused: this.reduce, sec: 0, seen: [false, false, false], subMsg: '', endPaused: this.reduce, nt: 'news', tstep: -1, rb: 0, tplay: !this.reduce, tintro: !this.reduce };
 this.work = document.createElement('canvas'); this.work.width = 60; this.work.height = 40;
 this.wctx = this.work.getContext('2d', { willReadFrequently: true });
 this.samples = {
@@ -1695,29 +1696,29 @@ this.samples = {
 };
 var S = this.samples;
 this.lib = [
-  { k: '사인 그래프', d: S.sine },
-  { k: '원', d: function (c, W, H) { c.strokeStyle = '#000'; c.lineWidth = 1.4; c.beginPath(); c.arc(W / 2, H / 2, 15, 0, Math.PI * 2); c.stroke(); } },
-  { k: '막대 그래프', d: S.bars },
-  { k: '삼각형', d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(30, 5); c.lineTo(52, 35); c.lineTo(8, 35); c.closePath(); c.stroke(); } },
-  { k: '포물선', d: function (c, W, H) { c.strokeStyle = '#000'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(4, H - 6); c.lineTo(W - 4, H - 6); c.moveTo(W / 2, 3); c.lineTo(W / 2, H - 3); c.stroke(); c.beginPath(); for (var x = 6; x < W - 5; x += 0.5) { var y = H - 6 - ((x - W / 2) * (x - W / 2)) / 28; if (y < 3) continue; c.lineTo(x, y); } c.stroke(); } },
-  { k: '하트', d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(30, 34); c.bezierCurveTo(4, 18, 14, 2, 30, 13); c.bezierCurveTo(46, 2, 56, 18, 30, 34); c.stroke(); } },
-  { k: '사각형', d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.4; c.strokeRect(14, 7, 32, 26); } },
-  { k: '별', d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.3; c.beginPath(); for (var i = 0; i < 11; i++) { var r = i % 2 ? 7 : 16, a = -Math.PI / 2 + i * Math.PI / 5; c.lineTo(30 + r * Math.cos(a), 21 + r * Math.sin(a)); } c.stroke(); } },
-  { k: '좌표 평면', d: function (c, W, H) { c.strokeStyle = '#000'; c.lineWidth = 1; for (var x = 6; x < W; x += 8) { c.beginPath(); c.moveTo(x, 3); c.lineTo(x, H - 3); c.stroke(); } for (var y = 4; y < H; y += 8) { c.beginPath(); c.moveTo(3, y); c.lineTo(W - 3, y); c.stroke(); } } },
-  { k: '집', d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(14, 18); c.lineTo(30, 5); c.lineTo(46, 18); c.stroke(); c.strokeRect(17, 18, 26, 17); c.strokeRect(27, 25, 6, 10); } },
-  { k: '화살표', d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(8, 20); c.lineTo(50, 20); c.moveTo(40, 10); c.lineTo(51, 20); c.lineTo(40, 30); c.stroke(); } },
-  { k: '원그래프', d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.3; c.beginPath(); c.arc(30, 20, 15, 0, Math.PI * 2); c.moveTo(30, 20); c.lineTo(30, 5); c.moveTo(30, 20); c.lineTo(44, 26); c.moveTo(30, 20); c.lineTo(18, 30); c.stroke(); } }
+  { k: T('사인 그래프'), d: S.sine },
+  { k: T('원'), d: function (c, W, H) { c.strokeStyle = '#000'; c.lineWidth = 1.4; c.beginPath(); c.arc(W / 2, H / 2, 15, 0, Math.PI * 2); c.stroke(); } },
+  { k: T('막대 그래프'), d: S.bars },
+  { k: T('삼각형'), d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(30, 5); c.lineTo(52, 35); c.lineTo(8, 35); c.closePath(); c.stroke(); } },
+  { k: T('포물선'), d: function (c, W, H) { c.strokeStyle = '#000'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(4, H - 6); c.lineTo(W - 4, H - 6); c.moveTo(W / 2, 3); c.lineTo(W / 2, H - 3); c.stroke(); c.beginPath(); for (var x = 6; x < W - 5; x += 0.5) { var y = H - 6 - ((x - W / 2) * (x - W / 2)) / 28; if (y < 3) continue; c.lineTo(x, y); } c.stroke(); } },
+  { k: T('하트'), d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(30, 34); c.bezierCurveTo(4, 18, 14, 2, 30, 13); c.bezierCurveTo(46, 2, 56, 18, 30, 34); c.stroke(); } },
+  { k: T('사각형'), d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.4; c.strokeRect(14, 7, 32, 26); } },
+  { k: T('별'), d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.3; c.beginPath(); for (var i = 0; i < 11; i++) { var r = i % 2 ? 7 : 16, a = -Math.PI / 2 + i * Math.PI / 5; c.lineTo(30 + r * Math.cos(a), 21 + r * Math.sin(a)); } c.stroke(); } },
+  { k: T('좌표 평면'), d: function (c, W, H) { c.strokeStyle = '#000'; c.lineWidth = 1; for (var x = 6; x < W; x += 8) { c.beginPath(); c.moveTo(x, 3); c.lineTo(x, H - 3); c.stroke(); } for (var y = 4; y < H; y += 8) { c.beginPath(); c.moveTo(3, y); c.lineTo(W - 3, y); c.stroke(); } } },
+  { k: T('집'), d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(14, 18); c.lineTo(30, 5); c.lineTo(46, 18); c.stroke(); c.strokeRect(17, 18, 26, 17); c.strokeRect(27, 25, 6, 10); } },
+  { k: T('화살표'), d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(8, 20); c.lineTo(50, 20); c.moveTo(40, 10); c.lineTo(51, 20); c.lineTo(40, 30); c.stroke(); } },
+  { k: T('원그래프'), d: function (c) { c.strokeStyle = '#000'; c.lineWidth = 1.3; c.beginPath(); c.arc(30, 20, 15, 0, Math.PI * 2); c.moveTo(30, 20); c.lineTo(30, 5); c.moveTo(30, 20); c.lineTo(44, 26); c.moveTo(30, 20); c.lineTo(18, 30); c.stroke(); } }
 ];
 this.lib.forEach(function (it) { it.ref = function (el) { if (el) self.drawPins(el, self.edgesFrom(it.d, 'ink'), 1, '#171b1d'); }; });
 this.queries = [
-  { chip: '', text: '그래프', hits: [0, 4, 2] },
-  { chip: '교과 · 중학 수학', text: '', hits: [4, 8, 0] },
-  { chip: '교과 · 초등', text: '+ 도형', hits: [3, 1, 6] }
+  { chip: '', text: T('그래프'), hits: [0, 4, 2] },
+  { chip: T('교과 · 중학 수학'), text: '', hits: [4, 8, 0] },
+  { chip: T('교과 · 초등'), text: T('+ 도형'), hits: [3, 1, 6] }
 ];
 this.lines = [
-  '모두에게 열린 세상을, 점 하나씩 | 보는 대신 만져서 읽는 사람들을 위해',
-  '하나의 기기 | 손끝까지 이어지는 생태계',
-  '손끝을 위해, 정밀하게'
+  T('모두에게 열린 세상을, 점 하나씩 | 보는 대신 만져서 읽는 사람들을 위해'),
+  T('하나의 기기 | 손끝까지 이어지는 생태계'),
+  T('손끝을 위해, 정밀하게')
 ].map(function (t) { return t.split(/\s+/); });
 this.lineEls = [null, null, null];
 this.l0Ref = function (el) { self.lineEls[0] = el; };
@@ -1747,7 +1748,7 @@ this.cmpK = 'cell'; this.cmpAuto = !this.reduce; this.cmpT0 = 0;
 // 원본 그림 — 60×40 좌표로 그린다(원본 캔버스는 20배로 키워 그리고, 핀은 같은 그림을 60×40 에서 윤곽선으로)
 this.cmpArt = {
   cell: function (c, W, H, full) { c.lineWidth = full ? 0.35 : 1.1; c.strokeStyle = '#111';
-    if (full) { c.fillStyle = '#111'; c.font = '600 3.4px Inter, Pretendard, sans-serif'; c.fillText('식물 세포', 3, 5.2); }
+    if (full) { c.fillStyle = '#111'; c.font = '600 3.4px Inter, Pretendard, sans-serif'; c.fillText(T('식물 세포'), 3, 5.2); }
     c.beginPath(); c.ellipse(30, 22, 23, 12.5, 0, 0, Math.PI * 2); if (full) { c.fillStyle = '#f3f7ee'; c.fill(); } c.stroke();
     c.beginPath(); c.ellipse(30, 22, 20.5, 10.2, 0, 0, Math.PI * 2); c.setLineDash(full ? [1, .8] : []); c.stroke(); c.setLineDash([]);
     c.beginPath(); c.arc(36, 21, 5, 0, Math.PI * 2); c.fillStyle = full ? '#e0745a' : '#000'; c.fill(); if (!full) c.stroke();
@@ -1758,7 +1759,7 @@ this.cmpArt = {
     c.lineWidth = full ? 0.6 : 1.2; c.strokeStyle = full ? '#e0745a' : '#000'; c.beginPath();
     var on = false; for (var x = 8; x <= 52; x += 0.25) { var u = (x - 30) / 5, y = 30 - (u * u - 4) * 1.6; if (y < 2 || y > 38) { on = false; continue; } if (!on) { c.moveTo(x, y); on = true; } else c.lineTo(x, y); } c.stroke(); },
   house: function (c, W, H, full) { c.lineWidth = full ? 0.4 : 1.2; c.strokeStyle = '#111';
-    if (full) { c.fillStyle = '#111'; c.font = '600 3.2px Inter, Pretendard, sans-serif'; c.fillText('넓이 = ½ × 밑변 × 높이', 3, 5); }
+    if (full) { c.fillStyle = '#111'; c.font = '600 3.2px Inter, Pretendard, sans-serif'; c.fillText(T('넓이 = ½ × 밑변 × 높이'), 3, 5); }
     c.beginPath(); c.moveTo(10, 34); c.lineTo(50, 34); c.lineTo(34, 9); c.closePath(); if (full) { c.fillStyle = '#fdeee7'; c.fill(); } c.stroke();
     c.setLineDash(full ? [1, .8] : [1.5, 1.5]); c.beginPath(); c.moveTo(34, 9); c.lineTo(34, 34); c.stroke(); c.setLineDash([]);
     c.strokeRect(34, 31, 3, 3); }
@@ -1776,7 +1777,7 @@ this.cmpRangeRef = function (el) { self.cmpRange = el; };
 this.cmpInput = function (e) { self.cmpAuto = false; self.cmpSet(Number(e.target.value) / 1000); };
 this.cmpPick = function (k) { self.cmpK = k; self.setState({ cmpK: k }); self.cmpRender(); };
 this.cmpCell = function () { self.cmpPick('cell'); }; this.cmpGraph = function () { self.cmpPick('graph'); }; this.cmpHouse = function () { self.cmpPick('house'); };
-this.mK = 0; this.mKeys = ['cell', 'graph', 'house']; this.mNames = ['식물 세포', '이차함수', '삼각형 넓이'];
+this.mK = 0; this.mKeys = ['cell', 'graph', 'house']; this.mNames = [T('식물 세포'), T('이차함수'), T('삼각형 넓이')];
 this.mRender = function () {
   var o = self.mOrig, p = self.mPin, f = self.cmpArt[self.mKeys[self.mK]]; if (!o || !p || !f) return;
   var c = o.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#fff'; c.fillRect(0, 0, o.width, o.height); c.setTransform(o.width / 60, 0, 0, o.height / 40, 0, 0); f(c, 60, 40, true); c.setTransform(1, 0, 0, 1, 0, 0);
@@ -1844,7 +1845,7 @@ this.tabPad = function () { self.setState({ tab: 'pad' }); };
 this.tabTw = function () { self.setState({ tab: 'tw' }); };
 this.tabAi = function () { self.setState({ tab: 'ai' }); };
 this.openFilm = function (e) { if (e && e.preventDefault) e.preventDefault(); self.lastFocus = document.activeElement; self.setState({ filmOpen: true }); try { document.documentElement.style.overflow = 'hidden'; } catch (x) {} setTimeout(function () { var b = document.querySelector('.vm-x'); if (b) b.focus(); }, 80); };this.closeFilm = function () { self.setState({ filmOpen: false }); try { document.documentElement.style.overflow = ''; } catch (x) {} if (self.lastFocus && self.lastFocus.focus) self.lastFocus.focus(); };this.closeFilmBg = function (e) { if (e && e.target === e.currentTarget) self.closeFilm(); };document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && self.state.filmOpen) self.closeFilm(); });
-this.rbSet = function (i) { self.setState({ rb: i }); };this.rbItems = [["닷 액추에이터", "초박형 점자 액추에이터를 촘촘히 배열해, 물체 표면의 굴곡을 읽고 그 모양 그대로 쥐는 면을 만듭니다.", "핵심 기술"], ["로봇 손가락", "액추에이터와 엣지 AI를 손가락 끝에 담았습니다. 부드러움과 힘을 함께 갖춘 안정적인 그립을 만듭니다.", "휴머노이드 손끝"], ["로봇 셀", "닷패드 핀을 움직이는 바로 그 셀입니다. 손끝만 한 크기에 구동부를 모두 담아 어디에나 들어갑니다.", "손끝만 한 구동부"], ["무전력 유지", "전원을 끊어도 핀이 그 자리를 지킵니다. 쥔 상태를 유지하는 데 전력이 들지 않습니다.", "전원 없이 유지"], ["햅틱 장갑", "가상 공간의 질감·형태·움직임을 손끝에 전합니다. VR, 원격 로봇 제어, 접근성 기기에 쓰입니다.", "VR · 원격 제어"], ["서비스 로봇", "보고 듣는 것 너머의 정보를 촉각으로 건넵니다. 집, 공공장소, 교육·의료 현장을 위해 설계했습니다.", "촉각으로 소통하는 로봇"], ["두피 케어 헬멧", "점자 액추에이터의 섬세한 진동과 LED 광 케어를 하나로 묶었습니다. 눈을 감고도 느껴지는 경험입니다.", "두피 케어 헬멧"], ["닷 햅틱 연구소", "점자 디스플레이 기술에서 출발해, 손으로 느끼는 정보의 새로운 가능성을 산업과 함께 연구합니다.", "연구"]];this.rbPrev = function () { self.rbSet((self.state.rb + 7) % 8); }; this.rbNext = function () { self.rbSet((self.state.rb + 1) % 8); };this.rbGo0 = function () { self.rbSet(0); };this.rbGo1 = function () { self.rbSet(1); };this.rbGo2 = function () { self.rbSet(2); };this.rbGo3 = function () { self.rbSet(3); };this.rbGo4 = function () { self.rbSet(4); };this.rbGo5 = function () { self.rbSet(5); };this.rbGo6 = function () { self.rbSet(6); };this.rbGo7 = function () { self.rbSet(7); };this.rbR = function () { if (self.state.rb > 3) self.rbSet(0); }; this.rbH = function () { if (self.state.rb < 4) self.rbSet(4); };this.rbUp = function () { var r = self.state.rb; if (r % 4 > 0) self.rbSet(r - 1); }; this.rbDn = function () { var r = self.state.rb; if (r % 4 < 3) self.rbSet(r + 1); };
+this.rbSet = function (i) { self.setState({ rb: i }); };this.rbItems = [[T("닷 액추에이터"), T("초박형 점자 액추에이터를 촘촘히 배열해, 물체 표면의 굴곡을 읽고 그 모양 그대로 쥐는 면을 만듭니다."), T("핵심 기술")], [T("로봇 손가락"), T("액추에이터와 엣지 AI를 손가락 끝에 담았습니다. 부드러움과 힘을 함께 갖춘 안정적인 그립을 만듭니다."), T("휴머노이드 손끝")], [T("로봇 셀"), T("닷패드 핀을 움직이는 바로 그 셀입니다. 손끝만 한 크기에 구동부를 모두 담아 어디에나 들어갑니다."), T("손끝만 한 구동부")], [T("무전력 유지"), T("전원을 끊어도 핀이 그 자리를 지킵니다. 쥔 상태를 유지하는 데 전력이 들지 않습니다."), T("전원 없이 유지")], [T("햅틱 장갑"), T("가상 공간의 질감·형태·움직임을 손끝에 전합니다. VR, 원격 로봇 제어, 접근성 기기에 쓰입니다."), T("VR · 원격 제어")], [T("서비스 로봇"), T("보고 듣는 것 너머의 정보를 촉각으로 건넵니다. 집, 공공장소, 교육·의료 현장을 위해 설계했습니다."), T("촉각으로 소통하는 로봇")], [T("두피 케어 헬멧"), T("점자 액추에이터의 섬세한 진동과 LED 광 케어를 하나로 묶었습니다. 눈을 감고도 느껴지는 경험입니다."), T("두피 케어 헬멧")], [T("닷 햅틱 연구소"), T("점자 디스플레이 기술에서 출발해, 손으로 느끼는 정보의 새로운 가능성을 산업과 함께 연구합니다."), T("연구")]];this.rbPrev = function () { self.rbSet((self.state.rb + 7) % 8); }; this.rbNext = function () { self.rbSet((self.state.rb + 1) % 8); };this.rbGo0 = function () { self.rbSet(0); };this.rbGo1 = function () { self.rbSet(1); };this.rbGo2 = function () { self.rbSet(2); };this.rbGo3 = function () { self.rbSet(3); };this.rbGo4 = function () { self.rbSet(4); };this.rbGo5 = function () { self.rbSet(5); };this.rbGo6 = function () { self.rbSet(6); };this.rbGo7 = function () { self.rbSet(7); };this.rbR = function () { if (self.state.rb > 3) self.rbSet(0); }; this.rbH = function () { if (self.state.rb < 4) self.rbSet(4); };this.rbUp = function () { var r = self.state.rb; if (r % 4 > 0) self.rbSet(r - 1); }; this.rbDn = function () { var r = self.state.rb; if (r % 4 < 3) self.rbSet(r + 1); };
 this.pickSine = function () { self.showSample('sine'); };
 this.pickShapes = function () { self.showSample('shapes'); };
 this.pickBars = function () { self.showSample('bars'); };
@@ -1856,16 +1857,16 @@ this.onUpload = function (e) {
   var url = URL.createObjectURL(f), im = new Image();
   im.onload = function () {
     var pins = self.edgesFrom(function (c, W, H) { var s = Math.min(W / im.width, H / im.height), w = im.width * s, h = im.height * s; c.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); }, 'edge');
-    self.setState({ sample: 'upload', boardLabel: '올린 이미지 ' + f.name }); self.animate(pins); URL.revokeObjectURL(url);
+    self.setState({ sample: 'upload', boardLabel: T('올린 이미지 {n}', { n: f.name }) }); self.animate(pins); URL.revokeObjectURL(url);
   };
-  im.onerror = function () { self.setState({ boardLabel: '이미지를 읽지 못했습니다' }); };
+  im.onerror = function () { self.setState({ boardLabel: T('이미지를 읽지 못했습니다') }); };
   im.src = url;
 };
 this.onSub = function (e) {
   e.preventDefault();
   var v = self.subEl ? self.subEl.value : '';
-  if (!v || (self.subEl && !self.subEl.checkValidity())) { self.setState({ subMsg: '이메일 주소를 확인해 주세요. 예: name@example.com' }); if (self.subEl) self.subEl.focus(); return; }
-  self.setState({ subMsg: '시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.' });
+  if (!v || (self.subEl && !self.subEl.checkValidity())) { self.setState({ subMsg: T('이메일 주소를 확인해 주세요. 예: name@example.com') }); if (self.subEl) self.subEl.focus(); return; }
+  self.setState({ subMsg: T('시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.') });
 };
 document.addEventListener('focusin', function (e) { if (self.state.hdrHidden && e.target && e.target.closest && e.target.closest('.fhead')) self.setState({ hdrHidden: false }); });
 this.onScroll = function () {
@@ -1916,7 +1917,7 @@ var step = function (now) { var t = Math.min(1, (now - t0) / 900); var n = self.
 this.anim = requestAnimationFrame(step);
 }
 showSample(k) {
-var labels = { sine: '사인 그래프', shapes: '원, 사각형, 삼각형', bars: '막대 그래프' };
+var labels = { sine: T('사인 그래프'), shapes: T('원, 사각형, 삼각형'), bars: T('막대 그래프') };
 this.setState({ sample: k, boardLabel: labels[k] });
 this.animate(this.edgesFrom(this.samples[k], 'ink'));
 }
@@ -2010,11 +2011,11 @@ var Q = this.queries[st.q];
 var tiles = this.lib.map(function (it, i) { var rank = Q.hits.indexOf(i); return { k: it.k, ref: it.ref, hit: rank >= 0, rank: String(rank + 1), cls: rank >= 0 ? 'hit q' + st.q : '', sty: '--r:' + Math.max(rank, 0) }; });
 return {
   yes: true,
-  menuOpen: st.menuOpen, menuMount: st.menuMount, menuFx: st.menuFx, menuClosed: !st.menuOpen, menuExp: st.menuOpen ? 'true' : 'false', menuLabel: st.menuOpen ? '메뉴 닫기' : '메뉴 열기', toggleMenu: this.toggleMenu, closeMenu: this.closeMenu,
-  vidRef: this.vidRef, liveRef: this.liveRef, toggleVid: this.toggleVid, vidPaused: st.vidPaused, vidPlaying: !st.vidPaused, vidLabel: st.vidPaused ? '영상 재생' : '영상 정지',
+  menuOpen: st.menuOpen, menuMount: st.menuMount, menuFx: st.menuFx, menuClosed: !st.menuOpen, menuExp: st.menuOpen ? 'true' : 'false', menuLabel: st.menuOpen ? T('메뉴 닫기') : T('메뉴 열기'), toggleMenu: this.toggleMenu, closeMenu: this.closeMenu,
+  vidRef: this.vidRef, liveRef: this.liveRef, toggleVid: this.toggleVid, vidPaused: st.vidPaused, vidPlaying: !st.vidPaused, vidLabel: st.vidPaused ? T('영상 재생') : T('영상 정지'),
   tcText: '00:00:' + String(st.sec).padStart(2, '0') + ' · 60 × 40 PINS',
   l0Ref: this.l0Ref, waveRef: this.waveRef, l1Ref: this.l1Ref, l2Ref: this.l2Ref, w0: words(0), w1: words(1), w2: words(2),
-  rbPrev: this.rbPrev, rbNext: this.rbNext, rbT: this.rbItems[st.rb][0], rbD: this.rbItems[st.rb][1], rbN: (st.rb < 4 ? '로보틱스' : '햅틱') + ' · ' + (st.rb % 4 + 1) + ' / 4', rbAnim: 'a' + (st.rb % 2),
+  rbPrev: this.rbPrev, rbNext: this.rbNext, rbT: this.rbItems[st.rb][0], rbD: this.rbItems[st.rb][1], rbN: (st.rb < 4 ? T('로보틱스') : T('햅틱')) + ' · ' + (st.rb % 4 + 1) + ' / 4', rbAnim: 'a' + (st.rb % 2),
   rbIsR: st.rb < 4, rbIsH: st.rb > 3, rbSeg: st.rb > 3 ? 'h' : '', rbR: this.rbR, rbH: this.rbH, rbUp: this.rbUp, rbDn: this.rbDn, rbUpOff: st.rb % 4 === 0 ? "true" : "false", rbDnOff: st.rb % 4 === 3 ? "true" : "false", rbGo0: this.rbGo0, rbc0: st.rb === 0 ? 'on' : '', rbx0: st.rb === 0 ? 'true' : 'false', rbi0: st.rb === 0 ? 'on' : '', rbGo1: this.rbGo1, rbc1: st.rb === 1 ? 'on' : '', rbx1: st.rb === 1 ? 'true' : 'false', rbi1: st.rb === 1 ? 'on' : '', rbGo2: this.rbGo2, rbc2: st.rb === 2 ? 'on' : '', rbx2: st.rb === 2 ? 'true' : 'false', rbi2: st.rb === 2 ? 'on' : '', rbGo3: this.rbGo3, rbc3: st.rb === 3 ? 'on' : '', rbx3: st.rb === 3 ? 'true' : 'false', rbi3: st.rb === 3 ? 'on' : '', rbGo4: this.rbGo4, rbc4: st.rb === 4 ? 'on' : '', rbx4: st.rb === 4 ? 'true' : 'false', rbi4: st.rb === 4 ? 'on' : '', rbGo5: this.rbGo5, rbc5: st.rb === 5 ? 'on' : '', rbx5: st.rb === 5 ? 'true' : 'false', rbi5: st.rb === 5 ? 'on' : '', rbGo6: this.rbGo6, rbc6: st.rb === 6 ? 'on' : '', rbx6: st.rb === 6 ? 'true' : 'false', rbi6: st.rb === 6 ? 'on' : '', rbGo7: this.rbGo7, rbc7: st.rb === 7 ? 'on' : '', rbx7: st.rb === 7 ? 'true' : 'false', rbi7: st.rb === 7 ? 'on' : '',
   tabPad: this.tabPad, tabTw: this.tabTw, tabAi: this.tabAi,
   selPad: st.tab === 'pad' ? 'true' : 'false', selTw: st.tab === 'tw' ? 'true' : 'false', selAi: st.tab === 'ai' ? 'true' : 'false',
@@ -2022,10 +2023,10 @@ return {
   showPad: st.tab === 'pad', showTw: st.tab === 'tw', showAi: st.tab === 'ai',
   pickSine: this.pickSine, pickShapes: this.pickShapes, pickBars: this.pickBars,
   prSine: st.sample === 'sine' ? 'true' : 'false', prShapes: st.sample === 'shapes' ? 'true' : 'false', prBars: st.sample === 'bars' ? 'true' : 'false',
-  boardRef: this.boardRef, boardLabel: '닷패드 60×40 핀 미리보기. ' + st.boardLabel, pinText: '올라온 핀 ' + st.pins.toLocaleString() + ' / 2,400', onUpload: this.onUpload,
+  boardRef: this.boardRef, boardLabel: T('닷패드 60×40 핀 미리보기. {l}', { l: st.boardLabel }), pinText: T('올라온 핀 {n} / 2,400', { n: st.pins.toLocaleString() }), onUpload: this.onUpload,
   q0: this.q0, q1: this.q1, q2: this.q2, prQ0: st.q === 0 ? 'true' : 'false', prQ1: st.q === 1 ? 'true' : 'false', prQ2: st.q === 2 ? 'true' : 'false',
   hasChip: !!Q.chip, qChip: Q.chip, qText: Q.text, qCls: 'q' + st.q, tiles: tiles,
-  twCount: Q.hits.length + '개 찾음 · 잘 맞는 순서 · ' + Q.hits.map(function (h) { return self.lib[h].k; }).join(', '),
+  twCount: T('{n}개 찾음 · 잘 맞는 순서 · {l}', { n: Q.hits.length, l: Q.hits.map(function (h) { return self.lib[h].k; }).join(', ') }),
   tCam: (function () { var C = [[1, 50, 46], [1.6, 49.6, 42.5], [1.95, 50, 77.1], [1.85, 50, 88.3], [1.2, 50, 46]][st.tstep + 1]; return 'transform: scale(' + C[0] + ') translate(' + (50 - C[1]) + '%, ' + (50 - C[2]) + '%)'; })(),
   tSpot: st.tstep < 0 ? '--so:0' : ('--so:1;--sx:50%;--sy:50%;--sr:' + [52, 40, 40, 26][st.tstep] + '%'),
   tIntro: st.tintro ? 'intro' : '', tVidRef: this.tVidRef,
@@ -2034,17 +2035,17 @@ return {
   tc0: (st.tstep === 0 ? 'on' : '') + (st.tplay ? ' run' : ''), tc1: (st.tstep === 1 ? 'on' : '') + (st.tplay ? ' run' : ''), tc2: (st.tstep === 2 ? 'on' : '') + (st.tplay ? ' run' : ''), tc3: (st.tstep === 3 ? 'on' : '') + (st.tplay ? ' run' : ''),
   tp0: st.tstep === 0 ? 'true' : 'false', tp1: st.tstep === 1 ? 'true' : 'false', tp2: st.tstep === 2 ? 'true' : 'false', tp3: st.tstep === 3 ? 'true' : 'false',
   tsc0: st.tstep === 0 ? 'on' : '', tsc1: st.tstep === 1 ? 'on' : '', tsc2: st.tstep === 2 ? 'on' : '', tsc3: st.tstep === 3 ? 'on' : '', filmOpen: !!st.filmOpen, openFilm: this.openFilm, closeFilm: this.closeFilm, closeFilmBg: this.closeFilmBg,
-  thRef: this.thRef, thDim: st.tstep >= 0 ? 'on' : '', thCall: '', thT: st.tstep >= 0 ? ['촉각 그래픽 디스플레이', '기능 버튼', '20셀 점자 디스플레이', '전원 · USB-C 충전'][st.tstep] : '', thS: st.tstep >= 0 ? ['60 × 40 · 2,400핀', '방향 키 2 · 기능 키 4', '점자 한 줄', '오른쪽 옆면'][st.tstep] : '',
+  thRef: this.thRef, thDim: st.tstep >= 0 ? 'on' : '', thCall: '', thT: st.tstep >= 0 ? [T('촉각 그래픽 디스플레이'), T('기능 버튼'), T('20셀 점자 디스플레이'), T('전원 · USB-C 충전')][st.tstep] : '', thS: st.tstep >= 0 ? [T('60 × 40 · 2,400핀'), T('방향 키 2 · 기능 키 4'), T('점자 한 줄'), T('오른쪽 옆면')][st.tstep] : '',
   tSideC: st.tstep === 3 ? 'side' : '',
-  tGo0: this.tGo0, tGo1: this.tGo1, tGo2: this.tGo2, tGo3: this.tGo3, tToggle: this.tToggle, tPlaying: st.tplay, tPaused: !st.tplay, tPlayLabel: st.tplay ? '자동 넘기기 멈춤' : '자동 넘기기 시작',
+  tGo0: this.tGo0, tGo1: this.tGo1, tGo2: this.tGo2, tGo3: this.tGo3, tToggle: this.tToggle, tPlaying: st.tplay, tPaused: !st.tplay, tPlayLabel: st.tplay ? T('자동 넘기기 멈춤') : T('자동 넘기기 시작'),
   hdrTone: st.hdrDark ? 'dark' : '',
   hdrHide: st.hdrHidden && !st.menuOpen ? 'hide' : '',
   cmpStageRef: this.cmpStageRef, cmpOrigRef: this.cmpOrigRef, cmpPinRef: this.cmpPinRef, cmpRangeRef: this.cmpRangeRef, cmpInput: this.cmpInput, cmpCell: this.cmpCell, cmpGraph: this.cmpGraph, cmpHouse: this.cmpHouse,
   cmpP0: (st.cmpK || 'cell') === 'cell' ? 'true' : 'false', cmpP1: st.cmpK === 'graph' ? 'true' : 'false', cmpP2: st.cmpK === 'house' ? 'true' : 'false',
-  mStripRef: this.mStripRef, mLabel: '원본 → 60 × 40 핀',
+  mStripRef: this.mStripRef, mLabel: T('원본 → 60 × 40 핀'),
   startRef: this.startRef, readyRef: this.readyRef, startFx: (st.startIn ? 'in' : '') + (st.startLit ? ' lit' : ''), readyFx: st.readyIn ? 'in' : '', iaiRef: this.iaiRef, iaiFx: (st.iaiIn ? 'in' : '') + (st.iaiLit ? ' lit' : ''),
-  ntNews: this.ntNews, ntIr: this.ntIr, showNews: st.nt === 'news', showIr: st.nt === 'ir', prNews: st.nt === 'news' ? 'true' : 'false', prIr: st.nt === 'ir' ? 'true' : 'false', moreLabel: st.nt === 'ir' ? 'IR 공시 전체 보기' : '뉴스 전체 보기', moreHref: st.nt === 'ir' ? 'ir.html' : 'news.html',
-  aiRef: this.aiRef, endVidRef: this.endVidRef, toggleEnd: this.toggleEnd, endPaused: st.endPaused, endPlaying: !st.endPaused, endLabel: st.endPaused ? '영상 재생' : '영상 정지', subRef: this.subRef, onSub: this.onSub, subMsg: st.subMsg
+  ntNews: this.ntNews, ntIr: this.ntIr, showNews: st.nt === 'news', showIr: st.nt === 'ir', prNews: st.nt === 'news' ? 'true' : 'false', prIr: st.nt === 'ir' ? 'true' : 'false', moreLabel: st.nt === 'ir' ? T('IR 공시 전체 보기') : T('뉴스 전체 보기'), moreHref: st.nt === 'ir' ? 'ir.html' : 'news.html',
+  aiRef: this.aiRef, endVidRef: this.endVidRef, toggleEnd: this.toggleEnd, endPaused: st.endPaused, endPlaying: !st.endPaused, endLabel: st.endPaused ? T('영상 재생') : T('영상 정지'), subRef: this.subRef, onSub: this.onSub, subMsg: st.subMsg
 };
 }
 }

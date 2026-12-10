@@ -1,4 +1,4 @@
-(function(){
+(function(){function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
 /* 대화 판 — 장(.ask-row)이 화면 가운데에 오면 그 장의 장면을 다시 재생.
    그림은 택타일 이미지 뱅크 실제 핀 데이터(60×40 · 셀 300개, 셀마다 두 자리: 오른쪽 열 4핀 | 왼쪽 열 4핀).
    그래프는 Tactile Studio 처럼 y = x² − 2 를 핀 격자에 계산해 그림. 움직임 줄이기면 끝 장면만. */
@@ -32,26 +32,26 @@ function raise(c,ms){if(reduce){drawPins(c,1);return}var t0=performance.now();dr
 
 var IC={check:'{{s:circle-check}}',ext:'{{s:arrow-up-right}}',plus:'{{s:plus}}',up:'{{s:arrow-up}}'};
 var S={
-  find:{me:'Tactile Worlds에서 고양이 그림 찾아줘',tool:'택타일 이미지 뱅크에서 찾음',say:'고양이 그림 3개를 찾았습니다. 모두 60×40 닷패드에 바로 띄울 수 있습니다.',
-    card:function(){return card('택타일 이미지 뱅크','3개',[['cat1','고양이','60×40 · 생물'],['cat2','Cat','60×40 · 생물'],['cat3','Cat','60×40 · 생물']])}},
-  read:{me:'하트 그림 하나 열어서 손으로 어떻게 읽으면 되는지 알려줘',tool:'그림 열어 봄 · Heart',say:'하트 그림을 열었습니다. 이 순서로 짚어 보세요.',
-    card:function(){return big('heart','Heart','60×40',[['1','위쪽 두 개의 둥근 봉우리에서 바깥 선을 따라갑니다.'],['2','안쪽에 같은 모양의 선이 한 줄 더 있습니다.'],['3','두 선은 아래 뾰족한 끝에서 만납니다.']])}},
-  make:{me:'y = x² − 2 그래프를 닷패드에 그려줘',tool:'Tactile Studio 초안 만듦',say:'그래프를 그렸습니다. 좌표축은 굵게, 곡선은 한 줄로 표현했습니다.',
-    card:function(){return big('graph','y = x² − 2','60×40 · 수학',null,'내 Tactile Studio 초안','저장됨')}},
-  send:{me:'방금 그린 그래프를 내 닷패드에 띄워줘',tool:'닷패드 받기 화면으로 보냄',say:'닷패드에 띄웠습니다. 손으로 읽어 보세요.',
-    card:function(){return big('graph','Dot Pad','60×40 · 연결됨',null,'핀 올리는 중','',true)}}
+  find:{me:T('Tactile Worlds에서 고양이 그림 찾아줘'),tool:T('택타일 이미지 뱅크에서 찾음'),say:T('고양이 그림 3개를 찾았습니다. 모두 60×40 닷패드에 바로 띄울 수 있습니다.'),
+    card:function(){return card(T('택타일 이미지 뱅크'),T('3개'),[['cat1',T('고양이'),T('60×40 · 생물')],['cat2','Cat',T('60×40 · 생물')],['cat3','Cat',T('60×40 · 생물')]])}},
+  read:{me:T('하트 그림 하나 열어서 손으로 어떻게 읽으면 되는지 알려줘'),tool:T('그림 열어 봄 · Heart'),say:T('하트 그림을 열었습니다. 이 순서로 짚어 보세요.'),
+    card:function(){return big('heart','Heart','60×40',[['1',T('위쪽 두 개의 둥근 봉우리에서 바깥 선을 따라갑니다.')],['2',T('안쪽에 같은 모양의 선이 한 줄 더 있습니다.')],['3',T('두 선은 아래 뾰족한 끝에서 만납니다.')]])}},
+  make:{me:T('y = x² − 2 그래프를 닷패드에 그려줘'),tool:T('Tactile Studio 초안 만듦'),say:T('그래프를 그렸습니다. 좌표축은 굵게, 곡선은 한 줄로 표현했습니다.'),
+    card:function(){return big('graph','y = x² − 2',T('60×40 · 수학'),null,T('내 Tactile Studio 초안'),T('저장됨'))}},
+  send:{me:T('방금 그린 그래프를 내 닷패드에 띄워줘'),tool:T('닷패드 받기 화면으로 보냄'),say:T('닷패드에 띄웠습니다. 손으로 읽어 보세요.'),
+    card:function(){return big('graph','Dot Pad',T('60×40 · 연결됨'),null,T('핀 올리는 중'),'',true)}}
 };
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
-function card(title,count,rows){var w=el('div','c-card');w.appendChild(el('div','c-card-hd','<b>'+title+'</b><span>'+count+'</span><em>열기 '+IC.ext+'</em>'));
+function card(title,count,rows){var w=el('div','c-card');w.appendChild(el('div','c-card-hd','<b>'+title+'</b><span>'+count+'</span><em>'+T('열기')+' '+IC.ext+'</em>'));
   var rs=el('div','c-rows');rows.forEach(function(r){var row=el('div','c-row');row.appendChild(pinCanvas(G[r[0]]));row.appendChild(el('div','', '<b>'+r[1]+'</b><span>'+r[2]+'</span>'));rs.appendChild(row)});w.appendChild(rs);return w}
-function big(key,title,sub,steps,footL,footR,bar){var w=el('div','c-card');w.appendChild(el('div','c-card-hd','<b>'+title+'</b><span>'+sub+'</span><em>열기 '+IC.ext+'</em>'));
+function big(key,title,sub,steps,footL,footR,bar){var w=el('div','c-card');w.appendChild(el('div','c-card-hd','<b>'+title+'</b><span>'+sub+'</span><em>'+T('열기')+' '+IC.ext+'</em>'));
   var b=el('div','c-big');b.appendChild(pinCanvas(G[key],true));
   if(steps){var ol=el('ol','c-steps');steps.forEach(function(s){ol.appendChild(el('li','','<i>'+s[0]+'</i><span>'+s[1]+'</span>'))});b.appendChild(ol)}
   if(bar){b.appendChild(el('div','c-bar','<i></i>'))}
   if(footL){b.appendChild(el('div','c-foot','<span>'+footL+'</span><b>'+(footR||'')+'</b>'))}
   w.appendChild(b);return w}
 function shell(){var c=el('div','chat');
-  c.innerHTML='<div class="c-hd"><span class="mk"><svg viewBox="35 13 117 53" aria-hidden="true"><path fill="#fff" d="M38.3,17.05V39.65H55.3V62.25H77.9V39.65H83.9L70.6,17.05ZM121.8,62.25l26.7-45.2h-75.8l13.3,22.6,13.3,22.5,10.2-17-4.3-7.3,1.3-1.3c5.1,8.7,10.2,17,15.3,25.7h0Z"/></svg></span><b>내 AI</b><span>Tactile Worlds</span><span class="on">연결됨</span></div><div class="c-body"></div><div class="c-in"><p>내 AI에게 말하기</p><div>'+IC.plus+'<span class="send">'+IC.up+'</span></div></div>';return c}
+  c.innerHTML='<div class="c-hd"><span class="mk"><svg viewBox="35 13 117 53" aria-hidden="true"><path fill="#fff" d="M38.3,17.05V39.65H55.3V62.25H77.9V39.65H83.9L70.6,17.05ZM121.8,62.25l26.7-45.2h-75.8l13.3,22.6,13.3,22.5,10.2-17-4.3-7.3,1.3-1.3c5.1,8.7,10.2,17,15.3,25.7h0Z"/></svg></span><b>'+T('내 AI')+'</b><span>Tactile Worlds</span><span class="on">'+T('연결됨')+'</span></div><div class="c-body"></div><div class="c-in"><p>내 AI에게 말하기</p><div>'+IC.plus+'<span class="send">'+IC.up+'</span></div></div>';return c}
 
 var timers=[];function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function stop(chat){timers.forEach(clearTimeout);timers=[];chat.querySelectorAll('canvas').forEach(function(c){cancelAnimationFrame(c.__raf)})}
@@ -59,18 +59,18 @@ function fill(chat,key,still){var s=S[key],body=chat.querySelector('.c-body'),in
   var me=el('div','c-me',s.me),tool=el('div','c-tool',IC.check+'<span>'+s.tool+'</span>'),say=el('p','c-say',s.say),cd=s.card();
   [me,tool,say,cd].forEach(function(n){body.appendChild(n)});
   if(still){[me,tool,say,cd].forEach(function(n){n.classList.add('in')});cd.querySelectorAll('.c-row').forEach(function(r){r.classList.add('in')});
-    var hi=cd.querySelector('.c-row,.c-steps li');if(hi)hi.classList.add('is-hi');var bi=cd.querySelector('.c-bar i');if(bi){bi.style.width='100%';cd.querySelector('.c-foot span').textContent='닷패드에 표시됨'}
-    inp.textContent='내 AI에게 말하기';inp.className='';return}
+    var hi=cd.querySelector('.c-row,.c-steps li');if(hi)hi.classList.add('is-hi');var bi=cd.querySelector('.c-bar i');if(bi){bi.style.width='100%';cd.querySelector('.c-foot span').textContent=T('닷패드에 표시됨')}
+    inp.textContent=T('내 AI에게 말하기');inp.className='';return}
   /* 1 입력칸에 한 글자씩 */
   inp.textContent='';inp.className='typing';var i=0,txt=s.me;
   (function type(){inp.textContent=txt.slice(0,++i);if(i<txt.length)later(type,38);else later(send,420)})();
-  function send(){inp.textContent='내 AI에게 말하기';inp.className='';me.classList.add('in');
+  function send(){inp.textContent=T('내 AI에게 말하기');inp.className='';me.classList.add('in');
     later(function(){tool.classList.add('in')},520);
     later(function(){say.classList.add('in')},1000);
     later(function(){cd.classList.add('in');var rows=cd.querySelectorAll('.c-row');
       if(rows.length){rows.forEach(function(r,k){later(function(){r.classList.add('in');raise(r.querySelector('canvas'),700)},k*170)});cycle(rows,900)}
       else{var cv=cd.querySelector('canvas');var bi=cd.querySelector('.c-bar i');
-        if(bi){drawPins(cv,0);later(function(){bi.style.width='100%';raise(cv,1600)},300);later(function(){cd.querySelector('.c-foot span').textContent='닷패드에 표시됨'},2000)}
+        if(bi){drawPins(cv,0);later(function(){bi.style.width='100%';raise(cv,1600)},300);later(function(){cd.querySelector('.c-foot span').textContent=T('닷패드에 표시됨')},2000)}
         else raise(cv,key==='make'?1400:900);
         var li=cd.querySelectorAll('.c-steps li');if(li.length)cycle(li,1100)}},1500)}
   function cycle(list,start){var n=0;later(function step(){list.forEach(function(x){x.classList.remove('is-hi')});list[n%list.length].classList.add('is-hi');n++;if(n<list.length*3)later(step,1700)},start)}
@@ -103,18 +103,18 @@ function fitChat(){var st=document.querySelector('.ask-sticky');if(!st)return;va
 fitChat();addEventListener('resize',fitChat);
 })();
 /* 서비스 무대 — 탭·진행 줄·영상 하나 (12/07) */
-(function(){
+(function(){function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
   var root=document.querySelector('.tw-stage');if(!root)return;
   var data=JSON.parse(document.getElementById('stgData').textContent);
   var tabs=[].slice.call(root.querySelectorAll('[role=tab]')),stg=root.querySelector('.stg'),v=stg.querySelector('video'),wait=stg.querySelector('.stg-wait'),btn=stg.querySelector('.stg-play');
   var info=stg.querySelector('.stg-info'),link=info.querySelector('a');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=0,inView=false,paused=reduce,t0=0,STILL=6000;
   var PAUSE=btn.innerHTML,PLAY='{{s:player-play}}';
-  function setBtn(){btn.innerHTML=paused?PLAY:PAUSE;btn.setAttribute('aria-label',paused?'영상 재생':'영상 멈춤');}
+  function setBtn(){btn.innerHTML=paused?PLAY:PAUSE;btn.setAttribute('aria-label',paused?T('영상 재생'):T('영상 멈춤'));}
   function fill(i){var d=data[i];
-    info.querySelector('.k').textContent=d.k;info.querySelector('h3').textContent=d.n;info.querySelector('p').textContent=d.d;link.href=d.h;link.querySelector('span').textContent=d.g;
-    if(d.v){wait.hidden=true;v.hidden=false;btn.hidden=false;if(v.getAttribute('src')!==d.v){v.src=d.v;}v.setAttribute('aria-label',d.a);v.currentTime=0;if(inView&&!paused)v.play().catch(function(){});}
-    else{v.pause();v.removeAttribute('src');v.load();v.hidden=true;btn.hidden=true;wait.hidden=false;wait.querySelector('b').textContent=d.n;wait.querySelector('p').textContent='시연 영상을 준비하고 있습니다.';}
+    info.querySelector('.k').textContent=T(d.k);info.querySelector('h3').textContent=T(d.n);info.querySelector('p').textContent=T(d.d);link.href=d.h;link.querySelector('span').textContent=T(d.g);
+    if(d.v){wait.hidden=true;v.hidden=false;btn.hidden=false;if(v.getAttribute('src')!==d.v){v.src=d.v;}v.setAttribute('aria-label',T(d.a));v.currentTime=0;if(inView&&!paused)v.play().catch(function(){});}
+    else{v.pause();v.removeAttribute('src');v.load();v.hidden=true;btn.hidden=true;wait.hidden=false;wait.querySelector('b').textContent=T(d.n);wait.querySelector('p').textContent=T('시연 영상을 준비하고 있습니다.');}
     t0=performance.now();}
   function show(i,focus){if(i===cur&&!focus)return;cur=i;
     tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.style.setProperty('--p',0);});

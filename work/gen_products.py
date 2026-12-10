@@ -12,7 +12,7 @@ OLD = 'https://www.dotincorp.com/ko/'
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
-FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1210a" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v=1209b" defer></script>\n<script src="assets/hub.js?v=1210a" defer></script>\n</body>\n</html>\n'
+FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1210b" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v=1210a" defer></script>\n<script src="assets/hub.js?v=1210b" defer></script>\n</body>\n</html>\n'
 HEAD = re.sub(r'<title>.*?</title>', '<title>제품 · Dot Inc. (시안)</title>', HEAD)
 HEAD = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="전 세계적으로 제품의 우수성과 혁신성을 인정받은 닷 제품을 소개합니다."', HEAD)
 
@@ -219,7 +219,7 @@ MAIN = f'''<main id="main">
       <div><span class="chip-o">Find a product</span><h2 id="findTitle" class="fx-sweep" data-words>쓰임새로 찾기</h2></div>
       <p class="lined">교실과 집, 일터와 공공시설까지. 쓰임새를 고르면 맞는 제품만 남습니다.</p>
     </div>
-    <div class="prd-bar" data-filter="prd" data-param="use" data-status="prdStatus" data-noun="제품 " data-hash="find" data-group-sel=".prd-group" data-mark-sel=".prd-use li" data-reanim>
+    <div class="prd-bar" data-filter="prd" data-param="use" data-status="prdStatus" data-fmt="제품 {n}개" data-hash="find" data-group-sel=".prd-group" data-mark-sel=".prd-use li" data-reanim>
       <ul class="chips" aria-label="쓰임새로 거르기">{chips}</ul>
       <p role="status" aria-live="polite" id="prdStatus">제품 {len(P)}개</p>
     </div>
