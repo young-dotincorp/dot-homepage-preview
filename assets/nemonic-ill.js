@@ -5,7 +5,7 @@
    pharmacy: 약병 띠 라벨에 복용 횟수(⠼⠃ = 2)가 올라옴
    wayfinding: 벽의 문 옆 표지판에 금속 테이프 라벨(⠼⠉ = 3)
    school: 서가 세 칸에 라벨이 차례로(⠼⠁ · ⠼⠃ · ⠼⠉) */
-(function(){
+(function(){function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
 if(!window.IsoIll)return;
 var A=IsoIll.add;
 var BR={'#':[3,4,5,6],'1':[1],'2':[1,2],'3':[1,4],'4':[1,4,5],'5':[1,5]};
@@ -43,7 +43,7 @@ A('counter',function(svg,K){K.bg(svg);
     mic.setAttribute('fill',t<1.4?K.DOT:K.INK);
     var p=Math.max(0,Math.min(1,(t-1.9)/1.4));tape.setAttribute('width',Math.max(0,p*L));
     var n=play(K,C,p>=1?'#2':'',t,3.3,.45,2);
-    ch.set(t<.2?'':t<1.4?'하루 두 번':t<3.3?'점자로 바꾸는 중':'라벨 완성')}});
+    ch.set(t<.2?'':t<1.4?T('하루 두 번'):t<3.3?T('점자로 바꾸는 중'):T('라벨 완성'))}});
 
 /* 약병 — 띠 라벨에 복용 횟수가 올라온다(화면 좌표로 그린 세운 원기둥) */
 A('pharmacy',function(svg,K){K.bg(svg);var root=svg;svg=K.E('g',{transform:'translate(210 186) scale(.82) translate(-210 -200)'},root);  /* 판 · 약병을 조금 작게 올려 아래 이름표와 띄움 */
@@ -68,7 +68,7 @@ A('pharmacy',function(svg,K){K.bg(svg);var root=svg;svg=K.E('g',{transform:'tran
   E('line',{x1:cx-rx+14,y1:276,x2:cx+rx-46,y2:276+7,stroke:K.SOFT,'stroke-width':1},svg);
   var ch=K.chip(root,210,386,'');
   return function(t){var a=Math.max(0,Math.min(1,(t-.6)/.6));lab.setAttribute('opacity',a);
-    play(K,C,a>=1?'#2':'',t,1.4,.55,2.4);ch.set(t<.6?'':t<1.4?'라벨 붙이기':'하루 2번')}});
+    play(K,C,a>=1?'#2':'',t,1.4,.55,2.4);ch.set(t<.6?'':t<1.4?T('라벨 붙이기'):T('하루 2번'))}});
 
 /* 길안내 — 벽의 문 옆 표지판에 금속 테이프 라벨 */
 A('wayfinding',function(svg,K){K.bg(svg);
@@ -81,7 +81,7 @@ A('wayfinding',function(svg,K){K.bg(svg);
   var C=cells6(K,w,138,92,2,16,5,1);
   var ch=K.chip(svg,210,386,'');
   return function(t){var p=Math.max(0,Math.min(1,(t-.5)/.8));tape.setAttribute('width',p*54);
-    play(K,C,p>=1?'#3':'',t,1.5,.55,1.9);ch.set(t<.5?'':t<1.5?'금속 테이프':'강의실 3')}});
+    play(K,C,p>=1?'#3':'',t,1.5,.55,1.9);ch.set(t<.5?'':t<1.5?T('금속 테이프'):T('강의실 3'))}});
 
 /* 학교 · 교육기관 — 서가 세 칸에 라벨이 차례로 */
 A('school',function(svg,K){K.bg(svg);
@@ -94,7 +94,7 @@ A('school',function(svg,K){K.bg(svg);
   var ch=K.chip(svg,210,386,'');
   return function(t){var k=-1;rows.forEach(function(o,i){var t0=.5+i*1.5,p=Math.max(0,Math.min(1,(t-t0)/.5));o.tp.setAttribute('width',p*50);
       var n=play(K,o.C,p>=1?codes[i]:'',t,t0+.5,.4,1.8);if(p>0)k=i});
-    ch.set(k<0?'':'서가 '+(k+1))}});
+    ch.set(k<0?'':T('서가 {n}',{n:k+1}))}});
 
 IsoIll.run();
 })();

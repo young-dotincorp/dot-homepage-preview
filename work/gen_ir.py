@@ -98,10 +98,10 @@ ir_main = f"""  <section class="sh ih aura" aria-labelledby="iTitle">
   </section>
   <div class="ir-end"></div>"""
 ir_js = """<script>
-(function(){var bar=document.querySelector('[data-filter="#yrs"]'),items=[].slice.call(document.querySelectorAll('#yrs .ir')),yrs=[].slice.call(document.querySelectorAll('#yrs .yr')),c=document.getElementById('iCnt'),live=document.getElementById('iLive'),none=document.getElementById('iNone');
+(function(){function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}var bar=document.querySelector('[data-filter="#yrs"]'),items=[].slice.call(document.querySelectorAll('#yrs .ir')),yrs=[].slice.call(document.querySelectorAll('#yrs .yr')),c=document.getElementById('iCnt'),live=document.getElementById('iLive'),none=document.getElementById('iNone');
 bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
 var k=b.dataset.k,n=0;items.forEach(function(it){var on=k==='all'||it.dataset.k===k;it.hidden=!on;if(on)n++;});yrs.forEach(function(y){y.hidden=!y.querySelector('.ir:not([hidden])');});
-c.textContent=n+'건';none.hidden=n>0;live.textContent=b.textContent.replace(/\\d+$/,'').trim()+' '+n+'건';});})();
+c.textContent=T('{n}건',{n:n});none.hidden=n>0;live.textContent=T('{c} {n}건',{c:b.textContent.replace(/\\d+$/,'').trim(),n:n});});})();
 </script>"""
 out = page('IR', 'company.html', ir_css, ir_main, ir_js)
 open(ROOT + 'ir.html', 'w', encoding='utf-8').write(out)
