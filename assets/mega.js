@@ -4,53 +4,56 @@
    마우스는 올리면 열리고 0.2초 여유 뒤 닫힘. 휴대폰 전체 메뉴(#fmenu)에는 같은 목록을 작은 줄로 붙인다.
    데이터는 아래 MENU 한 곳 — 제품·서비스가 늘면 여기만 고친다. 문장은 dotincorp.com 각 페이지 첫 줄. */
 (function(){
-var OLD='https://www.dotincorp.com/ko/';
+/* 말 바꾸기 — 영어 쪽은 React 빌드가 window.DOT_UI(한국어 → 영어 사전)를 넣는다. 없으면 한국어 그대로. 문구는 content/<말>/ui.json(work/ui_extract.py) */
+function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
+
+var OLD='https://www.dotincorp.com/'+(document.documentElement.lang==='en'?'en':'ko')+'/';
 var MENU={
-  'products.html':{key:'products',label:'Products',all:{t:'제품 전체 보기',h:'products.html'},
+  'products.html':{key:'products',label:'Products',all:{t:T('제품 전체 보기'),h:'products.html'},
     groups:[
-      {t:'촉각 디스플레이',items:[
-        {t:'닷패드 X',d:'300셀 촉각 그래픽과 20셀 점자 디스플레이',h:'dotpadx.html'},
-        {t:'닷 패드',d:'점자와 촉각 그래픽을 동시에 구현',h:OLD+'product/pad'}]},
-      {t:'촉각 기술',items:[
-        {t:'닷 셀',d:'세계에서 가장 작고 가벼운 액추에이터',h:'dotcell.html'},
-        {t:'닷 모듈 2.0',d:'데이터를 점자로 출력하는 디지털 점자 안내판',h:'module.html'},
-        {t:'로보틱스 액추에이터 랩',d:'정밀 액추에이터로 만드는 로봇의 손과 촉각 인터페이스',h:OLD+'product/robotics'},
-        {t:'닷 햅틱스 랩',d:'햅틱 기술의 새로운 가능성을 탐구하는 연구 센터',h:OLD+'product/haptics'}]},
-      {t:'생활 · 공공',items:[
-        {t:'네모닉 닷',d:'음성으로 말하면 점자 라벨을 출력하는 프린터',h:'nemonic.html'},
-        {t:'배리어프리 키오스크',d:'촉각·점자, 수어와 음성 안내를 갖춘 키오스크',h:'kiosk.html'}]},
-      {t:'도입',items:[
-        {t:'기업 도입 (B2B)',h:'partners.html'},
-        {t:'공공 도입 (B2G)',h:OLD+'sales/b2g'},
-        {t:'제품 구매처',h:'partners.html#resellers'}]}],
-    feature:{img:'assets/dotcell-act-poster.jpg',chip:'New',t:'닷 셀',d:'20분의 1로 작아진 차세대 촉각 셀',h:'dotcell.html'}},
+      {t:T('촉각 디스플레이'),items:[
+        {t:T('닷패드 X'),d:T('300셀 촉각 그래픽과 20셀 점자 디스플레이'),h:'dotpadx.html'},
+        {t:T('닷 패드'),d:T('점자와 촉각 그래픽을 동시에 구현'),h:OLD+'product/pad'}]},
+      {t:T('촉각 기술'),items:[
+        {t:T('닷 셀'),d:T('세계에서 가장 작고 가벼운 액추에이터'),h:'dotcell.html'},
+        {t:T('닷 모듈 2.0'),d:T('데이터를 점자로 출력하는 디지털 점자 안내판'),h:'module.html'},
+        {t:T('로보틱스 액추에이터 랩'),d:T('정밀 액추에이터로 만드는 로봇의 손과 촉각 인터페이스'),h:OLD+'product/robotics'},
+        {t:T('닷 햅틱스 랩'),d:T('햅틱 기술의 새로운 가능성을 탐구하는 연구 센터'),h:OLD+'product/haptics'}]},
+      {t:T('생활 · 공공'),items:[
+        {t:T('네모닉 닷'),d:T('음성으로 말하면 점자 라벨을 출력하는 프린터'),h:'nemonic.html'},
+        {t:T('배리어프리 키오스크'),d:T('촉각·점자, 수어와 음성 안내를 갖춘 키오스크'),h:'kiosk.html'}]},
+      {t:T('도입'),items:[
+        {t:T('기업 도입 (B2B)'),h:'partners.html'},
+        {t:T('공공 도입 (B2G)'),h:OLD+'sales/b2g'},
+        {t:T('제품 구매처'),h:'partners.html#resellers'}]}],
+    feature:{img:'assets/dotcell-act-poster.jpg',chip:'New',t:T('닷 셀'),d:T('20분의 1로 작아진 차세대 촉각 셀'),h:'dotcell.html'}},
   'software.html':{key:'software',label:'Software',
     groups:[
-      {t:'소프트웨어',items:[
-        {t:'Tactile Worlds',d:'손끝으로 읽는 촉각 학습 자료 플랫폼',h:'tactileworlds.html'},
-        {t:'베로니카',d:'시각장애인을 위한 촉각 AI 에이전트',h:'software.html'},
-        {t:'스크린리더',d:'센스리더, JAWS, NVDA, VoiceOver와 함께 쓰기',h:OLD+'service/sr'}]}],
-    feature:{img:'assets/co-tib.webp',t:'Tactile Worlds',d:'촉각 그래픽, 점자 도서, 게임을 한곳에서',h:'tactileworlds.html'}},
+      {t:T('소프트웨어'),items:[
+        {t:'Tactile Worlds',d:T('손끝으로 읽는 촉각 학습 자료 플랫폼'),h:'tactileworlds.html'},
+        {t:T('베로니카'),d:T('시각장애인을 위한 촉각 AI 에이전트'),h:'software.html'},
+        {t:T('스크린리더'),d:T('센스리더, JAWS, NVDA, VoiceOver와 함께 쓰기'),h:OLD+'service/sr'}]}],
+    feature:{img:'assets/co-tib.webp',t:'Tactile Worlds',d:T('촉각 그래픽, 점자 도서, 게임을 한곳에서'),h:'tactileworlds.html'}},
   'company.html':{key:'company',label:'Company',
     groups:[
-      {t:'회사',items:[
-        {t:'회사 소개',d:'모두가 동등하게 경험하는 미래를 꿈꿉니다',h:'company.html'},
-        {t:'회사소식',d:'닷의 새 소식과 언론 보도',h:'news.html'},
-        {t:'IR',d:'공시와 투자 정보',h:'ir.html'},
-        {t:'인재채용',d:'함께 만들 사람을 찾습니다',h:'careers.html'}]},
-      {t:'지원',items:[
-        {t:'문의하기',d:'구매, 시연, 도입, 개발 협력 문의',h:'contact.html'},
-        {t:'가이드와 자료',d:'사용 안내, 교육 자료, 백서',h:'guides.html'},
-        {t:'개발자 허브',d:'MCP 연결과 핀 데이터',h:'developers.html'},
-        {t:'파트너 · 구매처',d:'함께하는 기관과 공식 구매처',h:'partners.html'}]}],
-    feature:{img:'assets/co-two-people.webp',t:'인재채용',d:'손끝으로 읽는 기술을 함께 만들 동료',h:'careers.html'}}
+      {t:T('회사'),items:[
+        {t:T('회사 소개'),d:T('모두가 동등하게 경험하는 미래를 꿈꿉니다'),h:'company.html'},
+        {t:T('회사소식'),d:T('닷의 새 소식과 언론 보도'),h:'news.html'},
+        {t:'IR',d:T('공시와 투자 정보'),h:'ir.html'},
+        {t:T('인재채용'),d:T('함께 만들 사람을 찾습니다'),h:'careers.html'}]},
+      {t:T('지원'),items:[
+        {t:T('문의하기'),d:T('구매, 시연, 도입, 개발 협력 문의'),h:'contact.html'},
+        {t:T('가이드와 자료'),d:T('사용 안내, 교육 자료, 백서'),h:'guides.html'},
+        {t:T('개발자 허브'),d:T('MCP 연결과 핀 데이터'),h:'developers.html'},
+        {t:T('파트너 · 구매처'),d:T('함께하는 기관과 공식 구매처'),h:'partners.html'}]}],
+    feature:{img:'assets/co-two-people.webp',t:T('인재채용'),d:T('손끝으로 읽는 기술을 함께 만들 동료'),h:'careers.html'}}
 };
 var EXT='<svg class="mg-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg>';
 var ARW='<svg class="mg-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg>';
 var CHEV='<svg class="mg-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg>';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function isExt(h){return /^https?:/.test(h)}
-function link(it,cls){var x=isExt(it.h);return '<a class="'+cls+'" href="'+esc(it.h)+'"'+(x?' target="_blank" rel="noopener"':'')+'><span class="mg-t">'+esc(it.t)+(x?EXT+'<span class="sr">(새 창)</span>':'')+'</span>'+(it.d?'<span class="mg-d">'+esc(it.d)+'</span>':'')+'</a>'}
+function link(it,cls){var x=isExt(it.h);return '<a class="'+cls+'" href="'+esc(it.h)+'"'+(x?' target="_blank" rel="noopener"':'')+'><span class="mg-t">'+esc(it.t)+(x?EXT+'<span class="sr">'+T('(새 창)')+'</span>':'')+'</span>'+(it.d?'<span class="mg-d">'+esc(it.d)+'</span>':'')+'</a>'}
 function panelHTML(m,id){var g=m.groups.map(function(gr){return '<div class="mg-col"><p class="mg-h">'+esc(gr.t)+'</p><ul>'+gr.items.map(function(it){return '<li>'+link(it,'mg-a')+'</li>'}).join('')+'</ul></div>'}).join('');
   var f=m.feature?'<a class="mg-feat" href="'+esc(m.feature.h)+'"><span class="mg-fimg"><img src="'+esc(m.feature.img)+'" alt="" loading="lazy"></span>'+(m.feature.chip?'<span class="mg-chip">'+esc(m.feature.chip)+'</span>':'')+'<span class="mg-t">'+esc(m.feature.t)+'</span><span class="mg-d">'+esc(m.feature.d)+'</span></a>':'';
   var all=m.all?'<a class="mg-all" href="'+esc(m.all.h)+'"'+(isExt(m.all.h)?' target="_blank" rel="noopener"':'')+'>'+esc(m.all.t)+(isExt(m.all.h)?EXT:ARW)+'</a>':'';
@@ -83,7 +86,7 @@ function init(){
   var fm=document.getElementById('fmenu');
   if(fm)[].slice.call(fm.querySelectorAll('.f-nav > li > a')).forEach(function(a){var m=MENU[a.getAttribute('href')];if(!m||a.parentNode.querySelector('.mg-sub'))return;
     var items=[];m.groups.forEach(function(g){g.items.forEach(function(it){if(it.d)items.push(it)})});
-    a.insertAdjacentHTML('afterend','<ul class="mg-sub">'+items.map(function(it){var x=isExt(it.h);return '<li><a href="'+esc(it.h)+'"'+(x?' target="_blank" rel="noopener"':'')+'>'+esc(it.t)+(x?EXT+'<span class="sr">(새 창)</span>':'')+'</a></li>'}).join('')+'</ul>')});
+    a.insertAdjacentHTML('afterend','<ul class="mg-sub">'+items.map(function(it){var x=isExt(it.h);return '<li><a href="'+esc(it.h)+'"'+(x?' target="_blank" rel="noopener"':'')+'>'+esc(it.t)+(x?EXT+'<span class="sr">'+T('(새 창)')+'</span>':'')+'</a></li>'}).join('')+'</ul>')});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 /* 메인(index)은 머리를 템플릿이 그린 뒤라 늦게 생길 수 있어 몇 번 더 본다 */

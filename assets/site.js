@@ -1,6 +1,9 @@
 /* 공용 동작 — 디자인 기준 v2(12/04). 메인과 같은 규칙을 새 페이지들이 함께 쓴다.
    머리(.fhead) 어두운 면 자동 · 내려가면 숨김 · 전체 메뉴 · 맨 위로 · 영상 멈춤 단추 · 제목 단어 리빌 · 떠오름 · 사진 흐름 · 구독 칸 */
 (function(){
+/* 말 바꾸기 — 영어 쪽은 React 빌드가 window.DOT_UI(한국어 → 영어 사전)를 넣는다. 없으면 한국어 그대로. 문구는 content/<말>/ui.json(work/ui_extract.py) */
+function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
+
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var DARK='.ch,.stage,.duo,.media,.end,[data-tone="dark"]';
   /* 제목 단어 나누기: data-words → .hw 낱말(메인 fx-reveal 과 같은 마크업). <em> 은 fx-grad 낱말 */
@@ -40,10 +43,10 @@
   vids.forEach(function(v){if(v.dataset.srcM)pickSrc(v)});
   if(PORT&&PORT.addEventListener)PORT.addEventListener('change',function(){vids.forEach(function(v){if(v.dataset.srcM)pickSrc(v)})});
   function btnOf(v){var s=v.closest('[data-ui="media"],.ch,.vbox,.media,.end,.sg-full,.prd-film');return s&&s.querySelector('.vctl');}
-  function nounOf(b){if(!b.dataset.label)b.dataset.label=(b.getAttribute('aria-label')||'').replace(/\s*(멈춤|재생)\s*$/,'')||'영상';return b.dataset.label;}
+  function nounOf(b){if(!b.dataset.label)b.dataset.label=(b.getAttribute('aria-label')||'').replace(/\s*(멈춤|재생)\s*$/,'').replace(/^(Pause|Play)\s+/i,'')||T('영상');return b.dataset.label;}
   function setBtn(v){var b=btnOf(v);if(!b)return;var on=!v.paused,n=nounOf(b);
     b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="'+ICON+(on?'player-pause':'player-play')+'"/></svg>';
-    b.setAttribute('aria-label',n+(on?' 멈춤':' 재생'));}
+    b.setAttribute('aria-label',on?T('{n} 멈춤',{n:n}):T('{n} 재생',{n:n}));}
   vids.forEach(function(v){var b=btnOf(v);if(b)b.addEventListener('click',function(){if(v.paused){v.__held=false;v.play().catch(function(){});}else{v.__held=true;v.pause();}});
     v.addEventListener('play',function(){setBtn(v)});v.addEventListener('pause',function(){setBtn(v)});if(reduce)v.__held=true;setBtn(v);});
   if('IntersectionObserver' in window){var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.__held){if(v.preload==='none')v.preload='auto';v.play().catch(function(){});}}else if(!v.paused)v.pause();});},{threshold:.25});vids.forEach(function(v){vio.observe(v)});}
@@ -67,15 +70,15 @@
   /* 전체 메뉴(메인 .fmenu · .in/.out) */
   var burger=head.querySelector('.fburger');
   if(menu&&burger){var bl=burger.querySelector('.bl'),mT;
-    function openM(){clearTimeout(mT);menu.hidden=false;menu.className='fmenu';requestAnimationFrame(function(){requestAnimationFrame(function(){menu.classList.add('in');bl.classList.add('in');})});burger.setAttribute('aria-expanded','true');burger.setAttribute('aria-label','전체 메뉴 닫기');document.documentElement.style.overflow='hidden';setTimeout(function(){var x=menu.querySelector('.fm-x');if(x)x.focus();},50);}
-    function closeM(){if(menu.hidden)return;menu.classList.remove('in');menu.classList.add('out');bl.classList.remove('in');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','전체 메뉴 열기');document.documentElement.style.overflow='';mT=setTimeout(function(){menu.hidden=true;menu.className='fmenu';burger.focus();},reduce?0:800);}
+    function openM(){clearTimeout(mT);menu.hidden=false;menu.className='fmenu';requestAnimationFrame(function(){requestAnimationFrame(function(){menu.classList.add('in');bl.classList.add('in');})});burger.setAttribute('aria-expanded','true');burger.setAttribute('aria-label',T('전체 메뉴 닫기'));document.documentElement.style.overflow='hidden';setTimeout(function(){var x=menu.querySelector('.fm-x');if(x)x.focus();},50);}
+    function closeM(){if(menu.hidden)return;menu.classList.remove('in');menu.classList.add('out');bl.classList.remove('in');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label',T('전체 메뉴 열기'));document.documentElement.style.overflow='';mT=setTimeout(function(){menu.hidden=true;menu.className='fmenu';burger.focus();},reduce?0:800);}
     burger.addEventListener('click',function(){menu.hidden?openM():closeM();});
     menu.addEventListener('click',function(e){if(e.target.closest('a,.fm-x'))closeM();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});}
   /* 바닥글 큰 메뉴 밑줄은 assets/footer.js(<SiteFooter>) 에서 */
   /* 구독 칸(시안 — 저장하지 않음) */
   var sf=document.querySelector('.sub-form'),sm=document.querySelector('.sub-msg');
-  if(sf)sf.addEventListener('submit',function(e){e.preventDefault();var inp=sf.querySelector('input');if(!inp.value||!inp.checkValidity()){sm.textContent='이메일 주소를 확인해 주세요. 예: name@example.com';inp.focus();return;}sm.textContent='시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.';});
+  if(sf)sf.addEventListener('submit',function(e){e.preventDefault();var inp=sf.querySelector('input');if(!inp.value||!inp.checkValidity()){sm.textContent=T('이메일 주소를 확인해 주세요. 예: name@example.com');inp.focus();return;}sm.textContent=T('시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.');});
 })();
 /* 두 칸 전환 링크판(.seg-pill > a) — 누르면 진한 알약을 먼저 미끄러뜨리고(0.5초 중 0.32초) 그 문서로 간다. 새 탭·움직임 줄이기는 바로 이동 */
 (function(){
