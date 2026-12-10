@@ -1,6 +1,6 @@
 /* 닷 셀 활용 사례 6장면 — assets/iso-ill.js 공용 부품으로 그린다(tactileworlds 세 장면과 같은 화풍).
    공통 줄거리: 사물 위에 닷 셀 핀이 있고, 장면마다 핀이 올라와 정보를 손끝으로 전한다. 강조는 주황 하나. */
-(function(){
+(function(){function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
 if(!window.IsoIll)return;
 var A=IsoIll.add;
 function cl(v){return Math.max(0,Math.min(1,v))}
@@ -17,7 +17,7 @@ A('beauty',function(svg,K){K.bg(svg);
   var P=K.pins(top,-96,-78,17,14,12,1.1,2.2),list=[];
   P.forEach(function(e,i){var c=i%17,r=(i/17)|0,x=-96+c*12,y=-78+r*12,d=Math.hypot(x,y-0);if((x*x)/(108*108)+((y-0)*(y-0))/(88*88)>1){e.setAttribute('opacity',0)}else list.push({e:e,d:d})});
   var ch=K.chip(svg,210,384,'');
-  return function(t){var w=((t-.6)%2.3)*70,on=t>.6;list.forEach(function(p){var k=Math.abs(p.d-w);P.put(p.e,on&&k<9?2:on&&k<22?1:0)});ch.set(t<.3?'':'피부 마사지')}});
+  return function(t){var w=((t-.6)%2.3)*70,on=t>.6;list.forEach(function(p){var k=Math.abs(p.d-w);P.put(p.e,on&&k<9?2:on&&k<22?1:0)});ch.set(t<.3?'':T('피부 마사지'))}});
 
 /* 금융 — 점자 OTP 토큰 · 숫자 여섯 자리가 한 칸씩 올라옴 */
 A('finance',function(svg,K){K.bg(svg);
@@ -37,7 +37,7 @@ A('health',function(svg,K){K.bg(svg);
   var strip=K.E('g',{},svg);var sg=K.iso(K.E('g',{},strip),210,226,10);K.rr(sg,-14,100,28,60,4,{fill:'#fff'});K.E('rect',{x:-6,y:140,width:12,height:12,rx:6,fill:'none',stroke:K.DOT,'stroke-width':1.5,'vector-effect':'non-scaling-stroke'},sg);
   var ch=K.chip(svg,210,384,'');
   return function(t){var res=t>2.2,code='#120';C.forEach(function(c,i){showCell(K,c,res&&t>2.2+i*.3?code[i]:'',res&&t<2.2+i*.3+.4)});
-    ch.set(t<.4?'':t<2.2?'측정 중':'점자로 결과 읽기')}});
+    ch.set(t<.4?'':t<2.2?T('측정 중'):T('점자로 결과 읽기'))}});
 
 /* 자동차 — 운전대 테두리의 핀이 깜박이며 경고 */
 A('car',function(svg,K){K.bg(svg);
@@ -51,14 +51,14 @@ A('car',function(svg,K){K.bg(svg);
     ang=(-30-a*7+60)*Math.PI/180;R.push(K.E('circle',{cx:Math.cos(ang)*rad,cy:Math.sin(ang)*rad,r:1.2,fill:K.OFF},g1))}}
   var ch=K.chip(svg,210,384,'');
   function put(arr,v){arr.forEach(function(e){e.setAttribute('fill',v===2?K.DOT:v?K.INK:K.OFF);e.setAttribute('r',v?2.2:1.2)})}
-  return function(t){var warn=t>1.4&&t<7.8,blink=warn&&Math.floor((t-1.4)/.3)%2===0;put(L,warn?(blink?2:1):0);put(R,warn?(blink?2:1):0);ch.set(t<.4?'':warn?'차선 이탈 경고':'주행 중')}});
+  return function(t){var warn=t>1.4&&t<7.8,blink=warn&&Math.floor((t-1.4)/.3)%2===0;put(L,warn?(blink?2:1):0);put(R,warn?(blink?2:1):0);ch.set(t<.4?'':warn?T('차선 이탈 경고'):T('주행 중'))}});
 
 /* 미디어 — 넓은 촉각 화면 · 물결 무늬가 흐름 */
 A('media',function(svg,K){K.bg(svg);
   var top=K.slab(svg,210,232,-140,-96,280,192,18,12,12,'#fff');
   var P=K.pins(top,-124,-80,32,20,8,1,1.9);
   var ch=K.chip(svg,210,384,'');
-  return function(t){var ph=t*1.6;P.forEach(function(e,i){var c=i%32,r=(i/32)|0,y=9.5+Math.sin(c/32*Math.PI*2*1.2+ph)*5.5,y2=9.5+Math.sin(c/32*Math.PI*2*1.2+ph+2.4)*4;var on=t>.5&&(Math.abs(r-y)<.6||Math.abs(r-y2)<.6);P.put(e,on?(Math.abs(r-y)<.6&&c===Math.floor((t*6)%32)?2:1):0)});ch.set(t<.3?'':'그래픽 디스플레이')}});
+  return function(t){var ph=t*1.6;P.forEach(function(e,i){var c=i%32,r=(i/32)|0,y=9.5+Math.sin(c/32*Math.PI*2*1.2+ph)*5.5,y2=9.5+Math.sin(c/32*Math.PI*2*1.2+ph+2.4)*4;var on=t>.5&&(Math.abs(r-y)<.6||Math.abs(r-y2)<.6);P.put(e,on?(Math.abs(r-y)<.6&&c===Math.floor((t*6)%32)?2:1):0)});ch.set(t<.3?'':T('그래픽 디스플레이'))}});
 
 /* 교육 — 수학 그래프가 한 핀씩 */
 A('edu',function(svg,K){K.bg(svg);
