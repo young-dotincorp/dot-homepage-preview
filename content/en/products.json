@@ -14,7 +14,7 @@
  "find.1": "<span class=\"chip-o\">Find a product</span>",
  "findTitle.1": "Find by use",
  "find.2": "From classrooms and homes to workplaces and public spaces. Choose a use, and only the products that fit remain.",
- "find@data-noun.1": "Products ",
+ "find@data-fmt.1": "{n} products",
  "find@aria-label.1": "Filter by use",
  "find.3": "All<span class=\"n\" aria-hidden=\"true\">8</span><span class=\"sr\"> (8 items)</span>",
  "find.4": "Education<span class=\"n\" aria-hidden=\"true\">3</span><span class=\"sr\"> (3 items)</span>",
