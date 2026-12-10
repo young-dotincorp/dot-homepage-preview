@@ -1,22 +1,5 @@
 {
  "meta@title.1": "Dot Inc. homepage renewal · Draft A+C",
- "dc-template@aria-label.1": "Full menu",
- "dc-template@aria-label.2": "Dot Inc. home",
- "dc-template@aria-label.3": "Close menu",
- "dc-template.1": "Products",
- "dc-template.2": "Devices",
- "dc-template.3": "Software",
- "dc-template.4": "Software · AI",
- "dc-template.5": "Tactile Worlds",
- "dc-template.6": "Tactile content",
- "dc-template.7": "Impact",
- "dc-template.8": "Use cases",
- "dc-template.9": "Company",
- "dc-template.10": "About · News",
- "dc-template.11": "Support",
- "dc-template.12": "Customer support",
- "dc-template.13": "Sales & partnership inquiries",
- "dc-template.14": "<a href=\"#\" class=\"lang\">KO / EN</a>",
  "top@alt.1": "Front of Dot Pad: a tactile graphics area of 60×40 pins at the top, six buttons in the middle and a 20-cell braille display at the bottom.",
  "specTitle.1": "Dot",
  "specTitle.2": "Pad",
@@ -306,5 +289,5 @@
  "contact.2": "View products",
  "contact.3": "Contact sales",
  "contact.4": "Tel +82-2-864-1113 · Fax +82-2-864-1989",
- "dc-template@aria-label.4": "Back to top"
+ "dc-template@aria-label.1": "Back to top"
 }
