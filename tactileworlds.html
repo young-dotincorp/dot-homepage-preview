@@ -472,11 +472,11 @@ svg.ti{flex:none}
 </footer>
 <a href="#main" class="to-top" aria-label="맨 위로" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-arrow-up"/></svg></a>
 
-<script src="assets/site.js?v=1210a" defer></script>
+<script src="assets/site.js?v=1210b" defer></script>
 <script src="assets/footer.js?v=1208a" defer></script>
-<script src="assets/mega.js?v=1209b" defer></script>
+<script src="assets/mega.js?v=1210a" defer></script>
 <script>
-(function(){
+(function(){function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
 /* 대화 판 — 장(.ask-row)이 화면 가운데에 오면 그 장의 장면을 다시 재생.
    그림은 택타일 이미지 뱅크 실제 핀 데이터(60×40 · 셀 300개, 셀마다 두 자리: 오른쪽 열 4핀 | 왼쪽 열 4핀).
    그래프는 Tactile Studio 처럼 y = x² − 2 를 핀 격자에 계산해 그림. 움직임 줄이기면 끝 장면만. */
@@ -510,26 +510,26 @@ function raise(c,ms){if(reduce){drawPins(c,1);return}var t0=performance.now();dr
 
 var IC={check:'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" >  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M9 12l2 2l4 -4" /> </svg>',ext:'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" ><use href="assets/icons.svg?v=1209a#i-arrow-up-right"/></svg>',plus:'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" ><use href="assets/icons.svg?v=1209a#i-plus"/></svg>',up:'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" ><use href="assets/icons.svg?v=1209a#i-arrow-up"/></svg>'};
 var S={
-  find:{me:'Tactile Worlds에서 고양이 그림 찾아줘',tool:'택타일 이미지 뱅크에서 찾음',say:'고양이 그림 3개를 찾았습니다. 모두 60×40 닷패드에 바로 띄울 수 있습니다.',
-    card:function(){return card('택타일 이미지 뱅크','3개',[['cat1','고양이','60×40 · 생물'],['cat2','Cat','60×40 · 생물'],['cat3','Cat','60×40 · 생물']])}},
-  read:{me:'하트 그림 하나 열어서 손으로 어떻게 읽으면 되는지 알려줘',tool:'그림 열어 봄 · Heart',say:'하트 그림을 열었습니다. 이 순서로 짚어 보세요.',
-    card:function(){return big('heart','Heart','60×40',[['1','위쪽 두 개의 둥근 봉우리에서 바깥 선을 따라갑니다.'],['2','안쪽에 같은 모양의 선이 한 줄 더 있습니다.'],['3','두 선은 아래 뾰족한 끝에서 만납니다.']])}},
-  make:{me:'y = x² − 2 그래프를 닷패드에 그려줘',tool:'Tactile Studio 초안 만듦',say:'그래프를 그렸습니다. 좌표축은 굵게, 곡선은 한 줄로 표현했습니다.',
-    card:function(){return big('graph','y = x² − 2','60×40 · 수학',null,'내 Tactile Studio 초안','저장됨')}},
-  send:{me:'방금 그린 그래프를 내 닷패드에 띄워줘',tool:'닷패드 받기 화면으로 보냄',say:'닷패드에 띄웠습니다. 손으로 읽어 보세요.',
-    card:function(){return big('graph','Dot Pad','60×40 · 연결됨',null,'핀 올리는 중','',true)}}
+  find:{me:T('Tactile Worlds에서 고양이 그림 찾아줘'),tool:T('택타일 이미지 뱅크에서 찾음'),say:T('고양이 그림 3개를 찾았습니다. 모두 60×40 닷패드에 바로 띄울 수 있습니다.'),
+    card:function(){return card(T('택타일 이미지 뱅크'),T('3개'),[['cat1',T('고양이'),T('60×40 · 생물')],['cat2','Cat',T('60×40 · 생물')],['cat3','Cat',T('60×40 · 생물')]])}},
+  read:{me:T('하트 그림 하나 열어서 손으로 어떻게 읽으면 되는지 알려줘'),tool:T('그림 열어 봄 · Heart'),say:T('하트 그림을 열었습니다. 이 순서로 짚어 보세요.'),
+    card:function(){return big('heart','Heart','60×40',[['1',T('위쪽 두 개의 둥근 봉우리에서 바깥 선을 따라갑니다.')],['2',T('안쪽에 같은 모양의 선이 한 줄 더 있습니다.')],['3',T('두 선은 아래 뾰족한 끝에서 만납니다.')]])}},
+  make:{me:T('y = x² − 2 그래프를 닷패드에 그려줘'),tool:T('Tactile Studio 초안 만듦'),say:T('그래프를 그렸습니다. 좌표축은 굵게, 곡선은 한 줄로 표현했습니다.'),
+    card:function(){return big('graph','y = x² − 2',T('60×40 · 수학'),null,T('내 Tactile Studio 초안'),T('저장됨'))}},
+  send:{me:T('방금 그린 그래프를 내 닷패드에 띄워줘'),tool:T('닷패드 받기 화면으로 보냄'),say:T('닷패드에 띄웠습니다. 손으로 읽어 보세요.'),
+    card:function(){return big('graph','Dot Pad',T('60×40 · 연결됨'),null,T('핀 올리는 중'),'',true)}}
 };
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
-function card(title,count,rows){var w=el('div','c-card');w.appendChild(el('div','c-card-hd','<b>'+title+'</b><span>'+count+'</span><em>열기 '+IC.ext+'</em>'));
+function card(title,count,rows){var w=el('div','c-card');w.appendChild(el('div','c-card-hd','<b>'+title+'</b><span>'+count+'</span><em>'+T('열기')+' '+IC.ext+'</em>'));
   var rs=el('div','c-rows');rows.forEach(function(r){var row=el('div','c-row');row.appendChild(pinCanvas(G[r[0]]));row.appendChild(el('div','', '<b>'+r[1]+'</b><span>'+r[2]+'</span>'));rs.appendChild(row)});w.appendChild(rs);return w}
-function big(key,title,sub,steps,footL,footR,bar){var w=el('div','c-card');w.appendChild(el('div','c-card-hd','<b>'+title+'</b><span>'+sub+'</span><em>열기 '+IC.ext+'</em>'));
+function big(key,title,sub,steps,footL,footR,bar){var w=el('div','c-card');w.appendChild(el('div','c-card-hd','<b>'+title+'</b><span>'+sub+'</span><em>'+T('열기')+' '+IC.ext+'</em>'));
   var b=el('div','c-big');b.appendChild(pinCanvas(G[key],true));
   if(steps){var ol=el('ol','c-steps');steps.forEach(function(s){ol.appendChild(el('li','','<i>'+s[0]+'</i><span>'+s[1]+'</span>'))});b.appendChild(ol)}
   if(bar){b.appendChild(el('div','c-bar','<i></i>'))}
   if(footL){b.appendChild(el('div','c-foot','<span>'+footL+'</span><b>'+(footR||'')+'</b>'))}
   w.appendChild(b);return w}
 function shell(){var c=el('div','chat');
-  c.innerHTML='<div class="c-hd"><span class="mk"><svg viewBox="35 13 117 53" aria-hidden="true"><path fill="#fff" d="M38.3,17.05V39.65H55.3V62.25H77.9V39.65H83.9L70.6,17.05ZM121.8,62.25l26.7-45.2h-75.8l13.3,22.6,13.3,22.5,10.2-17-4.3-7.3,1.3-1.3c5.1,8.7,10.2,17,15.3,25.7h0Z"/></svg></span><b>내 AI</b><span>Tactile Worlds</span><span class="on">연결됨</span></div><div class="c-body"></div><div class="c-in"><p>내 AI에게 말하기</p><div>'+IC.plus+'<span class="send">'+IC.up+'</span></div></div>';return c}
+  c.innerHTML='<div class="c-hd"><span class="mk"><svg viewBox="35 13 117 53" aria-hidden="true"><path fill="#fff" d="M38.3,17.05V39.65H55.3V62.25H77.9V39.65H83.9L70.6,17.05ZM121.8,62.25l26.7-45.2h-75.8l13.3,22.6,13.3,22.5,10.2-17-4.3-7.3,1.3-1.3c5.1,8.7,10.2,17,15.3,25.7h0Z"/></svg></span><b>'+T('내 AI')+'</b><span>Tactile Worlds</span><span class="on">'+T('연결됨')+'</span></div><div class="c-body"></div><div class="c-in"><p>내 AI에게 말하기</p><div>'+IC.plus+'<span class="send">'+IC.up+'</span></div></div>';return c}
 
 var timers=[];function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function stop(chat){timers.forEach(clearTimeout);timers=[];chat.querySelectorAll('canvas').forEach(function(c){cancelAnimationFrame(c.__raf)})}
@@ -537,18 +537,18 @@ function fill(chat,key,still){var s=S[key],body=chat.querySelector('.c-body'),in
   var me=el('div','c-me',s.me),tool=el('div','c-tool',IC.check+'<span>'+s.tool+'</span>'),say=el('p','c-say',s.say),cd=s.card();
   [me,tool,say,cd].forEach(function(n){body.appendChild(n)});
   if(still){[me,tool,say,cd].forEach(function(n){n.classList.add('in')});cd.querySelectorAll('.c-row').forEach(function(r){r.classList.add('in')});
-    var hi=cd.querySelector('.c-row,.c-steps li');if(hi)hi.classList.add('is-hi');var bi=cd.querySelector('.c-bar i');if(bi){bi.style.width='100%';cd.querySelector('.c-foot span').textContent='닷패드에 표시됨'}
-    inp.textContent='내 AI에게 말하기';inp.className='';return}
+    var hi=cd.querySelector('.c-row,.c-steps li');if(hi)hi.classList.add('is-hi');var bi=cd.querySelector('.c-bar i');if(bi){bi.style.width='100%';cd.querySelector('.c-foot span').textContent=T('닷패드에 표시됨')}
+    inp.textContent=T('내 AI에게 말하기');inp.className='';return}
   /* 1 입력칸에 한 글자씩 */
   inp.textContent='';inp.className='typing';var i=0,txt=s.me;
   (function type(){inp.textContent=txt.slice(0,++i);if(i<txt.length)later(type,38);else later(send,420)})();
-  function send(){inp.textContent='내 AI에게 말하기';inp.className='';me.classList.add('in');
+  function send(){inp.textContent=T('내 AI에게 말하기');inp.className='';me.classList.add('in');
     later(function(){tool.classList.add('in')},520);
     later(function(){say.classList.add('in')},1000);
     later(function(){cd.classList.add('in');var rows=cd.querySelectorAll('.c-row');
       if(rows.length){rows.forEach(function(r,k){later(function(){r.classList.add('in');raise(r.querySelector('canvas'),700)},k*170)});cycle(rows,900)}
       else{var cv=cd.querySelector('canvas');var bi=cd.querySelector('.c-bar i');
-        if(bi){drawPins(cv,0);later(function(){bi.style.width='100%';raise(cv,1600)},300);later(function(){cd.querySelector('.c-foot span').textContent='닷패드에 표시됨'},2000)}
+        if(bi){drawPins(cv,0);later(function(){bi.style.width='100%';raise(cv,1600)},300);later(function(){cd.querySelector('.c-foot span').textContent=T('닷패드에 표시됨')},2000)}
         else raise(cv,key==='make'?1400:900);
         var li=cd.querySelectorAll('.c-steps li');if(li.length)cycle(li,1100)}},1500)}
   function cycle(list,start){var n=0;later(function step(){list.forEach(function(x){x.classList.remove('is-hi')});list[n%list.length].classList.add('is-hi');n++;if(n<list.length*3)later(step,1700)},start)}
@@ -581,18 +581,18 @@ function fitChat(){var st=document.querySelector('.ask-sticky');if(!st)return;va
 fitChat();addEventListener('resize',fitChat);
 })();
 /* 서비스 무대 — 탭·진행 줄·영상 하나 (12/07) */
-(function(){
+(function(){function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
   var root=document.querySelector('.tw-stage');if(!root)return;
   var data=JSON.parse(document.getElementById('stgData').textContent);
   var tabs=[].slice.call(root.querySelectorAll('[role=tab]')),stg=root.querySelector('.stg'),v=stg.querySelector('video'),wait=stg.querySelector('.stg-wait'),btn=stg.querySelector('.stg-play');
   var info=stg.querySelector('.stg-info'),link=info.querySelector('a');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=0,inView=false,paused=reduce,t0=0,STILL=6000;
   var PAUSE=btn.innerHTML,PLAY='<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" ><use href="assets/icons.svg?v=1209a#i-player-play"/></svg>';
-  function setBtn(){btn.innerHTML=paused?PLAY:PAUSE;btn.setAttribute('aria-label',paused?'영상 재생':'영상 멈춤');}
+  function setBtn(){btn.innerHTML=paused?PLAY:PAUSE;btn.setAttribute('aria-label',paused?T('영상 재생'):T('영상 멈춤'));}
   function fill(i){var d=data[i];
-    info.querySelector('.k').textContent=d.k;info.querySelector('h3').textContent=d.n;info.querySelector('p').textContent=d.d;link.href=d.h;link.querySelector('span').textContent=d.g;
-    if(d.v){wait.hidden=true;v.hidden=false;btn.hidden=false;if(v.getAttribute('src')!==d.v){v.src=d.v;}v.setAttribute('aria-label',d.a);v.currentTime=0;if(inView&&!paused)v.play().catch(function(){});}
-    else{v.pause();v.removeAttribute('src');v.load();v.hidden=true;btn.hidden=true;wait.hidden=false;wait.querySelector('b').textContent=d.n;wait.querySelector('p').textContent='시연 영상을 준비하고 있습니다.';}
+    info.querySelector('.k').textContent=T(d.k);info.querySelector('h3').textContent=T(d.n);info.querySelector('p').textContent=T(d.d);link.href=d.h;link.querySelector('span').textContent=T(d.g);
+    if(d.v){wait.hidden=true;v.hidden=false;btn.hidden=false;if(v.getAttribute('src')!==d.v){v.src=d.v;}v.setAttribute('aria-label',T(d.a));v.currentTime=0;if(inView&&!paused)v.play().catch(function(){});}
+    else{v.pause();v.removeAttribute('src');v.load();v.hidden=true;btn.hidden=true;wait.hidden=false;wait.querySelector('b').textContent=T(d.n);wait.querySelector('p').textContent=T('시연 영상을 준비하고 있습니다.');}
     t0=performance.now();}
   function show(i,focus){if(i===cur&&!focus)return;cur=i;
     tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.style.setProperty('--p',0);});
@@ -616,7 +616,7 @@ fitChat();addEventListener('resize',fitChat);
 /* 아이소메트릭 선화 타일 — TwelveLabs Jockey «Your whole archive, on tap» 식.
    평면 좌표로 그리고 iso() 로 눕힌다. 선은 잉크 1px, 배경은 점선 판, 강조는 닷 주황 하나.
    그림 속 핀 모양은 택타일 이미지 뱅크 실제 데이터(고양이·하트)를 줄여 쓴다. 움직임 줄이기면 끝 장면에서 멈춤. */
-(function(){
+(function(){function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
 var NS='http://www.w3.org/2000/svg',reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var INK='#2a2a2c',SOFT='#b9b7b2',DOT='#f15b2b',FILL='#f4f3f0';
 function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
@@ -649,7 +649,7 @@ function find(svg){bg(svg);var cells=[];
       var dots=E('g',{opacity:.0},cg);heartT.forEach(function(row,ri){row.forEach(function(v,ci){if(v)E('circle',{cx:x+6+ci*3.1,cy:y+11+ri*3.1,r:1.05,fill:INK},dots)})});
       cells.push({b:b,d:dots,L:L,i:r*3+c})}}
   var ch=chip(svg,210,384,'');var picks=[cells[13],cells[15],cells[17]];
-  return function(t){var q='하트',n=Math.max(0,Math.min(q.length,Math.floor((t-.6)/.35)));ch.set(t<.6?'':q.slice(0,n)+(n<q.length&&t%0.8<.4?'|':''));
+  return function(t){var q=T('하트'),n=Math.max(0,Math.min(q.length,Math.floor((t-.6)/.35)));ch.set(t<.6?'':q.slice(0,n)+(n<q.length&&t%0.8<.4?'|':''));
     cells.forEach(function(c){c.b.setAttribute('stroke',SOFT);c.d.setAttribute('opacity',t>2.2?.12:0)});
     picks.forEach(function(c,k){var on=t>2.4+k*.35;c.b.setAttribute('stroke',on?DOT:SOFT);c.b.setAttribute('stroke-width',on?2:1);c.d.setAttribute('opacity',on?1:(t>2.2?.12:0))})}}
 
@@ -683,7 +683,7 @@ function read(svg){bg(svg);
   return function(t){var row=Math.floor((t-.8)/.12);
     pins.forEach(function(p){var up=p.on&&p.r<=row;var hot=up&&p.r>row-3&&row<16;p.e.setAttribute('fill',hot?DOT:up?INK:'#d6d3cd');p.e.setAttribute('r',up?2.2:1.1)});
     br.forEach(function(b){var up=b.on&&t>3;b.e.setAttribute('fill',up?INK:'#d6d3cd');b.e.setAttribute('r',up?1.4:.9)});
-    ch.set(t<.4?'':t<3?'닷패드 연결됨':'60×40 · 하트')}}
+    ch.set(t<.4?'':t<3?T('닷패드 연결됨'):T('60×40 · 하트'))}}
 
 var SC={find:find,make:make,read:read},tiles=[].slice.call(document.querySelectorAll('[data-ill]'));
 tiles.forEach(function(box){var svg=E('svg',{viewBox:'0 0 420 420',role:'presentation','aria-hidden':'true'},box);var f=SC[box.dataset.ill](svg),D=8,t0=null,raf=0,vis=false;
