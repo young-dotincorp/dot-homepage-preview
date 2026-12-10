@@ -237,6 +237,7 @@
 .pv-h .url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 12px/1 var(--mono);color:var(--tx-3)}
 .pv-stage{flex:1;position:relative;overflow:hidden;background:var(--bg)}
 .pv iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.pv iframe.phone{border-radius:28px;box-shadow:0 0 0 8px #1d1d1f,0 24px 48px -16px rgba(0,0,0,.35)}
 
 /* SaveBar — 바뀐 문구가 있을 때 본문 아래에 붙는다 */
 .save{position:sticky;bottom:0;z-index:15;display:flex;align-items:center;gap:var(--s3);height:60px;padding:0 var(--s6);background:var(--surface);border-top:1px solid var(--line-2);box-shadow:0 -8px 24px -16px rgba(14,17,19,.2);transform:translateY(100%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
@@ -393,7 +394,9 @@ const OPEN=new Set(['페이지']);
 function navHTML(){
   const cnt=p=>DATA.ko[p]?Object.keys(DATA.ko[p]).length:'';
   const it=(r,ic,t,extra='')=>`<li><a class="nav-it" href="#/${r==='dash'?'':r}" data-r="${r}">${ICON(ic)}<span class="lbl">${t}</span>${extra}</a></li>`;
-  const grp=(key,label,ic,inner,count='')=>`<li><button class="nav-it" type="button" aria-expanded="${OPEN.has(key)}" aria-controls="g-${key.replace(/\W+/g,'')}" data-g="${key}">${ic?ICON(ic):''}<span class="lbl">${label}</span>${count?`<span class="cnt">${count}</span>`:''}${ICON('i-chevron-right','ti chev')}</button><ul class="nav-sub" id="g-${key.replace(/\W+/g,'')}" ${OPEN.has(key)?'':'hidden'}>${inner}</ul></li>`;
+  // 무리 id 는 순번으로 — 한글 이름에서 글자를 빼면 모두 «g-» 가 되어 한 무리만 열리던 문제(12/10)
+  let gi=0;
+  const grp=(key,label,ic,inner,count='')=>{const id='g'+(gi++);return `<li><button class="nav-it" type="button" aria-expanded="${OPEN.has(key)}" aria-controls="${id}" data-g="${key}">${ic?ICON(ic):''}<span class="lbl">${label}</span>${count?`<span class="cnt">${count}</span>`:''}${ICON('i-chevron-right','ti chev')}</button><ul class="nav-sub" id="${id}" ${OPEN.has(key)?'':'hidden'}>${inner}</ul></li>`};
   let h=`<li class="nav-sec">작업</li>`+it('dash','a-dash','대시보드');
   h+=it('translate','a-lang','번역 현황',`<span class="cnt">${transBadge()}</span>`);
   h+=`<li class="nav-sec">콘텐츠</li>`;
@@ -525,8 +528,9 @@ async function viewPage(p){
   $('#pvBtn').onclick=()=>togglePv(!ED.pv);
   $('#pvX').onclick=()=>{togglePv(false);$('#pvBtn').focus()};
   $('#histBtn').onclick=()=>toast('변경 이력은 React 판에서 저장소 기록(커밋)과 연결합니다.');
-  $('#pvLang').onclick=e=>{const b=e.target.closest('button');if(!b)return;ED.pvMode=b.dataset.l;$$('#pvLang button').forEach(x=>x.setAttribute('aria-pressed',x===b));fitPv();applyPv()};
-  $('#pvFrame').onload=()=>{fitPv();applyPv()};
+  $('#pvLang').onclick=e=>{const b=e.target.closest('button');if(!b)return;const was=ED.pvMode==='m';ED.pvMode=b.dataset.l;$$('#pvLang button').forEach(x=>x.setAttribute('aria-pressed',x===b));fitPv();
+    if(was!==(ED.pvMode==='m')){const f=$('#pvFrame');f.src=f.getAttribute('src')}else applyPv()};
+  $('#pvFrame').onload=()=>{fitPv();if(ED.pvMode==='m')phoneize();applyPv()};
 }
 function drawFilters(){
   const p=ED.p,keys=Object.keys(DATA.ko[p]||{}),q=ED.q.trim().toLowerCase();
@@ -582,7 +586,22 @@ $('#undoAll').onclick=()=>{const n=Object.keys(EDIT).length;EDIT={};saveEdit();s
 $('#askReview').onclick=()=>toast('검토 요청은 React 판에서 PR(브랜치 → 검토 → 병합)로 연결합니다.');
 
 // PreviewPane — 같은 사이트의 실제 페이지를 줄여서 보여 준다. EN 은 번역된 글(꾸밈 태그 없는 문구)만 바꿔 끼운다
-function fitPv(){const st=$('#pvStage'),f=$('#pvFrame');if(!st||!f||!st.clientWidth)return;const m=ED.pvMode==='m',w=m?390:1440,s=Math.min(1,(st.clientWidth-(m?24:0))/w);f.style.width=w+'px';f.style.height=(st.clientHeight/s)+'px';f.style.transform=`scale(${s})`;f.style.left=m?Math.max(0,(st.clientWidth-w*s)/2)+'px':'0'}
+// 휴대폰 보기 = 실제 휴대폰과 같은 조건: 390 × 844 화면 · 스크롤 막대가 폭을 먹지 않음 · 마우스 올림(hover) 효과 없음
+const PHONE={w:390,h:844};
+function fitPv(){const st=$('#pvStage'),f=$('#pvFrame');if(!st||!f||!st.clientWidth)return;const m=ED.pvMode==='m';
+  if(m){const s=Math.min(1,(st.clientWidth-24)/PHONE.w,(st.clientHeight-24)/PHONE.h);f.style.width=PHONE.w+'px';f.style.height=PHONE.h+'px';f.style.transform=`scale(${s})`;f.style.left=Math.max(0,(st.clientWidth-PHONE.w*s)/2)+'px';f.style.top=Math.max(0,(st.clientHeight-PHONE.h*s)/2)+'px';f.classList.add('phone');return}
+  const s=Math.min(1,st.clientWidth/1440);f.style.width='1440px';f.style.height=(st.clientHeight/s)+'px';f.style.transform=`scale(${s})`;f.style.left='0';f.style.top='0';f.classList.remove('phone')}
+function phoneize(){
+  const f=$('#pvFrame');let d;try{d=f&&f.contentDocument}catch(e){return}if(!d||!d.head||d.__phone)return;d.__phone=true;
+  const st=d.createElement('style');st.textContent='html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}';d.head.appendChild(st);
+  // 터치 화면처럼: :hover 규칙은 끄고, (hover:none)·(pointer:coarse) 규칙은 켠다
+  const fix=list=>{for(let i=list.length-1;i>=0;i--){const r=list[i];
+    if(r.media){r.media.mediaText=r.media.mediaText.replace(/\(\s*(any-)?hover\s*:\s*none\s*\)|\(\s*(any-)?pointer\s*:\s*coarse\s*\)/g,'(min-width: 0px)').replace(/\(\s*(any-)?hover\s*:\s*hover\s*\)|\(\s*(any-)?pointer\s*:\s*fine\s*\)/g,'(max-width: 0px)');}
+    if(r.cssRules&&!r.selectorText)fix(r.cssRules);
+    else if(r.selectorText&&/:hover/.test(r.selectorText)){const keep=r.selectorText.split(',').filter(x=>!/:hover/.test(x));if(keep.length)r.selectorText=keep.join(',');else (r.parentRule||r.parentStyleSheet).deleteRule(i)}}};
+  for(const sh of d.styleSheets){try{fix(sh.cssRules)}catch(e){}}
+  d.documentElement.classList.add('is-touch');
+}
 function applyPv(){
   const f=$('#pvFrame');let d;try{d=f&&f.contentDocument}catch(e){return}if(!d||!d.body)return;
   const en=ED.pvMode==='en',map=new Map();
