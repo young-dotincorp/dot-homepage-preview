@@ -236,6 +236,18 @@
 .pv-h{display:flex;align-items:center;gap:var(--s2);height:48px;padding:0 var(--s2) 0 var(--s3);border-bottom:1px solid var(--line)}
 .pv-h .icon-btn[aria-pressed="true"]{background:var(--tx);color:#fff}
 .fld.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{background:rgba(241,91,43,.1)}100%{background:transparent}}
+/* 지금 미리보기에 표시 중인 칸 — 주황 막대 + 옅은 바탕 + 표시 */
+.fld{position:relative}
+.fld.cur{background:rgba(241,91,43,.045)}
+.fld.cur::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--dot)}
+.fld.cur:hover{background:rgba(241,91,43,.06)}
+.fld .pvon{display:inline-flex;align-items:center;gap:4px;flex:none;padding:2px 8px;border-radius:999px;background:var(--dot);color:#fff;font-size:11px;font-weight:600;line-height:18px}
+.fld .pvon svg{width:13px;height:13px}
+.pv-st{display:flex;align-items:center;gap:var(--s2);margin:0;padding:8px var(--s3);border-bottom:1px solid var(--line);background:#fff8f4;font-size:12.5px;line-height:1.4;color:var(--tx-2)}
+.pv-st[hidden]{display:none}
+.pv-st svg{width:15px;height:15px;flex:none;color:var(--dot)}
+.pv-st span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-st b{color:var(--tx);font-weight:600}
 .pv-h .url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 12px/1 var(--mono);color:var(--tx-3)}
 .pv-stage{flex:1;position:relative;overflow:hidden;background:var(--bg)}
 .pv iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
@@ -501,9 +513,9 @@ async function viewPage(p){
   if(!NAME[p]){viewMissing();return}
   await Promise.all([load('ko',p),load('en',p),load('ko','common')]);
   if(!DATA.ko.index)loadAll().then(navHTML);
-  if(ED.p!==p){ED.p=p;ED.filter='all';OPENSEC.clear()}
+  if(ED.p!==p){ED.p=p;ED.filter='all';OPENSEC.clear();CURK=null;LAST=null}
   crumb([['페이지'],[NAME[p]]]);
-  const g=progress(p),file=p==='common'?'index.html':p+'.html';
+  const g=progress(p),file=p==='common'?'company.html':p+'.html';   // 공통 부품은 머리말 · 메뉴 · 바닥글을 그대로 쓰는 쪽에서 본다(메인은 자체 머리말)
   $('#view').innerHTML=PH({
     eyebrow:p==='common'?'header · menu · footer':esc(file),
     title:esc(NAME[p]),
@@ -523,6 +535,7 @@ async function viewPage(p){
        <div class="seg" id="pvLang" role="group" aria-label="미리보기 보기">${[['ko','KO'],['en','EN'],['m','휴대폰']].map(([v,t])=>`<button type="button" data-l="${v}" aria-pressed="${ED.pvMode===v}">${t}</button>`).join('')}</div>
        <button class="icon-btn" type="button" id="pvPick" aria-pressed="${ED.pick}" aria-label="미리보기에서 눌러 문구 고르기" title="미리보기에서 글을 누르면 그 문구 칸으로 이동">${ICON('a-pick')}</button>
        <button class="icon-btn" type="button" id="pvX" aria-label="미리보기 닫기">${ICON('i-x')}</button></div>
+       <p class="pv-st" id="pvSt" role="status" aria-live="polite" hidden></p>
        <div class="pv-stage" id="pvStage"><iframe id="pvFrame" title="${esc(NAME[p])} 미리보기" src="${file}" loading="lazy"></iframe></div></aside>
    </div>`;
   drawFilters();drawSecs();
@@ -535,7 +548,7 @@ async function viewPage(p){
   $('#histBtn').onclick=()=>toast('변경 이력은 React 판에서 저장소 기록(커밋)과 연결합니다.');
   $('#pvLang').onclick=e=>{const b=e.target.closest('button');if(!b)return;const was=ED.pvMode==='m';ED.pvMode=b.dataset.l;$$('#pvLang button').forEach(x=>x.setAttribute('aria-pressed',x===b));fitPv();
     if(was!==(ED.pvMode==='m')){const f=$('#pvFrame');f.src=f.getAttribute('src')}else applyPv()};
-  $('#pvFrame').onload=()=>{fitPv();if(ED.pvMode==='m')phoneize();applyPv();pvWire();if(LAST)setTimeout(()=>pvLocate(LAST.p,LAST.k),400)};
+  $('#pvFrame').onload=async()=>{fitPv();if(ED.pvMode==='m')phoneize();applyPv();pvWire();await loadSrc(pvFile());if(LAST)setTimeout(()=>pvLocate(LAST.p,LAST.k),400)};
 }
 function drawFilters(){
   const p=ED.p,keys=Object.keys(DATA.ko[p]||{}),q=ED.q.trim().toLowerCase();
@@ -561,7 +574,8 @@ function drawSecs(){
   $('#outline').innerHTML=toc;
   $$('#secs .sec-btn').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);on?OPENSEC.add(p+b.dataset.a):OPENSEC.delete(p+b.dataset.a);
     if(on){const f=b.closest('.sec').querySelector('.fld');if(f)pvLocate(p,f.dataset.k)}});
-  $$('#secs textarea').forEach(t=>t.addEventListener('focus',()=>pvLocate(p,t.closest('.fld').dataset.k)));
+  $$('#secs textarea').forEach(t=>t.addEventListener('focus',()=>{const k=t.closest('.fld').dataset.k;if(k!==CURK)setCur(k);if(!LAST||LAST.k!==k||LAST.p!==p)pvLocate(p,k)}));
+  if(CURK)setCur(CURK);
   $$('#outline a').forEach(l=>l.onclick=e=>{e.preventDefault();const b=$(`#s-${CSS.escape(l.dataset.a)} .sec-btn`);if(b&&b.getAttribute('aria-expanded')!=='true')b.click();$(`#s-${CSS.escape(l.dataset.a)}`).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});b&&b.focus({preventScroll:true})});
   $$('#secs textarea').forEach(t=>t.oninput=onEdit);
   spyOutline();
@@ -588,55 +602,147 @@ function onEdit(e){
 let spy;function spyOutline(){spy?.disconnect();if(!('IntersectionObserver' in window))return;spy=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const a=en.target.id.slice(2);$$('#outline a').forEach(l=>l.classList.toggle('on',l.dataset.a===a))}},{rootMargin:'-120px 0px -60% 0px'});$$('#secs .sec').forEach(s=>spy.observe(s))}
 
 // ── 편집 ↔ 미리보기 잇기(업계: Sanity Presentation · Storyblok · Contentful Live Preview 의 «눌러서 고치기») ──
-// 왼쪽 문구 칸을 고르면 미리보기가 그 글로 스크롤해 주황 테두리로 짚고, 미리보기에서 글을 누르면 그 문구 칸으로 간다.
+// 정확하게 찾기: 문구 열쇠 앞부분(가장 가까운 id, 공통 부품이면 head · menu · foot)으로 먼저 범위를 좁히고,
+// 그 안에서 같은 글이 여럿이면 몇 번째인지(열쇠 순번)로 고른다. 글자만 보고 짐작하지 않는다.
+// 보여 주기: 미리보기는 고른 곳만 밝게 두고 나머지를 어둡게 + 주황 테두리 + 이름표. 왼쪽은 지금 칸에 주황 막대 + «미리보기 표시 중».
 const norm=x=>strip(x).replace(/\s+/g,' ').trim();
-let LAST=null,HL=null;
+const PART={head:'header.fhead',menu:'#fmenu',foot:'footer.site-foot'},PARTNAME={head:'머리말',menu:'전체 메뉴',foot:'바닥글'};
+let LAST=null,CURK=null;
 function pvDoc(){try{const d=$('#pvFrame')?.contentDocument;return d&&d.body?d:null}catch(e){return null}}
-function visible(el){return el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden'}
-function findInPv(d,p,k){
-  const kk=k.split('@'),attr=kk[1]?kk[1].split('.')[0]:null;
-  const wants=[val('ko',p,k),val('en',p,k)].map(norm).filter(Boolean);
-  if(attr==='title'||attr==='content')return null;
-  if(attr){for(const el of d.querySelectorAll(`[${attr}]`)){if(wants.includes(norm(el.getAttribute(attr))))return el}}
-  else if(wants.length){
-    // 글 마디를 훑어 문구 앞부분이 든 곳을 찾고, 위로 올라가며 문구 전체와 같은 상자를 고른다(빠르다)
-    let first=null,firstVis=null;const w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);let n;
-    while(n=w.nextNode()){const v=norm(n.nodeValue);if(!v)continue;const hit=wants.find(x=>x.includes(v)||v.includes(x.slice(0,24)));if(!hit)continue;
-      let el=n.parentElement;for(let i=0;i<6&&el&&el!==d.body;i++,el=el.parentElement){if(wants.includes(norm(el.textContent))){if(visible(el))return el;first=first||el;break}}
-      if(!firstVis&&visible(n.parentElement)&&wants.some(x=>v.length>8&&x.includes(v)))firstVis=n.parentElement}
-    if(firstVis||first)return firstVis||first;
-  }
-  const a=kk[0].split('.')[0];return a&&a!=='page'&&a!=='meta'?d.getElementById(a):null;
+function visible(el){if(!el||!el.getClientRects().length)return false;const s=el.ownerDocument.defaultView.getComputedStyle(el);return s.visibility!=='hidden'&&s.opacity!=='0'}
+function keyParts(k){const m=k.match(/^(.*?)(?:@([\w-]+))?\.(\d+)$/)||[0,k,null,0];return{base:m[1],attr:m[2]||null,n:+m[3]}}
+function scopeEl(d,base){if(PART[base])return d.querySelector(PART[base]);if(base==='page')return d.body;if(base==='meta')return null;
+  return d.getElementById(base)||[...d.querySelectorAll('[id]')].find(e=>e.id.replace(/\./g,'-')===base)||null}
+function ownerBase(el,isAttr){for(const [b,s] of Object.entries(PART))if(el.closest(s))return b;const s=(isAttr?el.parentElement:el)?.closest('[id]');return s?s.id.replace(/\./g,'-'):'page'}
+const keyLabel=(p,k)=>{const {base,attr}=keyParts(k);const kind=attr?({title:'쪽 제목','aria-label':'화면 읽기 이름',alt:'그림 설명',placeholder:'입력칸 안내',content:'검색 설명'}[attr]||attr):'본문 글';return (PARTNAME[base]?PARTNAME[base]+' · ':'')+kind}
+// 같은 범위 · 같은 종류 · 같은 글인 열쇠들 가운데 몇 번째인지
+function occurrence(p,k){const {base,attr}=keyParts(k),t=norm(val('ko',p,k));
+  const same=Object.keys(DATA.ko[p]||{}).filter(x=>{const q=keyParts(x);return q.base===base&&q.attr===attr&&norm(val('ko',p,x))===t}).sort((a,b)=>keyParts(a).n-keyParts(b).n);
+  return{idx:Math.max(0,same.indexOf(k)),same}}
+const claimedTexts=(p,base)=>new Set(Object.keys(DATA.ko[p]||{}).filter(k=>{const q=keyParts(k);return q.base===base&&!q.attr}).map(k=>shownText(p,k)));
+// 시안 HTML 원본(스크립트가 돌기 전) — 스크립트가 바꾸는 글·속성(재생/멈춤 이름 등)은 원본에서 자리를 찾아 같은 자리로 간다
+const SRC={};
+async function loadSrc(file){if(SRC[file])return SRC[file];try{const t=await (await fetch(file,{cache:'no-store'})).text();SRC[file]=new DOMParser().parseFromString(t,'text/html')}catch(e){SRC[file]=null}return SRC[file]}
+const pvFile=()=>ED.p==='common'?'company.html':ED.p+'.html';
+function pathIn(scope,el){const path=[];for(let e=el;e&&e!==scope;e=e.parentElement){const sib=[...e.parentElement.children].filter(x=>x.tagName===e.tagName);path.unshift([e.tagName,sib.indexOf(e)])}return path}
+function byPath(scope,path){let e=scope;for(const [tag,i] of path){e=e&&[...e.children].filter(x=>x.tagName===tag)[i];if(!e)return null}return e}
+function fromSrc(d,p,k,idx){const sd=SRC[pvFile()];if(!sd)return null;const {base,attr}=keyParts(k);const ss=scopeEl(sd,base),ls=scopeEl(d,base);if(!ss||!ls)return null;
+  const want=norm(val('ko',p,k));let list;
+  if(attr)list=[ss,...ss.querySelectorAll(`[${CSS.escape(attr)}]`)].filter(el=>el.hasAttribute(attr)&&ownerBase(el,true)===base&&norm(el.getAttribute(attr))===want);
+  else{const hit=[ss,...ss.querySelectorAll('*')].filter(el=>norm(el.textContent||'')===want&&ownerBase(el,false)===base);list=hit.filter(el=>!hit.some(o=>o!==el&&el.contains(o)))}
+  const se=list[idx]||null,le=se&&byPath(ls,pathIn(ss,se));if(!le||le.tagName!==se.tagName)return null;
+  // 같은 자리인지 확인: 글 문구는 지금 보이는 글이 같아야 하고, 속성 문구는 그 속성이 있어야 한다(값은 스크립트가 바꿀 수 있음)
+  if(attr?!le.hasAttribute(attr):norm(le.textContent||'')!==shownText(p,k))return null;return le}
+// 미리보기에 지금 보이는 말의 글(KO 보기 = 한국어, EN 보기 = 영어 · 없으면 한국어)
+// (EN 미리보기는 꾸밈 태그 없는 본문 글만 영어로 바꿔 끼우므로 — applyPv 와 같은 규칙)
+const shownText=(p,k)=>{const ko=val('ko',p,k),en=val('en',p,k);return norm(ED.pvMode==='en'&&!keyParts(k).attr&&!/</.test(ko)&&en.trim()?en:ko)};
+// 범위 안에서 그 글을 가진 가장 안쪽 요소들(문서 차례)
+function candidates(d,p,k){
+  const r=candidatesFor(d,p,k,shownText(p,k));if(r.list.length||ED.pvMode!=='en')return r;
+  return candidatesFor(d,p,k,norm(val('ko',p,k)));             // EN 보기에서 아직 한국어로 남은 곳(꾸밈 태그로 나뉜 글 등)
 }
+function candidatesFor(d,p,k,want){
+  const {base,attr}=keyParts(k),scope=scopeEl(d,base);if(!scope)return{scope:null,list:[]};
+  if(!want)return{scope,list:[]};
+  if(attr){const all=[scope,...scope.querySelectorAll(`[${CSS.escape(attr)}]`)].filter(el=>el.hasAttribute(attr));
+    return{scope,list:all.filter(el=>ownerBase(el,true)===base&&norm(el.getAttribute(attr))===want)}}
+  const set=new Set();
+  // ① 상자 글 전체가 문구와 같은 요소 ② 글 마디 하나가 문구와 같은 곳(옆에 화면 읽기 글 · 아이콘이 붙은 단추 등)
+  const hit=[scope,...scope.querySelectorAll('*')].filter(el=>!/^(SCRIPT|STYLE|svg|path|use)$/i.test(el.tagName)&&norm(el.textContent||'')===want&&ownerBase(el,false)===base);
+  hit.filter(el=>!hit.some(o=>o!==el&&el.contains(o))).forEach(el=>set.add(el));
+  // 다른 문구 하나와 통째로 같은 상자(예: 숫자가 붙은 거르기 단추)는 그 문구의 자리이므로 ②에서 빼낸다
+  const claimed=claimedTexts(p,base);
+  const w=d.createTreeWalker(scope,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const pe=n.parentElement;if(!pe||/^(SCRIPT|STYLE)$/.test(pe.tagName))continue;
+    if(norm(n.nodeValue)===want&&ownerBase(pe,false)===base&&!claimed.has(norm(pe.textContent||''))&&![...set].some(o=>o.contains(pe)||pe.contains(o)))set.add(pe)}
+  if(!set.size&&/</.test(val('ko',p,k))){const w2=d.createTreeWalker(scope,NodeFilter.SHOW_TEXT);   // 꾸밈 태그로 나뉜 문구만: 앞부분이 맞는 곳
+    while(n=w2.nextNode()){const v=norm(n.nodeValue);if(v.length>6&&want.startsWith(v)&&ownerBase(n.parentElement,false)===base){set.add(n.parentElement)}}}
+  const list=[...set].sort((x,y)=>x===y?0:x.compareDocumentPosition(y)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+  return{scope,list};
+}
+function locate(d,p,k){const {scope,list}=candidates(d,p,k);const {idx,same}=occurrence(p,k);let el=list.length===same.length?list[idx]:(fromSrc(d,p,k,idx)||list[idx]||null),how=el?'exact':'none';
+  if(!el&&scope&&scope!==d.body){el=scope;how='scope'}
+  let shown=el;while(shown&&!visible(shown)&&shown!==d.body)shown=shown.parentElement;
+  if(shown&&shown!==el)how=how==='exact'?'hidden':how;
+  return{el:shown&&shown!==d.body?shown:null,how}}
+// 미리보기 안 덧그림(어둡게 + 테두리 + 이름표) — 스크롤 · 크기 바뀜에 따라 다시 맞춘다
+function pvScale(){return parseFloat(($('#pvFrame')?.style.transform.match(/scale\(([\d.]+)/)||[0,1])[1])||1}
+function ovl(d){let o=d.getElementById('__dotOv');if(o)return o;
+  const st=d.createElement('style');st.id='__dotOvCss';st.textContent=`#__dotOv,#__dotHov{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2147483647;display:none}
+#__dotOv .box{position:fixed;border-radius:6px;box-shadow:0 0 0 var(--bw) #f15b2b,0 0 0 200vmax rgba(14,17,19,.42);transition:all .25s cubic-bezier(.2,.7,.2,1)}
+#__dotOv.nodim .box{box-shadow:0 0 0 var(--bw) #f15b2b}
+#__dotOv .tag,#__dotHov .tag{position:fixed;padding:.35em .7em;border-radius:6px;background:#f15b2b;color:#fff;font:600 var(--fs)/1.2 Pretendard,system-ui,sans-serif;white-space:nowrap;transition:all .25s cubic-bezier(.2,.7,.2,1)}
+#__dotHov .box{position:fixed;border-radius:4px;outline:var(--bw) dashed #f15b2b;outline-offset:2px;background:rgba(241,91,43,.06)}
+#__dotHov .tag{background:#1d1d1f}
+html.__dot-pick body *{cursor:pointer!important}
+@media (prefers-reduced-motion:reduce){#__dotOv .box,#__dotOv .tag{transition:none}}`;d.head.appendChild(st);
+  for(const id of ['__dotOv','__dotHov']){const x=d.createElement('div');x.id=id;x.innerHTML='<div class="box"></div><div class="tag"></div>';d.body.appendChild(x)}
+  const re=()=>{d.__dotDraw&&d.__dotDraw()};d.defaultView.addEventListener('scroll',re,{passive:true,capture:true});d.defaultView.addEventListener('resize',re);
+  return d.getElementById('__dotOv')}
+function placeOv(o,el,label){const d=el.ownerDocument,sc=pvScale(),bw=Math.max(2,Math.round(2.5/sc)),fs=Math.round(12/sc),pad=Math.round(4/sc);
+  const r=el.getBoundingClientRect(),b=o.querySelector('.box'),t=o.querySelector('.tag');o.style.display='block';o.style.setProperty('--bw',bw+'px');o.style.setProperty('--fs',fs+'px');
+  Object.assign(b.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
+  t.textContent=label;const th=fs*2,above=r.top-pad-th-pad>0;Object.assign(t.style,{left:Math.max(pad,Math.min(r.left-pad,d.documentElement.clientWidth-t.offsetWidth-pad))+'px',top:(above?r.top-pad-th-pad:r.bottom+pad*2)+'px'})}
+function clearOv(d){d=d||pvDoc();if(!d)return;for(const id of ['__dotOv','__dotHov']){const x=d.getElementById(id);if(x)x.style.display='none'}d.__dotDraw=null}
+// 메뉴 안 문구면 미리보기에서 전체 메뉴를 열어 보여 주고, 다른 문구로 가면 다시 닫는다
+function menuOpen(d,want){const m=d.getElementById('fmenu'),tg=d.querySelector('[aria-controls="fmenu"]');if(!m||!tg)return false;
+  const open=visible(m)&&tg.getAttribute('aria-expanded')==='true';if(open!==want&&(want||d.__dotMenu)){tg.click();d.__dotMenu=want;return true}return false}
+function pvStatus(html){const s=$('#pvSt');if(s){s.innerHTML=html;s.hidden=!html}}
 function pvLocate(p,k){
   LAST={p,k};if(!ED.pv)return;const d=pvDoc();if(!d)return;
-  // 미리보기는 줄여서 보이므로 테두리 두께를 배율에 맞춘다(화면에서 약 2.5px)
-  const sc=parseFloat(($('#pvFrame').style.transform.match(/scale\(([\d.]+)/)||[0,1])[1])||1,bw=Math.max(3,Math.round(2.5/sc));
-  let st=d.getElementById('__dotHl');if(!st){st=d.createElement('style');st.id='__dotHl';d.head.appendChild(st)}
-  st.textContent=`.__dot-hl{outline:${bw}px solid #f15b2b!important;outline-offset:${bw}px!important;border-radius:${bw*2}px;background-color:rgba(241,91,43,.08)!important}html.__dot-pick body *:hover{cursor:pointer}`;
-  let el=findInPv(d,p,k);
-  while(el&&!visible(el))el=el.parentElement;            // 닫힌 메뉴 · 다른 탭 안 글은 보이는 바깥 상자를 짚는다
-  if(HL)HL.classList.remove('__dot-hl');
-  if(!el||el===d.body)return;
-  HL=el;el.classList.add('__dot-hl');
-  el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  const {base,attr}=keyParts(k),lab=keyLabel(p,k),txt=strip(ED.pvMode==='en'&&val('en',p,k)?val('en',p,k):val('ko',p,k)).slice(0,40);
+  if(attr==='title'||attr==='content'){clearOv(d);pvStatus(`${ICON('a-info')}<span><b>${esc(lab)}</b>는 화면에 보이지 않는 글입니다(브라우저 탭 · 검색 결과에 나옴).</span>`);return}
+  const moved=menuOpen(d,base==='menu');
+  const go=()=>{const {el,how}=locate(d,p,k);
+    if(!el){clearOv(d);pvStatus(`${ICON('a-info')}<span>이 미리보기에서 <b>${esc(txt)}</b> 자리를 찾지 못했습니다.</span>`);return}
+    const o=ovl(d);o.classList.toggle('nodim',false);
+    d.__dotDraw=()=>placeOv(o,el,lab+' · '+k);
+    // 미리보기 창 안에서만 스크롤한다(scrollIntoView 는 관리 화면까지 움직여 왼쪽 칸이 밀린다)
+    const win=d.defaultView,r=el.getBoundingClientRect(),y=win.scrollY+r.top-(win.innerHeight-Math.min(r.height,win.innerHeight*.8))/2;
+    win.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    d.__dotDraw();setTimeout(()=>d.__dotDraw&&d.__dotDraw(),420);
+    pvStatus(how==='exact'?`<span class="ok">${ICON('a-eye')}</span><span>표시 중 · <b>${esc(lab)}</b> ${esc(txt)}</span>`
+      :how==='hidden'?`${ICON('a-info')}<span><b>${esc(txt)}</b>은(는) 지금 화면에서 접혀 있어 감싼 곳을 표시합니다.</span>`
+      :`${ICON('a-info')}<span><b>${esc(txt)}</b>이(가) 있는 구역을 표시합니다.</span>`)};
+  moved?setTimeout(go,380):go();
 }
+function setCur(k){CURK=k;$$('.fld.cur').forEach(r=>{r.classList.remove('cur');r.querySelector('.pvon')?.remove()});
+  const row=k&&$(`.fld[data-k="${CSS.escape(k)}"]`);if(!row)return;row.classList.add('cur');
+  if(ED.pv)row.querySelector('.key code').insertAdjacentHTML('afterend',`<span class="pvon">${ICON('a-eye')}미리보기 표시 중</span>`)}
 function pvWire(){
   const d=pvDoc();if(!d||d.__dotWired)return;d.__dotWired=true;
-  d.documentElement.classList.toggle('__dot-pick',ED.pick);
+  d.documentElement.classList.toggle('__dot-pick',ED.pick);ovl(d);
+  let raf=0,lastT=null;
+  d.addEventListener('mousemove',e=>{if(!ED.pick||e.target===lastT)return;lastT=e.target;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
+    const h=d.getElementById('__dotHov'),hit=pickKey(lastT);
+    if(!hit||(hit.p===ED.p&&hit.k===CURK)){h.style.display='none';return}
+    placeOv(h,hit.el,hit.p===ED.p?'눌러서 고치기 · '+keyLabel(hit.p,hit.k):'공통 부품에서 고칩니다')})},{passive:true});
+  d.addEventListener('mouseleave',()=>{const h=d.getElementById('__dotHov');if(h)h.style.display='none';lastT=null});
   d.addEventListener('click',e=>{
-    if(!ED.pick)return;
+    if(!ED.pick||!e.isTrusted)return;                 // 관리 화면이 대신 누른 것(메뉴 열기 등)은 그대로 통과
     const hit=pickKey(e.target);if(!hit)return;
-    e.preventDefault();e.stopPropagation();
+    e.preventDefault();e.stopPropagation();d.getElementById('__dotHov').style.display='none';
     if(hit.p!==ED.p){toast(`${NAME[hit.p]}에 있는 문구입니다 — 공통 부품에서 고칩니다.`);return}
-    goField(hit.k);
+    goField(hit.k);pvLocate(hit.p,hit.k);
   },true);
 }
+// 미리보기에서 누른 곳 → 열쇠: 같은 범위(가장 가까운 id · 공통 부품) 안의 열쇠만 보고, 같은 글이 여럿이면 몇 번째인지로 고른다
 function pickKey(t){
-  const pool=[];for(const p of [ED.p,'common'])for(const k of Object.keys(DATA.ko[p]||{}))pool.push([p,k,norm(val('ko',p,k)),norm(val('en',p,k))]);
-  for(let el=t;el&&el.tagName!=='BODY';el=el.parentElement){
-    const tx=norm(el.textContent||''),al=norm(el.getAttribute?.('aria-label')||el.getAttribute?.('alt')||'');
-    for(const [p,k,ko,en] of pool){if(!ko)continue;if(k.includes('@')){if(al&&(al===ko||al===en))return{p,k}}else if(tx&&(tx===ko||tx===en))return{p,k}}
+  const d=t.ownerDocument;
+  for(let el=t,i=0;el&&el.tagName!=='BODY'&&i<8;el=el.parentElement,i++){
+    if(el.id==='__dotOv'||el.id==='__dotHov')return null;
+    for(const isAttr of [false,true]){
+      const base=ownerBase(el,isAttr),p=PART[base]?'common':ED.p;if(!DATA.ko[p])continue;
+      const keys=Object.keys(DATA.ko[p]).filter(k=>{const q=keyParts(k);return q.base===base&&(isAttr?q.attr&&q.attr!=='title'&&q.attr!=='content'&&el.hasAttribute(q.attr):!q.attr)});
+      // 같은 글끼리 묶어, 이 요소가 그 글의 몇 번째 자리인지로 열쇠를 고른다
+      const groups=new Map();for(const k of keys){const g=(keyParts(k).attr||'')+'|'+shownText(p,k);if(!groups.has(g))groups.set(g,[]);groups.get(g).push(k)}
+      for(const ks of groups.values()){ks.sort((a,b)=>keyParts(a).n-keyParts(b).n);
+        const {list}=candidates(d,p,ks[0]);if(!list.includes(el))continue;
+        if(list.length===ks.length)return{p,k:ks[list.indexOf(el)],el};
+        for(const k of ks)if(locate(d,p,k).el===el)return{p,k,el}}               // 스크립트가 같은 글을 더 넣은 곳(메가 메뉴 등): 왼쪽→오른쪽과 같은 규칙으로
+      // 스크립트가 글·속성을 바꾼 곳: 원본 HTML 의 같은 자리에서 열쇠를 찾는다
+      for(const k of keys){const {idx}=occurrence(p,k);if(fromSrc(d,p,k,idx)===el)return{p,k,el}}
+    }
   }
   return null;
 }
@@ -644,8 +750,11 @@ function goField(k){
   if(ED.filter!=='all'||ED.q){ED.filter='all';ED.q='';const q=$('#q');if(q)q.value='';drawFilters();drawSecs()}
   const row=$(`.fld[data-k="${CSS.escape(k)}"]`);if(!row)return;
   const sec=row.closest('.sec'),b=sec.querySelector('.sec-btn');
-  if(b.getAttribute('aria-expanded')!=='true'){b.setAttribute('aria-expanded','true');OPENSEC.add(ED.p+b.dataset.a)}
-  setTimeout(()=>{row.scrollIntoView({block:'center',behavior:'smooth'});row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash');const ta=row.querySelector(ED.show==='ko'?'.c-ko textarea':'.c-en textarea')||row.querySelector('textarea');ta&&ta.focus({preventScroll:true})},120);
+  const wasOpen=b.getAttribute('aria-expanded')==='true';
+  if(!wasOpen){b.setAttribute('aria-expanded','true');OPENSEC.add(ED.p+b.dataset.a)}
+  setCur(k);
+  // 구역이 펼쳐진 뒤 바로 그 칸으로(부드러운 스크롤은 미리보기 스크롤과 겹치면 멈출 수 있어 곧바로 옮긴다)
+  setTimeout(()=>{row.scrollIntoView({block:'center'});row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash');const ta=row.querySelector(ED.show==='ko'?'.c-ko textarea':'.c-en textarea')||row.querySelector('textarea');ta&&ta.focus({preventScroll:true})},wasOpen?0:440);
 }
 
 // SaveBar
@@ -744,6 +853,8 @@ async function route(){
 }
 addEventListener('hashchange',route);
 navHTML();route();
+// 점검용(주소에 ?debug 가 있을 때만): 편집 ↔ 미리보기 잇기 정확도를 자동으로 재 본다
+if(/[?&]debug\b/.test(location.search))window.__dot={get ED(){return ED},DATA,val,keyParts,locate,pickKey,pvDoc,goField,setCur,candidates,loadSrc,pvFile};
 })();
 </script>
 <script src="assets/count-up.js?v=1210a"></script>
