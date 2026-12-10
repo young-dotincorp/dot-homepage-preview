@@ -2,13 +2,14 @@
 # 문장은 dotincorp.com/ko/product/dotcell 그대로(띄어쓰기·합니다체만 다듬음 — ※ 표시, 대표님 확인).
 # 영상: assets/dotcell-act.mp4 (팀원 작업 «act motion» 3840 → 1920 웹용) · 그림: assets/dotcell-explode.webp(같은 영상 7초 장면).
 # 활용 사례 그림: assets/iso-ill.js(공용 아이소 선화 부품) + assets/dotcell-ill.js(이 페이지 6장면).
-import re
-ROOT = '/home/claude/hp/'
+from genlib import put_css
+import re, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'   # 12/10: 고정 경로(/home/claude/hp) 대신 저장소 기준
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
 # 제품 페이지 전용 스크립트(FAQ·이야기 탭)는 빼고 site.js 만 남긴다
-FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1209b" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/iso-ill.js?v=1208a"></script>\n<script src="assets/dotcell-ill.js?v=1208b"></script>\n<script src="assets/mega.js?v=1209b" defer></script>\n</body>\n</html>\n'
+FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1210a" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/iso-ill.js?v=1208a"></script>\n<script src="assets/dotcell-ill.js?v=1208b"></script>\n<script src="assets/mega.js?v=1209b" defer></script>\n</body>\n</html>\n'
 HEAD = re.sub(r'<title>.*?</title>', '<title>닷 셀 · Dot Inc. (시안)</title>', HEAD)
 HEAD = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="소재의 혁신으로 사이즈도 줄이고 가격까지 낮춘 차세대 촉각 셀, 닷 셀."', HEAD)
 
@@ -47,7 +48,7 @@ CSS = '''
 @media (max-width:1080px){.ill-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.ill-list{grid-template-columns:1fr}.dc-hero .pd-film-shade{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.75) 100%)}.dc-hero video{object-fit:cover}}
 '''
-HEAD = HEAD.replace('</style>', CSS + '</style>', 1)
+HEAD = put_css(HEAD, CSS)
 
 USES = [
  ('beauty', '뷰티', '피부 마사지기', '주름 개선용 안면 마스크에 촉각 셀을 활용하는 등의 방식으로 뷰티 산업에 적용될 수 있습니다.'),

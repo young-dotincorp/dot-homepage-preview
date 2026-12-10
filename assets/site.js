@@ -29,6 +29,16 @@
      버튼 이름은 문맥을 지킨다 — data-label(없으면 처음 이름에서 «멈춤/재생»을 뗀 말) + «멈춤/재생». 아이콘은 스프라이트. */
   var ICON='assets/icons.svg?v=1209a#i-';
   var vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
+  /* 휴대폰 세로판(12/10): data-src-m(+ data-poster-m) 이 있으면 세로 화면(가로세로비 4:5 이하)에서 그 영상을 쓴다.
+     가로 영상을 세로 틀에 꽉 채우면 양옆이 잘려 화면 안 글자까지 잘리기 때문. 화면을 돌리면 다시 고른다. */
+  var PORT=window.matchMedia&&matchMedia('(max-aspect-ratio: 4/5)');
+  function pickSrc(v){var m=PORT&&PORT.matches,d=v.dataset;
+    if(!d.srcL){d.srcL=v.getAttribute('src')||'';d.posterL=v.getAttribute('poster')||''}
+    var src=m?d.srcM:d.srcL,po=m?(d.posterM||d.posterL):d.posterL;
+    if(v.getAttribute('src')===src)return;var was=!v.paused;
+    if(po)v.setAttribute('poster',po);v.setAttribute('src',src);if(was)v.play().catch(function(){});}
+  vids.forEach(function(v){if(v.dataset.srcM)pickSrc(v)});
+  if(PORT&&PORT.addEventListener)PORT.addEventListener('change',function(){vids.forEach(function(v){if(v.dataset.srcM)pickSrc(v)})});
   function btnOf(v){var s=v.closest('[data-ui="media"],.ch,.vbox,.media,.end,.sg-full,.prd-film');return s&&s.querySelector('.vctl');}
   function nounOf(b){if(!b.dataset.label)b.dataset.label=(b.getAttribute('aria-label')||'').replace(/\s*(멈춤|재생)\s*$/,'')||'영상';return b.dataset.label;}
   function setBtn(v){var b=btnOf(v);if(!b)return;var on=!v.paused,n=nounOf(b);

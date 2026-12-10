@@ -5,13 +5,14 @@
 #   새로 쓴 말은 구역 이름뿐(쓰임새로 찾기 · 수상 내역 · 함께 쓰는 소프트웨어 · 도입과 구매) — 대표님 확인.
 # 사진: 실제 촬영·공식 제품 이미지만. prd-module · prd-kiosk 는 dotincorp.com 공식 이미지의 배경 원(장식)만 흰색으로 정리,
 #   prd-nemonic 은 공식 사진을 잘라냄, prd-padx · prd-pad 는 기존 촬영본을 흰 판에 앉힘(제품 자체는 손대지 않음).
-import re, html
-ROOT = '/home/claude/hp/'
+from genlib import put_css
+import re, html, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'   # 12/10: 고정 경로(/home/claude/hp) 대신 저장소 기준
 OLD = 'https://www.dotincorp.com/ko/'
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
-FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1209b" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v=1209b" defer></script>\n<script src="assets/products.js?v=1208p" defer></script>\n</body>\n</html>\n'
+FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1210a" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v=1209b" defer></script>\n<script src="assets/hub.js?v=1210a" defer></script>\n</body>\n</html>\n'
 HEAD = re.sub(r'<title>.*?</title>', '<title>제품 · Dot Inc. (시안)</title>', HEAD)
 HEAD = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="전 세계적으로 제품의 우수성과 혁신성을 인정받은 닷 제품을 소개합니다."', HEAD)
 
@@ -65,7 +66,7 @@ def card(p, i):
     uses = ''.join(f'<li>{USE_NAME[u]}</li>' for u in use.split())
     specs_html = ''.join(f'<li>{html.escape(s)}</li>' for s in specs)
     tag_html = f'<span class="prd-tag">{html.escape(tag)}</span>' if tag else ''
-    return f'''        <li class="prd up" data-use="{use}">
+    return f'''        <li class="prd up" data-filter-item="prd" data-key="{use}">
           <a class="prd-a" href="{href}"{attrs}>
             <span class="prd-media {mode}"><img src="{img}" alt="{html.escape(alt)}" loading="lazy" decoding="async" width="1200" height="900">{tag_html}</span>
             <span class="prd-body">
@@ -185,7 +186,7 @@ CSS = '''
 @media (max-width:860px){.prd-list{grid-template-columns:1fr}.prd-film{height:70svh}.aw-list li{grid-template-columns:1fr auto;}.aw-p{grid-column:1}.aw-y{grid-row:1;grid-column:2}}
 @media (prefers-reduced-motion:reduce){.prd.in{animation:none}.prd-media img,.prd .go svg{transition:none}}
 '''
-HEAD = HEAD.replace('</style>', CSS + '</style>', 1)
+HEAD = put_css(HEAD, CSS)
 
 MAIN = f'''<main id="main">
   <!-- 첫 화면 — 나뉜 머리(.sh). 문장은 dotincorp.com/ko/product -->
@@ -218,7 +219,7 @@ MAIN = f'''<main id="main">
       <div><span class="chip-o">Find a product</span><h2 id="findTitle" class="fx-sweep" data-words>쓰임새로 찾기</h2></div>
       <p class="lined">교실과 집, 일터와 공공시설까지. 쓰임새를 고르면 맞는 제품만 남습니다.</p>
     </div>
-    <div class="prd-bar">
+    <div class="prd-bar" data-filter="prd" data-param="use" data-status="prdStatus" data-noun="제품 " data-hash="find" data-group-sel=".prd-group" data-mark-sel=".prd-use li" data-reanim>
       <ul class="chips" aria-label="쓰임새로 거르기">{chips}</ul>
       <p role="status" aria-live="polite" id="prdStatus">제품 {len(P)}개</p>
     </div>

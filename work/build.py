@@ -27,7 +27,7 @@ out=out[:s]+main+out[e:]
 out=out.replace(' aria-current="page"','')
 out=out.replace('<a href="tactileworlds.html">Tactile Worlds</a>','<a href="tactileworlds.html" aria-current="page">Tactile Worlds</a>')
 out=out.replace('<a href="tactileworlds.html"><span class="n">03</span><span class="t">Tactile Worlds</span>','<a href="tactileworlds.html" aria-current="page"><span class="n">03</span><span class="t">Tactile Worlds</span>')
-out=out.replace('<script src="assets/site.js?v=1209b" defer></script>','<script src="assets/site.js?v=1209b" defer></script>\n<script>\n'+js+'</script>\n<script type="module">\n'+HERO+'</script>')
+out=out.replace('<script src="assets/site.js?v=1210a" defer></script>','<script src="assets/site.js?v=1210a" defer></script>\n<script>\n'+js+'</script>\n<script type="module">\n'+HERO+'</script>')
 open('tactileworlds.html','w').write(out)
 print(len(out), out.count('aria-current="page"'), out.count('{{'))
 

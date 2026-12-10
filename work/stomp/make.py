@@ -4,8 +4,14 @@ import json, math, random, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 
-W, H, FPS = 1920, 1080, 30
 import os
+# 12/10 휴대폰 세로판: SIZE=1080x1920 WEB=1 python3 make.py tw-stomp-m.mp4
+#   휴대폰 틀(100svh, 세로)은 가로 영상을 꽉 채우며 양옆을 잘라 화면 안 글자가 잘렸다 → 같은 장면을 세로로 다시 그린다.
+#   글자는 가로의 SAFE(가운데 76%) 안에 들어가게 크기를 줄이고(넘칠 때만), 핀 격자는 화면 폭에 맞춘다.
+W, H = (int(v) for v in os.environ.get('SIZE', '1920x1080').split('x'))
+FPS = 30
+PORTRAIT = H > W
+SAFE = 0.76 if PORTRAIT else 0.92
 KNOCK_BG = (20, 20, 22) if os.environ.get('WEB') else (247, 245, 241)  # 웹 배경판: 흰 판 대신 어두운 판(위에 얹힌 흰 제목이 묻히지 않게)
 ROOT = '/home/claude/vid/stomp/'
 FONT = ROOT + 'Pretendard-ExtraBold.otf'
@@ -63,7 +69,14 @@ def paste_center(base, layer_rgb, mask, scale=1.0, alpha=1.0, dy=0):
     else:
         base.paste(layer_rgb, (x, y), mask)
 
+def fit(word, size):
+    """글자 폭이 화면 SAFE 폭을 넘으면 그만큼 줄인다(가로판은 예전 크기 그대로)."""
+    lines = word.split('\n'); f = font(size)
+    w = max(sum(f.getlength(ch) - size * 0.02 for ch in ln) for ln in lines)
+    return size if w <= W * SAFE else int(size * W * SAFE / w)
+
 def shadowed_word(frame, word, size, t_in, echo=False):
+    size = fit(word, size)
     m = text_mask(word, size)
     s = 1.0 + 0.32 * (1 - ease_out(min(1, t_in)))
     a = min(1, t_in * 2.2)
@@ -103,7 +116,8 @@ for k, v in json.load(open(ROOT + 'pins.json')).items():
                 if b & bit: g[cy * 4 + r, cx * 2 + c] = True
     PINS[k] = g
 
-PITCH = 24
+PITCH = 24 if not PORTRAIT else int(W * 0.92 / 59)
+PK = PITCH / 24  # 핀 크기 비율
 GX0 = (W - 59 * PITCH) // 2; GY0 = (H - 39 * PITCH) // 2
 def pin_frame(key, t):  # t = seconds into the beat
     g = PINS[key]
@@ -116,13 +130,13 @@ def pin_frame(key, t):  # t = seconds into the beat
             if g[y, x]:
                 delay = 0.02 + rnd.random() * 0.22
                 p = max(0, min(1, (t - delay) / 0.10))
-                r = 3 + 5.5 * ease_out(p)
+                r = (3 + 5.5 * ease_out(p)) * PK
                 col = int(60 + 190 * p)
                 d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(col, col - 4, col - 10))
-                if p > 0: dg.ellipse((cx - 11, cy - 11, cx + 11, cy + 11), fill=int(70 * p))
+                if p > 0: dg.ellipse((cx - 11 * PK, cy - 11 * PK, cx + 11 * PK, cy + 11 * PK), fill=int(70 * p))
             else:
-                d.ellipse((cx - 3, cy - 3, cx + 3, cy + 3), fill=(44, 44, 48))
-    glow = glow.filter(ImageFilter.GaussianBlur(8))
+                d.ellipse((cx - 3 * PK, cy - 3 * PK, cx + 3 * PK, cy + 3 * PK), fill=(44, 44, 48))
+    glow = glow.filter(ImageFilter.GaussianBlur(8 * PK))
     warm = Image.new('RGB', (W, H), (247, 119, 69))
     im.paste(warm, (0, 0), glow.point(lambda v: int(v * 0.55)))
     return im
@@ -161,7 +175,7 @@ def render(word, kind, data, n, opts, i):
         fr = darken(cover(src(name), W, H, fx, fy, z), 0.42)
         shadowed_word(fr, word, size, tin, opts.get('echo'))
     elif kind == 'strips':
-        fr = Image.new('RGB', (W, H), (0, 0, 0)); sw = W // 3
+        fr = Image.new('RGB', (W, H), (0, 0, 0)); sw = W // 3  # 세로판도 세 칸(칸이 좁고 길어진다)
         for k, name in enumerate(data):
             p = ease_out(max(0, min(1, (i - k * 1.5) / 5)))
             panel = darken(cover(src(name), sw + 2, H, .5, .5, 1.12 - .06 * i / n), 0.36)
@@ -174,7 +188,7 @@ def render(word, kind, data, n, opts, i):
     elif kind == 'knock':
         name, fx, fy = data
         fr = Image.new('RGB', (W, H), KNOCK_BG)
-        m = text_mask(word, int(size * 1.25))
+        m = text_mask(word, fit(word, int(size * 1.25)))
         s = 1.0 + 0.22 * (1 - ease_out(min(1, tin)))
         nw, nh = int(m.width * s), int(m.height * s)
         mm = m.resize((nw, nh), Image.BILINEAR)
@@ -192,10 +206,12 @@ if PREVIEW:
     acc = 0
     for bi, s in enumerate(S):
         fr = render(*s, i=min(s[3] - 1, 9))
-        tiles.append(fr.resize((480, 270)))
-    cols = 5; rows = (len(tiles) + cols - 1) // cols
-    sheet = Image.new('RGB', (480 * cols, 270 * rows), 'black')
-    for k, tl in enumerate(tiles): sheet.paste(tl, ((k % cols) * 480, (k // cols) * 270))
+        tiles.append(fr)
+    tw, th = (480, 270) if not PORTRAIT else (216, 384)
+    tiles = [t.resize((tw, th)) for t in tiles]
+    cols = 5 if not PORTRAIT else 10; rows = (len(tiles) + cols - 1) // cols
+    sheet = Image.new('RGB', (tw * cols, th * rows), 'black')
+    for k, tl in enumerate(tiles): sheet.paste(tl, ((k % cols) * tw, (k // cols) * th))
     sheet.save(OUT); sys.exit(0)
 
 p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',

@@ -1666,6 +1666,7 @@ html,body{background:#d9dcdf}
 
 </template>
 <div id="dc-root"></div>
+<script src="assets/count-up.js?v=1210a"></script>
 <script src="assets/runtime.js"></script>
 <script>
 class Component extends DCLogic {
@@ -1933,25 +1934,10 @@ componentDidMount() {
   window.addEventListener('scroll', tick, { passive: true }); setTimeout(tick, 100);
 })(this);
 
-/* 스펙 숫자 카운트업 (Figure 방식): 0에서 실제 값까지 빠르게 올라감. 자릿수·쉼표·소수점 유지, 폭은 미리 고정해 흔들림 없음 */
+/* 스펙 숫자 카운트업 (Figure 방식) — 본체는 assets/count-up.js(허브 숫자 띠와 한 벌). 버전 번호(BLE 5.0)는 세지 않음 */
 (function (self) {
-  if (self.reduce) return;
-  setTimeout(function () {
-    var els = document.querySelectorAll('.spec dd'); if (!els.length) return;
-    [].forEach.call(els, function (el, idx) {
-      var fin = el.textContent, parts = fin.split(/(\d[\d,]*(?:\.\d+)?)/);
-      if (parts.length < 2 || /^[A-Za-z]/.test(fin)) return; /* 버전 번호(BLE 5.0)는 세지 않음 */
-      el.style.minWidth = el.getBoundingClientRect().width + 'px'; el.style.fontVariantNumeric = 'tabular-nums';
-      var nums = parts.map(function (p, i) { if (i % 2 === 0) return null; var dec = (p.split('.')[1] || '').length; return { v: parseFloat(p.replace(/,/g, '')), dec: dec, comma: p.indexOf(',') >= 0 }; });
-      var fmt = function (n, o) { var s = n.toFixed(o.dec); if (o.comma) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return s; };
-      var dur = 1300, t0 = null, delay = idx * 90;
-      var step = function (t) { if (t0 === null) t0 = t; var k = Math.min(1, Math.max(0, (t - t0 - delay) / dur)), e = k === 1 ? 1 : 1 - Math.pow(2, -10 * k);
-        el.textContent = parts.map(function (p, i) { return i % 2 ? fmt(nums[i].v * e, nums[i]) : p; }).join('');
-        if (k < 1) requestAnimationFrame(step); else el.textContent = fin; };
-      el.textContent = parts.map(function (p, i) { return i % 2 ? fmt(0, nums[i]) : p; }).join('');
-      requestAnimationFrame(step);
-    });
-  }, 250);
+  if (self.reduce || !window.DotCountUp) return;
+  setTimeout(function () { DotCountUp(document.querySelectorAll('.spec dd'), { exact: true, skip: function (t) { return /^[A-Za-z]/.test(t); } }); }, 250);
 })(this);
 var self = this;
 // 제목 등장 — 화면에 들어올 때 한 번. 다 나타난 뒤(단어 수 × 90ms + 0.95s) «찾고…» 에 빛 띠를 켠다

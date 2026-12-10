@@ -143,7 +143,7 @@
       <div><span class="chip-o">Find a product</span><h2 id="findTitle" class="fx-sweep" data-words>쓰임새로 찾기</h2></div>
       <p class="lined">교실과 집, 일터와 공공시설까지. 쓰임새를 고르면 맞는 제품만 남습니다.</p>
     </div>
-    <div class="prd-bar">
+    <div class="prd-bar" data-filter="prd" data-param="use" data-status="prdStatus" data-noun="제품 " data-hash="find" data-group-sel=".prd-group" data-mark-sel=".prd-use li" data-reanim>
       <ul class="chips" aria-label="쓰임새로 거르기"><li><button type="button" data-f="all" aria-pressed="true">전체<span class="n" aria-hidden="true">8</span><span class="sr"> (8개)</span></button></li><li><button type="button" data-f="edu" aria-pressed="false">교육<span class="n" aria-hidden="true">3</span><span class="sr"> (3개)</span></button></li><li><button type="button" data-f="daily" aria-pressed="false">일상<span class="n" aria-hidden="true">3</span><span class="sr"> (3개)</span></button></li><li><button type="button" data-f="work" aria-pressed="false">업무<span class="n" aria-hidden="true">3</span><span class="sr"> (3개)</span></button></li><li><button type="button" data-f="public" aria-pressed="false">공공시설<span class="n" aria-hidden="true">3</span><span class="sr"> (3개)</span></button></li><li><button type="button" data-f="dev" aria-pressed="false">개발 · 연구<span class="n" aria-hidden="true">3</span><span class="sr"> (3개)</span></button></li></ul>
       <p role="status" aria-live="polite" id="prdStatus">제품 8개</p>
     </div>
@@ -151,7 +151,7 @@
     <section class="idx prd-group" data-group="display" aria-labelledby="g-display">
       <div class="idx-head"><span class="chip-o">01 · Tactile displays</span><h3 id="g-display" class="prd-gh">촉각 디스플레이</h3><p class="prd-count"><span data-count>2</span>개 제품</p></div>
       <ul class="prd-list">
-        <li class="prd up" data-use="edu daily work">
+        <li class="prd up" data-filter-item="prd" data-key="edu daily work">
           <a class="prd-a" href="dotpadx.html">
             <span class="prd-media cut"><img src="assets/prd-padx.webp" alt="닷 패드 X 정면. 위쪽 넓은 핀 화면, 기능 키 6개, 아래 점자 한 줄." loading="lazy" decoding="async" width="1200" height="900"></span>
             <span class="prd-body">
@@ -163,7 +163,7 @@
             </span>
           </a>
         </li>
-        <li class="prd up" data-use="edu daily work">
+        <li class="prd up" data-filter-item="prd" data-key="edu daily work">
           <a class="prd-a" href="https://www.dotincorp.com/ko/product/pad" target="_blank" rel="noopener">
             <span class="prd-media cut"><img src="assets/prd-pad.webp" alt="닷 패드 정면. 넓은 핀 화면과 점자 한 줄." loading="lazy" decoding="async" width="1200" height="900"><span class="prd-tag">CES Innovation Awards</span></span>
             <span class="prd-body">
@@ -180,7 +180,7 @@
     <section class="idx prd-group" data-group="tech" aria-labelledby="g-tech">
       <div class="idx-head"><span class="chip-o">02 · Tactile technology</span><h3 id="g-tech" class="prd-gh">촉각 기술</h3><p class="prd-count"><span data-count>4</span>개 제품</p></div>
       <ul class="prd-list">
-        <li class="prd up" data-use="dev">
+        <li class="prd up" data-filter-item="prd" data-key="dev">
           <a class="prd-a" href="dotcell.html">
             <span class="prd-media cover"><img src="assets/dotcell-act-poster.jpg" alt="검은 바탕 위 닷 셀 촉각 셀 배열." loading="lazy" decoding="async" width="1200" height="900"><span class="prd-tag">New</span></span>
             <span class="prd-body">
@@ -192,7 +192,7 @@
             </span>
           </a>
         </li>
-        <li class="prd up" data-use="public">
+        <li class="prd up" data-filter-item="prd" data-key="public">
           <a class="prd-a" href="module.html">
             <span class="prd-media cut"><img src="assets/prd-module.webp" alt="닷 모듈 2.0. 가로로 긴 몸체에 점자 셀 20개와 양쪽 화살표 버튼." loading="lazy" decoding="async" width="1200" height="900"></span>
             <span class="prd-body">
@@ -204,7 +204,7 @@
             </span>
           </a>
         </li>
-        <li class="prd up" data-use="dev">
+        <li class="prd up" data-filter-item="prd" data-key="dev">
           <a class="prd-a" href="https://www.dotincorp.com/ko/product/robotics" target="_blank" rel="noopener">
             <span class="prd-media cover"><img src="assets/rb-actuator-tip.jpg" alt="로봇 손가락 끝에 촘촘히 박힌 닷 액추에이터." loading="lazy" decoding="async" width="1200" height="900"></span>
             <span class="prd-body">
@@ -216,7 +216,7 @@
             </span>
           </a>
         </li>
-        <li class="prd up" data-use="dev">
+        <li class="prd up" data-filter-item="prd" data-key="dev">
           <a class="prd-a" href="https://www.dotincorp.com/ko/product/haptics" target="_blank" rel="noopener">
             <span class="prd-media cover"><img src="assets/rb-gloves-v3.webp" alt="손등과 손가락에 액추에이터가 달린 햅틱 글러브." loading="lazy" decoding="async" width="1200" height="900"></span>
             <span class="prd-body">
@@ -233,7 +233,7 @@
     <section class="idx prd-group" data-group="life" aria-labelledby="g-life">
       <div class="idx-head"><span class="chip-o">03 · Everyday & public</span><h3 id="g-life" class="prd-gh">생활 · 공공</h3><p class="prd-count"><span data-count>2</span>개 제품</p></div>
       <ul class="prd-list">
-        <li class="prd up" data-use="edu daily work public">
+        <li class="prd up" data-filter-item="prd" data-key="edu daily work public">
           <a class="prd-a" href="nemonic.html">
             <span class="prd-media cover"><img src="assets/prd-nemonic.webp" alt="손가락으로 네모닉 닷 윗면 버튼을 누르자 점자 라벨이 나오는 모습." loading="lazy" decoding="async" width="1200" height="900"><span class="prd-tag">CES 2026 Best of Innovation</span></span>
             <span class="prd-body">
@@ -245,7 +245,7 @@
             </span>
           </a>
         </li>
-        <li class="prd up" data-use="public">
+        <li class="prd up" data-filter-item="prd" data-key="public">
           <a class="prd-a" href="kiosk.html">
             <span class="prd-media cut"><img src="assets/prd-kiosk.webp" alt="길안내용 배리어프리 키오스크. 넓은 화면 아래 촉각 패드와 점자 키패드." loading="lazy" decoding="async" width="1200" height="900"><span class="prd-tag">유니버설 디자인 대상</span></span>
             <span class="prd-body">
@@ -357,9 +357,9 @@
 </footer>
 <a href="#main" class="to-top" aria-label="맨 위로" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-arrow-up"/></svg></a>
 
-<script src="assets/site.js?v=1209b" defer></script>
+<script src="assets/site.js?v=1210a" defer></script>
 <script src="assets/footer.js?v=1208a" defer></script>
 <script src="assets/mega.js?v=1209b" defer></script>
-<script src="assets/products.js?v=1208p" defer></script>
+<script src="assets/hub.js?v=1210a" defer></script>
 </body>
 </html>
