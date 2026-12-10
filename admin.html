@@ -274,15 +274,20 @@
   .fld,.wb[data-show] .fld{row-gap:var(--s2)}
   .wb[data-show="both"] .c-ko,.wb[data-show="both"] .c-en{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:var(--s2)}
   .wb[data-show="both"] .fld .lg{display:block;grid-column:1;margin:0;padding-top:13px}
-  .wb[data-show="both"] .fld textarea,.wb[data-show="both"] .fld .hint{grid-column:2}
+  .wb[data-show="both"] .fld .ein,.wb[data-show="both"] .fld .hint{grid-column:2}
   .wb[data-show="both"] .c-en .src:not(.bad){visibility:hidden}
 }
 .fld .key .bd{margin-left:auto}
-.fld textarea{display:block;width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);font:400 14px/1.5 var(--font);color:var(--tx);resize:none;field-sizing:content;max-height:220px;transition:border-color .15s ease,box-shadow .15s ease}
-.fld textarea:hover{border-color:var(--line-3)}
-.fld textarea:focus{outline:0;border-color:var(--tx);box-shadow:0 0 0 3px rgba(14,17,19,.08)}
-.fld textarea.chg{border-color:var(--dot);box-shadow:0 0 0 3px rgba(241,91,43,.12)}
+.fld .ein{display:block;box-sizing:border-box;width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);font:400 14px/1.5 var(--font);color:var(--tx);resize:none;field-sizing:content;max-height:220px;transition:border-color .15s ease,box-shadow .15s ease}
+.fld .ein:hover{border-color:var(--line-3)}
+.fld .ein:focus{outline:0;border-color:var(--tx);box-shadow:0 0 0 3px rgba(14,17,19,.08)}
+.fld .ein.chg{border-color:var(--dot);box-shadow:0 0 0 3px rgba(241,91,43,.12)}
 .fld textarea::placeholder{color:var(--need)}
+/* 꾸밈 태그가 든 문구 — 태그는 회색 표시(고칠 수 없음), 글만 고친다(Lokalise · Crowdin 의 태그 표시 방식) */
+.fld .rt{overflow:auto;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;cursor:text}
+.fld .rt:empty::before{content:attr(data-ph);color:var(--need)}
+.fld .tg{display:inline-flex;align-items:center;justify-content:center;min-width:14px;height:16px;margin:0 1px;padding:0 3px;border-radius:4px;background:var(--press);color:var(--tx-3);font:600 11px/1 var(--font);vertical-align:1px;user-select:none;cursor:default}
+.fld .tg.br{padding:0 4px}
 .hint{display:none;justify-content:space-between;gap:var(--s3);margin-top:4px;font-size:12px;color:var(--tx-3)}
 /* 12/11 차분하게: 글자 수 · 안내는 고르는 칸에서만, 상태는 문제가 있을 때만, 종류 이름은 본문 글이 아닐 때만 */
 .fld:focus-within .hint,.hint:has(.bad){display:flex}
@@ -687,14 +692,22 @@ function drawSecs(){
   $$('#secs .sec-btn').forEach(b=>b.onclick=()=>{if($('#secs').classList.contains('solo'))return;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);on?OPENSEC.add(p+b.dataset.a):OPENSEC.delete(p+b.dataset.a);
     if(on){const f=b.closest('.sec').querySelector('.fld');if(f)pvPeek(p,f.dataset.k)}
     else if(CURK&&b.closest('.sec').querySelector(`.fld[data-k="${CSS.escape(CURK)}"]`))clearFocus()});
-  $$('#secs textarea').forEach(t=>t.addEventListener('focus',()=>{const k=t.closest('.fld').dataset.k;if(k!==CURK)setCur(k);if(!LAST||LAST.k!==k||LAST.p!==p)pvLocate(p,k)}));
+  $$('#secs .ein').forEach(t=>t.addEventListener('focus',()=>{const k=t.closest('.fld').dataset.k;if(k!==CURK)setCur(k);if(!LAST||LAST.k!==k||LAST.p!==p)pvLocate(p,k)}));
   if(CURK)setCur(CURK);
   $$('#outline a').forEach(l=>l.onclick=e=>{e.preventDefault();if($('#secs').classList.contains('solo')){goSec(l.dataset.a,false);return}const b=$(`#s-${CSS.escape(l.dataset.a)} .sec-btn`);if(b&&b.getAttribute('aria-expanded')!=='true')b.click();$(`#s-${CSS.escape(l.dataset.a)}`).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});b&&b.focus({preventScroll:true})});
-  $$('#secs textarea').forEach(t=>t.oninput=onEdit);
+  $$('#secs .ein').forEach(t=>t.oninput=onEdit);
   // 칸 밖으로 나가면(미리보기에서 눌러 고르기 중인 경우는 제외) 표시를 거둔다
   const S=$('#secs');if(!S.__w){S.__w=1;   // 다시 그릴 때마다 겹쳐 붙지 않게 한 번만
     S.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#secs .fld'))return;if(a&&a.id==='pvFrame'&&ED.pick)return;clearFocus()},120));
-    S.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.matches('.fld textarea')){e.target.blur();clearFocus()}})}
+    S.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.matches('.fld .ein')){e.target.blur();clearFocus();return}
+      if(!e.target.classList.contains('rt'))return;
+      if(e.key==='Enter'){e.preventDefault();return}                      // 한 줄 문구 — 줄바꿈은 ↵ 표시로만
+      if(e.key==='Backspace'||e.key==='Delete'){const sel=getSelection();if(!sel.rangeCount||!sel.isCollapsed)return;   // 회색 표시를 지우지 않게
+        const r=sel.getRangeAt(0),n=r.startContainer,o=r.startOffset,back=e.key==='Backspace';
+        const sib=n.nodeType===3?((back?o===0:o===n.nodeValue.length)?(back?n.previousSibling:n.nextSibling):null):n.childNodes[back?o-1:o];
+        if(sib&&sib.classList&&sib.classList.contains('tg'))e.preventDefault()}});
+    S.addEventListener('paste',e=>{if(!e.target.closest||!e.target.closest('.rt'))return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\s*\n\s*/g,' '))});
+    S.addEventListener('drop',e=>{if(e.target.closest&&e.target.closest('.rt'))e.preventDefault()})}
   solo?spy?.disconnect():spyOutline();
 }
 // 다른 구역으로(목차 · 이전/다음) — 표시를 거두고, 미리보기를 그 구역으로 옮긴다
@@ -704,17 +717,26 @@ function goSec(a,focusHead){clearFocus();ED.sec=a;drawSecs();const S=$('#secs');
 addEventListener('resize',()=>{const S=$('#secs');if(ED.p&&S&&$('#view').classList.contains('ed')&&S.classList.contains('solo')!==soloOn())drawSecs()});
 // <span class="x">글</span> 처럼 한 겹만 감싼 문구는 글만 보여 주고, 고친 값은 같은 태그로 다시 감싼다
 const wrapOf=v=>{const m=String(v).match(/^(<([a-z][\w-]*)\b[^>]*>)([^<]*)(<\/\2>)$/i);return m?{pre:m[1],in:m[3],suf:m[4]}:{pre:'',in:String(v),suf:''}};
+// 태그 → 회색 표시, 글 → 그대로(편집 가능). 저장할 때는 표시 자리에 원래 태그를 그대로 되돌린다
+const tagChip=t=>{const n=(t.match(/^<\/?([a-z][\w-]*)/i)||[0,''])[1].toLowerCase(),c=t[1]==='/';return `<span class="tg${n==='br'?' br':''}" contenteditable="false" data-raw="${esc(t)}" title="${esc(t)}">${n==='br'?'↵':c?'›':'‹'}</span>`};
+const rtHTML=v=>String(v).split(/(<\/?[a-z][^>]*>)/gi).map((x,i)=>i%2?tagChip(x):x).join('');
+function rtVal(el){let s='';const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3)s+=c.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\u00a0/g,'&nbsp;');else if(c.classList&&c.classList.contains('tg'))s+=c.dataset.raw;else if(c.nodeType===1&&c.tagName!=='BR')walk(c)}};walk(el);return s}
+// 글자는 같은데 표기만 다른 경우(&#x27; ↔ ' 등)는 원래 표기를 그대로 둔다 — 고치지 않은 문구가 바뀐 것으로 잡히지 않게
+const decH=s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value};
+const einVal=t=>{if(!t.classList.contains('rt'))return t.value;const v=rtVal(t),o=t.dataset.o;return o!=null&&decH(v)===decH(o)?o:v};
+function einHTML(l,id,w,chg,label,ph){const a=`id="${l}-${id}" data-l="${l}"${w.pre?` data-pre="${esc(w.pre)}" data-suf="${esc(w.suf)}"`:''}`;
+  return /</.test(w.in)?`<div class="ein rt${chg?' chg':''}" ${a} contenteditable="true" role="textbox" aria-label="${esc(label)}" spellcheck="false" data-o="${esc(w.in)}"${ph?` data-ph="${ph}"`:''}>${rtHTML(w.in)}</div>`
+    :`<label class="sr" for="${l}-${id}">${esc(label)}</label><textarea class="ein${chg?' chg':''}" ${a} rows="1"${ph?` placeholder="${ph}"`:''}>${esc(w.in)}</textarea>`}
 function fieldHTML(p,k){
   const ko=val('ko',p,k),en=val('en',p,k),[st,stT]=statOf(p,k),kind=k.includes('@')?({title:'쪽 제목','aria-label':'화면 읽기 이름',alt:'그림 설명',placeholder:'입력칸 안내',content:'검색 설명','data-fmt':'숫자가 들어가는 문구'}[k.split('@')[1].split('.')[0]]||k.split('@')[1].split('.')[0]):'본문 글';
   const bad=en.trim()&&tagsOf(ko)!==tagsOf(en), id=k.replace(/[^\w-]/g,'_'),wk=wrapOf(ko),we=en.trim()?wrapOf(en):{pre:wk.pre,in:en,suf:wk.suf};
-  const W=w=>w.pre?` data-pre="${esc(w.pre)}" data-suf="${esc(w.suf)}"`:'';
   return `<li class="fld" data-k="${esc(k)}"><div class="key ${kind==='본문 글'?'plain':''}"><span class="kind">${esc(kind)}</span><code title="${esc(k)}">${esc(k)}</code><span class="bd ${st} dot">${stT}</span></div>
-   <div class="c-ko"><span class="lg" aria-hidden="true">KO</span><label class="sr" for="ko-${id}">한국어 · ${esc(kind)}</label><textarea id="ko-${id}" data-l="ko" rows="1"${W(wk)} ${EDIT[`ko|${p}|${k}`]!==undefined?'class="chg"':''}>${esc(wk.in)}</textarea><div class="hint"><span class="src">${/</.test(wk.in)?'꾸밈 태그는 그대로 두고 글만 고칩니다':''}</span><span class="num">${strip(ko).length}자</span></div></div>
-   <div class="c-en"><span class="lg" aria-hidden="true">EN</span><label class="sr" for="en-${id}">English · ${esc(kind)}</label><textarea id="en-${id}" data-l="en" rows="1" placeholder="번역 전"${W(we)} ${EDIT[`en|${p}|${k}`]!==undefined?'class="chg"':''}>${esc(we.in)}</textarea><div class="hint"><span class="src ${bad?'bad':''}">${bad?'꾸밈 태그가 한국어와 다릅니다':'KO: '+esc(strip(ko).slice(0,80))}</span><span class="num">${strip(en).length}자</span></div></div></li>`;
+   <div class="c-ko"><span class="lg" aria-hidden="true">KO</span>${einHTML('ko',id,wk,EDIT[`ko|${p}|${k}`]!==undefined,'한국어 · '+kind,'')}<div class="hint"><span class="src">${/</.test(wk.in)?'회색 표시는 꾸밈 자리라 그대로 두고 글만 고칩니다':''}</span><span class="num">${strip(ko).length}자</span></div></div>
+   <div class="c-en"><span class="lg" aria-hidden="true">EN</span>${einHTML('en',id,/</.test(wk.in)&&!we.in.trim()?{pre:'',in:'',suf:''}:we,EDIT[`en|${p}|${k}`]!==undefined,'English · '+kind,'번역 전')}<div class="hint"><span class="src ${bad?'bad':''}">${bad?'꾸밈 태그가 한국어와 다릅니다':'KO: '+esc(strip(ko).slice(0,80))}</span><span class="num">${strip(en).length}자</span></div></div></li>`;
 }
 function onEdit(e){
   const t=e.target,row=t.closest('.fld'),k=row.dataset.k,l=t.dataset.l,orig=(DATA[l][ED.p]||{})[k]??'';
-  const id=`${l}|${ED.p}|${k}`,full=t.value===''&&l==='en'?'':(t.dataset.pre||'')+t.value+(t.dataset.suf||'');
+  const v=einVal(t),id=`${l}|${ED.p}|${k}`,full=v===''&&l==='en'?'':(t.dataset.pre||'')+v+(t.dataset.suf||'');
   if(full===orig)delete EDIT[id];else EDIT[id]=full;
   t.classList.toggle('chg',EDIT[id]!==undefined);saveEdit();saveBar();
   const [st,stT]=statOf(ED.p,k),c=row.querySelector('.key .bd');if(c){c.className='bd dot '+st;c.textContent=stT}
@@ -892,7 +914,7 @@ function goField(k){
   if(!wasOpen){b.setAttribute('aria-expanded','true');OPENSEC.add(ED.p+b.dataset.a)}
   setCur(k);
   // 구역이 펼쳐진 뒤 바로 그 칸으로(부드러운 스크롤은 미리보기 스크롤과 겹치면 멈출 수 있어 곧바로 옮긴다)
-  setTimeout(()=>{row.scrollIntoView({block:'center'});row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash');const ta=row.querySelector(ED.show==='ko'?'.c-ko textarea':'.c-en textarea')||row.querySelector('textarea');ta&&ta.focus({preventScroll:true})},wasOpen?0:440);
+  setTimeout(()=>{row.scrollIntoView({block:'center'});row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash');const ta=row.querySelector(ED.show==='ko'?'.c-ko .ein':'.c-en .ein')||row.querySelector('.ein');ta&&ta.focus({preventScroll:true})},wasOpen?0:440);
 }
 
 // SaveBar
