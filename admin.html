@@ -167,6 +167,7 @@
 .tabs button:hover{background:var(--hover);color:var(--tx)}
 .tabs button[aria-selected="true"]{background:var(--surface);color:var(--tx);box-shadow:0 0 0 1px var(--line-2)}
 .tabs .n:empty{display:none}
+.tabs[hidden],.toolbar .sep[hidden]{display:none}
 .tabs .n{min-width:20px;padding:3px 5px;border-radius:5px;background:var(--press);font:600 11px/1 var(--font);text-align:center}
 .tabs button[data-f="need"] .n:not(:empty){background:var(--need-bg);color:var(--need)}
 .tabs button[data-f="review"] .n:not(:empty){background:var(--rev-bg);color:var(--rev)}
@@ -212,7 +213,8 @@
 .outline a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s2);min-height:32px;padding:6px var(--s2);border-radius:var(--r-sm);text-decoration:none;color:var(--tx-2);font-size:13px}
 .outline a:hover{background:var(--hover);color:var(--tx)}
 .outline a.on{background:var(--surface);color:var(--tx);box-shadow:0 0 0 1px var(--line)}
-.outline a[aria-current="true"]{background:var(--surface);color:var(--tx);font-weight:600;box-shadow:inset 3px 0 0 var(--dot),0 0 0 1px var(--line)}
+.outline a[aria-current="true"]{background:var(--press);color:var(--tx);font-weight:600}
+.outline a[aria-current="true"] .c{color:var(--tx-2)}
 .outline .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .outline .c{font-size:11px;color:var(--tx-3)}
 .outline .c.need{color:var(--need);font-weight:600}
@@ -269,16 +271,24 @@
 @container secs (max-width:720px){
   .fcols{display:none}
   .fld,.wb[data-show] .fld{grid-template-columns:minmax(0,1fr);row-gap:var(--s3)}
-  .wb[data-show="both"] .fld .lg{display:block}
+  .fld,.wb[data-show] .fld{row-gap:var(--s2)}
+  .wb[data-show="both"] .c-ko,.wb[data-show="both"] .c-en{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:var(--s2)}
+  .wb[data-show="both"] .fld .lg{display:block;grid-column:1;margin:0;padding-top:13px}
+  .wb[data-show="both"] .fld textarea,.wb[data-show="both"] .fld .hint{grid-column:2}
   .wb[data-show="both"] .c-en .src:not(.bad){visibility:hidden}
 }
 .fld .key .bd{margin-left:auto}
-.fld textarea{display:block;width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);font:400 14px/1.5 var(--font);color:var(--tx);resize:vertical;field-sizing:content;max-height:220px;transition:border-color .15s ease,box-shadow .15s ease}
+.fld textarea{display:block;width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);font:400 14px/1.5 var(--font);color:var(--tx);resize:none;field-sizing:content;max-height:220px;transition:border-color .15s ease,box-shadow .15s ease}
 .fld textarea:hover{border-color:var(--line-3)}
 .fld textarea:focus{outline:0;border-color:var(--tx);box-shadow:0 0 0 3px rgba(14,17,19,.08)}
 .fld textarea.chg{border-color:var(--dot);box-shadow:0 0 0 3px rgba(241,91,43,.12)}
 .fld textarea::placeholder{color:var(--need)}
-.hint{display:flex;justify-content:space-between;gap:var(--s3);margin-top:4px;font-size:12px;color:var(--tx-3)}
+.hint{display:none;justify-content:space-between;gap:var(--s3);margin-top:4px;font-size:12px;color:var(--tx-3)}
+/* 12/11 차분하게: 글자 수 · 안내는 고르는 칸에서만, 상태는 문제가 있을 때만, 종류 이름은 본문 글이 아닐 때만 */
+.fld:focus-within .hint,.hint:has(.bad){display:flex}
+.fld .key .bd.ok{display:none}
+.adm:not(.dev) .fld .key.plain:not(:has(.bd:not(.ok))){display:none}
+.sec-btn .cnt{font-size:12px;color:var(--tx-3);white-space:nowrap}
 .hint .src{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hint .bad{color:var(--need);font-weight:600}
 .hint .num{flex:none}
@@ -288,17 +298,15 @@
 .wb:not(.with-pv) .pv{display:none}
 .pv-h{display:flex;align-items:center;gap:var(--s2);height:48px;padding:0 var(--s2) 0 var(--s3);border-bottom:1px solid var(--line)}
 .pv-h .icon-btn[aria-pressed="true"]{background:var(--tx);color:#fff}
-.fld.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{background:rgba(241,91,43,.1)}100%{background:transparent}}
-/* 지금 미리보기에 표시 중인 칸 — 주황 막대 + 옅은 바탕 + 표시 */
+.fld.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{background:var(--sunken)}100%{background:transparent}}
+/* 지금 미리보기에 표시 중인 칸 — 옅은 회색 바탕 + 검은 표시(12/11: 왼쪽 색 막대는 쓰지 않음) */
 .fld{position:relative}
-.fld.cur{background:rgba(241,91,43,.045)}
-.fld.cur::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--dot)}
-.fld.cur:hover{background:rgba(241,91,43,.06)}
-.fld .pvon{display:inline-flex;align-items:center;gap:4px;flex:none;padding:2px 8px;border-radius:999px;background:var(--dot);color:#fff;font-size:11px;font-weight:600;line-height:18px}
+.fld.cur,.fld.cur:hover{background:var(--bg)}
+.fld .pvon{display:inline-flex;align-items:center;gap:4px;flex:none;padding:2px 8px;border-radius:999px;background:var(--tx);color:#fff;font-size:11px;font-weight:600;line-height:18px}
 .fld .pvon svg{width:13px;height:13px}
-.pv-st{display:flex;align-items:center;gap:var(--s2);margin:0;padding:8px var(--s3);border-bottom:1px solid var(--line);background:#fff8f4;font-size:12.5px;line-height:1.4;color:var(--tx-2)}
+.pv-st{display:flex;align-items:center;gap:var(--s2);margin:0;padding:8px var(--s3);border-bottom:1px solid var(--line);background:#fafaf8;font-size:12.5px;line-height:1.4;color:var(--tx-2)}
 .pv-st[hidden]{display:none}
-.pv-st svg{width:15px;height:15px;flex:none;color:var(--dot)}
+.pv-st svg{width:15px;height:15px;flex:none;color:var(--tx-3)}
 .pv-st span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pv-st b{color:var(--tx);font-weight:600}
 .pv-h .sp{flex:1}
@@ -447,7 +455,7 @@ const GROUPS=[
   ['지원 · 약관',[['contact','도입 · 제휴 문의'],['privacy','개인정보처리방침'],['terms','이용약관']]],
 ];
 const MAIN5=['index','products','software','tactileworlds','company'];
-const NAME=Object.fromEntries(GROUPS.flatMap(g=>g[1]));NAME.common='공통 부품';
+const NAME=Object.fromEntries(GROUPS.flatMap(g=>g[1]));NAME.common='머리말 · 메뉴 · 바닥글';
 const PAGES=GROUPS.flatMap(g=>g[1].map(p=>p[0]));
 const ALL=['common',...PAGES];
 
@@ -480,7 +488,7 @@ function navHTML(){
     ? `<li><a class="nav-it" href="#/page/${ps[0][0]}" data-r="page/${ps[0][0]}"><span class="lbl">${ps[0][1]}</span>${MAIN5.includes(ps[0][0])?'<span class="en">EN</span>':''}</a></li>`
     : grp(g,g,'',ps.map(([p,n])=>`<li><a class="nav-it" href="#/page/${p}" data-r="page/${p}"><span class="lbl">${n}</span>${MAIN5.includes(p)?'<span class="en">EN</span>':''}</a></li>`).join(''),ps.length)).join('');
   h+=grp('페이지','페이지','i-file-text',pages);
-  h+=it('page/common','a-comp','공통 부품',`<span class="cnt">${cnt('common')}</span>`);
+  h+=it('page/common','a-comp','머리말 · 메뉴 · 바닥글',`<span class="cnt">${cnt('common')}</span>`);
   h+=it('media','a-photo','미디어');
   h+=it('news','a-news','소식 · IR');
   h+=`<li class="nav-sec">관리</li>`+it('settings','a-gear','설정 · 사용자');
@@ -591,8 +599,8 @@ async function viewPage(p){
   const PHE=({title,desc,badges,actions})=>`<header class="ph ph-ed"><div class="ph-main"><div class="ph-row"><h1>${title}</h1><div class="ph-badges">${badges}</div></div><p>${desc}</p></div><div class="ph-act">${actions}</div></header>`;
   $('#view').innerHTML=PHE({
     title:esc(NAME[p]),
-    desc:p==='common'?'머리말 · 전체 메뉴 · 바닥글 문구입니다. 고치면 모든 페이지에 함께 바뀝니다.':`${esc(file)} · 한국어 ${fmt(g.n)}개 문구 중 영어 ${fmt(g.done)}개 번역됨`,
-    badges:`<span class="bd live">한국어 게시됨</span><span class="bd ${g.pct===100?'ok':g.done?'review':'need'} dot">영어 ${g.pct===100?'초안 완료':g.done?'초안 '+g.pct+'%':'번역 전'}</span>${MAIN5.includes(p)||p==='common'?'<span class="bd line">영어 1차 대상</span>':'<span class="bd line">영어 2차</span>'}`,
+    desc:p==='common'?'머리말 · 전체 메뉴 · 바닥글 문구입니다. 고치면 모든 페이지에 함께 바뀝니다.':`문구 ${fmt(g.n)}개 · 영어 ${MAIN5.includes(p)?'1차':'2차'}`,
+    badges:`<span class="bd ${g.pct===100?'ok':g.done?'review':'need'} dot">영어 ${g.pct===100?'초안 완료':g.done?g.pct+'%':'번역 전'}</span>`,
     actions:`<button class="abtn" type="button" id="histBtn">${ICON('a-hist')}변경 이력</button><button class="abtn" type="button" id="pvBtn" aria-pressed="${ED.pv}" aria-controls="pv">${ICON('a-eye')}미리보기</button>`})+
   `<div class="toolbar" role="toolbar" aria-label="문구 보기">
      <div class="seg" id="seg" role="group" aria-label="언어 보기">${[['ko','한국어'],['both','나란히'],['en','영어']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${ED.show===v}">${t}</button>`).join('')}</div>
@@ -607,7 +615,7 @@ async function viewPage(p){
      <aside class="pv" id="pv" aria-label="미리보기"><div class="pv-h">
        <div class="seg" id="pvLang" role="group" aria-label="미리보기 언어">${[['ko','KO'],['en','EN']].map(([v,t])=>`<button type="button" data-l="${v}" aria-pressed="${ED.pvMode===v}">${t}</button>`).join('')}</div>
        <div class="seg ic" id="pvDev" role="group" aria-label="미리보기 화면">${[['d','a-desk','데스크톱'],['m','a-phone','휴대폰']].map(([v,ic,t])=>`<button type="button" data-d="${v}" aria-pressed="${ED.dev===v}" aria-label="${t}">${ICON(ic)}<span class="tx" aria-hidden="true">${t}</span></button>`).join('')}</div>
-       <span class="zm" id="pvZm" title="미리보기 배율"></span><span class="sp"></span>
+       <span class="sp"></span>
        <button class="icon-btn" type="button" id="pvPick" aria-pressed="${ED.pick}" aria-label="미리보기에서 눌러 문구 고르기" title="미리보기에서 글을 누르면 그 문구 칸으로 이동">${ICON('a-pick')}</button>
        <a class="icon-btn" href="${file}" target="_blank" rel="noopener" aria-label="새 창에서 열기" title="새 창에서 열기">${ICON('a-ext')}</a>
        <button class="icon-btn" type="button" id="pvX" aria-label="미리보기 닫기">${ICON('i-x')}</button></div>
@@ -620,7 +628,7 @@ async function viewPage(p){
   const togglePv=on=>{ED.pv=on;$('#wb').classList.toggle('with-pv',on);$('#pvBtn').setAttribute('aria-pressed',on);saveEd();requestAnimationFrame(()=>fitPv())};
   $('#pvBtn').onclick=()=>togglePv(!ED.pv);
   $('#pvX').onclick=()=>{clearFocus();togglePv(false);$('#pvBtn').focus()};
-  $('#pvPick').onclick=e=>{ED.pick=!ED.pick;e.currentTarget.setAttribute('aria-pressed',ED.pick);pvDoc()?.documentElement.classList.toggle('__dot-pick',ED.pick);toast(ED.pick?'미리보기에서 글을 누르면 그 문구 칸으로 이동합니다.':'미리보기를 실제 사이트처럼 누를 수 있습니다.')};
+  $('#pvPick').onclick=e=>{ED.pick=!ED.pick;if(!LAST)setTimeout(pvIdle);e.currentTarget.setAttribute('aria-pressed',ED.pick);pvDoc()?.documentElement.classList.toggle('__dot-pick',ED.pick);toast(ED.pick?'미리보기에서 글을 누르면 그 문구 칸으로 이동합니다.':'미리보기를 실제 사이트처럼 누를 수 있습니다.')};
   $('#histBtn').onclick=()=>toast('변경 이력은 React 판에서 저장소 기록(커밋)과 연결합니다.');
   // 언어(KO · EN)와 화면(데스크톱 · 휴대폰)을 따로 — 휴대폰에서도 영어를 볼 수 있게
   $('#pvLang').onclick=e=>{const b=e.target.closest('button');if(!b||ED.pvMode===b.dataset.l)return;ED.pvMode=b.dataset.l;$$('#pvLang button').forEach(x=>x.setAttribute('aria-pressed',x===b));applyPv();if(LAST)setTimeout(()=>LAST&&pvLocate(LAST.p,LAST.k),60)};
@@ -633,13 +641,14 @@ async function viewPage(p){
     rs.addEventListener('pointermove',mv);rs.addEventListener('pointerup',up);rs.addEventListener('pointercancel',up)};
   rs.onkeydown=e=>{const d={ArrowLeft:2,ArrowRight:-2,Home:64-ED.pvw,End:30-ED.pvw}[e.key];if(d===undefined)return;e.preventDefault();setPvw(ED.pvw+d);saveEd()};
   rs.ondblclick=()=>{setPvw(44);saveEd()};
-  $('#pvFrame').onload=async()=>{fitPv();if(ED.dev==='m')phoneize();applyPv();pvWire();await loadSrc(pvFile());if(LAST)setTimeout(()=>pvLocate(LAST.p,LAST.k),400)};
+  $('#pvFrame').onload=async()=>{fitPv();if(ED.dev==='m')phoneize();applyPv();pvWire();await loadSrc(pvFile());if(LAST)setTimeout(()=>LAST?pvLocate(LAST.p,LAST.k):pvIdle(),400);else pvIdle()};
 }
 function drawFilters(){
   const p=ED.p,keys=Object.keys(DATA.ko[p]||{}),q=ED.q.trim().toLowerCase();
   const inQ=k=>!q||(val('ko',p,k)+' '+val('en',p,k)+' '+k).toLowerCase().includes(q);
   const c={all:keys.filter(inQ).length,need:keys.filter(k=>inQ(k)&&statOf(p,k)[0]==='need').length,review:keys.filter(k=>inQ(k)&&statOf(p,k)[0]==='review').length};
-  $('#flt').innerHTML=[['all','전체'],['need','번역 필요'],['review','검토 대기']].map(([v,t])=>`<button type="button" role="tab" data-f="${v}" aria-selected="${ED.filter===v}">${t}<span class="n">${c[v]||(v==='all'?0:'')}</span></button>`).join('');
+  const any=c.need||c.review||ED.filter!=='all';$('#flt').hidden=!any;$('#flt').previousElementSibling.hidden=!any;
+  $('#flt').innerHTML=[['all','전체'],['need','번역 필요'],['review','검토 대기']].filter(([v])=>v==='all'||c[v]||ED.filter===v).map(([v,t])=>`<button type="button" role="tab" data-f="${v}" aria-selected="${ED.filter===v}">${t}<span class="n">${c[v]||(v==='all'?0:'')}</span></button>`).join('');
   $('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;ED.filter=b.dataset.f;drawFilters();drawSecs()};
 }
 const OPENSEC=new Set();
@@ -653,9 +662,9 @@ function drawSecs(){
     const open=act||OPENSEC.has(p+a)||(first&&!OPENSEC.size)||!!ED.q.trim()||ED.filter!=='all';
     if(first&&!OPENSEC.size)OPENSEC.add(p+a);first=false;
     const head=secTitle(p,ks,a),nm=([b,x])=>esc(secTitle(p,x,b)||b),pr=list[i-1],nx=list[i+1];
-    toc+=`<li><a href="#s-${esc(a)}" data-a="${esc(a)}" ${act?'aria-current="true"':''}><span class="t">${esc(head||a)}</span><span class="c ${need?'need':''}">${need?need+' 필요':ks.length}</span></a></li>`;
+    toc+=`<li><a href="#s-${esc(a)}" data-a="${esc(a)}" ${act?'aria-current="true"':''}><span class="t">${esc(head||a)}</span><span class="c ${need?'need':''}">${need?need+' 필요':ks.length>1?ks.length:''}</span></a></li>`;
     const nav=act&&(pr||nx)?`<div class="sec-nav">${pr?`<button class="prev" type="button" data-go="${esc(pr[0])}">${ICON('i-chevron-right')}<span>${nm(pr)}</span></button>`:''}${nx?`<button class="next" type="button" data-go="${esc(nx[0])}"><span>${nm(nx)}</span>${ICON('i-chevron-right')}</button>`:''}</div>`:'';
-    html+=`<section class="pn sec ${act?'act':''}" id="s-${esc(a)}"><h2><button class="sec-btn" type="button" aria-expanded="${open}" aria-controls="b-${esc(a)}" data-a="${esc(a)}"><span class="id">#${esc(a)}</span><span class="tt">${esc(head)}</span><span class="pos">${i+1} / ${list.length}</span><span class="meta">${rev?`<span class="bd review">검토 대기 ${rev}</span>`:''}${need?`<span class="bd need">번역 필요 ${need}</span>`:'<span class="bd ok dot">번역됨</span>'}<span class="bd">${ks.length}</span></span><span class="pm2">${ICON('i-plus')}</span></button></h2>
+    html+=`<section class="pn sec ${act?'act':''}" id="s-${esc(a)}"><h2><button class="sec-btn" type="button" aria-expanded="${open}" aria-controls="b-${esc(a)}" data-a="${esc(a)}"><span class="id">#${esc(a)}</span><span class="tt">${esc(head)}</span><span class="meta">${rev?`<span class="bd review">검토 대기 ${rev}</span>`:''}${need?`<span class="bd need">번역 필요 ${need}</span>`:''}<span class="cnt">${ks.length}개</span></span><span class="pm2">${ICON('i-plus')}</span></button></h2>
       <div class="sec-body" id="b-${esc(a)}"><div><div class="fcols" aria-hidden="true"><span class="c-ko">한국어</span><span class="c-en">English</span></div><ul class="flds">${ks.map(k=>fieldHTML(p,k)).join('')}</ul>${nav}</div></div></section>`;
   });
   $('#secs').innerHTML=html||`<div class="pn">${EMPTY('i-search','맞는 문구가 없습니다','거르기나 찾는 말을 바꿔 보세요.')}</div>`;
@@ -680,21 +689,24 @@ function goSec(a,focusHead){clearFocus();ED.sec=a;drawSecs();const S=$('#secs');
   const f=$('#secs .sec.act .fld');if(f)pvPeek(ED.p,f.dataset.k);
   if(focusHead)$('#secs .sec.act .sec-btn')?.focus({preventScroll:true});else $(`#outline a[data-a="${CSS.escape(a)}"]`)?.focus({preventScroll:true})}
 addEventListener('resize',()=>{const S=$('#secs');if(ED.p&&S&&$('#view').classList.contains('ed')&&S.classList.contains('solo')!==soloOn())drawSecs()});
+// <span class="x">글</span> 처럼 한 겹만 감싼 문구는 글만 보여 주고, 고친 값은 같은 태그로 다시 감싼다
+const wrapOf=v=>{const m=String(v).match(/^(<([a-z][\w-]*)\b[^>]*>)([^<]*)(<\/\2>)$/i);return m?{pre:m[1],in:m[3],suf:m[4]}:{pre:'',in:String(v),suf:''}};
 function fieldHTML(p,k){
   const ko=val('ko',p,k),en=val('en',p,k),[st,stT]=statOf(p,k),kind=k.includes('@')?({title:'쪽 제목','aria-label':'화면 읽기 이름',alt:'그림 설명',placeholder:'입력칸 안내',content:'검색 설명','data-fmt':'숫자가 들어가는 문구'}[k.split('@')[1].split('.')[0]]||k.split('@')[1].split('.')[0]):'본문 글';
-  const bad=en.trim()&&tagsOf(ko)!==tagsOf(en), id=k.replace(/[^\w-]/g,'_');
-  return `<li class="fld" data-k="${esc(k)}"><div class="key"><span class="kind">${esc(kind)}</span><code title="${esc(k)}">${esc(k)}</code><span class="bd ${st} dot">${stT}</span></div>
-   <div class="c-ko"><span class="lg" aria-hidden="true">한국어</span><label class="sr" for="ko-${id}">한국어 · ${esc(kind)}</label><textarea id="ko-${id}" data-l="ko" rows="1" ${EDIT[`ko|${p}|${k}`]!==undefined?'class="chg"':''}>${esc(ko)}</textarea><div class="hint"><span class="src">${/</.test(ko)?'꾸밈 태그는 그대로 두고 글만 고칩니다':''}</span><span class="num">${strip(ko).length}자</span></div></div>
-   <div class="c-en"><span class="lg" aria-hidden="true">English</span><label class="sr" for="en-${id}">English · ${esc(kind)}</label><textarea id="en-${id}" data-l="en" rows="1" placeholder="번역 전" ${EDIT[`en|${p}|${k}`]!==undefined?'class="chg"':''}>${esc(en)}</textarea><div class="hint"><span class="src ${bad?'bad':''}">${bad?'꾸밈 태그가 한국어와 다릅니다':'KO: '+esc(strip(ko).slice(0,80))}</span><span class="num">${strip(en).length}자</span></div></div></li>`;
+  const bad=en.trim()&&tagsOf(ko)!==tagsOf(en), id=k.replace(/[^\w-]/g,'_'),wk=wrapOf(ko),we=en.trim()?wrapOf(en):{pre:wk.pre,in:en,suf:wk.suf};
+  const W=w=>w.pre?` data-pre="${esc(w.pre)}" data-suf="${esc(w.suf)}"`:'';
+  return `<li class="fld" data-k="${esc(k)}"><div class="key ${kind==='본문 글'?'plain':''}"><span class="kind">${esc(kind)}</span><code title="${esc(k)}">${esc(k)}</code><span class="bd ${st} dot">${stT}</span></div>
+   <div class="c-ko"><span class="lg" aria-hidden="true">KO</span><label class="sr" for="ko-${id}">한국어 · ${esc(kind)}</label><textarea id="ko-${id}" data-l="ko" rows="1"${W(wk)} ${EDIT[`ko|${p}|${k}`]!==undefined?'class="chg"':''}>${esc(wk.in)}</textarea><div class="hint"><span class="src">${/</.test(wk.in)?'꾸밈 태그는 그대로 두고 글만 고칩니다':''}</span><span class="num">${strip(ko).length}자</span></div></div>
+   <div class="c-en"><span class="lg" aria-hidden="true">EN</span><label class="sr" for="en-${id}">English · ${esc(kind)}</label><textarea id="en-${id}" data-l="en" rows="1" placeholder="번역 전"${W(we)} ${EDIT[`en|${p}|${k}`]!==undefined?'class="chg"':''}>${esc(we.in)}</textarea><div class="hint"><span class="src ${bad?'bad':''}">${bad?'꾸밈 태그가 한국어와 다릅니다':'KO: '+esc(strip(ko).slice(0,80))}</span><span class="num">${strip(en).length}자</span></div></div></li>`;
 }
 function onEdit(e){
   const t=e.target,row=t.closest('.fld'),k=row.dataset.k,l=t.dataset.l,orig=(DATA[l][ED.p]||{})[k]??'';
-  const id=`${l}|${ED.p}|${k}`;
-  if(t.value===orig)delete EDIT[id];else EDIT[id]=t.value;
+  const id=`${l}|${ED.p}|${k}`,full=t.value===''&&l==='en'?'':(t.dataset.pre||'')+t.value+(t.dataset.suf||'');
+  if(full===orig)delete EDIT[id];else EDIT[id]=full;
   t.classList.toggle('chg',EDIT[id]!==undefined);saveEdit();saveBar();
   const [st,stT]=statOf(ED.p,k),c=row.querySelector('.key .bd');if(c){c.className='bd dot '+st;c.textContent=stT}
-  const n=t.parentElement.querySelector('.num');if(n)n.textContent=strip(t.value).length+'자';
-  if(l==='en'){const ko=val('ko',ED.p,k),bad=t.value.trim()&&tagsOf(ko)!==tagsOf(t.value),s=t.parentElement.querySelector('.src');if(s){s.classList.toggle('bad',!!bad);s.textContent=bad?'꾸밈 태그가 한국어와 다릅니다':'KO: '+strip(ko).slice(0,80)}}
+  const n=t.parentElement.querySelector('.num');if(n)n.textContent=strip(full).length+'자';
+  if(l==='en'){const ko=val('ko',ED.p,k),bad=full.trim()&&tagsOf(ko)!==tagsOf(full),s=t.parentElement.querySelector('.src');if(s){s.classList.toggle('bad',!!bad);s.textContent=bad?'꾸밈 태그가 한국어와 다릅니다':'KO: '+strip(ko).slice(0,80)}}
   clearTimeout(onEdit._t);onEdit._t=setTimeout(drawFilters,250);
   if(ED.pvMode==='en')applyPv();
 }
@@ -704,7 +716,7 @@ let spy;function spyOutline(){spy?.disconnect();if(!('IntersectionObserver' in w
 // ── 편집 ↔ 미리보기 잇기(업계: Sanity Presentation · Storyblok · Contentful Live Preview 의 «눌러서 고치기») ──
 // 정확하게 찾기: 문구 열쇠 앞부분(가장 가까운 id, 공통 부품이면 head · menu · foot)으로 먼저 범위를 좁히고,
 // 그 안에서 같은 글이 여럿이면 몇 번째인지(열쇠 순번)로 고른다. 글자만 보고 짐작하지 않는다.
-// 보여 주기: 미리보기는 고른 곳만 밝게 두고 나머지를 어둡게 + 주황 테두리 + 이름표. 왼쪽은 지금 칸에 주황 막대 + «미리보기 표시 중».
+// 보여 주기: 미리보기는 고른 곳만 밝게 두고 나머지를 어둡게 + 주황 테두리 + 이름표. 왼쪽은 지금 칸에 옅은 회색 바탕 + «미리보기 표시 중».
 const norm=x=>strip(x).replace(/\s+/g,' ').trim();
 const PART={head:'header.fhead',menu:'#fmenu',foot:'footer.site-foot'},PARTNAME={head:'머리말',menu:'전체 메뉴',foot:'바닥글'};
 let LAST=null,CURK=null;
@@ -782,7 +794,7 @@ html.__dot-pick body *{cursor:pointer!important}
 function placeOv(o,el,label){const d=el.ownerDocument,sc=pvScale(),bw=Math.max(2,Math.round(2.5/sc)),fs=Math.round(12/sc),pad=Math.round(4/sc);
   const r=el.getBoundingClientRect(),b=o.querySelector('.box'),t=o.querySelector('.tag');o.style.display='block';o.style.setProperty('--bw',bw+'px');o.style.setProperty('--fs',fs+'px');
   Object.assign(b.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
-  t.textContent=label;const th=fs*2,above=r.top-pad-th-pad>0;Object.assign(t.style,{left:Math.max(pad,Math.min(r.left-pad,d.documentElement.clientWidth-t.offsetWidth-pad))+'px',top:(above?r.top-pad-th-pad:r.bottom+pad*2)+'px'})}
+  t.textContent=label;t.style.display=label?'':'none';const th=fs*2,above=r.top-pad-th-pad>0;Object.assign(t.style,{left:Math.max(pad,Math.min(r.left-pad,d.documentElement.clientWidth-t.offsetWidth-pad))+'px',top:(above?r.top-pad-th-pad:r.bottom+pad*2)+'px'})}
 function clearOv(d){d=d||pvDoc();if(!d)return;for(const id of ['__dotOv','__dotHov']){const x=d.getElementById(id);if(x)x.style.display='none'}d.__dotDraw=null}
 // 메뉴 안 문구면 미리보기에서 전체 메뉴를 열어 보여 주고, 다른 문구로 가면 다시 닫는다
 function menuOpen(d,want){const m=d.getElementById('fmenu'),tg=d.querySelector('[aria-controls="fmenu"]');if(!m||!tg)return false;
@@ -800,24 +812,26 @@ function pvLocate(p,k){
   const go=()=>{if(!LAST||LAST.k!==k||LAST.p!==p)return;const {el,how}=locate(d,p,k);
     if(!el){clearOv(d);pvStatus(`${ICON('a-info')}<span>이 미리보기에서 <b>${esc(txt)}</b> 자리를 찾지 못했습니다.</span>`);return}
     const o=ovl(d);o.classList.toggle('nodim',false);
-    d.__dotDraw=()=>placeOv(o,el,document.body.classList.contains('dev')?lab+' · '+k:lab);
+    d.__dotDraw=()=>placeOv(o,el,document.body.classList.contains('dev')?lab+' · '+k:/본문 글$/.test(lab)&&!PARTNAME[base]?'':lab);
     // 미리보기 창 안에서만 스크롤한다(scrollIntoView 는 관리 화면까지 움직여 왼쪽 칸이 밀린다)
     const win=d.defaultView,r=el.getBoundingClientRect(),y=win.scrollY+r.top-(win.innerHeight-Math.min(r.height,win.innerHeight*.8))/2;
     win.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     d.__dotDraw();setTimeout(()=>d.__dotDraw&&d.__dotDraw(),420);
-    pvStatus(how==='exact'?`<span class="ok">${ICON('a-eye')}</span><span>표시 중 · <b>${esc(lab)}</b> ${esc(txt)}</span>`
+    pvStatus(how==='exact'?`<span class="ok">${ICON('a-eye')}</span><span>표시 중 · ${/본문 글$/.test(lab)&&!PARTNAME[base]?'':`<b>${esc(lab)}</b> `}${esc(txt)}</span>`
       :how==='hidden'?`${ICON('a-info')}<span><b>${esc(txt)}</b>은(는) 지금 화면에서 접혀 있어 감싼 곳을 표시합니다.</span>`
       :`${ICON('a-info')}<span><b>${esc(txt)}</b>이(가) 있는 구역을 표시합니다.</span>`)};
   moved?setTimeout(go,380):go();
 }
 function setCur(k){CURK=k;$$('.fld.cur').forEach(r=>{r.classList.remove('cur');r.querySelector('.pvon')?.remove()});
   const row=k&&$(`.fld[data-k="${CSS.escape(k)}"]`);if(!row)return;row.classList.add('cur');
-  if(ED.pv)row.querySelector('.key code').insertAdjacentHTML('afterend',`<span class="pvon">${ICON('a-eye')}미리보기 표시 중</span>`)}
+}
 // 칸에서 나오거나(다른 곳 누름 · Esc) 그 구역을 닫으면 표시를 모두 거두고 미리보기를 원래 화면으로
 // 구역을 펼치면 미리보기를 그 구역으로만 옮긴다(표시는 칸을 고를 때만)
 function pvPeek(p,k){if(!ED.pv||CURK)return;const d=pvDoc();if(!d)return;const {el}=locate(d,p,k);if(!el)return;
   const win=d.defaultView,r=el.getBoundingClientRect();win.scrollTo({top:Math.max(0,win.scrollY+r.top-win.innerHeight*.25),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-function clearFocus(){if(!CURK&&!LAST)return;CURK=null;LAST=null;setCur(null);pvStatus('');const d=pvDoc();if(d){clearOv(d);menuOpen(d,false)}}
+// 아무것도 고르지 않았을 때 미리보기 위 안내(처음 쓰는 사람용)
+function pvIdle(){pvStatus(ED.pv&&ED.pick?`${ICON('a-pick')}<span>미리보기에서 고칠 글을 누르면 왼쪽에 그 칸이 열립니다</span>`:'')}
+function clearFocus(){if(!CURK&&!LAST)return;CURK=null;LAST=null;setCur(null);pvIdle();const d=pvDoc();if(d){clearOv(d);menuOpen(d,false)}}
 function pvWire(){
   const d=pvDoc();if(!d||d.__dotWired)return;d.__dotWired=true;
   d.documentElement.classList.toggle('__dot-pick',ED.pick);ovl(d);
@@ -825,7 +839,7 @@ function pvWire(){
   d.addEventListener('mousemove',e=>{if(!ED.pick||e.target===lastT)return;lastT=e.target;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
     const h=d.getElementById('__dotHov'),hit=pickKey(lastT);
     if(!hit||(hit.p===ED.p&&hit.k===CURK)){h.style.display='none';return}
-    placeOv(h,hit.el,hit.p===ED.p?'눌러서 고치기 · '+keyLabel(hit.p,hit.k):'공통 부품에서 고칩니다')})},{passive:true});
+    placeOv(h,hit.el,hit.p===ED.p?'눌러서 고치기':'공통 부품에서 고칩니다')})},{passive:true});
   d.addEventListener('mouseleave',()=>{const h=d.getElementById('__dotHov');if(h)h.style.display='none';lastT=null});
   d.addEventListener('click',e=>{
     if(!ED.pick||!e.isTrusted)return;                 // 관리 화면이 대신 누른 것(메뉴 열기 등)은 그대로 통과
