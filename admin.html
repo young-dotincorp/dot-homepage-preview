@@ -543,7 +543,7 @@ async function viewPage(p){
   $('#q').oninput=e=>{ED.q=e.target.value;drawFilters();drawSecs()};
   const togglePv=on=>{ED.pv=on;$('#wb').classList.toggle('with-pv',on);$('#pvBtn').setAttribute('aria-pressed',on);saveEd();requestAnimationFrame(()=>fitPv())};
   $('#pvBtn').onclick=()=>togglePv(!ED.pv);
-  $('#pvX').onclick=()=>{togglePv(false);$('#pvBtn').focus()};
+  $('#pvX').onclick=()=>{clearFocus();togglePv(false);$('#pvBtn').focus()};
   $('#pvPick').onclick=e=>{ED.pick=!ED.pick;e.currentTarget.setAttribute('aria-pressed',ED.pick);pvDoc()?.documentElement.classList.toggle('__dot-pick',ED.pick);toast(ED.pick?'미리보기에서 글을 누르면 그 문구 칸으로 이동합니다.':'미리보기를 실제 사이트처럼 누를 수 있습니다.')};
   $('#histBtn').onclick=()=>toast('변경 이력은 React 판에서 저장소 기록(커밋)과 연결합니다.');
   $('#pvLang').onclick=e=>{const b=e.target.closest('button');if(!b)return;const was=ED.pvMode==='m';ED.pvMode=b.dataset.l;$$('#pvLang button').forEach(x=>x.setAttribute('aria-pressed',x===b));fitPv();
@@ -573,11 +573,15 @@ function drawSecs(){
   $('#secs').innerHTML=html||`<div class="pn">${EMPTY('i-search','맞는 문구가 없습니다','거르기나 찾는 말을 바꿔 보세요.')}</div>`;
   $('#outline').innerHTML=toc;
   $$('#secs .sec-btn').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);on?OPENSEC.add(p+b.dataset.a):OPENSEC.delete(p+b.dataset.a);
-    if(on){const f=b.closest('.sec').querySelector('.fld');if(f)pvLocate(p,f.dataset.k)}});
+    if(on){const f=b.closest('.sec').querySelector('.fld');if(f)pvPeek(p,f.dataset.k)}
+    else if(CURK&&b.closest('.sec').querySelector(`.fld[data-k="${CSS.escape(CURK)}"]`))clearFocus()});
   $$('#secs textarea').forEach(t=>t.addEventListener('focus',()=>{const k=t.closest('.fld').dataset.k;if(k!==CURK)setCur(k);if(!LAST||LAST.k!==k||LAST.p!==p)pvLocate(p,k)}));
   if(CURK)setCur(CURK);
   $$('#outline a').forEach(l=>l.onclick=e=>{e.preventDefault();const b=$(`#s-${CSS.escape(l.dataset.a)} .sec-btn`);if(b&&b.getAttribute('aria-expanded')!=='true')b.click();$(`#s-${CSS.escape(l.dataset.a)}`).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});b&&b.focus({preventScroll:true})});
   $$('#secs textarea').forEach(t=>t.oninput=onEdit);
+  // 칸 밖으로 나가면(미리보기에서 눌러 고르기 중인 경우는 제외) 표시를 거둔다
+  $('#secs').addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#secs .fld'))return;if(a&&a.id==='pvFrame'&&ED.pick)return;clearFocus()},120));
+  $('#secs').addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.matches('.fld textarea')){e.target.blur();clearFocus()}});
   spyOutline();
 }
 function fieldHTML(p,k){
@@ -686,14 +690,18 @@ function placeOv(o,el,label){const d=el.ownerDocument,sc=pvScale(),bw=Math.max(2
 function clearOv(d){d=d||pvDoc();if(!d)return;for(const id of ['__dotOv','__dotHov']){const x=d.getElementById(id);if(x)x.style.display='none'}d.__dotDraw=null}
 // 메뉴 안 문구면 미리보기에서 전체 메뉴를 열어 보여 주고, 다른 문구로 가면 다시 닫는다
 function menuOpen(d,want){const m=d.getElementById('fmenu'),tg=d.querySelector('[aria-controls="fmenu"]');if(!m||!tg)return false;
-  const open=visible(m)&&tg.getAttribute('aria-expanded')==='true';if(open!==want&&(want||d.__dotMenu)){tg.click();d.__dotMenu=want;return true}return false}
+  const open=visible(m)&&tg.getAttribute('aria-expanded')==='true';if(open!==want&&(want||d.__dotMenu)){
+    // 사이트 메뉴는 열릴 때 초점을 메뉴 안으로 옮긴다 — 편집 칸 초점을 되돌려 계속 입력 · Esc 가 되게
+    const back=document.activeElement;tg.click();d.__dotMenu=want;
+    if(back&&back.closest&&back.closest('#secs'))for(const t of [0,80,400])setTimeout(()=>{if(document.activeElement!==back){try{d.activeElement&&d.activeElement.blur()}catch(e){}back.focus({preventScroll:true})}},t);
+    return true}return false}
 function pvStatus(html){const s=$('#pvSt');if(s){s.innerHTML=html;s.hidden=!html}}
 function pvLocate(p,k){
   LAST={p,k};if(!ED.pv)return;const d=pvDoc();if(!d)return;
   const {base,attr}=keyParts(k),lab=keyLabel(p,k),txt=strip(ED.pvMode==='en'&&val('en',p,k)?val('en',p,k):val('ko',p,k)).slice(0,40);
   if(attr==='title'||attr==='content'){clearOv(d);pvStatus(`${ICON('a-info')}<span><b>${esc(lab)}</b>는 화면에 보이지 않는 글입니다(브라우저 탭 · 검색 결과에 나옴).</span>`);return}
   const moved=menuOpen(d,base==='menu');
-  const go=()=>{const {el,how}=locate(d,p,k);
+  const go=()=>{if(!LAST||LAST.k!==k||LAST.p!==p)return;const {el,how}=locate(d,p,k);
     if(!el){clearOv(d);pvStatus(`${ICON('a-info')}<span>이 미리보기에서 <b>${esc(txt)}</b> 자리를 찾지 못했습니다.</span>`);return}
     const o=ovl(d);o.classList.toggle('nodim',false);
     d.__dotDraw=()=>placeOv(o,el,lab+' · '+k);
@@ -709,6 +717,11 @@ function pvLocate(p,k){
 function setCur(k){CURK=k;$$('.fld.cur').forEach(r=>{r.classList.remove('cur');r.querySelector('.pvon')?.remove()});
   const row=k&&$(`.fld[data-k="${CSS.escape(k)}"]`);if(!row)return;row.classList.add('cur');
   if(ED.pv)row.querySelector('.key code').insertAdjacentHTML('afterend',`<span class="pvon">${ICON('a-eye')}미리보기 표시 중</span>`)}
+// 칸에서 나오거나(다른 곳 누름 · Esc) 그 구역을 닫으면 표시를 모두 거두고 미리보기를 원래 화면으로
+// 구역을 펼치면 미리보기를 그 구역으로만 옮긴다(표시는 칸을 고를 때만)
+function pvPeek(p,k){if(!ED.pv||CURK)return;const d=pvDoc();if(!d)return;const {el}=locate(d,p,k);if(!el)return;
+  const win=d.defaultView,r=el.getBoundingClientRect();win.scrollTo({top:Math.max(0,win.scrollY+r.top-win.innerHeight*.25),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function clearFocus(){if(!CURK&&!LAST)return;CURK=null;LAST=null;setCur(null);pvStatus('');const d=pvDoc();if(d){clearOv(d);menuOpen(d,false)}}
 function pvWire(){
   const d=pvDoc();if(!d||d.__dotWired)return;d.__dotWired=true;
   d.documentElement.classList.toggle('__dot-pick',ED.pick);ovl(d);
