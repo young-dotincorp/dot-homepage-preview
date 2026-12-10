@@ -3,19 +3,19 @@
    filterGroup → <FilterChips> + useQueryParam · spyNav → <SideNav>(따라가는 목차) · countUp → <CountUp> · tabs → <Tabs> · copy → <CopyButton>
    contactForm → <ContactForm> · roleFilter → <SelectFilter> · pick → 지원 분야 미리 고르기 */
 (function(){
-'use strict';
+'use strict';function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 var I_PAUSE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/><path d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/></svg>';
 var I_PLAY='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13 -8z"/></svg>';
-function pauseBtn(btn,on,label){btn.innerHTML=on?I_PLAY:I_PAUSE;btn.setAttribute('aria-label',label+(on?' 재생':' 멈춤'));btn.setAttribute('aria-pressed',on?'true':'false')}
+function pauseBtn(btn,on,label){btn.innerHTML=on?I_PLAY:I_PAUSE;btn.setAttribute('aria-label',on?T('{n} 재생',{n:label}):T('{n} 멈춤',{n:label}));btn.setAttribute('aria-pressed',on?'true':'false')}
 
 /* ---- 거르기: [data-filter="이름"] 안의 button[data-f] 가 [data-filter-item="이름"] 들을 거른다.
    묶음(section)을 통째로 거를 때는 data-f 값과 data-key 를 맞춘다. ?type= 로 처음 값을 받는다.
    12/10 제품 전체 보기(products.html)도 이것 하나로(옛 products.js) — 고를 수 있는 것:
    data-group-sel  항목을 담은 묶음: 남은 게 없으면 숨기고 그 안 [data-count] 에 개수
    data-mark-sel   항목 안 표시(예: 쓰임새 알약) 중 고른 이름과 같은 것에 .on
-   data-noun       상태 줄 «쓰임새 · 제품 3개»(전체면 «제품 8개»). 없으면 «이름 · 3개»
+   data-fmt        상태 줄 틀 «제품 {n}개» → «쓰임새 · 제품 3개»(전체면 «제품 8개»). 없으면 «이름 · 3개»(T('{n}개'))
    data-hash       주소를 바꿀 때 붙일 #(예: find)
    data-reanim     고를 때 남은 항목 모두 다시 등장(.in) + 처음부터 보이게(.rv-in) ---- */
 function filterGroup(box){
@@ -24,11 +24,11 @@ function filterGroup(box){
   var btns=$$('button[data-f]',box),items=$$('[data-filter-item="'+name+'"]');
   var status=document.getElementById(box.getAttribute('data-status')||'');
   var empty=document.getElementById(box.getAttribute('data-empty')||'');
-  var unit=box.getAttribute('data-unit')||'개',csel=box.getAttribute('data-count-sel');
-  var gsel=box.getAttribute('data-group-sel'),msel=box.getAttribute('data-mark-sel'),noun=box.getAttribute('data-noun');
+  var csel=box.getAttribute('data-count-sel');
+  var gsel=box.getAttribute('data-group-sel'),msel=box.getAttribute('data-mark-sel'),fmt=box.getAttribute('data-fmt');
   var hash=box.getAttribute('data-hash'),reanim=box.hasAttribute('data-reanim');
   var groups=gsel?$$(gsel):[];
-  function label(b){return b?(b.getAttribute('data-label')||(b.firstChild&&b.firstChild.textContent||'').trim()):''}
+  function label(b){if(!b)return '';var l=b.getAttribute('data-label');if(l)return l;var t='';for(var c=b.firstChild;c;c=c.nextSibling)if(c.nodeType===3)t+=c.nodeValue;return t.trim()} /* 단추 바로 아래 글만(.n 숫자 · .sr 읽기 글 빼고). React 가 글 사이에 주석·빈칸을 넣어도 됨 */
   function apply(v,push){
     var cur=btns.filter(function(b){return b.getAttribute('data-f')===v})[0],name=label(cur);
     btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-f')===v?'true':'false')});
@@ -44,7 +44,7 @@ function filterGroup(box){
     });
     groups.forEach(function(g){var k=items.filter(function(it){return !it.hidden&&g.contains(it)}).length;g.hidden=k===0;
       var c=g.querySelector('[data-count]');if(c)c.textContent=k});
-    if(status)status.textContent=noun!=null?(v==='all'?'':name+' · ')+noun+n+unit:(cur&&cur.getAttribute('data-label')||'전체')+' · '+n+unit;
+    if(status)status.textContent=fmt!=null?(v==='all'?'':name+' · ')+fmt.replace('{n}',n):(cur&&cur.getAttribute('data-label')||T('전체'))+' · '+T('{n}개',{n:n});
     if(empty)empty.hidden=n>0;
     if(push&&param&&history.replaceState){var u=new URL(location.href);if(v==='all')u.searchParams.delete(param);else u.searchParams.set(param,v);if(hash)u.hash=hash;history.replaceState(null,'',u)}
   }
@@ -127,8 +127,8 @@ function copy(btn){
   btn.addEventListener('click',function(){
     var pre=btn.closest('.code').querySelector('pre');var txt=$$('.l',pre).map(function(l){return l.textContent}).join('\n');
     var live=document.getElementById('copyLive');
-    function ok(){var lab=btn.querySelector('.t');if(lab){lab.textContent='복사했습니다';setTimeout(function(){lab.textContent='복사'},1800)}if(live)live.textContent='코드를 복사했습니다.'}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){if(live)live.textContent='복사하지 못했습니다. 직접 선택해서 복사해 주세요.'})}
+    function ok(){var lab=btn.querySelector('.t');if(lab){lab.textContent=T('복사했습니다');setTimeout(function(){lab.textContent=T('복사')},1800)}if(live)live.textContent=T('코드를 복사했습니다.')}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){if(live)live.textContent=T('복사하지 못했습니다. 직접 선택해서 복사해 주세요.')})}
   });
 }
 
@@ -143,8 +143,8 @@ function roleFilter(box){
     var n=0;
     items.forEach(function(it){var on=sels.every(function(s){return s.value==='all'||it.getAttribute('data-'+s.getAttribute('data-by'))===s.value});it.hidden=!on;if(on)n++});
     groups.forEach(function(g){g.hidden=!g.querySelector('[data-role]:not([hidden])')});
-    var lab=sels.map(function(s){return s.value==='all'?'':s.options[s.selectedIndex].text}).filter(Boolean).join(' · ')||'전체';
-    if(status)status.textContent=lab+' · '+n+'개 자리';
+    var lab=sels.map(function(s){return s.value==='all'?'':s.options[s.selectedIndex].text}).filter(Boolean).join(' · ')||T('전체');
+    if(status)status.textContent=T('{c} · {n}개 자리',{c:lab,n:n});
     if(empty)empty.hidden=n>0;
   }
   sels.forEach(function(s){s.addEventListener('change',apply)});apply();
@@ -161,7 +161,7 @@ function pick(a){
 
 /* ---- 문의 양식(<ContactForm>): 브라우저 검사 + 한국어 안내, 오류 요약(링크) → 첫 오류로 초점.
    시안이라 보내지 않는다. React 때 onSubmit 에서 Supabase(공개 키 + 정책) 또는 서버 함수로 보낸다. ---- */
-var MSG={valueMissing:'{f}{을} 입력해 주세요.',typeMismatch:'{f} 형식을 확인해 주세요. 예: name@example.com',tooShort:'{f}{을} {n}자 이상 써 주세요.',patternMismatch:'{f} 형식을 확인해 주세요.'};
+var MSG={valueMissing:T('{f}{을} 입력해 주세요.'),typeMismatch:T('{f} 형식을 확인해 주세요. 예: name@example.com'),tooShort:T('{f}{을} {n}자 이상 써 주세요.'),patternMismatch:T('{f} 형식을 확인해 주세요.')};
 /* 받침에 맞춰 을/를 · 에 */
 function josa(w){var c=w.charCodeAt(w.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'을':'를'}
 function contactForm(f){
@@ -173,10 +173,10 @@ function contactForm(f){
   function label(el){return el.getAttribute('data-name')||el.name}
   function check(el){
     var box=el.closest('[data-field]'),err=box&&box.querySelector('.err');var v=el.validity,m='';
-    if(el.type==='radio'){var any=f.querySelector('input[name="'+el.name+'"]:checked');if(el.required&&!any)m='{f}{을} 골라 주세요.'}
-    else if(el.type==='checkbox'){if(el.required&&!el.checked)m='{f}에 동의해 주세요.'}
+    if(el.type==='radio'){var any=f.querySelector('input[name="'+el.name+'"]:checked');if(el.required&&!any)m=T('{f}{을} 골라 주세요.')}
+    else if(el.type==='checkbox'){if(el.required&&!el.checked)m=T('{f}에 동의해 주세요.')}
     else if(el.type==='file'){var fl=el.files&&el.files[0],mx=+el.getAttribute('data-max-mb')||0;
-      if(el.required&&!fl)m='{f}{을} 첨부해 주세요.';else if(fl&&mx&&fl.size>mx*1048576)m='{f} 파일이 '+mx+'MB보다 큽니다. 더 큰 파일은 메일로 보내 주세요.'}
+      if(el.required&&!fl)m=T('{f}{을} 첨부해 주세요.');else if(fl&&mx&&fl.size>mx*1048576)m=T('{f} 파일이 {mb}MB보다 큽니다. 더 큰 파일은 메일로 보내 주세요.').replace('{mb}',mx)}
     else if(!v.valid){for(var k in MSG){if(v[k]){m=MSG[k];break}}}
     var nm=label(el);m=m.replace('{f}',nm).replace('{을}',josa(nm)).replace('{n}',el.getAttribute('minlength')||'');
     var grp=el.type==='radio'?$$('input[name="'+el.name+'"]',f):[el];
@@ -193,13 +193,13 @@ function contactForm(f){
     if(errs.length){
       sum.hidden=false;
       sum.querySelector('ul').innerHTML=errs.map(function(x){var id=x.el.id||(x.el.closest('fieldset')||{}).id;return '<li><a href="#'+id+'">'+x.m+'</a></li>'}).join('');
-      sum.querySelector('h3').textContent='확인할 항목이 '+errs.length+'개 있습니다';
+      sum.querySelector('h3').textContent=T('확인할 항목이 {n}개 있습니다',{n:errs.length});
       sum.focus();
       $$('a',sum).forEach(function(a,i){a.addEventListener('click',function(ev){ev.preventDefault();errs[i].el.focus()})});
       return;
     }
     sum.hidden=true;
-    done.textContent=f.getAttribute('data-done')||'입력하신 내용을 확인했습니다.';
+    done.textContent=f.getAttribute('data-done')||T('입력하신 내용을 확인했습니다.');
     done.focus();
   });
 }
@@ -252,7 +252,7 @@ function cselect(sel){
 function filePick(inp){
   var nm=document.getElementById(inp.id+'N');
   inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];
-    nm.textContent=f?f.name+' ('+(f.size>1048576?(f.size/1048576).toFixed(1)+'MB':Math.max(1,Math.round(f.size/1024))+'KB')+')':'선택된 파일 없음';
+    nm.textContent=f?f.name+' ('+(f.size>1048576?(f.size/1048576).toFixed(1)+'MB':Math.max(1,Math.round(f.size/1024))+'KB')+')':T('선택된 파일 없음');
     inp.closest('.fpick').classList.toggle('has',!!f)});
 }
 

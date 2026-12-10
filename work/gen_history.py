@@ -44,17 +44,18 @@ css = '''/* 연혁 (gen_history.py) */
 @media (max-width:860px){.hist .yr{grid-template-columns:1fr;gap:18px}.hist .y{position:static}.hist li{grid-template-columns:44px 1fr}.hist li .tag{grid-column:2;justify-self:start}}
 '''
 js = '''<script>/* 연혁: 분류 거르기 + 더 보기(3개 해씩) — gen_history.py */
-(function(){var box=document.getElementById('hist');if(!box)return;var step=+box.dataset.step||3,yrs=[].slice.call(box.querySelectorAll('.yr')),btn=document.querySelector('#hist ~ .lm .lm-btn'),wrap=btn.parentNode,cnt=wrap.querySelector('.lm-n'),live=document.getElementById('histLive'),bar=document.querySelector('.hist-chips'),cat='all',shown=0,
-NAME={all:'전체'};[].forEach.call(bar.querySelectorAll('button'),function(b){NAME[b.dataset.c]=b.firstChild.textContent;});
+(function(){function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
+var box=document.getElementById('hist');if(!box)return;var step=+box.dataset.step||3,yrs=[].slice.call(box.querySelectorAll('.yr')),btn=document.querySelector('#hist ~ .lm .lm-btn'),wrap=btn.parentNode,cnt=wrap.querySelector('.lm-n'),live=document.getElementById('histLive'),bar=document.querySelector('.hist-chips'),cat='all',shown=0,
+NAME={all:T('전체')};[].forEach.call(bar.querySelectorAll('button'),function(b){NAME[b.dataset.c]=b.firstChild.textContent;});
 function match(){return yrs.filter(function(y){return [].some.call(y.querySelectorAll('li'),function(li){return cat==='all'||li.dataset.c===cat;});});}
 function render(add){var m=match(),prev=shown;shown=add?Math.min(m.length,shown+step):Math.min(m.length,step);
  yrs.forEach(function(y){y.hidden=true;y.classList.remove('lm-in');});
  m.forEach(function(y,i){if(i<shown){y.hidden=false;[].forEach.call(y.querySelectorAll('li'),function(li){li.hidden=!(cat==='all'||li.dataset.c===cat);});if(add&&i>=prev){y.style.setProperty('--i',i-prev);y.classList.add('lm-in');}}});
  wrap.hidden=shown>=m.length;cnt.textContent=shown+' / '+m.length;
- if(add&&m[prev]){m[prev].querySelector('.y').focus({preventScroll:false});live.textContent=(shown-prev)+'개 해를 더 보여 드립니다. '+m.length+'개 해 중 '+shown+'개';}}
+ if(add&&m[prev]){m[prev].querySelector('.y').focus({preventScroll:false});live.textContent=T('{a}개 해를 더 보여 드립니다. {b}개 해 중 {c}개',{a:shown-prev,b:m.length,c:shown});}}
 btn.addEventListener('click',function(){render(true);});
 bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cat=b.dataset.c;[].forEach.call(bar.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render(false);
- var n=yrs.reduce(function(t,y){return t+[].filter.call(y.querySelectorAll('li'),function(li){return cat==='all'||li.dataset.c===cat;}).length;},0);live.textContent=NAME[cat]+' '+n+'건';});
+ var n=yrs.reduce(function(t,y){return t+[].filter.call(y.querySelectorAll('li'),function(li){return cat==='all'||li.dataset.c===cat;}).length;},0);live.textContent=T('{c} {n}건',{c:NAME[cat],n:n});});
 render(false);})();
 </script>'''
 p = ROOT + 'company.html'; s = open(p, encoding='utf-8').read()
