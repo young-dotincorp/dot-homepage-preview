@@ -122,8 +122,8 @@ def part_of(n):
     while p is not None:
         if p.tag == 'header' and has_class(p, 'fhead'):
             return 'head'
-        if p.attrs.get('id') == 'fmenu':
-            return 'menu'
+        if p.attrs.get('id') == 'fmenu' or (p.tag == 'div' and has_class(p, 'fmenu') and p.attrs.get('role') == 'dialog'):
+            return 'menu'                    # 메인은 틀 안이라 id 없이 같은 전체 메뉴(12/10 React 에서 공통 부품으로 합침)
         if p.tag == 'footer' and has_class(p, 'site-foot'):
             return 'foot'
         p = p.parent
