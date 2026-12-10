@@ -234,6 +234,8 @@
 .pv{position:sticky;top:calc(var(--top) + 64px);height:calc(100vh - var(--top) - 88px);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
 .wb:not(.with-pv) .pv{display:none}
 .pv-h{display:flex;align-items:center;gap:var(--s2);height:48px;padding:0 var(--s2) 0 var(--s3);border-bottom:1px solid var(--line)}
+.pv-h .icon-btn[aria-pressed="true"]{background:var(--tx);color:#fff}
+.fld.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{background:rgba(241,91,43,.1)}100%{background:transparent}}
 .pv-h .url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 12px/1 var(--mono);color:var(--tx-3)}
 .pv-stage{flex:1;position:relative;overflow:hidden;background:var(--bg)}
 .pv iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
@@ -329,6 +331,7 @@
   <symbol id="a-alert" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
   <symbol id="a-info" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></symbol>
   <symbol id="a-tag" viewBox="0 0 24 24"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></symbol>
+  <symbol id="a-pick" viewBox="0 0 24 24"><path d="M3 3l7.07 16.97l2.51 -7.39l7.39 -2.51l-16.97 -7.07z"/><path d="M13 13l6 6"/></symbol>
   <symbol id="a-sort" viewBox="0 0 24 24"><path d="M6 9l6 -6l6 6"/><path d="M12 3v18"/></symbol>
 </svg>
 <div class="shell">
@@ -483,7 +486,7 @@ function countUp(){
 }
 
 // ── 페이지 편집(작업대) ──
-let ED={p:null,show:'both',filter:'all',q:'',pv:true,pvMode:'ko'};
+let ED={p:null,show:'both',filter:'all',q:'',pv:true,pvMode:'ko',pick:true};
 try{const s=JSON.parse(localStorage.getItem('dotAdminEd')||'{}');if(s.show)ED.show=s.show;if(typeof s.pv==='boolean')ED.pv=s.pv}catch(e){}
 if(matchMedia('(max-width:1100px)').matches)ED.pv=false;
 const saveEd=()=>{try{localStorage.setItem('dotAdminEd',JSON.stringify({show:ED.show,pv:ED.pv}))}catch(e){}};
@@ -518,6 +521,7 @@ async function viewPage(p){
      <div class="secs" id="secs"></div>
      <aside class="pv" id="pv" aria-label="미리보기"><div class="pv-h">${ICON('a-eye')}<span class="url">${esc(file)}</span>
        <div class="seg" id="pvLang" role="group" aria-label="미리보기 보기">${[['ko','KO'],['en','EN'],['m','휴대폰']].map(([v,t])=>`<button type="button" data-l="${v}" aria-pressed="${ED.pvMode===v}">${t}</button>`).join('')}</div>
+       <button class="icon-btn" type="button" id="pvPick" aria-pressed="${ED.pick}" aria-label="미리보기에서 눌러 문구 고르기" title="미리보기에서 글을 누르면 그 문구 칸으로 이동">${ICON('a-pick')}</button>
        <button class="icon-btn" type="button" id="pvX" aria-label="미리보기 닫기">${ICON('i-x')}</button></div>
        <div class="pv-stage" id="pvStage"><iframe id="pvFrame" title="${esc(NAME[p])} 미리보기" src="${file}" loading="lazy"></iframe></div></aside>
    </div>`;
@@ -527,10 +531,11 @@ async function viewPage(p){
   const togglePv=on=>{ED.pv=on;$('#wb').classList.toggle('with-pv',on);$('#pvBtn').setAttribute('aria-pressed',on);saveEd();requestAnimationFrame(()=>fitPv())};
   $('#pvBtn').onclick=()=>togglePv(!ED.pv);
   $('#pvX').onclick=()=>{togglePv(false);$('#pvBtn').focus()};
+  $('#pvPick').onclick=e=>{ED.pick=!ED.pick;e.currentTarget.setAttribute('aria-pressed',ED.pick);pvDoc()?.documentElement.classList.toggle('__dot-pick',ED.pick);toast(ED.pick?'미리보기에서 글을 누르면 그 문구 칸으로 이동합니다.':'미리보기를 실제 사이트처럼 누를 수 있습니다.')};
   $('#histBtn').onclick=()=>toast('변경 이력은 React 판에서 저장소 기록(커밋)과 연결합니다.');
   $('#pvLang').onclick=e=>{const b=e.target.closest('button');if(!b)return;const was=ED.pvMode==='m';ED.pvMode=b.dataset.l;$$('#pvLang button').forEach(x=>x.setAttribute('aria-pressed',x===b));fitPv();
     if(was!==(ED.pvMode==='m')){const f=$('#pvFrame');f.src=f.getAttribute('src')}else applyPv()};
-  $('#pvFrame').onload=()=>{fitPv();if(ED.pvMode==='m')phoneize();applyPv()};
+  $('#pvFrame').onload=()=>{fitPv();if(ED.pvMode==='m')phoneize();applyPv();pvWire();if(LAST)setTimeout(()=>pvLocate(LAST.p,LAST.k),400)};
 }
 function drawFilters(){
   const p=ED.p,keys=Object.keys(DATA.ko[p]||{}),q=ED.q.trim().toLowerCase();
@@ -554,7 +559,9 @@ function drawSecs(){
   }
   $('#secs').innerHTML=html||`<div class="pn">${EMPTY('i-search','맞는 문구가 없습니다','거르기나 찾는 말을 바꿔 보세요.')}</div>`;
   $('#outline').innerHTML=toc;
-  $$('#secs .sec-btn').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);on?OPENSEC.add(p+b.dataset.a):OPENSEC.delete(p+b.dataset.a)});
+  $$('#secs .sec-btn').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);on?OPENSEC.add(p+b.dataset.a):OPENSEC.delete(p+b.dataset.a);
+    if(on){const f=b.closest('.sec').querySelector('.fld');if(f)pvLocate(p,f.dataset.k)}});
+  $$('#secs textarea').forEach(t=>t.addEventListener('focus',()=>pvLocate(p,t.closest('.fld').dataset.k)));
   $$('#outline a').forEach(l=>l.onclick=e=>{e.preventDefault();const b=$(`#s-${CSS.escape(l.dataset.a)} .sec-btn`);if(b&&b.getAttribute('aria-expanded')!=='true')b.click();$(`#s-${CSS.escape(l.dataset.a)}`).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});b&&b.focus({preventScroll:true})});
   $$('#secs textarea').forEach(t=>t.oninput=onEdit);
   spyOutline();
@@ -579,6 +586,67 @@ function onEdit(e){
 }
 // 목차 — 지금 보이는 구역 표시
 let spy;function spyOutline(){spy?.disconnect();if(!('IntersectionObserver' in window))return;spy=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const a=en.target.id.slice(2);$$('#outline a').forEach(l=>l.classList.toggle('on',l.dataset.a===a))}},{rootMargin:'-120px 0px -60% 0px'});$$('#secs .sec').forEach(s=>spy.observe(s))}
+
+// ── 편집 ↔ 미리보기 잇기(업계: Sanity Presentation · Storyblok · Contentful Live Preview 의 «눌러서 고치기») ──
+// 왼쪽 문구 칸을 고르면 미리보기가 그 글로 스크롤해 주황 테두리로 짚고, 미리보기에서 글을 누르면 그 문구 칸으로 간다.
+const norm=x=>strip(x).replace(/\s+/g,' ').trim();
+let LAST=null,HL=null;
+function pvDoc(){try{const d=$('#pvFrame')?.contentDocument;return d&&d.body?d:null}catch(e){return null}}
+function visible(el){return el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden'}
+function findInPv(d,p,k){
+  const kk=k.split('@'),attr=kk[1]?kk[1].split('.')[0]:null;
+  const wants=[val('ko',p,k),val('en',p,k)].map(norm).filter(Boolean);
+  if(attr==='title'||attr==='content')return null;
+  if(attr){for(const el of d.querySelectorAll(`[${attr}]`)){if(wants.includes(norm(el.getAttribute(attr))))return el}}
+  else if(wants.length){
+    // 글 마디를 훑어 문구 앞부분이 든 곳을 찾고, 위로 올라가며 문구 전체와 같은 상자를 고른다(빠르다)
+    let first=null,firstVis=null;const w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode()){const v=norm(n.nodeValue);if(!v)continue;const hit=wants.find(x=>x.includes(v)||v.includes(x.slice(0,24)));if(!hit)continue;
+      let el=n.parentElement;for(let i=0;i<6&&el&&el!==d.body;i++,el=el.parentElement){if(wants.includes(norm(el.textContent))){if(visible(el))return el;first=first||el;break}}
+      if(!firstVis&&visible(n.parentElement)&&wants.some(x=>v.length>8&&x.includes(v)))firstVis=n.parentElement}
+    if(firstVis||first)return firstVis||first;
+  }
+  const a=kk[0].split('.')[0];return a&&a!=='page'&&a!=='meta'?d.getElementById(a):null;
+}
+function pvLocate(p,k){
+  LAST={p,k};if(!ED.pv)return;const d=pvDoc();if(!d)return;
+  // 미리보기는 줄여서 보이므로 테두리 두께를 배율에 맞춘다(화면에서 약 2.5px)
+  const sc=parseFloat(($('#pvFrame').style.transform.match(/scale\(([\d.]+)/)||[0,1])[1])||1,bw=Math.max(3,Math.round(2.5/sc));
+  let st=d.getElementById('__dotHl');if(!st){st=d.createElement('style');st.id='__dotHl';d.head.appendChild(st)}
+  st.textContent=`.__dot-hl{outline:${bw}px solid #f15b2b!important;outline-offset:${bw}px!important;border-radius:${bw*2}px;background-color:rgba(241,91,43,.08)!important}html.__dot-pick body *:hover{cursor:pointer}`;
+  let el=findInPv(d,p,k);
+  while(el&&!visible(el))el=el.parentElement;            // 닫힌 메뉴 · 다른 탭 안 글은 보이는 바깥 상자를 짚는다
+  if(HL)HL.classList.remove('__dot-hl');
+  if(!el||el===d.body)return;
+  HL=el;el.classList.add('__dot-hl');
+  el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+function pvWire(){
+  const d=pvDoc();if(!d||d.__dotWired)return;d.__dotWired=true;
+  d.documentElement.classList.toggle('__dot-pick',ED.pick);
+  d.addEventListener('click',e=>{
+    if(!ED.pick)return;
+    const hit=pickKey(e.target);if(!hit)return;
+    e.preventDefault();e.stopPropagation();
+    if(hit.p!==ED.p){toast(`${NAME[hit.p]}에 있는 문구입니다 — 공통 부품에서 고칩니다.`);return}
+    goField(hit.k);
+  },true);
+}
+function pickKey(t){
+  const pool=[];for(const p of [ED.p,'common'])for(const k of Object.keys(DATA.ko[p]||{}))pool.push([p,k,norm(val('ko',p,k)),norm(val('en',p,k))]);
+  for(let el=t;el&&el.tagName!=='BODY';el=el.parentElement){
+    const tx=norm(el.textContent||''),al=norm(el.getAttribute?.('aria-label')||el.getAttribute?.('alt')||'');
+    for(const [p,k,ko,en] of pool){if(!ko)continue;if(k.includes('@')){if(al&&(al===ko||al===en))return{p,k}}else if(tx&&(tx===ko||tx===en))return{p,k}}
+  }
+  return null;
+}
+function goField(k){
+  if(ED.filter!=='all'||ED.q){ED.filter='all';ED.q='';const q=$('#q');if(q)q.value='';drawFilters();drawSecs()}
+  const row=$(`.fld[data-k="${CSS.escape(k)}"]`);if(!row)return;
+  const sec=row.closest('.sec'),b=sec.querySelector('.sec-btn');
+  if(b.getAttribute('aria-expanded')!=='true'){b.setAttribute('aria-expanded','true');OPENSEC.add(ED.p+b.dataset.a)}
+  setTimeout(()=>{row.scrollIntoView({block:'center',behavior:'smooth'});row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash');const ta=row.querySelector(ED.show==='ko'?'.c-ko textarea':'.c-en textarea')||row.querySelector('textarea');ta&&ta.focus({preventScroll:true})},120);
+}
 
 // SaveBar
 function saveBar(){const n=Object.keys(EDIT).length;$('#save').classList.toggle('on',n>0);$('#saveN').textContent=n?`바뀐 문구 ${fmt(n)}개`:'';$('.view').style.paddingBottom=n?'96px':''}
