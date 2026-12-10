@@ -3,18 +3,19 @@
 # 머리·메뉴·바닥·공통 <style> 은 dotpadx.html 그대로, 이 네 페이지 부품은 assets/hub.css · assets/hub.js 한 벌.
 # React 때: 아래 함수 하나 = 컴포넌트 하나(이름은 주석 <> ), 내용은 work/hub-content.json 으로 빼 둠 → content/*.json → CMS.
 # 문장: 연락처·비전·연혁·제품 문장은 dotincorp.com 그대로. 그 밖의 새 문장, 채용 공고·복지·과정은 «시안» — 대표님 확인 전.
+from genlib import put_css
 import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OLD = 'https://www.dotincorp.com/ko/'
 TW = 'https://tactileworlds.com'
-V_CSS, V_JS = '1209j', '1208h'
+V_CSS, V_JS = '1209j', '1210a'
 
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 BASE_HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
 FOOT = FOOT[:FOOT.index('<script src="assets/site.js')]
 MEGA_V = re.search(r'mega\.js\?v=([0-9a-z]+)', src).group(1)
-FOOT += f'<script src="assets/site.js?v=1209b" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v={MEGA_V}" defer></script>\n<script src="assets/hub.js?v={V_JS}" defer></script>\n</body>\n</html>\n'
+FOOT += f'<script src="assets/site.js?v=1210a" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v={MEGA_V}" defer></script>\n<script src="assets/count-up.js?v=1210a" defer></script>\n<script src="assets/hub.js?v={V_JS}" defer></script>\n</body>\n</html>\n'
 
 def head(title, desc):
     h = re.sub(r'<title>.*?</title>', f'<title>{title} · Dot Inc. (시안)</title>', BASE_HEAD)
@@ -118,7 +119,7 @@ HUB_CSS_PAGE = '''
 @media (max-width:860px){.hub-end .end .copy{min-height:560px;max-width:none;padding-top:72px;padding-bottom:72px}.hub-end .end .end-shade{background:linear-gradient(180deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,.9) 60%)}}
 '''
 def page(name, title, desc, main):
-    h = head(title, desc).replace('</style>', HUB_CSS_PAGE + '</style>', 1)
+    h = put_css(head(title, desc), HUB_CSS_PAGE)
     out = h + main + '\n' + FOOT
     open(ROOT + name, 'w', encoding='utf-8').write(out)
     return len(out)
