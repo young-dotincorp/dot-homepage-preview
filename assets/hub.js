@@ -11,7 +11,13 @@ var I_PLAY='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="
 function pauseBtn(btn,on,label){btn.innerHTML=on?I_PLAY:I_PAUSE;btn.setAttribute('aria-label',label+(on?' 재생':' 멈춤'));btn.setAttribute('aria-pressed',on?'true':'false')}
 
 /* ---- 거르기: [data-filter="이름"] 안의 button[data-f] 가 [data-filter-item="이름"] 들을 거른다.
-   묶음(section)을 통째로 거를 때는 data-f 값과 data-key 를 맞춘다. ?type= 로 처음 값을 받는다. ---- */
+   묶음(section)을 통째로 거를 때는 data-f 값과 data-key 를 맞춘다. ?type= 로 처음 값을 받는다.
+   12/10 제품 전체 보기(products.html)도 이것 하나로(옛 products.js) — 고를 수 있는 것:
+   data-group-sel  항목을 담은 묶음: 남은 게 없으면 숨기고 그 안 [data-count] 에 개수
+   data-mark-sel   항목 안 표시(예: 쓰임새 알약) 중 고른 이름과 같은 것에 .on
+   data-noun       상태 줄 «쓰임새 · 제품 3개»(전체면 «제품 8개»). 없으면 «이름 · 3개»
+   data-hash       주소를 바꿀 때 붙일 #(예: find)
+   data-reanim     고를 때 남은 항목 모두 다시 등장(.in) + 처음부터 보이게(.rv-in) ---- */
 function filterGroup(box){
   if(box.hasAttribute('data-spy'))return spyNav(box);
   var name=box.getAttribute('data-filter'),param=box.getAttribute('data-param');
@@ -19,19 +25,28 @@ function filterGroup(box){
   var status=document.getElementById(box.getAttribute('data-status')||'');
   var empty=document.getElementById(box.getAttribute('data-empty')||'');
   var unit=box.getAttribute('data-unit')||'개',csel=box.getAttribute('data-count-sel');
+  var gsel=box.getAttribute('data-group-sel'),msel=box.getAttribute('data-mark-sel'),noun=box.getAttribute('data-noun');
+  var hash=box.getAttribute('data-hash'),reanim=box.hasAttribute('data-reanim');
+  var groups=gsel?$$(gsel):[];
+  function label(b){return b?(b.getAttribute('data-label')||(b.firstChild&&b.firstChild.textContent||'').trim()):''}
   function apply(v,push){
+    var cur=btns.filter(function(b){return b.getAttribute('data-f')===v})[0],name=label(cur);
     btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-f')===v?'true':'false')});
     var n=0;
     items.forEach(function(it){
       var keys=(it.getAttribute('data-key')||'').split(' ');
       var on=v==='all'||keys.indexOf(v)>-1;
       var was=!it.hidden;it.hidden=!on;
-      if(on){n+=csel?it.querySelectorAll(csel).length:1;if(!was&&!reduce){it.classList.remove('in');void it.offsetWidth;it.classList.add('in')}}
+      if(on){n+=csel?it.querySelectorAll(csel).length:1;
+        if(reanim){it.classList.add('rv-in');if(push&&!reduce){it.classList.remove('in');void it.offsetWidth;it.classList.add('in')}}
+        else if(!was&&!reduce){it.classList.remove('in');void it.offsetWidth;it.classList.add('in')}}
+      if(msel)$$(msel,it).forEach(function(m){m.classList.toggle('on',v!=='all'&&m.textContent.trim()===name)});
     });
-    if(status){var cur=btns.filter(function(b){return b.getAttribute('data-f')===v})[0];
-      status.textContent=(cur&&cur.getAttribute('data-label')||'전체')+' · '+n+unit}
+    groups.forEach(function(g){var k=items.filter(function(it){return !it.hidden&&g.contains(it)}).length;g.hidden=k===0;
+      var c=g.querySelector('[data-count]');if(c)c.textContent=k});
+    if(status)status.textContent=noun!=null?(v==='all'?'':name+' · ')+noun+n+unit:(cur&&cur.getAttribute('data-label')||'전체')+' · '+n+unit;
     if(empty)empty.hidden=n>0;
-    if(push&&param&&history.replaceState){var u=new URL(location.href);if(v==='all')u.searchParams.delete(param);else u.searchParams.set(param,v);history.replaceState(null,'',u)}
+    if(push&&param&&history.replaceState){var u=new URL(location.href);if(v==='all')u.searchParams.delete(param);else u.searchParams.set(param,v);if(hash)u.hash=hash;history.replaceState(null,'',u)}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-f'),true)})});
   var start=param&&new URLSearchParams(location.search).get(param);
@@ -78,33 +93,8 @@ function spyNav(box){
 /* ---- 숫자 카운트업(<CountUp>): [data-count] — 메인 스펙 숫자와 같은 방식(0 → 값, 1.3초, 차례로 90ms).
    다 세면 .lit 를 붙여 그라데이션 빛 띠가 한 번 지나간다. 움직임 줄이기 = 값 그대로. ---- */
 function countUp(list){
-  var els=$$('[data-count]',list);if(!els.length)return;
-  if(reduce||typeof IntersectionObserver!=='function')return;
-  /* 숫자 폭이 매 프레임 바뀌지 않게: 고정폭 숫자 + 최종 폭으로 자리 고정 */
-  els.forEach(function(el){el.style.fontVariantNumeric='tabular-nums';el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+'px'});
-  var jobs=els.map(function(el,idx){
-    var fin=el.textContent,parts=fin.split(/(\d[\d,]*(?:\.\d+)?)/);
-    var nums=parts.map(function(p,i){if(i%2===0)return null;return{v:parseFloat(p.replace(/,/g,'')),dec:(p.split('.')[1]||'').length,comma:p.indexOf(',')>=0}});
-    return{el:el,fin:fin,parts:parts,nums:nums,delay:idx*90,last:'',done:parts.length<2};
-  });
-  function fmt(n,o){var s=n.toFixed(o.dec);if(o.comma)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return s}
-  function txt(j,e){return j.parts.map(function(p,i){return i%2?fmt(j.nums[i].v*e,j.nums[i]):p}).join('')}
-  function sweep(j,idx){setTimeout(function(){var el=j.el;el.classList.add('lit');
-    el.addEventListener('animationend',function f(){el.removeEventListener('animationend',f);el.classList.remove('lit')})},idx*120)}
-  function run(){
-    var dur=1300,t0=null;
-    jobs.forEach(function(j){if(!j.done)j.el.textContent=txt(j,0)});
-    /* 하나의 rAF 로 네 숫자를 함께 — 글자가 바뀔 때만 DOM 을 건드린다 */
-    function step(t){if(t0===null)t0=t;var left=0;
-      jobs.forEach(function(j,idx){if(j.done)return;
-        var k=Math.min(1,Math.max(0,(t-t0-j.delay)/dur)),e=k===1?1:1-Math.pow(2,-10*k);
-        var s=k===1?j.fin:txt(j,e);if(s!==j.last){j.el.textContent=s;j.last=s}
-        if(k===1){j.done=true;sweep(j,idx)}else left++});
-      if(left)requestAnimationFrame(step)}
-    requestAnimationFrame(step)}
-  /* 구역이 다 떠오른 뒤(.up 0.6초) 시작 — 움직임 둘이 겹치지 않게 */
-  var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();setTimeout(run,650)}},{threshold:.5});
-  io.observe(list);
+  /* 본체는 assets/count-up.js(메인 스펙 숫자와 한 벌). 구역이 다 떠오른 뒤(.up 0.6초) 시작 — 움직임 둘이 겹치지 않게 */
+  if(window.DotCountUp)DotCountUp($$('[data-count]',list),{watch:list,wait:650,sweep:true});
 }
 
 /* ---- 탭: [data-tabs] 안의 role=tab / role=tabpanel. 화살표 · Home · End 로 옮긴다. ---- */
