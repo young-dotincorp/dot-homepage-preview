@@ -389,6 +389,19 @@
   .sec-btn{padding-left:var(--s4)}.sec-btn .meta .bd:not(.need),.sec-btn .id{display:none}
   .save span{display:none}
 }
+/* 스크롤 막대(12/11) — 가늘고 둥글게, 쉴 때는 숨고 칸에 마우스를 올리거나 초점이 있을 때만 옅게 보인다 */
+.adm{--sb:rgba(14,17,19,.2);--sb-h:rgba(14,17,19,.38)}
+html:has(body.adm){scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+.adm .side-scroll,.adm .outline,.adm .secs,.adm .cmd-list,.adm .pn-b.flush{scrollbar-width:thin;scrollbar-color:transparent transparent;transition:scrollbar-color .2s ease}
+.adm .side-scroll:is(:hover,:focus-within),.adm .outline:is(:hover,:focus-within),.adm .secs:is(:hover,:focus-within),.adm .cmd-list,.adm .pn-b.flush:hover{scrollbar-color:var(--sb) transparent}
+/* scrollbar-color 를 모르는 브라우저(사파리) */
+@supports not (scrollbar-color:auto){
+  .adm ::-webkit-scrollbar,html:has(body.adm)::-webkit-scrollbar{width:10px;height:10px}
+  .adm ::-webkit-scrollbar-track{background:transparent}
+  .adm ::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:999px;background:var(--sb) padding-box}
+  .adm ::-webkit-scrollbar-thumb:hover{background-color:var(--sb-h)}
+  .adm ::-webkit-scrollbar-corner{background:transparent}
+}
 @media (prefers-reduced-motion:reduce){.adm *{transition:none!important;animation:none!important}}
 </style></head>
 <body class="adm">
@@ -787,6 +800,7 @@ function ovl(d){let o=d.getElementById('__dotOv');if(o)return o;
 #__dotHov .box{position:fixed;border-radius:4px;outline:var(--bw) dashed #f15b2b;outline-offset:2px;background:rgba(241,91,43,.06)}
 #__dotHov .tag{background:#1d1d1f}
 html.__dot-pick body *{cursor:pointer!important}
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none;width:0;height:0}
 @media (prefers-reduced-motion:reduce){#__dotOv .box,#__dotOv .tag{transition:none}}`;d.head.appendChild(st);
   for(const id of ['__dotOv','__dotHov']){const x=d.createElement('div');x.id=id;x.innerHTML='<div class="box"></div><div class="tag"></div>';d.body.appendChild(x)}
   const re=()=>{d.__dotDraw&&d.__dotDraw()};d.defaultView.addEventListener('scroll',re,{passive:true,capture:true});d.defaultView.addEventListener('resize',re);
