@@ -407,6 +407,38 @@ html:has(body.adm){scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
   .adm ::-webkit-scrollbar-thumb:hover{background-color:var(--sb-h)}
   .adm ::-webkit-scrollbar-corner{background:transparent}
 }
+/* 쉬운 편집(12/11) — Wix · Squarespace 의 «페이지에서 바로 고치기»: 미리보기가 화면 대부분, 누른 글의 칸만 오른쪽에.
+   지금까지의 화면은 «전체 목록»(번역 검수용)으로 남긴다. 1101px 이상에서만(좁으면 전체 목록) */
+.ezp{display:none}
+.mode{display:none}
+@media (min-width:1101px){.mode{display:inline-flex}}
+.wb.ez.with-pv,.wb.ez{grid-template-columns:minmax(0,1fr) 400px}
+.wb.ez>.outline,.wb.ez>.secs,.wb.ez>.pv-rs{display:none}
+.wb.ez>.pv{display:flex;grid-column:1}
+.wb.ez>.ezp{display:flex;flex-direction:column;grid-column:2;min-height:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
+.view.ez .toolbar,.view.ez #pvBtn,.view.ez #pvX{display:none}
+.ezp-h{display:flex;align-items:center;gap:var(--s2);min-height:56px;padding:var(--s2) var(--s2) var(--s2) var(--s4);border-bottom:1px solid var(--line)}
+.ezp-t{flex:1;min-width:0}
+.ezp-t small{display:block;font-size:12px;color:var(--tx-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ezp-t b{display:block;font:600 15px/1.35 var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ezp-b{flex:1;min-height:0;overflow:auto;padding:var(--s4);scrollbar-width:thin}
+.ezp-b .flds{display:grid;gap:var(--s4)}
+.ezp-b .fld,.ezp-b .fld:hover,.ezp-b .fld.cur{display:grid;grid-template-columns:minmax(0,1fr);row-gap:var(--s3);padding:0;border:0;background:none}
+.ezp-b .fld .key{margin:0}
+.ezp-b .fld .key .kind{display:none}
+.adm:not(.dev) .ezp-b .fld .key:not(:has(.bd:not(.ok))){display:none}
+.ezp-f .abtn[hidden]{display:none}
+.wb.ez .ezp .c-ko,.wb.ez .ezp .c-en{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:var(--s2)}
+.wb.ez .ezp .lg{display:block;grid-column:1;margin:0;padding-top:13px}
+.wb.ez .ezp .ein,.wb.ez .ezp .hint{grid-column:2}
+.ezp-b .fld .ein{max-height:none}
+.wb.ez .ezp .c-en .src:not(.bad){visibility:hidden}
+.ezp-f{display:flex;gap:var(--s2);padding:var(--s3) var(--s4);border-top:1px solid var(--line)}
+.ezp-e{display:grid;align-content:center;justify-items:center;gap:var(--s3);height:100%;padding:var(--s6);text-align:center;color:var(--tx-3);word-break:keep-all}
+.ezp-e .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-md);background:var(--press);color:var(--tx-2)}
+.ezp-e b{font:600 16px/1.4 var(--font);color:var(--tx)}
+.ezp-e p{margin:0;max-width:30ch;font-size:13px;line-height:1.6}
+.ezp-e .abtn{margin-top:var(--s2)}
 @media (prefers-reduced-motion:reduce){.adm *{transition:none!important;animation:none!important}}
 </style></head>
 <body class="adm">
@@ -592,10 +624,10 @@ function countUp(){
 }
 
 // ── 페이지 편집(작업대) ──
-let ED={p:null,show:'both',filter:'all',q:'',pv:true,pvMode:'ko',dev:'d',pick:true,sec:null,pvw:44};
-try{const s=JSON.parse(localStorage.getItem('dotAdminEd')||'{}');if(s.show)ED.show=s.show;if(typeof s.pv==='boolean')ED.pv=s.pv;if(s.pvw>=30&&s.pvw<=64)ED.pvw=s.pvw}catch(e){}
+let ED={p:null,show:'both',filter:'all',q:'',pv:true,pvMode:'ko',dev:'d',pick:true,sec:null,pvw:44,ez:true};
+try{const s=JSON.parse(localStorage.getItem('dotAdminEd')||'{}');if(s.show)ED.show=s.show;if(typeof s.pv==='boolean')ED.pv=s.pv;if(s.pvw>=30&&s.pvw<=64)ED.pvw=s.pvw;if(typeof s.ez==='boolean')ED.ez=s.ez}catch(e){}
 if(matchMedia('(max-width:1100px)').matches)ED.pv=false;
-const saveEd=()=>{try{localStorage.setItem('dotAdminEd',JSON.stringify({show:ED.show,pv:ED.pv,pvw:ED.pvw}))}catch(e){}};
+const saveEd=()=>{try{localStorage.setItem('dotAdminEd',JSON.stringify({show:ED.show,pv:ED.pv,pvw:ED.pvw,ez:ED.ez}))}catch(e){}};
 // 구역 이름 — 기술 이름(#meta 등) 대신 사람이 읽는 이름
 const SECNAME={meta:'쪽 정보 · 탭 제목과 검색 설명',page:'쪽 공통 · 바로 가기',head:'머리말',menu:'전체 메뉴',foot:'바닥글','dc-template':'맨 위로 버튼'};
 const soloOn=()=>matchMedia('(min-width:1281px)').matches&&!ED.q.trim()&&ED.filter==='all';
@@ -619,14 +651,14 @@ async function viewPage(p){
     title:esc(NAME[p]),
     desc:p==='common'?'머리말 · 전체 메뉴 · 바닥글 문구입니다. 고치면 모든 페이지에 함께 바뀝니다.':`문구 ${fmt(g.n)}개 · 영어 ${MAIN5.includes(p)?'1차':'2차'}`,
     badges:`<span class="bd ${g.pct===100?'ok':g.done?'review':'need'} dot">영어 ${g.pct===100?'초안 완료':g.done?g.pct+'%':'번역 전'}</span>`,
-    actions:`<button class="abtn" type="button" id="histBtn">${ICON('a-hist')}변경 이력</button><button class="abtn" type="button" id="pvBtn" aria-pressed="${ED.pv}" aria-controls="pv">${ICON('a-eye')}미리보기</button>`})+
+    actions:`<div class="seg mode" id="mode" role="group" aria-label="편집 방식">${[['ez','쉬운 편집'],['list','전체 목록']].map(([v,t])=>`<button type="button" data-m="${v}" aria-pressed="${(v==='ez')===ezOn()}">${t}</button>`).join('')}</div><button class="abtn" type="button" id="histBtn">${ICON('a-hist')}변경 이력</button><button class="abtn" type="button" id="pvBtn" aria-pressed="${ED.pv}" aria-controls="pv">${ICON('a-eye')}미리보기</button>`})+
   `<div class="toolbar" role="toolbar" aria-label="문구 보기">
      <div class="seg" id="seg" role="group" aria-label="언어 보기">${[['ko','한국어'],['both','나란히'],['en','영어']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${ED.show===v}">${t}</button>`).join('')}</div>
      <span class="sep" aria-hidden="true"></span>
      <div class="tabs" id="flt" role="tablist" aria-label="거르기"></div>
      <label class="search">${ICON('i-search')}<span class="sr">이 페이지에서 찾기</span><input id="q" type="search" placeholder="이 페이지에서 찾기" value="${esc(ED.q)}"></label>
    </div>
-   <div class="wb ${ED.pv?'with-pv':''}" id="wb" data-show="${ED.show}" style="--pvw:${ED.pvw}%">
+   <div class="wb ${ED.pv||ezOn()?'with-pv':''} ${ezOn()?'ez':''}" id="wb" data-show="${ED.show}" style="--pvw:${ED.pvw}%">
      <nav class="outline" aria-label="구역 목차"><h3>구역</h3><ol id="outline"></ol></nav>
      <div class="secs" id="secs"></div>
      <div class="pv-rs" id="pvRs" role="separator" aria-orientation="vertical" aria-label="미리보기 너비" aria-valuemin="30" aria-valuemax="64" aria-valuenow="${ED.pvw}" tabindex="0" title="끌어서 너비 조절 · 두 번 누르면 처음 너비"></div>
@@ -639,7 +671,9 @@ async function viewPage(p){
        <button class="icon-btn" type="button" id="pvX" aria-label="미리보기 닫기">${ICON('i-x')}</button></div>
        <p class="pv-st" id="pvSt" role="status" aria-live="polite" hidden></p>
        <div class="pv-stage" id="pvStage"><iframe id="pvFrame" title="${esc(NAME[p])} 미리보기" src="${file}" loading="lazy"></iframe></div></aside>
+     <aside class="ezp" id="ezp" aria-label="고르는 글"></aside>
    </div>`;
+  $('#view').classList.toggle('ez',ezOn());if(ezOn()){ED.pv=true;EZ=null}ezEmpty();
   drawFilters();drawSecs();
   $('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ED.show=b.dataset.v;$('#wb').dataset.show=ED.show;$$('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));saveEd()};
   $('#q').oninput=e=>{ED.q=e.target.value;drawFilters();drawSecs()};
@@ -647,6 +681,7 @@ async function viewPage(p){
   $('#pvBtn').onclick=()=>togglePv(!ED.pv);
   $('#pvX').onclick=()=>{clearFocus();togglePv(false);$('#pvBtn').focus()};
   $('#pvPick').onclick=e=>{ED.pick=!ED.pick;if(!LAST)setTimeout(pvIdle);e.currentTarget.setAttribute('aria-pressed',ED.pick);pvDoc()?.documentElement.classList.toggle('__dot-pick',ED.pick);toast(ED.pick?'미리보기에서 글을 누르면 그 문구 칸으로 이동합니다.':'미리보기를 실제 사이트처럼 누를 수 있습니다.')};
+  $('#mode').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
   $('#histBtn').onclick=()=>toast('변경 이력은 React 판에서 저장소 기록(커밋)과 연결합니다.');
   // 언어(KO · EN)와 화면(데스크톱 · 휴대폰)을 따로 — 휴대폰에서도 영어를 볼 수 있게
   $('#pvLang').onclick=e=>{const b=e.target.closest('button');if(!b||ED.pvMode===b.dataset.l)return;ED.pvMode=b.dataset.l;$$('#pvLang button').forEach(x=>x.setAttribute('aria-pressed',x===b));applyPv();if(LAST)setTimeout(()=>LAST&&pvLocate(LAST.p,LAST.k),60)};
@@ -699,15 +734,7 @@ function drawSecs(){
   // 칸 밖으로 나가면(미리보기에서 눌러 고르기 중인 경우는 제외) 표시를 거둔다
   const S=$('#secs');if(!S.__w){S.__w=1;   // 다시 그릴 때마다 겹쳐 붙지 않게 한 번만
     S.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#secs .fld'))return;if(a&&a.id==='pvFrame'&&ED.pick)return;clearFocus()},120));
-    S.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.matches('.fld .ein')){e.target.blur();clearFocus();return}
-      if(!e.target.classList.contains('rt'))return;
-      if(e.key==='Enter'){e.preventDefault();return}                      // 한 줄 문구 — 줄바꿈은 ↵ 표시로만
-      if(e.key==='Backspace'||e.key==='Delete'){const sel=getSelection();if(!sel.rangeCount||!sel.isCollapsed)return;   // 회색 표시를 지우지 않게
-        const r=sel.getRangeAt(0),n=r.startContainer,o=r.startOffset,back=e.key==='Backspace';
-        const sib=n.nodeType===3?((back?o===0:o===n.nodeValue.length)?(back?n.previousSibling:n.nextSibling):null):n.childNodes[back?o-1:o];
-        if(sib&&sib.classList&&sib.classList.contains('tg'))e.preventDefault()}});
-    S.addEventListener('paste',e=>{if(!e.target.closest||!e.target.closest('.rt'))return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\s*\n\s*/g,' '))});
-    S.addEventListener('drop',e=>{if(e.target.closest&&e.target.closest('.rt'))e.preventDefault()})}
+    wireEin(S)}
   solo?spy?.disconnect():spyOutline();
 }
 // 다른 구역으로(목차 · 이전/다음) — 표시를 거두고, 미리보기를 그 구역으로 옮긴다
@@ -734,6 +761,17 @@ function fieldHTML(p,k){
    <div class="c-ko"><span class="lg" aria-hidden="true">KO</span>${einHTML('ko',id,wk,EDIT[`ko|${p}|${k}`]!==undefined,'한국어 · '+kind,'')}<div class="hint"><span class="src">${/</.test(wk.in)?'회색 표시는 꾸밈 자리라 그대로 두고 글만 고칩니다':''}</span><span class="num">${strip(ko).length}자</span></div></div>
    <div class="c-en"><span class="lg" aria-hidden="true">EN</span>${einHTML('en',id,/</.test(wk.in)&&!we.in.trim()?{pre:'',in:'',suf:''}:we,EDIT[`en|${p}|${k}`]!==undefined,'English · '+kind,'번역 전')}<div class="hint"><span class="src ${bad?'bad':''}">${bad?'꾸밈 태그가 한국어와 다릅니다':'KO: '+esc(strip(ko).slice(0,80))}</span><span class="num">${strip(en).length}자</span></div></div></li>`;
 }
+// 편집 칸 키 처리(Esc · 회색 표시 지키기 · 붙여넣기는 글만) — 전체 목록 칸과 쉬운 편집 칸이 같이 쓴다
+function wireEin(S){
+  S.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.matches('.fld .ein')){e.target.blur();if(S.id==='ezp')closeEz(true);else clearFocus();return}
+    if(!e.target.classList.contains('rt'))return;
+    if(e.key==='Enter'){e.preventDefault();return}                      // 한 줄 문구 — 줄바꿈은 ↵ 표시로만
+    if(e.key==='Backspace'||e.key==='Delete'){const sel=getSelection();if(!sel.rangeCount||!sel.isCollapsed)return;   // 회색 표시를 지우지 않게
+      const r=sel.getRangeAt(0),n=r.startContainer,o=r.startOffset,back=e.key==='Backspace';
+      const sib=n.nodeType===3?((back?o===0:o===n.nodeValue.length)?(back?n.previousSibling:n.nextSibling):null):n.childNodes[back?o-1:o];
+      if(sib&&sib.classList&&sib.classList.contains('tg'))e.preventDefault()}});
+  S.addEventListener('paste',e=>{if(!e.target.closest||!e.target.closest('.rt'))return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\s*\n\s*/g,' '))});
+  S.addEventListener('drop',e=>{if(e.target.closest&&e.target.closest('.rt'))e.preventDefault()})}
 function onEdit(e){
   const t=e.target,row=t.closest('.fld'),k=row.dataset.k,l=t.dataset.l,orig=(DATA[l][ED.p]||{})[k]??'';
   const v=einVal(t),id=`${l}|${ED.p}|${k}`,full=v===''&&l==='en'?'':(t.dataset.pre||'')+v+(t.dataset.suf||'');
@@ -744,6 +782,7 @@ function onEdit(e){
   if(l==='en'){const ko=val('ko',ED.p,k),bad=full.trim()&&tagsOf(ko)!==tagsOf(full),s=t.parentElement.querySelector('.src');if(s){s.classList.toggle('bad',!!bad);s.textContent=bad?'꾸밈 태그가 한국어와 다릅니다':'KO: '+strip(ko).slice(0,80)}}
   clearTimeout(onEdit._t);onEdit._t=setTimeout(drawFilters,250);
   if(ED.pvMode==='en')applyPv();
+  if(EZ&&EZ.k===k&&row.closest('#ezp')){ezLive(l,full);const u=$('#ezUndo');if(u)u.hidden=!edited(ED.p,k)}
 }
 // 목차 — 지금 보이는 구역 표시
 let spy;function spyOutline(){spy?.disconnect();if(!('IntersectionObserver' in window))return;spy=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const a=en.target.id.slice(2);$$('#outline a').forEach(l=>l.classList.toggle('on',l.dataset.a===a))}},{rootMargin:'-120px 0px -60% 0px'});$$('#secs .sec').forEach(s=>spy.observe(s))}
@@ -837,7 +876,7 @@ function menuOpen(d,want){const m=d.getElementById('fmenu'),tg=d.querySelector('
   const open=visible(m)&&tg.getAttribute('aria-expanded')==='true';if(open!==want&&(want||d.__dotMenu)){
     // 사이트 메뉴는 열릴 때 초점을 메뉴 안으로 옮긴다 — 편집 칸 초점을 되돌려 계속 입력 · Esc 가 되게
     const back=document.activeElement;tg.click();d.__dotMenu=want;
-    if(back&&back.closest&&back.closest('#secs'))for(const t of [0,80,400])setTimeout(()=>{if(document.activeElement!==back){try{d.activeElement&&d.activeElement.blur()}catch(e){}back.focus({preventScroll:true})}},t);
+    if(back&&back.closest&&back.closest('#secs, #ezp'))for(const t of [0,80,400])setTimeout(()=>{if(document.activeElement!==back){try{d.activeElement&&d.activeElement.blur()}catch(e){}back.focus({preventScroll:true})}},t);
     return true}return false}
 function pvStatus(html){const s=$('#pvSt');if(s){s.innerHTML=html;s.hidden=!html}}
 function pvLocate(p,k){
@@ -866,7 +905,7 @@ function setCur(k){CURK=k;$$('.fld.cur').forEach(r=>{r.classList.remove('cur');r
 function pvPeek(p,k){if(!ED.pv||CURK)return;const d=pvDoc();if(!d)return;const {el}=locate(d,p,k);if(!el)return;
   const win=d.defaultView,r=el.getBoundingClientRect();win.scrollTo({top:Math.max(0,win.scrollY+r.top-win.innerHeight*.25),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 // 아무것도 고르지 않았을 때 미리보기 위 안내(처음 쓰는 사람용)
-function pvIdle(){pvStatus(ED.pv&&ED.pick?`${ICON('a-pick')}<span>미리보기에서 고칠 글을 누르면 왼쪽에 그 칸이 열립니다</span>`:'')}
+function pvIdle(){pvStatus(ED.pv&&ED.pick?`${ICON('a-pick')}<span>미리보기에서 고칠 글을 누르면 ${ezActive()?'오른쪽':'왼쪽'}에 그 칸이 열립니다</span>`:'')}
 function clearFocus(){if(!CURK&&!LAST)return;CURK=null;LAST=null;setCur(null);pvIdle();const d=pvDoc();if(d){clearOv(d);menuOpen(d,false)}}
 function pvWire(){
   const d=pvDoc();if(!d||d.__dotWired)return;d.__dotWired=true;
@@ -905,7 +944,47 @@ function pickKey(t){
   }
   return null;
 }
+// ── 쉬운 편집 ──
+let EZ=null;   // {k, el(미리보기 안 그 글), cur(미리보기에 지금 보이는 값), lang(미리보기에 보이는 말)}
+const ezOn=()=>ED.ez&&!matchMedia('(max-width:1100px)').matches;
+const ezActive=()=>!!$('#wb')&&$('#wb').classList.contains('ez');
+function setMode(m){const on=m==='ez';if(on===ezActive())return;ED.ez=on;saveEd();
+  clearFocus();EZ=null;
+  $('#view').classList.toggle('ez',on);$('#wb').classList.toggle('ez',on);
+  if(on){ED.pv=true;$('#wb').classList.add('with-pv');$('#pvBtn').setAttribute('aria-pressed','true')}else drawSecs();
+  $$('#mode button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='ez')===on));
+  ezEmpty();requestAnimationFrame(()=>{fitPv();pvIdle()})}
+function ezEmpty(){const z=$('#ezp');if(!z)return;
+  z.innerHTML=`<div class="ezp-e"><span class="ic">${ICON('a-pick')}</span><b>고칠 글을 미리보기에서 누르세요</b><p>누른 글의 한국어 · 영어 칸이 여기 열립니다. 바꾼 글은 미리보기에 바로 보입니다.</p><p>탭 제목 · 검색 설명처럼 화면에 보이지 않는 글은 전체 목록에서 고칩니다.</p><button class="abtn sm" type="button" data-m="list">전체 목록 보기</button></div>`;
+  z.querySelector('[data-m]').onclick=()=>setMode('list')}
+function openEz(k){const p=ED.p,z=$('#ezp');if(!z)return;
+  const {base,attr}=keyParts(k),keys=Object.keys(DATA.ko[p]||{}).filter(x=>keyParts(x).base===base);
+  const where=PARTNAME[base]||SECNAME[base]||secTitle(p,keys,base)||NAME[p];
+  z.innerHTML=`<div class="ezp-h"><span class="ezp-t"><small>${esc(where)}</small><b>${esc(((x)=>x==='본문 글'?'화면에 보이는 글':x)(keyLabel(p,k).replace(/^.* · /,'')))}</b></span><button class="icon-btn" type="button" id="ezX" aria-label="닫기">${ICON('i-x')}</button></div>
+    <div class="ezp-b"><ul class="flds">${fieldHTML(p,k)}</ul></div>
+    <div class="ezp-f"><button class="abtn sm ghost" type="button" id="ezList">전체 목록에서 보기</button><button class="abtn sm" type="button" id="ezUndo" style="margin-left:auto" ${edited(p,k)?'':'hidden'}>이 글 되돌리기</button></div>`;
+  if(!z.__w){z.__w=1;wireEin(z)}
+  $$('#ezp .ein').forEach(t=>{t.oninput=onEdit});
+  $('#ezX').onclick=()=>closeEz(false);
+  $('#ezList').onclick=()=>{setMode('list');goField(k)};
+  $('#ezUndo').onclick=()=>{const keep=EZ;delete EDIT[`ko|${p}|${k}`];delete EDIT[`en|${p}|${k}`];saveEdit();saveBar();
+    if(keep){EZ=keep;ezLive(keep.lang,val(keep.lang,p,k))}if(ED.pvMode==='en')applyPv();openEz(k);toast('이 글을 원래대로 되돌렸습니다.')};
+  const ko=val('ko',p,k),en=val('en',p,k),lang=ED.pvMode==='en'&&!/</.test(ko)&&en.trim()?'en':'ko';
+  EZ={k,el:null,cur:lang==='en'?en:ko,lang};
+  if(!attr){const d=pvDoc();if(d){const r=locate(d,p,k);if(r.how==='exact')EZ.el=r.el}}
+  const f=$(`#ezp .c-${ED.pvMode==='en'?'en':'ko'} .ein`)||$('#ezp .ein');f&&f.focus({preventScroll:true});
+  CURK=k;pvLocate(p,k)}   // 칸에 먼저 초점 → 메뉴를 여는 경우에도 초점이 칸으로 돌아온다
+function closeEz(keepFocus){EZ=null;ezEmpty();clearFocus();if(keepFocus)$('#pvFrame')?.focus()}
+// 고친 글을 미리보기에 바로 보인다(그 글이 정확히 찾아진 경우만 · 아이콘 · 그림이 든 곳은 글 마디만 바꾼다)
+function ezLive(l,full){if(!EZ||l!==EZ.lang||keyParts(EZ.k).attr)return;const el=EZ.el;if(!el||!el.isConnected)return;
+  const nv=full||val('ko',ED.p,EZ.k);
+  if(!/</.test(nv)&&!/</.test(EZ.cur||'')){const w=el.ownerDocument.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode()){if(norm(n.nodeValue)===norm(EZ.cur)){const t=n.nodeValue.trim();n.nodeValue=t?n.nodeValue.replace(t,nv):nv;EZ.cur=nv;break}}}
+  else if(!el.querySelector('svg,img,video,picture,canvas')){el.innerHTML=nv;EZ.cur=nv}
+  const d=el.ownerDocument;d.__dotDraw&&d.__dotDraw()}
+addEventListener('resize',()=>{if(!ED.p||!$('#wb'))return;const on=ezOn();if(on!==ezActive()){ED.ez=ED.ez;const keep=ED.ez;setMode(on?'ez':'list');ED.ez=keep;saveEd()}});
 function goField(k){
+  if(ezActive()){openEz(k);return}
   if(ED.filter!=='all'||ED.q){ED.filter='all';ED.q='';const q=$('#q');if(q)q.value='';drawFilters();drawSecs()}
   let row=$(`.fld[data-k="${CSS.escape(k)}"]`);if(!row)return;
   if($('#secs').classList.contains('solo')&&!row.closest('.sec').classList.contains('act')){ED.sec=row.closest('.sec').id.slice(2);drawSecs();row=$(`.fld[data-k="${CSS.escape(k)}"]`);if(!row)return}
@@ -1002,7 +1081,7 @@ function toast(msg){const t=$('#toast');t.innerHTML=ICON('a-info')+`<span>${esc(
 async function route(){
   const r=location.hash.replace(/^#\/?/,'');
   markNav();
-  if(!r.startsWith('page/')){$('#view').classList.remove('ed');edRail(false)}
+  if(!r.startsWith('page/')){$('#view').classList.remove('ed','ez');edRail(false)}
   if(r.startsWith('page/'))await viewPage(r.slice(5));
   else if(r==='translate')await viewTranslate();
   else if(r==='media')viewSoon('미디어','Media','서비스 영상 · 포스터 · 휴대폰 세로판(4:5)을 한 쌍으로 관리합니다.','a-photo','화면에 글이 있는 영상은 세로판이 없으면 게시할 수 없게 막습니다.');
