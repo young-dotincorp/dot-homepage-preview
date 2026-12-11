@@ -82,6 +82,7 @@
 .abtn.sm{height:var(--h-sm);padding:0 var(--s3);font-size:12px}
 .abtn[aria-pressed="true"]{background:var(--press);border-color:var(--line-2)}
 .abtn .ti{width:16px;height:16px}
+.abtn .ti.rot{transform:scaleX(-1)}
 
 /* ── Topbar ── */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:var(--s3);height:var(--top);padding:0 var(--s6);background:rgba(246,246,244,.9);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
@@ -407,6 +408,51 @@ html:has(body.adm){scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
   .adm ::-webkit-scrollbar-thumb:hover{background-color:var(--sb-h)}
   .adm ::-webkit-scrollbar-corner{background:transparent}
 }
+/* 게시판(12/11) — WordPress 글 목록(상태별 개수 · 찾기 · 표 · 줄 동작) + Ghost 글 설정(공개 · 예약 옆 칸) 구조를 우리 디자인으로 */
+.bd-bar{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s3)}
+.bd-bar .search{margin-left:auto;width:260px}
+.bd-st{display:flex;gap:var(--s1);flex-wrap:wrap}
+.bd-st button{display:inline-flex;align-items:center;gap:6px;height:var(--h-sm);padding:0 var(--s3);border:0;border-radius:999px;background:transparent;color:var(--tx-3);font:600 12px/1 var(--font);cursor:pointer}
+.bd-st button:hover{background:var(--hover);color:var(--tx)}
+.bd-st button[aria-pressed="true"]{background:var(--tx);color:#fff}
+.bd-st .n{font-weight:400;opacity:.8}
+.tbl .tt{display:flex;align-items:center;gap:var(--s3);min-width:0;white-space:normal}
+.tbl .tt a{display:block;min-width:0;max-width:56ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl .tt small{display:block;font-size:12px;font-weight:400;color:var(--tx-3)}
+.tbl .th{flex:none;width:56px;height:36px;border-radius:6px;object-fit:cover;background:var(--press)}
+.tbl td.tcol{white-space:normal;min-width:280px}
+.tbl tbody tr{cursor:pointer}
+.bd-more{display:flex;justify-content:center;padding:var(--s3)}
+.ed2{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--s4);align-items:start}
+.form{display:grid;gap:var(--s5);padding:var(--s5)}
+.fi{display:grid;gap:6px}
+.fi>label,.fi>.lb{font:600 13px/1.3 var(--font);color:var(--tx)}
+.fi .req{color:var(--need);margin-left:2px}
+.fi input[type=text],.fi input[type=url],.fi input[type=date],.fi input[type=datetime-local],.fi select,.fi textarea{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);font:400 14px/1.5 var(--font);color:var(--tx)}
+.fi textarea{min-height:120px;resize:vertical}
+.fi :is(input,select,textarea):hover{border-color:var(--line-3)}
+.fi :is(input,select,textarea):focus{outline:0;border-color:var(--tx);box-shadow:0 0 0 3px rgba(14,17,19,.08)}
+.fi [aria-invalid="true"]{border-color:var(--need)!important;box-shadow:0 0 0 3px var(--need-bg)!important}
+.fi .help{font-size:12px;color:var(--tx-3)}
+.fi .err{font-size:12px;font-weight:600;color:var(--need)}
+.fi .err:empty{display:none}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.side2{display:grid;gap:var(--s3);position:sticky;top:calc(var(--top) + 16px)}
+.side2 .pn-b{padding:var(--s4) var(--s5)}
+.radio{display:grid;gap:var(--s2)}
+.radio label{display:flex;align-items:flex-start;gap:var(--s2);padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer;font-size:14px}
+.radio label:has(input:checked){border-color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx)}
+.radio input{margin-top:3px;accent-color:var(--tx)}
+.radio small{display:block;font-size:12px;color:var(--tx-3)}
+.side2 .acts{display:flex;gap:var(--s2);flex-wrap:wrap}
+.side2 .acts .primary{flex:1}
+.abtn.danger{color:var(--need)}
+.pvcard{display:grid;gap:var(--s2);padding:var(--s4)}
+.pvcard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-sm);background:var(--press)}
+.pvcard .m{font-size:12px;color:var(--tx-3)}
+.pvcard b{font:600 15px/1.45 var(--font);word-break:keep-all}
+@media (max-width:1100px){.ed2{grid-template-columns:minmax(0,1fr)}.side2{position:static}.bd-bar .search{width:100%;margin-left:0}}
+@media (max-width:640px){.row2{grid-template-columns:minmax(0,1fr)}}
 /* 쉬운 편집(12/11) — Wix · Squarespace 의 «페이지에서 바로 고치기»: 미리보기가 화면 대부분, 누른 글의 칸만 오른쪽에.
    지금까지의 화면은 «전체 목록»(번역 검수용)으로 남긴다. 1101px 이상에서만(좁으면 전체 목록) */
 .ezp{display:none}
@@ -540,7 +586,7 @@ function navHTML(){
   h+=grp('페이지','페이지','i-file-text',pages);
   h+=it('page/common','a-comp','머리말 · 메뉴 · 바닥글',`<span class="cnt">${cnt('common')}</span>`);
   h+=it('media','a-photo','미디어');
-  h+=it('news','a-news','소식 · IR');
+  h+=it('news','a-news','게시판');
   h+=`<li class="nav-sec">관리</li>`+it('settings','a-gear','설정 · 사용자');
   $('#nav').innerHTML=h;
   markNav();
@@ -548,7 +594,7 @@ function navHTML(){
 function transBadge(){if(!DATA.ko.index)return'';const m=MAIN5.concat('common').reduce((a,p)=>{const g=progress(p);return{n:a.n+g.n,d:a.d+g.done}},{n:0,d:0});return m.n?Math.round(m.d/m.n*100)+'%':''}
 function markNav(){
   const r=location.hash.replace(/^#\/?/,'')||'dash';
-  $$('#nav a.nav-it').forEach(a=>{a.dataset.r===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  $$('#nav a.nav-it').forEach(a=>{(a.dataset.r===r||(a.dataset.r==='news'&&r.startsWith('news/')))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   // 지금 쪽이 든 무리는 펼쳐 둔다
   const cur=$('#nav a[aria-current]');if(cur){let u=cur.closest('.nav-sub');while(u){u.hidden=false;const b=$(`[aria-controls="${u.id}"]`);if(b){b.setAttribute('aria-expanded','true');OPEN.add(b.dataset.g)}u=u.parentElement.closest('.nav-sub')}}
 }
@@ -1049,6 +1095,108 @@ async function viewTranslate(){
   $$('.tbl th button').forEach(b=>b.onclick=()=>{const k=b.dataset.s;TR.dir=TR.sort===k?-TR.dir:(['order','first'].includes(k)?1:-1);TR.sort=k;$$('.tbl th').forEach(th=>th.removeAttribute('aria-sort'));b.parentElement.setAttribute('aria-sort',TR.dir>0?'ascending':'descending');draw()});
   draw();
 }
+// ── 게시판 — 회사소식 · IR 공고 · 채용 공고 ──
+// 업계 기준: WordPress 글 목록(상태별 개수 · 찾기 · 표 · 줄을 누르면 고치기) · Ghost 글 설정(공개 상태 · 예약은 옆 칸).
+// 데이터: 회사소식 = work/news-all.json(사이트 소식 쪽을 만드는 원본) · IR = gen_ir.py 의 IR · 채용 = gen_hub.py 의 예시 공고.
+// 고친 값 · 새 글 · 지운 글은 이 브라우저에만(dotAdminBoard) — React 판에서 채빈 님 Supabase 게시판 테이블과 연결.
+const S3='https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/';
+const BK={
+  news:{label:'회사소식',one:'소식',cols:['제목','상태','날짜'],fields:[['title','제목','text',1],['outlet','매체','text',0,'예: 한스경제 — 목록에서 제목 앞에 괄호로 붙습니다'],['date','날짜','date',1],['url','원문 주소','url',0,'기사 원문 링크 — 누르면 새 창으로 열립니다'],['img','대표 그림 파일','text',0,'사이트 그림 저장소의 파일 이름']]},
+  ir:{label:'IR 공고',one:'공고',cols:['제목','분류','상태','날짜'],fields:[['title','제목','text',1],['cat','분류','select',1,'',[['capital','유상증자'],['meeting','주주총회'],['share','주식 안내']]],['no','번호','text',0,'공지라고 적으면 맨 위에 고정됩니다'],['date','날짜','date',1]]},
+  jobs:{label:'채용 공고',one:'공고',cols:['제목','분야','상태','날짜'],fields:[['title','제목','text',1],['team','분야','select',1,'',[['bxt','BXT'],['hw','Hardware Engineer'],['sw','Software Engineer'],['sales','International Sales']]],['type','형태','select',1,'',[['정규직','정규직'],['계약직','계약직'],['인턴','인턴']]],['career','경력','select',1,'',[['신입','신입'],['경력','경력'],['경력 · 신입','경력 · 신입']]],['loc','근무지','select',1,'',[['seoul','서울']]],['date','올린 날짜','date',1],['body','하는 일 · 자격','textarea',0,'사이트 공고 상세에 보입니다']]},
+};
+const IR0=[['공지','2026-09-11','capital','제3자 배정 유상증자 결정 공고'],['1','2026-05-28','capital','제3자 배정 유상증자 결정 공고'],['4','2025-05-15','meeting','임시주주총회 소집계획 통보'],['3','2025-03-25','share','전자증권 전환 대상 주권 권리자(주주) 보호 및 조치사항 안내'],['2','2025-03-17','meeting','제10기 정기주주총회 소집통지서']];
+const JOBS0=[['브랜드 경험 디자이너','bxt','정규직','경력'],['임베디드 펌웨어 엔지니어','hw','정규직','경력'],['기구 설계 엔지니어','hw','정규직','경력'],['프론트엔드 엔지니어 (React)','sw','정규직','경력'],['AI 엔지니어','sw','정규직','경력 · 신입'],['해외 영업 (교육 시장)','sales','정규직','경력']];
+const BST={pub:['게시됨','ok'],draft:['초안','line'],sched:['예약','info']};
+let BOARD={upd:{},add:[],del:[]};try{Object.assign(BOARD,JSON.parse(localStorage.getItem('dotAdminBoard')||'{}'))}catch(e){}
+const saveBoard=()=>{try{localStorage.setItem('dotAdminBoard',JSON.stringify(BOARD))}catch(e){}};
+let BASE=null;
+async function boardBase(){if(BASE)return BASE;
+  let news=[];try{news=await fetch('work/news-all.json').then(r=>r.ok?r.json():[])}catch(e){}
+  BASE={news:news.map((x,i)=>{const m=String(x.t).match(/^\[([^\]]+)\]\s*(.*)$/);return{id:'n'+i,title:m?m[2]:x.t,outlet:m?m[1]:'',date:x.d,url:x.u||'',img:x.img||'',status:'pub'}}),
+    ir:IR0.map(([no,d,c,t],i)=>({id:'i'+i,no,date:d,cat:c,title:t,status:'pub'})),
+    jobs:JOBS0.map(([t,team,type,career],i)=>({id:'j'+i,title:t,team,type,career,loc:'seoul',date:'2026-12-08',body:'',status:'pub',sample:true}))};
+  return BASE}
+// 지금 보이는 목록 = 원본 + 고친 값 − 지운 글 + 새 글
+function boardItems(kind){const b=(BASE[kind]||[]).filter(x=>!BOARD.del.includes(kind+'|'+x.id)).map(x=>({...x,...(BOARD.upd[kind+'|'+x.id]||{}),_chg:!!BOARD.upd[kind+'|'+x.id]}));
+  const a=BOARD.add.filter(x=>x.kind===kind).map(x=>({...x,_new:true}));
+  return [...a,...b].sort((x,y)=>(x.no==='공지')-(y.no==='공지')?(y.no==='공지')-(x.no==='공지'):String(y.date).localeCompare(String(x.date)))}
+const boardChanges=()=>Object.keys(BOARD.upd).length+BOARD.add.length+BOARD.del.length;
+const BV={kind:'news',st:'all',q:'',n:20};
+async function viewBoard(parts){await boardBase();
+  const kind=BK[parts[0]]?parts[0]:'news';if(kind!==BV.kind){BV.kind=kind;BV.st='all';BV.q='';BV.n=20}
+  if(parts[1])return boardEdit(kind,parts[1]);
+  crumb([['게시판','#/news'],[BK[kind].label]]);
+  const chg=boardChanges();
+  $('#view').innerHTML=PH({eyebrow:'Board',title:'게시판',desc:'회사소식 · IR 공고 · 채용 공고를 올리고 고칩니다.',
+    badges:chg?`<span class="bd review dot">바뀐 글 ${fmt(chg)}건 · 이 브라우저에만</span>`:'',
+    actions:`${chg?`<button class="abtn ghost" type="button" id="bdUndo">모두 되돌리기</button>`:''}<a class="abtn primary" href="#/news/${kind}/new">${ICON('i-plus')}새 ${BK[kind].one} 쓰기</a>`})+
+  `<div class="toolbar" style="position:static;margin-top:0"><div class="tabs" role="tablist" aria-label="게시판 종류">${Object.entries(BK).map(([k,v])=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===kind}">${v.label}<span class="n">${boardItems(k).length}</span></button>`).join('')}</div></div>
+   <div class="bd-bar"><div class="bd-st" id="bdSt" role="group" aria-label="상태로 거르기"></div>
+     <label class="search">${ICON('i-search')}<span class="sr">제목으로 찾기</span><input id="bdQ" type="search" placeholder="제목 · 매체로 찾기" value="${esc(BV.q)}"></label></div>
+   <section class="pn"><div class="pn-b flush" id="bdT"></div></section>`;
+  $$('.tabs [data-k]').forEach(b=>b.onclick=()=>{location.hash='#/news'+(b.dataset.k==='news'?'':'/'+b.dataset.k)});
+  $('#bdQ').oninput=e=>{BV.q=e.target.value;BV.n=20;drawBoard()};
+  $('#bdUndo')&&($('#bdUndo').onclick=()=>{BOARD={upd:{},add:[],del:[]};saveBoard();toast('게시판에서 바꾼 것을 모두 되돌렸습니다.');viewBoard([kind])});
+  drawBoard()}
+function drawBoard(){const kind=BV.kind,all=boardItems(kind),q=BV.q.trim().toLowerCase();
+  const c={all:all.length,pub:0,draft:0,sched:0};all.forEach(x=>c[x.status]=(c[x.status]||0)+1);
+  $('#bdSt').innerHTML=[['all','전체'],['pub','게시됨'],['draft','초안'],['sched','예약']].filter(([v])=>v==='all'||c[v]||BV.st===v).map(([v,t])=>`<button type="button" data-s="${v}" aria-pressed="${BV.st===v}">${t}<span class="n">${c[v]||0}</span></button>`).join('');
+  $$('#bdSt button').forEach(b=>b.onclick=()=>{BV.st=b.dataset.s;BV.n=20;drawBoard()});
+  const list=all.filter(x=>(BV.st==='all'||x.status===BV.st)&&(!q||(x.title+' '+(x.outlet||'')).toLowerCase().includes(q)));
+  const lab=(f,v)=>((BK[kind].fields.find(x=>x[0]===f)||[])[5]||[]).find(o=>o[0]===v)?.[1]||v||'';
+  const row=x=>{const [st,tone]=BST[x.status]||BST.draft,h=`#/news/${kind}/${x.id}`;
+    const sub=kind==='news'?(x.outlet||''):kind==='jobs'?`${x.type} · ${x.career}${x.sample?' · 시안 예시':''}`:(x.no?`번호 ${x.no}`:'');
+    const tt=`<div class="tt">${kind==='news'?(x.img?`<img class="th" src="${S3}${esc(x.img)}" alt="" loading="lazy">`:'<span class="th" aria-hidden="true"></span>'):''}<div style="min-width:0"><a href="${h}">${esc(x.title||'(제목 없음)')}</a>${sub?`<small>${esc(sub)}</small>`:''}</div></div>`;
+    const mid=kind==='ir'?`<td>${esc(lab('cat',x.cat))}</td>`:kind==='jobs'?`<td>${esc(lab('team',x.team))}</td>`:'';
+    return `<tr data-h="${h}"><td class="tcol">${tt}</td>${mid}<td><span class="bd ${tone} dot">${st}</span>${x._new?' <span class="bd review">새 글</span>':x._chg?' <span class="bd review">바뀜</span>':''}</td><td>${esc(x.date||'')}</td></tr>`};
+  $('#bdT').innerHTML=list.length?`<table class="tbl"><caption class="sr">${BK[kind].label} 목록</caption><thead><tr>${BK[kind].cols.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${list.slice(0,BV.n).map(row).join('')}</tbody></table>${list.length>BV.n?`<div class="bd-more"><button class="abtn" type="button" id="bdMore">더 보기 · ${fmt(list.length-BV.n)}건 남음</button></div>`:''}`
+    :EMPTY('i-search','맞는 글이 없습니다',q?'찾는 말을 바꿔 보세요.':'새 글을 써 보세요.');
+  $$('#bdT tbody tr').forEach(tr=>tr.onclick=e=>{if(!e.target.closest('a'))location.hash=tr.dataset.h});
+  $('#bdMore')&&($('#bdMore').onclick=()=>{BV.n+=20;drawBoard()})}
+// 글 쓰기 · 고치기 — 왼쪽 내용, 오른쪽 공개 설정(Ghost 의 글 설정 칸)
+function boardEdit(kind,id){const def=BK[kind],isNew=id==='new';
+  const cur=isNew?{id:'new'+Date.now().toString(36),kind,status:'draft',date:new Date().toISOString().slice(0,10),title:''}:boardItems(kind).find(x=>x.id===id);
+  if(!cur){viewMissing();return}
+  crumb([['게시판','#/news'],[def.label,'#/news'+(kind==='news'?'':'/'+kind)],[isNew?'새 '+def.one:(cur.title||'(제목 없음)')]]);
+  const fld=([k,t,type,req,help,opts])=>{const v=cur[k]??'',id='bf-'+k,lbl=`<label for="${id}">${t}${req?'<span class="req" aria-hidden="true">*</span>':''}</label>`,hp=help?`<span class="help" id="${id}-h">${esc(help)}</span>`:'',er=`<span class="err" id="${id}-e" aria-live="polite"></span>`,db=`aria-describedby="${help?id+'-h ':''}${id}-e"${req?' required aria-required="true"':''}`;
+    if(type==='select')return `<div class="fi">${lbl}<select id="${id}" name="${k}" ${db}>${opts.map(([o,ol])=>`<option value="${esc(o)}" ${o===v?'selected':''}>${esc(ol)}</option>`).join('')}</select>${hp}${er}</div>`;
+    if(type==='textarea')return `<div class="fi">${lbl}<textarea id="${id}" name="${k}" ${db}>${esc(v)}</textarea>${hp}${er}</div>`;
+    return `<div class="fi">${lbl}<input id="${id}" name="${k}" type="${type}" value="${esc(v)}" ${db}>${hp}${er}</div>`};
+  const F=def.fields,title=F.find(f=>f[0]==='title'),rest=F.filter(f=>f[0]!=='title');
+  const pairs=[];for(let i=0;i<rest.length;i++){const f=rest[i];if(f[2]==='textarea'||f[2]==='url'||(f[4]&&f[4].length>24)){pairs.push(fld(f))}else{const g=rest[i+1];if(g&&g[2]!=='textarea'&&g[2]!=='url'&&!(g[4]&&g[4].length>24)){pairs.push(`<div class="row2">${fld(f)}${fld(g)}</div>`);i++}else pairs.push(fld(f))}}
+  const sched=cur.at||'';
+  $('#view').innerHTML=PH({eyebrow:def.label,title:isNew?`새 ${def.one} 쓰기`:'글 고치기',desc:isNew?'다 쓰면 오른쪽에서 공개 방법을 고르고 저장합니다.':'바꾼 뒤 저장하면 목록에 바뀜 표시가 붙습니다.',actions:`<a class="abtn ghost" href="#/news${kind==='news'?'':'/'+kind}">${ICON('i-chevron-right','ti rot')}목록으로</a>`})+
+  `<form class="ed2" id="bf" novalidate>
+    <section class="pn"><div class="form">${fld(title)}${pairs.join('')}</div></section>
+    <aside class="side2">
+      <section class="pn"><div class="pn-h"><h2>공개</h2></div><div class="pn-b"><div class="radio" role="radiogroup" aria-label="공개 방법">
+        ${[['draft','초안','사이트에 보이지 않습니다'],['pub','바로 게시','저장하면 사이트에 보입니다'],['sched','예약','정한 때에 게시됩니다']].map(([v,t,d])=>`<label><input type="radio" name="status" value="${v}" ${cur.status===v?'checked':''}><span>${t}<small>${d}</small></span></label>`).join('')}
+      </div><div class="fi" id="bfAt" style="margin-top:12px" ${cur.status==='sched'?'':'hidden'}><label for="bf-at">게시할 때</label><input id="bf-at" name="at" type="datetime-local" value="${esc(sched)}" aria-describedby="bf-at-e"><span class="err" id="bf-at-e" aria-live="polite"></span></div></div>
+      <div class="pn-b acts" style="border-top:1px solid var(--line)"><button class="abtn primary" type="submit">저장</button>${isNew?'':`<button class="abtn ghost danger" type="button" id="bfDel">지우기</button>`}</div></section>
+      <section class="pn"><div class="pn-h"><h2>목록에서 보이는 모습</h2></div><div class="pvcard" id="bfPv"></div></section>
+    </aside></form>`;
+  const form=$('#bf'),get=()=>{const o={};new FormData(form).forEach((v,k)=>o[k]=String(v).trim());return o};
+  const lab=(f,v)=>((def.fields.find(x=>x[0]===f)||[])[5]||[]).find(o=>o[0]===v)?.[1]||v||'';
+  const pv=()=>{const o=get();$('#bfPv').innerHTML=(kind==='news'?(o.img?`<img src="${S3}${esc(o.img)}" alt="">`:''):'')+`<span class="m">${esc(kind==='news'?[o.outlet,o.date].filter(Boolean).join(' · '):kind==='ir'?[lab('cat',o.cat),o.date].join(' · '):[lab('team',o.team),o.type,o.career].join(' · '))}</span><b>${esc((kind==='news'&&o.outlet?`[${o.outlet}] `:'')+(o.title||'제목을 적어 주세요'))}</b><span class="bd ${(BST[o.status]||BST.draft)[1]} dot" style="justify-self:start">${(BST[o.status]||BST.draft)[0]}${o.status==='sched'&&o.at?' · '+o.at.replace('T',' '):''}</span>`};
+  form.addEventListener('input',e=>{if(e.target.name==='status')$('#bfAt').hidden=e.target.value!=='sched';const er=$('#'+e.target.id+'-e');if(er&&er.textContent){er.textContent='';e.target.removeAttribute('aria-invalid')}pv()});
+  form.addEventListener('change',pv);pv();
+  const bad=(id,msg)=>{const el=$('#'+id);el.setAttribute('aria-invalid','true');$('#'+id+'-e').textContent=msg;return el};
+  form.onsubmit=e=>{e.preventDefault();const o=get();let first=null;
+    for(const [k,t,,req] of def.fields)if(req&&!o[k]){const el=bad('bf-'+k,`${t} 칸을 채워 주세요`);first=first||el}
+    if(o.url&&!/^https?:\/\/\S+\.\S+/.test(o.url)){first=first||bad('bf-url','https:// 로 시작하는 주소를 적어 주세요')}
+    if(o.status==='sched'&&!o.at){first=first||bad('bf-at','게시할 날짜와 시각을 골라 주세요')}
+    if(first){first.focus();toast('빠진 칸이 있습니다 — 빨간 칸을 채워 주세요.');return}
+    if(o.status!=='sched')delete o.at;
+    if(isNew){BOARD.add.unshift({...cur,...o})}
+    else if(cur._new){const i=BOARD.add.findIndex(x=>x.id===cur.id);BOARD.add[i]={...BOARD.add[i],...o}}
+    else{const base=BASE[kind].find(x=>x.id===cur.id),d={};for(const [k,v] of Object.entries(o))if(String(base[k]??'')!==v)d[k]=v;if(Object.keys(d).length)BOARD.upd[kind+'|'+cur.id]=d;else delete BOARD.upd[kind+'|'+cur.id]}
+    saveBoard();toast(isNew?'새 글을 저장했습니다 — 이 브라우저에만 남습니다.':'저장했습니다 — 이 브라우저에만 남습니다.');location.hash='#/news'+(kind==='news'?'':'/'+kind)};
+  // 지우기는 한 번 더 눌러 확인(창을 띄우지 않는다)
+  const del=$('#bfDel');if(del){let armed=false;del.onclick=()=>{if(!armed){armed=true;del.textContent='한 번 더 누르면 지웁니다';setTimeout(()=>{armed=false;del.textContent='지우기'},4000);return}
+    if(cur._new)BOARD.add=BOARD.add.filter(x=>x.id!==cur.id);else{BOARD.del.push(kind+'|'+cur.id);delete BOARD.upd[kind+'|'+cur.id]}
+    saveBoard();toast('글을 지웠습니다 — 게시판 위 모두 되돌리기 버튼으로 되살릴 수 있습니다.');location.hash='#/news'+(kind==='news'?'':'/'+kind)}}
+  setTimeout(()=>$('#bf-title')?.focus(),50)}
 // ── 준비 중 · 없는 쪽(빈 상태도 디자인한다) ──
 function viewSoon(t,eyebrow,desc,icon,next){crumb(['관리',t]);$('#view').innerHTML=PH({eyebrow,title:t,desc})+`<section class="pn">${EMPTY(icon,'React 판에서 연결합니다',next)}</section>`}
 function viewMissing(){crumb(['관리','찾을 수 없음']);$('#view').innerHTML=PH({title:'찾을 수 없는 화면입니다',desc:'주소가 바뀌었거나 없는 페이지입니다.',actions:`<a class="abtn primary" href="#/">대시보드로</a>`})}
@@ -1059,7 +1207,7 @@ function openCmd(){cmdBack=document.activeElement;$('#cmd').hidden=false;$('#cmd
 function closeCmd(){$('#cmd').hidden=true;(cmdBack||$('#findBtn')).focus?.()}
 function drawCmd(){
   const q=$('#cmdIn').value.trim().toLowerCase();
-  const views=[['#/','대시보드','a-dash'],['#/translate','번역 현황','a-lang'],['#/media','미디어','a-photo'],['#/news','소식 · IR','a-news'],['#/settings','설정 · 사용자','a-gear']].filter(v=>!q||v[1].toLowerCase().includes(q)).map(([h,t,ic])=>({h,t,ic,k:'화면',g:'화면'}));
+  const views=[['#/','대시보드','a-dash'],['#/translate','번역 현황','a-lang'],['#/media','미디어','a-photo'],['#/news','게시판','a-news'],['#/settings','설정 · 사용자','a-gear']].filter(v=>!q||v[1].toLowerCase().includes(q)).map(([h,t,ic])=>({h,t,ic,k:'화면',g:'화면'}));
   const pages=ALL.filter(p=>!q||(NAME[p]+' '+p).toLowerCase().includes(q)).map(p=>({h:'#/page/'+p,t:NAME[p],ic:'i-file-text',k:p==='common'?'공통':p+'.html',g:'페이지'}));
   const hits=[];if(q.length>1)for(const p of ALL){const ko=DATA.ko[p]||{};for(const [k,v] of Object.entries(ko)){if(strip(v).toLowerCase().includes(q)||strip(val('en',p,k)).toLowerCase().includes(q)){hits.push({h:'#/page/'+p,t:NAME[p],s:strip(v),ic:'i-article',k,g:'문구'});if(hits.length>=12)break}}if(hits.length>=12)break}
   cmdItems=[...views.slice(0,q?5:3),...pages.slice(0,8),...hits];cmdSel=0;
@@ -1085,7 +1233,7 @@ async function route(){
   if(r.startsWith('page/'))await viewPage(r.slice(5));
   else if(r==='translate')await viewTranslate();
   else if(r==='media')viewSoon('미디어','Media','서비스 영상 · 포스터 · 휴대폰 세로판(4:5)을 한 쌍으로 관리합니다.','a-photo','화면에 글이 있는 영상은 세로판이 없으면 게시할 수 없게 막습니다.');
-  else if(r==='news')viewSoon('소식 · IR','News · IR','회사소식과 IR 자료를 올리고, 메인 소식 띠에 걸 것을 고릅니다.','a-news','글 · 사진 · 첨부 파일과 게시 날짜를 한 번에 다룹니다.');
+  else if(r==='news'||r.startsWith('news/'))await viewBoard(r.split('/').slice(1));
   else if(r==='settings')viewSoon('설정 · 사용자','Settings','사용자와 권한(작성 · 검토 · 승인)을 정합니다.','a-gear','권한은 작성 → 검토 → 승인 → 게시 순서를 따릅니다.');
   else if(!r)await viewDash();
   else viewMissing();
