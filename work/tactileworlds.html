@@ -415,7 +415,7 @@ if(side)fill(side,'find',true);
 
 /* FAQ — 하나만 열림 */
 var fq=[].slice.call(document.querySelectorAll('.fq button'));
-fq.forEach(function(b){b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';
+fq.forEach(function(b){b.addEventListener('click',function(){if(window.DOT_REACT&&window.DOT_REACT.faq)return;var open=b.getAttribute('aria-expanded')==='true';
   fq.forEach(function(o){o.setAttribute('aria-expanded','false');document.getElementById(o.getAttribute('aria-controls')).hidden=true});
   if(!open){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false}})});
 })();
