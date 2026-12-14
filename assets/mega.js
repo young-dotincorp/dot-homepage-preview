@@ -7,6 +7,8 @@
 /* 말 바꾸기 — 영어 쪽은 React 빌드가 window.DOT_UI(한국어 → 영어 사전)를 넣는다. 없으면 한국어 그대로. 문구는 content/<말>/ui.json(work/ui_extract.py) */
 function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
 
+/* DOT_BASE: 하위 폴더 쪽(영어 en/ 등)에서 그림 주소 앞에 붙는 길(새 저장소가 넣음, 시안은 없음) */
+var B=window.DOT_BASE||'';
 var OLD='https://www.dotincorp.com/'+(document.documentElement.lang==='en'?'en':'ko')+'/';
 var MENU={
   'products.html':{key:'products',label:'Products',all:{t:T('제품 전체 보기'),h:'products.html'},
@@ -26,14 +28,14 @@ var MENU={
         {t:T('기업 도입 (B2B)'),h:'partners.html'},
         {t:T('공공 도입 (B2G)'),h:OLD+'sales/b2g'},
         {t:T('제품 구매처'),h:'partners.html#resellers'}]}],
-    feature:{img:'assets/dotcell-act-poster.jpg',chip:'New',t:T('닷 셀'),d:T('20분의 1로 작아진 차세대 촉각 셀'),h:'dotcell.html'}},
+    feature:{img:B+'assets/dotcell-act-poster.jpg',chip:'New',t:T('닷 셀'),d:T('20분의 1로 작아진 차세대 촉각 셀'),h:'dotcell.html'}},
   'software.html':{key:'software',label:'Software',
     groups:[
       {t:T('소프트웨어'),items:[
         {t:'Tactile Worlds',d:T('손끝으로 읽는 촉각 학습 자료 플랫폼'),h:'tactileworlds.html'},
         {t:T('베로니카'),d:T('시각장애인을 위한 촉각 AI 에이전트'),h:'software.html'},
         {t:T('스크린리더'),d:T('센스리더, JAWS, NVDA, VoiceOver와 함께 쓰기'),h:OLD+'service/sr'}]}],
-    feature:{img:'assets/co-tib.webp',t:'Tactile Worlds',d:T('촉각 그래픽, 점자 도서, 게임을 한곳에서'),h:'tactileworlds.html'}},
+    feature:{img:B+'assets/co-tib.webp',t:'Tactile Worlds',d:T('촉각 그래픽, 점자 도서, 게임을 한곳에서'),h:'tactileworlds.html'}},
   'company.html':{key:'company',label:'Company',
     groups:[
       {t:T('회사'),items:[
@@ -46,7 +48,7 @@ var MENU={
         {t:T('가이드와 자료'),d:T('사용 안내, 교육 자료, 백서'),h:'guides.html'},
         {t:T('개발자 허브'),d:T('MCP 연결과 핀 데이터'),h:'developers.html'},
         {t:T('파트너 · 구매처'),d:T('함께하는 기관과 공식 구매처'),h:'partners.html'}]}],
-    feature:{img:'assets/co-two-people.webp',t:T('인재채용'),d:T('손끝으로 읽는 기술을 함께 만들 동료'),h:'careers.html'}}
+    feature:{img:B+'assets/co-two-people.webp',t:T('인재채용'),d:T('손끝으로 읽는 기술을 함께 만들 동료'),h:'careers.html'}}
 };
 var EXT='<svg class="mg-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></svg>';
 var ARW='<svg class="mg-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg>';

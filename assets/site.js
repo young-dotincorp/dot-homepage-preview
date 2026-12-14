@@ -30,7 +30,7 @@ function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-
   });
   /* <Media> 영상 틀(12/09 · HP-ui-system 3-2): 화면에 보일 때만 재생 · 멈춤 버튼(.vctl) · 동작 줄이기면 처음부터 멈춤.
      버튼 이름은 문맥을 지킨다 — data-label(없으면 처음 이름에서 «멈춤/재생»을 뗀 말) + «멈춤/재생». 아이콘은 스프라이트. */
-  var ICON='assets/icons.svg?v=1209a#i-';
+  var ICON=(window.DOT_BASE||'')+'assets/icons.svg?v=1209a#i-';  /* DOT_BASE: 하위 폴더 쪽(영어 en/ 등)에서 그림 주소 앞에 붙는 길(새 저장소가 넣음, 시안은 없음) */
   var vids=[].slice.call(document.querySelectorAll('video[data-auto]'));
   /* 휴대폰 세로판(12/10): data-src-m(+ data-poster-m) 이 있으면 세로 화면(가로세로비 4:5 이하)에서 그 영상을 쓴다.
      가로 영상을 세로 틀에 꽉 채우면 양옆이 잘려 화면 안 글자까지 잘리기 때문. 화면을 돌리면 다시 고른다. */
