@@ -51,7 +51,7 @@ function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-
     v.addEventListener('play',function(){setBtn(v)});v.addEventListener('pause',function(){setBtn(v)});if(reduce)v.__held=true;setBtn(v);});
   if('IntersectionObserver' in window){var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.__held){if(v.preload==='none')v.preload='auto';v.play().catch(function(){});}}else if(!v.paused)v.pause();});},{threshold:.25});vids.forEach(function(v){vio.observe(v)});}
   /* 대표 이야기(.sx): 번호 줄 = 탭(WAI-ARIA Tabs). 사진 겹쳐 바꾸기 + 인용문 단어 리빌 다시 */
-  [].forEach.call(document.querySelectorAll('[data-sx]'),function(box){
+  if(!(window.DOT_REACT&&window.DOT_REACT.tabs))[].forEach.call(document.querySelectorAll('[data-sx]'),function(box){
     var tabs=[].slice.call(box.querySelectorAll('[role="tab"]')),imgs=[].slice.call(box.querySelectorAll('.sx-media img'));
     function sel(i,focus){tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;var p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=!on;
         if(on){var q=p.querySelector('.hrv-auto');if(q){q.classList.remove('rv-in');void q.offsetWidth;q.classList.add('rv-in');}}});

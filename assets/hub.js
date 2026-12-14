@@ -99,6 +99,7 @@ function countUp(list){
 
 /* ---- 탭: [data-tabs] 안의 role=tab / role=tabpanel. 화살표 · Home · End 로 옮긴다. ---- */
 function tabs(box){
+  if(window.DOT_REACT&&window.DOT_REACT.tabs)return;  /* React 섬(src/islands/Tabs.jsx)이 맡으면 손대지 않음 */
   var list=box.querySelector('[role=tablist]');if(!list)return;
   var ts=$$('[role=tab]',list);
   function sel(t,focus){
