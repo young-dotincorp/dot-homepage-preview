@@ -406,6 +406,7 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 @media (prefers-reduced-motion:reduce){.fm-lines path,.fm-core::after{animation:none}}
 /* 좁은 틀(칩 셋이 한 줄에 안 들어갈 때 · QA 12/14 라벨 겹침): 틀 너비로 판단(컨테이너 쿼리) — 위 칩 → 가운데 판 → 아래 칩 순서로 두 칸 격자에 쌓는다 */
 :where(*:has(> .flowmap)){container-type:inline-size}
+/* 넓은 도표(.wide · 틀 너비 거의 전부)는 틀 600px 이하, 두 칸 카드 안 도표(틀의 약 40%)는 틀 1060px 이하에서 쌓는다 */
 @container (max-width:600px){.flowmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:center;justify-items:center;aspect-ratio:auto;padding:22px 14px}
 .flowmap .fm-lines{display:none}
 .flowmap .fm-chip,.flowmap .fm-core{position:static;transform:none;max-width:100%}
@@ -413,6 +414,13 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 .flowmap .fm-chip[style*="top:16%"]{order:0}
 .flowmap .fm-core{order:1;grid-column:1/-1;margin:10px 0}
 .flowmap .fm-chip[style*="top:84%"]{order:2}}
+@container (max-width:1060px){.flowmap:not(.wide){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:center;justify-items:center;aspect-ratio:auto;padding:22px 14px}
+.flowmap:not(.wide) .fm-lines{display:none}
+.flowmap:not(.wide) .fm-chip,.flowmap:not(.wide) .fm-core{position:static;transform:none;max-width:100%}
+.flowmap:not(.wide) .fm-chip{white-space:normal;line-height:1.25;text-align:left}
+.flowmap:not(.wide) .fm-chip[style*="top:16%"]{order:0}
+.flowmap:not(.wide) .fm-core{order:1;grid-column:1/-1;margin:10px 0}
+.flowmap:not(.wide) .fm-chip[style*="top:84%"]{order:2}}
 
 /* 【12/04】 아이콘은 Tabler 로 통일 — 글 링크 뒤 바깥 이동 표시(arrow-up-right) · 영상 멈춤/재생(player-pause/play) */
 .i-ext{display:inline-block;vertical-align:-2px;margin-left:2px;flex:none}
