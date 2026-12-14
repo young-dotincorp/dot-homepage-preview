@@ -136,7 +136,7 @@ news_css = """
 .nh h1{margin:0 auto;max-width:22ch;font:400 clamp(30px,3.6vw,54px)/1.32 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
 .nh .ic{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;margin:0 .12em;vertical-align:-.14em;border-radius:.28em;background:#fff;box-shadow:0 1px 0 rgba(14,17,19,.06),0 0 0 1px rgba(14,17,19,.08);color:var(--ink)}
 .nh .ic svg{width:.62em;height:.62em}.nh .nw{white-space:nowrap}
-@media (max-width:420px){.nh .pane{padding-inline:16px}.nh h1{font-size:26px;max-width:none}}
+@media (max-width:420px){.nh .pane{padding-inline:14px}.nh h1{font-size:24px;max-width:none}.nh .nw{white-space:normal}}
 /* 구역 — 왼쪽 붙박이 이름표 | 세로선 | 오른쪽 3칸 */
 .ps-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);padding:clamp(56px,9vh,104px) 0 0}
 .ps:last-of-type .ps-in{padding-bottom:clamp(56px,9vh,104px)}
