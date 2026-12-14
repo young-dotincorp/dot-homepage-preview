@@ -8,14 +8,14 @@ import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OLD = 'https://www.dotincorp.com/ko/'
 TW = 'https://tactileworlds.com'
-V_CSS, V_JS = '1214a', '1210a'
+V_CSS, V_JS = '1214b', '1210a'
 
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 BASE_HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
 FOOT = FOOT[:FOOT.index('<script src="assets/site.js')]
 MEGA_V = re.search(r'mega\.js\?v=([0-9a-z]+)', src).group(1)
-FOOT += f'<script src="assets/site.js?v=1214c" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v={MEGA_V}" defer></script>\n<script src="assets/count-up.js?v=1210a" defer></script>\n<script src="assets/hub.js?v={V_JS}" defer></script>\n</body>\n</html>\n'
+FOOT += f'<script src="assets/site.js?v=1214d" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v={MEGA_V}" defer></script>\n<script src="assets/count-up.js?v=1210a" defer></script>\n<script src="assets/hub.js?v={V_JS}" defer></script>\n</body>\n</html>\n'
 
 def head(title, desc):
     h = re.sub(r'<title>.*?</title>', f'<title>{title} · Dot Inc. (시안)</title>', BASE_HEAD)
