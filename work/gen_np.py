@@ -149,6 +149,7 @@ news_css = """
 .pc .th img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
 .pc a:hover .th img{transform:scale(1.04)}
 .pc .mt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+.pc .mt time{white-space:nowrap;flex:none}
 .pc .tg{padding:3px 8px;border:1px solid rgba(14,17,19,.5);border-radius:6px;font:500 12px/1.3 var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
 .pc time{font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
 .pc .tt{padding:0 4px;font:400 clamp(17px,1.3vw,20px)/1.42 var(--f-display);letter-spacing:-.01em;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
