@@ -78,7 +78,8 @@ function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-
   /* 바닥글 큰 메뉴 밑줄은 assets/footer.js(<SiteFooter>) 에서 */
   /* 구독 칸(시안 — 저장하지 않음) */
   var sf=document.querySelector('.sub-form'),sm=document.querySelector('.sub-msg');
-  if(sf)sf.addEventListener('submit',function(e){e.preventDefault();var inp=sf.querySelector('input');if(!inp.value||!inp.checkValidity()){sm.textContent=T('이메일 주소를 확인해 주세요. 예: name@example.com');inp.focus();return;}sm.textContent=T('시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.');});
+  /* 새 저장소(React)에서 섬이 이 칸을 맡으면(window.DOT_REACT.subscribe) 여기서는 손대지 않는다 */
+  if(sf&&!(window.DOT_REACT&&window.DOT_REACT.subscribe))sf.addEventListener('submit',function(e){e.preventDefault();var inp=sf.querySelector('input');if(!inp.value||!inp.checkValidity()){sm.textContent=T('이메일 주소를 확인해 주세요. 예: name@example.com');inp.focus();return;}sm.textContent=T('시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.');});
 })();
 /* 두 칸 전환 링크판(.seg-pill > a) — 누르면 진한 알약을 먼저 미끄러뜨리고(0.5초 중 0.32초) 그 문서로 간다. 새 탭·움직임 줄이기는 바로 이동 */
 (function(){
