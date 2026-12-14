@@ -12,7 +12,8 @@ function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-
     [].slice.call(h.childNodes).forEach(function(n){
       if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(w));return;}var s=document.createElement('span');s.className='hw';s.style.setProperty('--i',i++);s.textContent=w;frag.appendChild(s);});}
       else if(n.nodeName==='BR'){frag.appendChild(n.cloneNode());}
-      else{var s=document.createElement('span');s.className='hw'+(n.nodeName==='EM'?' fx-grad':'');s.style.setProperty('--i',i++);s.textContent=n.textContent;frag.appendChild(s);}
+      /* <em> 도 낱말마다 나눈다(12/14): 여러 낱말이 한 줄 상자로 두 줄에 걸치면 clip-path 가 첫 조각만 보여 둘째 줄 낱말이 사라진다(영어 your own AI) */
+      else{var g=n.nodeName==='EM';n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(w));return;}var s=document.createElement('span');s.className='hw'+(g?' fx-grad':'');s.style.setProperty('--i',i++);s.textContent=w;frag.appendChild(s);});}
     });
     h.textContent='';h.appendChild(frag);h.classList.add('hrv','hrv-auto');
   });

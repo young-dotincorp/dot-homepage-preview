@@ -325,7 +325,7 @@ def pinart(kind, icon, label):
     return (f'<svg class="pinart" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
             f'<defs><linearGradient id="pinG" gradientUnits="userSpaceOnUse" x1="260" y1="60" x2="610" y2="280"><stop offset="0" stop-color="#f77745"/><stop offset=".5" stop-color="#b462f3"/><stop offset="1" stop-color="#fb8e60"/></linearGradient></defs>'
             f'<g transform="translate(64 140) scale(4.2)"><g class="ln" style="stroke-width:.4">{ic}</g></g>'
-            f'<text x="114" y="300" text-anchor="middle" style="font:500 13px var(--f-mono);letter-spacing:.06em;fill:#6e6e73">{label}</text>'
+            f'<foreignObject x="0" y="283" width="228" height="64"><div xmlns="http://www.w3.org/1999/xhtml" style="font:500 13px/1.5 var(--f-mono);letter-spacing:.06em;color:#6e6e73;text-align:center;word-break:keep-all;text-wrap:pretty">{label}</div></foreignObject>'
             f'<path class="ar" d="M178 190 C205 190 220 190 250 190"/>'
             f'{grid}{dots}</svg>')
 BIZ = [
