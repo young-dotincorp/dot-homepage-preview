@@ -145,7 +145,7 @@
 
 /* ---------- <Pillars> 번호 셋 (careers 일하는 방식) ---------- */
 .pill3{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
-.pill3 li{display:flex;flex-direction:column;gap:14px;padding-top:24px;border-top:1px solid rgba(14,17,19,.2)}
+.pill3 li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:14px;align-content:start;padding-top:24px;border-top:1px solid rgba(14,17,19,.2)}
 .pill3 .no{font:500 13px/1 var(--f-mono);color:var(--dot);letter-spacing:.06em}
 .pill3 h3{margin:0;font:400 clamp(22px,1.9vw,30px)/1.2 var(--f-display);letter-spacing:-.015em;word-break:keep-all}
 .pill3 p{margin:0;color:var(--ink-2);word-break:keep-all;line-height:1.65}
