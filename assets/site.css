@@ -13,6 +13,7 @@
 .site-foot .mark { display: block; width: min(100%, 460px); height: auto; }
 .site-foot h2 { margin: 56px 0px 6px; font: 500 20px/1.3 var(--f-body); }
 .site-foot .hint { margin: 0px 0px 18px; color: var(--ink-2); font-size: 15px; }
+.sub-form input { min-width: 0; }
 .sub-form { display: flex; align-items: center; gap: 8px; max-width: 460px; background: var(--white); border-radius: 999px; padding: 6px 6px 6px 22px; }
 .sub-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); }
 .sub-form input { flex: 1 1 0%; min-width: 0px; border: 0px; outline: 0px; background: transparent; font: 400 15px var(--f-body); color: var(--ink); height: 44px; }
@@ -52,7 +53,7 @@
 .f-legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 40px; font-size: 14px; color: var(--ink-2); }
 .f-legal nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
 .f-legal a { text-underline-offset: 3px; }
-@media (max-width: 860px){.site-foot .in { grid-template-columns: 1fr; }
+@media (max-width: 860px){.site-foot .in { grid-template-columns: minmax(0, 1fr); }
 .site-foot h2 { margin-top: 36px; }
 .f-nav .k { display: none; }}
 @media (prefers-reduced-motion: reduce){.f-nav .t { transition: none; }}
@@ -403,6 +404,15 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 @keyframes fmpulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
 @media (max-width:520px){.flowmap{aspect-ratio:1/1}.fm-chip{font-size:12px;padding:6px 10px 6px 8px;gap:6px}.fm-chip .ti{width:15px;height:15px}.fm-core{padding:10px 14px 8px;gap:6px}.fm-core .ti{width:24px;height:24px}.fm-core b{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.fm-lines path,.fm-core::after{animation:none}}
+/* 좁은 틀(칩 셋이 한 줄에 안 들어갈 때 · QA 12/14 라벨 겹침): 틀 너비로 판단(컨테이너 쿼리) — 위 칩 → 가운데 판 → 아래 칩 순서로 두 칸 격자에 쌓는다 */
+:where(*:has(> .flowmap)){container-type:inline-size}
+@container (max-width:600px){.flowmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:center;justify-items:center;aspect-ratio:auto;padding:22px 14px}
+.flowmap .fm-lines{display:none}
+.flowmap .fm-chip,.flowmap .fm-core{position:static;transform:none;max-width:100%}
+.flowmap .fm-chip{white-space:normal;line-height:1.25;text-align:left}
+.flowmap .fm-chip[style*="top:16%"]{order:0}
+.flowmap .fm-core{order:1;grid-column:1/-1;margin:10px 0}
+.flowmap .fm-chip[style*="top:84%"]{order:2}}
 
 /* 【12/04】 아이콘은 Tabler 로 통일 — 글 링크 뒤 바깥 이동 표시(arrow-up-right) · 영상 멈춤/재생(player-pause/play) */
 .i-ext{display:inline-block;vertical-align:-2px;margin-left:2px;flex:none}
@@ -422,6 +432,9 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 .nums li{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:220px;padding:clamp(28px,3vw,40px) clamp(20px,2.4vw,32px) clamp(28px,3vw,40px) 0}
 .nums li+li{border-left:1px solid rgba(14,17,19,.1);padding-left:clamp(20px,2.4vw,32px)}
 .nums b{font:400 clamp(56px,6vw,96px)/1 var(--f-display);letter-spacing:-.03em}
+/* 영어 숫자 칸(5 countries 처럼 긴 낱말)은 칸 너비에 맞춰 글자 크기를 줄인다 — QA 12/14 */
+.nums li{container-type:inline-size}
+html[lang=en] .nums b{font-size:min(clamp(56px,6vw,96px),17cqi)}
 .nums span{color:var(--ink-2);word-break:keep-all}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .chips button{height:40px;padding:0 18px;border:1px solid rgba(14,17,19,.14);border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink-2);font:500 14px/1 var(--f-body);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
