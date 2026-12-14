@@ -4,7 +4,7 @@
 <title>Dot 홈페이지 리뉴얼 · 시안 A+C (1차 취합)</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1210a">
+<link rel="stylesheet" href="assets/site.css?v=1214a">
 <style>
 
 /* Layout: twelvelabs식 — 둥근 프레임 안 영상 히어로 + 핀 격자 오버레이, 가운데 큰 문장(단어별 리빌), 세로 카드 3장, 어두운 탭 섹션(실제 핀 변환 데모), 큰 수치, 어두운 CTA */
@@ -855,6 +855,8 @@ html,body{background:#d9dcdf}
 .aw-list b{font:600 16px/1.35 var(--f-body);word-break:keep-all}
 .aw-list small{font-size:13px;color:var(--muted);line-height:1.45;word-break:keep-all}
 .aw-list em{font-style:normal;font:500 12px/1 var(--f-mono);letter-spacing:.06em;color:#b5521f}
+@media (min-width:861px) and (max-width:1280px){.aw-list li.feat{flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}.aw-list li.feat b{font-size:20px}}
+.aw-list li.feat > div{min-width:0}
 @media (max-width:860px){.aw-list{grid-template-columns:1fr 1fr}.aw-list li.feat{grid-column:1/-1;grid-row:auto}}
 
 /* ===== Dot Veronica 탭 — 촉각 AI 에이전트 요약 ===== */
@@ -1738,7 +1740,7 @@ this.toggleEnd = function () { var v = self.endVid; if (!v) return; if (v.paused
 this.subEl = null;
 this.subRef = function (el) { self.subEl = el; };
 this.toggleMenu = function () { if (self.state.menuOpen) { self.closeMenu(); return; } clearTimeout(self.mT); self.setState({ menuOpen: true, menuMount: true, menuFx: '' }); requestAnimationFrame(function () { requestAnimationFrame(function () { self.setState({ menuFx: 'in' }); }); }); try { document.documentElement.style.overflow = 'hidden'; } catch (e) {} setTimeout(function () { var x = document.querySelector('.fm-x'); if (x) x.focus({ preventScroll: true }); }, 420); };
-this.closeMenu = function () { if (!self.state.menuMount) return; clearTimeout(self.mT); self.setState({ menuOpen: false, menuFx: 'out' }); try { document.documentElement.style.overflow = ''; } catch (e) {} self.mT = setTimeout(function () { self.setState({ menuMount: false, menuFx: '' }); }, self.reduce ? 0 : 800); }; document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && self.state.menuOpen) self.closeMenu(); });
+this.closeMenu = function () { if (!self.state.menuMount) return; clearTimeout(self.mT); self.setState({ menuOpen: false, menuFx: 'out' }); try { document.documentElement.style.overflow = ''; } catch (e) {} self.mT = setTimeout(function () { self.setState({ menuMount: false, menuFx: '' }); if (self.menuReturn) { self.menuReturn = false; var b = document.querySelector('.fburger'); if (b) b.focus(); } }, self.reduce ? 0 : 800); }; document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && self.state.menuOpen) { self.menuReturn = true; self.closeMenu(); } }); /* 제품 탭(WAI-ARIA APG Tabs): ← → ↑ ↓ Home End — QA 12/14 */ document.addEventListener('keydown', function (e) { var t = e.target; if (!t || !t.closest || t.getAttribute('role') !== 'tab') return; var l = t.closest('.tabs[role=tablist]'); if (!l) return; var bs = [].slice.call(l.querySelectorAll('[role=tab]')), i = bs.indexOf(t), n = bs.length; var j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key]; if (j === undefined) return; e.preventDefault(); j = (j + n) % n; bs[j].click(); bs[j].focus(); });
 this.toggleVid = function () { if (!self.vid) return; if (self.vid.paused) { var p = self.vid.play(); if (p && p.catch) p.catch(function () {}); self.setState({ vidPaused: false }); } else { self.vid.pause(); self.setState({ vidPaused: true }); } };
 this.tVidRef = function (el) { if (!el) return; el.muted = true; el.playsInline = true; if (self.reduce) return; el.addEventListener('ended', function () { self.tStart(); }); var p = el.play(); if (p && p.catch) p.catch(function () { self.tStart(); }); };
 this.cmpK = 'cell'; this.cmpAuto = !this.reduce; this.cmpT0 = 0;
