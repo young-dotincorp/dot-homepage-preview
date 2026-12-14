@@ -207,7 +207,7 @@ function contactForm(f){
 /* ---- 자주 묻는 질문(<Faq>): .fq button 하나만 펼친다 (제품 페이지와 같은 모양) ---- */
 function faq(box){
   var bs=$$('.fq button',box);
-  bs.forEach(function(b){b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';
+  bs.forEach(function(b){b.addEventListener('click',function(){if(window.DOT_REACT&&window.DOT_REACT.faq)return;var open=b.getAttribute('aria-expanded')==='true';
     bs.forEach(function(o){o.setAttribute('aria-expanded','false');var p=document.getElementById(o.getAttribute('aria-controls'));if(p)p.hidden=true});
     if(!open){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false}})});
 }
