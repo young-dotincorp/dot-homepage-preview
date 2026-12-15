@@ -4,6 +4,7 @@
 <title>Dot Pad X · Dot Inc. (시안)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css?v=1215f">
+<link rel="stylesheet" href="assets/scale.css?v=1216a">
 <link rel="stylesheet" href="assets/product.css?v=1215b"></head>
 <body class="pb">
 <a class="skip" href="#main">본문 바로 가기</a>
@@ -103,6 +104,32 @@
   </section>
 
   <!-- 사양 표 -->
+<!-- scale:start -->
+  <section class="scale" id="precision" aria-labelledby="numTitle">
+    <div class="rail">
+      <h2 id="numTitle" class="big-line fx-sweep" data-words>손끝을 위해, 정밀하게</h2>
+      <p class="scale-lead">그래픽은 복잡하고, 점자 한 줄로는 부족합니다. 닷패드는 300셀 멀티라인 그래픽과 20셀 점자를 한 기기에 담았습니다.</p>
+      <div class="scale-panel up">
+      <div class="sc-col">
+      <div class="sc-vis sc-vis--cmp"><canvas class="tstrip" aria-hidden="true"></canvas></div>
+      <strong class="sc-stat">2,400 핀</strong>
+      <p>60 × 40 핀이 하나하나 오르내리며 교과서 그림을 손끝으로 옮깁니다.</p>
+      </div>
+      <div class="sc-col">
+      <div class="sc-vis"><div class="link-line" aria-hidden="true"><span class="chip3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-devices"/></svg>Device</span><span class="dots"><i></i></span><span class="chip3 on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-device-mobile"/></svg>Dot Pad</span></div></div>
+      <strong class="sc-stat">Bluetooth 5.0</strong>
+      <p>스마트폰·태블릿·PC의 화면 읽기 프로그램과 무선으로 연결됩니다. VoiceOver, NVDA를 지원합니다.</p>
+      </div>
+      <div class="sc-col">
+      <div class="sc-vis"><div class="places" aria-hidden="true"><span class="chip3 p1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-school"/></svg>교실</span><span class="chip3 p2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"></path><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"></path><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"></path></svg>집</span><span class="chip3 p3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"></path><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"></path><path d="M12 12l0 .01"></path><path d="M3 13a20 20 0 0 0 18 0"></path></svg>일터</span><span class="chip3 p4"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-building"/></svg>공공시설</span></div></div>
+      <strong class="sc-stat">8–11시간</strong>
+      <p>10,000mAh 배터리, 1.2kg. 한 번 충전으로 어디서나 씁니다.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+<!-- scale:end -->
+
   <section class="rail pd-table" aria-labelledby="tblTitle">
     <div class="split sec-split pd-table-in">
       <div><span class="chip-o">Specs</span><h2 id="tblTitle" data-words>기능 소개</h2></div>
@@ -226,6 +253,7 @@
 
 <script src="assets/site.js?v=1215e" defer></script>
 <script src="assets/footer.js?v=1208a" defer></script>
+<script src="assets/tstrip.js?v=1216a" defer></script>
 <script src="assets/mega.js?v=1215a" defer></script>
 <script>
 /* 제품 페이지 — FAQ 하나만 열림 */
