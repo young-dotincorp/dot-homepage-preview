@@ -120,7 +120,7 @@ def page(lang):
 
 {END}'''
     head = HEAD.replace('<title>가이드와 자료 · Dot Inc. (시안)</title>', f'<title>{e(P["title"])}</title>')
-    head = head.replace('<link rel="stylesheet" href="assets/hub.css?v=1216a">', '<link rel="stylesheet" href="assets/hub.css?v=1216a">\n<link rel="stylesheet" href="assets/support.css?v=1217b">', 1)
+    head = head.replace('<link rel="stylesheet" href="assets/hub.css?v=1216a">', '<link rel="stylesheet" href="assets/hub.css?v=1216a">\n<link rel="stylesheet" href="assets/support.css?v=1217c">', 1)
     return head + main + TAIL
 
 

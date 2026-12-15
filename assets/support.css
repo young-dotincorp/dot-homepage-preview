@@ -46,3 +46,5 @@
 .sp-files .lg{font-size:15px;line-height:1.3;white-space:nowrap}
 .sp-files .ft{flex:none;margin-left:4px;font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
 @media (max-width:560px){.sp-req{padding:18px}.sp-files{gap:6px}.sp-files a{min-height:40px;padding:8px 12px;gap:8px}.sp-files .lg{font-size:14px}}
+/* 12/17 마지막 묶음 ↔ 더 알아보기 판 — 왼쪽 목차 선이 판에 닿지 않게 위 여백 */
+.lib+.hub-ql{padding-top:clamp(56px,8vh,96px)}
