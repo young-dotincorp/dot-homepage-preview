@@ -23,15 +23,15 @@ CSS = '''
 .lb-hero .pd-film-shade{background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,0) 60%)}
 .lb-hero .pd-film-copy{top:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
 .lb-hero h1{margin:14px 0 0;font:400 clamp(44px,5.6vw,88px)/1.02 var(--f-display);letter-spacing:-.035em;word-break:keep-all}
-.lb-hero p{margin:20px 0 0;max-width:30ch;font-size:clamp(17px,1.35vw,21px);color:rgba(243,244,242,.86);word-break:keep-all}
+.lb-hero p{margin:20px 0 0;max-width:30ch;text-wrap:pretty;font-size:clamp(17px,1.35vw,21px);color:rgba(243,244,242,.86);word-break:keep-all}
 .lb-hero .chip-o{color:#fff;border-color:rgba(255,255,255,.5)}
+/* 구역 머리 — 이름표 · 제목 · 설명을 한 줄기로 쌓는다(오른쪽에 짧은 한 줄만 떠 있지 않게). 제목은 balance, 설명은 pretty — 줄바꿈은 브라우저가 폭에 맞춰(손으로 자르지 않음) */
+.lb-head{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
+.lb-head .eyebrow{color:#9e4418}
+.lb-head h2{margin:18px 0 0;max-width:22em;font:400 clamp(32px,3.6vw,52px)/1.14 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.lb-head p{margin:20px 0 0;max-width:60ch;color:var(--ink-2);word-break:keep-all;text-wrap:pretty}
 /* 두 연구소 — 제품 목록(products.html) 카드와 같은 판 */
 .lb-two{padding-bottom:clamp(72px,11vh,128px)}
-.lb-two .ill-head{padding-top:clamp(72px,11vh,128px);padding-bottom:clamp(40px,6vh,64px)}
-.lb-two .ill-head .eyebrow{color:#9e4418}
-.lb-two .ill-head h2{margin:18px 0 0;font:400 clamp(32px,3.8vw,56px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
-.lb-two .ill-head .r{align-self:end;max-width:480px}
-.lb-two .ill-head .r p{margin:0;color:var(--ink-2);word-break:keep-all}
 .prd-list{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
 .prd-a{display:flex;flex-direction:column;height:100%;border-radius:var(--r-card);background:rgba(14,17,19,.04);color:inherit;text-decoration:none;overflow:hidden;transition:background .3s}
 .prd-a:hover{background:rgba(14,17,19,.07)}
@@ -42,7 +42,7 @@ CSS = '''
 .prd-body{display:flex;flex-direction:column;gap:10px;flex:1;padding:clamp(20px,2.2vw,32px)}
 .prd-en{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .prd-body h3{margin:0;font:400 clamp(24px,2vw,32px)/1.15 var(--f-display);letter-spacing:-.015em;word-break:keep-all}
-.prd-d{color:var(--ink-2);word-break:keep-all;line-height:1.6}
+.prd-d{color:var(--ink-2);word-break:keep-all;line-height:1.6;text-wrap:pretty}
 .prd-d{margin-bottom:14px}
 .prd-spec{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font:500 14px/1.4 var(--f-body);color:var(--ink);min-width:0}
 .prd-spec li{position:relative;padding-left:12px}
@@ -59,21 +59,17 @@ CSS = '''
 @media (prefers-reduced-motion:reduce){.prd-media img,.prd .go svg{transition:none}}
 /* 핵심 기술 4 · 적용 분야 4 — 번호 + 이름 + 설명 줄(제품 쪽 활용 사례 .ill-list 와 같은 글자 체계, 그림 대신 위 선) */
 .lb-sec{border-top:1px solid var(--line);padding-bottom:clamp(72px,11vh,128px)}
-.lb-sec .ill-head{padding-top:clamp(72px,11vh,128px);padding-bottom:clamp(40px,6vh,64px)}
-.lb-sec .ill-head h2{margin:18px 0 0;font:400 clamp(30px,3.4vw,52px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
-.lb-sec .ill-head .r{align-self:end;max-width:520px}
-.lb-sec .ill-head .r p{margin:0;color:var(--ink-2);word-break:keep-all}
 .lb-steps{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
 .lb-steps li{border-top:2px solid var(--ink);padding-top:20px}
 .lb-steps .k{display:block;font:500 13px/1 var(--f-mono,var(--f-body));letter-spacing:.08em;color:var(--muted)}
 .lb-steps h3{margin:14px 0 8px;font:400 clamp(22px,1.9vw,28px)/1.2 var(--f-display);letter-spacing:-.01em;word-break:keep-all}
-.lb-steps p{margin:0;max-width:34ch;color:var(--ink-2);word-break:keep-all}
+.lb-steps p{margin:0;max-width:34ch;color:var(--ink-2);word-break:keep-all;text-wrap:pretty}
 @media (max-width:1080px){.lb-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(32px,5vh,48px)}}
 @media (max-width:640px){.lb-steps{grid-template-columns:1fr}}
 /* 포용적 모션 기술 — 큰 문장 하나 + 설명(회사 소개 선언 문구와 같은 무게) */
 .lb-inc{border-top:1px solid var(--line);padding:clamp(72px,11vh,128px) var(--g)}
-.lb-inc h2{margin:18px 0 0;max-width:24ch;font:400 clamp(30px,3.6vw,56px)/1.18 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
-.lb-inc p{margin:28px 0 0;max-width:62ch;color:var(--ink-2);word-break:keep-all}
+.lb-inc h2{margin:18px 0 0;max-width:22em;font:400 clamp(30px,3.6vw,56px)/1.18 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.lb-inc p{margin:24px 0 0;max-width:60ch;color:var(--ink-2);word-break:keep-all;text-wrap:pretty}
 /* 연구 8가지 — 첫 화면에 있던 탐색 상자 그대로. 위 카드와 줄 맞춤(--g) */
 .lab{border-top:1px solid var(--line);padding:clamp(72px,11vh,128px) var(--g);overflow-x:clip}
 .lab .lab-top{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:clamp(28px,4vh,44px)}
@@ -137,10 +133,7 @@ MAIN = f'''<main id="main">
 
   <!-- 두 연구소 한눈에 — 머리는 첫 화면 연구소 구역 문장, 카드는 제품 목록 카드 문장. 카드를 누르면 아래 상자에서 그 묶음이 열린다 -->
   <section class="rail lb-two" aria-labelledby="twoTitle">
-    <div class="split ill-head">
-      <div><span class="eyebrow">닷 기술 · 로봇 액추에이터 연구소</span><h2 id="twoTitle" data-words>점자를 움직이던 기술로, <em>로봇의 손끝을</em> 만듭니다.</h2></div>
-      <div class="r lined"><p>닷패드의 핀을 움직이는 초소형 액추에이터가, 이제 로봇의 손과 촉각 기기로 넓어집니다.</p></div>
-    </div>
+    <div class="lb-head"><span class="eyebrow">닷 기술 · 로봇 액추에이터 연구소</span><h2 id="twoTitle" data-words>점자를 움직이던 기술로, <em>로봇의 손끝을</em> 만듭니다.</h2><p>닷패드의 핀을 움직이는 초소형 액추에이터가, 이제 로봇의 손과 촉각 기기로 넓어집니다.</p></div>
     <ul class="prd-list">
 {cards}
     </ul>
@@ -148,10 +141,7 @@ MAIN = f'''<main id="main">
 
   <!-- 로봇 손의 네 가지 핵심 기술 — dotincorp.com/ko/product/robotics 둘째 구역 문장 그대로 -->
   <section class="rail lb-sec" aria-labelledby="coreTitle">
-    <div class="split ill-head">
-      <div><span class="chip-o">Core technology · 4</span><h2 id="coreTitle" data-words>로봇 손은 네 가지 핵심 기술로 구성됩니다.</h2></div>
-      <div class="r lined"><p>이러한 요소들은 물체를 안정적으로 파지하고 정밀하게 조작하기 위해 유기적으로 결합됩니다. 닷의 Fingertip Actuation 기술은 손가락 단위의 정밀 제어를 구현하여, 복잡한 환경에서도 섬세한 조작과 안정적인 그립을 가능하게 합니다.</p></div>
-    </div>
+    <div class="lb-head"><span class="chip-o">Core technology · 4</span><h2 id="coreTitle" data-words>로봇 손은 네 가지 핵심 기술로 구성됩니다.</h2><p>이러한 요소들은 물체를 안정적으로 파지하고 정밀하게 조작하기 위해 유기적으로 결합됩니다. 닷의 Fingertip Actuation 기술은 손가락 단위의 정밀 제어를 구현하여, 복잡한 환경에서도 섬세한 조작과 안정적인 그립을 가능하게 합니다.</p></div>
     <ol class="lb-steps">
 {core}
     </ol>
@@ -167,10 +157,7 @@ MAIN = f'''<main id="main">
 
   <!-- 적용 분야 — 첫 화면에서는 이름 칩 4개뿐이던 것을 설명과 함께 -->
   <section class="rail lb-sec" aria-labelledby="appTitle">
-    <div class="split ill-head">
-      <div><span class="chip-o">Applications · 4</span><h2 id="appTitle" data-words>적용 분야</h2></div>
-      <div class="r lined"><p>학습되지 않은 비정형 사물도 즉각적으로 조작합니다.</p></div>
-    </div>
+    <div class="lb-head"><span class="chip-o">Applications · 4</span><h2 id="appTitle" data-words>적용 분야</h2><p>학습되지 않은 비정형 사물도 즉각적으로 조작합니다.</p></div>
     <ol class="lb-steps">
 {apps}
     </ol>
