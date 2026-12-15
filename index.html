@@ -531,6 +531,8 @@ html,body{background:#d9dcdf}
 
 /* ===== News & IR (twelvelabs "최신 소식" + 기존 사이트 게시판) ===== */
 .news{padding-block:clamp(88px,10vw,140px);text-align:center}
+.trust:has(+ .news){padding-bottom:clamp(32px,4vw,56px)}
+.trust + .news{padding-top:clamp(40px,4.5vw,64px)}
 .news .start-rule{display:block;margin:20px auto}
 .news h2{margin:0;font:400 clamp(32px,4.2vw,56px)/1.18 var(--f-display);letter-spacing:-.02em;word-break:keep-all}
 .news-tabs{display:inline-flex;gap:8px;margin-top:28px;padding:4px;border-radius:999px;background:#ebecea}
@@ -1229,10 +1231,9 @@ html,body{background:#d9dcdf}
 .to-top:hover{background:var(--ink);color:#fff}
 .to-top:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
-/* 홈 8섹션(12/16 M0): 쓰임새 머리 · 영상을 쓰임새 안으로 · Dot Pad 사양 «자세히 보기» — 앞 style 에 이어 붙임(React 쪽 인라인 파일 번호가 바뀌지 않게) */
+/* 홈 8섹션(12/16 M0): 쓰임새 머리 · Dot Pad 사양 «자세히 보기» — 앞 style 에 이어 붙임(React 쪽 인라인 파일 번호가 바뀌지 않게) */
 .uses-head{max-width:1408px;margin:0 auto 24px;display:flex;flex-direction:column;gap:8px}
 .uses-head h2{margin:0;font:400 clamp(32px,4vw,56px)/1.1 var(--f-display);letter-spacing:-.02em}
-.uses-film{margin-top:16px;padding:0}
 #products h2.big-line{margin-top:0;margin-bottom:0}
 .spec .more{display:inline-flex;align-items:center;gap:6px;margin-top:20px;padding:6px 2px;color:var(--ink);font:500 15px var(--f-body);text-decoration:underline 1px;text-underline-offset:5px}
 .spec .more:hover{text-decoration-thickness:2px}
@@ -1376,7 +1377,9 @@ html,body{background:#d9dcdf}
       <span class="bottom">재활<span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg></span></span>
     </a>
   </div>
-  <div class="film uses-film">
+</section>
+
+<section class="film wrap" id="film" aria-labelledby="filmTitle">
   <a class="film-card" href="https://www.youtube.com/watch?v=AIa1qePwog8" onClick="{{ openFilm }}" aria-haspopup="dialog" aria-label="눈을 감고, 처음 만나는 순간 — Dot Pad X 영상 재생">
     <img src="assets/eyes.webp" alt="" class="film-img">
     <span class="film-shade" aria-hidden="true"></span>
@@ -1388,7 +1391,6 @@ html,body{background:#d9dcdf}
     <span class="film-play"><span class="film-btn" aria-hidden="true" title="영상 재생"><svg class="ti" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-player-play"/></svg></span></span>
   </a>
   <sc-if value="{{ filmOpen }}" hint-placeholder-val="{{ false }}"><div class="vmodal" role="dialog" aria-modal="true" aria-label="Dot Pad X 영상" onClick="{{ closeFilmBg }}"><div class="vm-box"><button type="button" class="vm-x" onClick="{{ closeFilm }}" aria-label="영상 닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-x"/></svg></button><div class="vm-frame"><iframe src="https://www.youtube-nocookie.com/embed/AIa1qePwog8?autoplay=1&amp;rel=0&amp;playsinline=1" title="Dot Pad X 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="vm-out" href="https://www.youtube.com/watch?v=AIa1qePwog8" target="_blank" rel="noopener">재생이 안 되면 YouTube에서 열기 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg></a></div></div></sc-if>
-  </div>
 </section>
 
 <section class="night wrap" id="products" aria-labelledby="ecoTitle">

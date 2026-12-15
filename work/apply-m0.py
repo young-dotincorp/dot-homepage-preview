@@ -16,13 +16,24 @@ sub('<meta name="robots" content="noindex">\n', '')
 s = re.sub(r'<div class="m0-note"[^\n]*</div>\n', '', s)
 s = re.sub(r'\.m0-note[^\n]*\n', '', s)
 s = re.sub(r'\.m0-start[^\n]*\n', '', s)
-sub('</style>\n<style id="m0">', '/* 홈 8섹션(12/16 M0): 쓰임새 머리 · 영상을 쓰임새 안으로 · Dot Pad 사양 «자세히 보기» — 앞 style 에 이어 붙임(React 쪽 인라인 파일 번호가 바뀌지 않게) */')
+s = re.sub(r'\.m0-film[^\n]*\n', '', s)
+sub('</style>\n<style id="m0">', '/* 홈 8섹션(12/16 M0): 쓰임새 머리 · Dot Pad 사양 «자세히 보기» — 앞 style 에 이어 붙임(React 쪽 인라인 파일 번호가 바뀌지 않게) */')
+# 12/16 대표님: 영상 카드는 처음 기준대로 화면 가득(full bleed) — 쓰임새 안에 넣었던 것을 다시 따로 섹션(.film.wrap)으로.
+#   쓰임새 아래 빈 공간도 이것 때문(쓰임새 아래 여백 + 영상 뒤 제품 탭과 붙던 규칙 .film + .night 가 안 걸림)
+sub('  </div>\n  <div class="film m0-film">\n', '  </div>\n</section>\n\n<section class="film wrap" id="film" aria-labelledby="filmTitle">\n')
+sub('  </div>\n</section>\n\n<section class="night wrap"', '</section>\n\n<section class="night wrap"')
 s = s.replace('m0-head', 'uses-head').replace('m0-film', 'uses-film')
 sub('#products h2.big-line{margin-top:0;margin-bottom:0}',
     '#products h2.big-line{margin-top:0;margin-bottom:0}\n'
     '.spec .more{display:inline-flex;align-items:center;gap:6px;margin-top:20px;padding:6px 2px;color:var(--ink);font:500 15px var(--f-body);text-decoration:underline 1px;text-underline-offset:5px}\n'
     '.spec .more:hover{text-decoration-thickness:2px}\n'
     '.spec .more svg{transition:transform .15s ease-out}.spec .more:hover svg{transform:translateX(2px)}')
+# 12/16 대표님: 함께하는 곳 → 새로운 소식 사이가 너무 넓음 — 같은 바탕 두 섹션의 아래·위 여백이 겹쳐(112+140) 멈춤 버튼까지 250px 넘게 비었음.
+#   업계 관행(같은 바탕 연속 섹션은 한 번의 섹션 간격만)대로 둘을 줄여, 멈춤 버튼 아래가 다른 섹션 사이와 비슷한 한 박자가 되게.
+sub('.news{padding-block:clamp(88px,10vw,140px);text-align:center}',
+    '.news{padding-block:clamp(88px,10vw,140px);text-align:center}\n'
+    '.trust:has(+ .news){padding-bottom:clamp(32px,4vw,56px)}\n'
+    '.trust + .news{padding-top:clamp(40px,4.5vw,64px)}')
 # Dot Pad 사양 → 숫자 띠
 dl_end = s.index('</dl>', s.index('id="specTitle"')) + len('</dl>')
 s = s[:dl_end] + '\n      <a class="more" href="dotpadx.html#precision">자세히 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg></a>' + s[dl_end:]
