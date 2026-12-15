@@ -53,6 +53,8 @@ CSS = '''
 .prd .go{display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
 .prd .go svg{width:16px;height:16px;transition:transform .3s var(--ease-out)}
 .prd-a:hover .go svg{transform:translateY(3px)}
+/* 두 카드 아래 줄의 선 높이를 맞춘다: 칩 자리를 두 줄로 잡아 둠(칩이 한 줄인 카드도 같은 높이) */
+@media (min-width:641px){.prd-spec{min-height:calc(2.8em + 6px);align-content:flex-end}}
 @media (max-width:640px){.prd-list{grid-template-columns:1fr}.prd-foot{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.prd-media img,.prd .go svg{transition:none}}
 /* 핵심 기술 4 · 적용 분야 4 — 번호 + 이름 + 설명 줄(제품 쪽 활용 사례 .ill-list 와 같은 글자 체계, 그림 대신 위 선) */
