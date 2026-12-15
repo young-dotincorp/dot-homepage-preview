@@ -106,10 +106,12 @@
  ],
  "{n} 멈춤": [
   "assets/hub.js",
+  "assets/marquee.js",
   "assets/site.js"
  ],
  "{n} 재생": [
   "assets/hub.js",
+  "assets/marquee.js",
   "assets/site.js"
  ],
  "{n}개": [
@@ -672,6 +674,9 @@
  ],
  "파트너 · 구매처": [
   "assets/mega.js"
+ ],
+ "파트너 로고": [
+  "assets/marquee.js"
  ],
  "포물선": [
   "index.html"
