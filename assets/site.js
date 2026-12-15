@@ -5,6 +5,11 @@
 function T(s,v){var d=window.DOT_UI,r=d&&d[s]||s;return v?r.replace(/{([A-Za-z0-9_]+)}/g,function(_,k){return v[k]==null?'':v[k]}):r}
 
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 말 바꾸기 링크(a.lang · 12/15 Mergel M7): 같은 쪽의 다른 말 주소로. 한국어 쪽 → en/<쪽>, 영어 쪽(/en/) → ../<쪽>.
+     시안 맨 위 폴더(한국어 원본)에는 en/ 이 없어 React 미리보기(react/en/)로 보낸다 */
+  (function(){var path=location.pathname,file=path.split('/').pop()||'index.html';
+    var onEn=/\/en\/[^\/]*$/.test(path),root=/\/dot-homepage-preview\/[^\/]*$/.test(path);
+    [].forEach.call(document.querySelectorAll('a.lang'),function(a){a.setAttribute('href',(onEn?'../':(root?'react/en/':'en/'))+file);});})();
   var DARK='.ch,.stage,.duo,.media,.end,[data-tone="dark"]';
   /* 제목 단어 나누기: data-words → .hw 낱말(메인 fx-reveal 과 같은 마크업). <em> 은 fx-grad 낱말 */
   [].forEach.call(document.querySelectorAll('[data-words]'),function(h){
