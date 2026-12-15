@@ -9,7 +9,16 @@
 .fa ol{margin:0 0 12px;padding-left:1.4em}
 .fa ol li{margin:4px 0}
 .fa a,.lib-sec>p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.sp-card{margin-top:4px}
+.sp-card{margin-top:20px}
+.sp-h4+.sp-card{margin-top:16px}
+/* 질문 묶음(12/17) — 묶음 머리는 굵은 잉크 선 + 질문 수, 질문 사이는 가는 선. 묶음 사이 넓게(Apple 지원 · Stripe 문서 방식) */
+.sp-grp{margin-top:clamp(40px,6vh,64px)}
+.lib-sec>p+.sp-grp{margin-top:clamp(28px,4vh,40px)}
+.sp-gh{display:flex;align-items:center;gap:10px;margin:0;padding-bottom:14px;border-bottom:2px solid var(--ink);font:500 clamp(19px,1.5vw,22px)/1.3 var(--f-display);letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.sp-n{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--ink);color:var(--paper);font:500 12px/1 var(--f-mono);letter-spacing:0}
+.sp-grp .faq,.sp-grp .faq .fq:first-child{border-top:0}
+/* 첫 화면 — 고객지원 갈래(문의 쪽)와 같은 .aura 빛. 아래쪽은 바탕색으로 이어져 경계선 없음 */
+.sp-top{border-bottom:0}
 .sp-card dd{display:block;line-height:1.7;text-wrap:pretty;word-break:keep-all}
 .sp-card dd ul{margin:0;padding-left:1.1em}
 .sp-card dd li{margin:2px 0}
