@@ -459,7 +459,12 @@
 .lg-sec{scroll-margin-top:96px}
 .lg-sec h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:clamp(24px,2.1vw,32px)}
 .lg-sec h2 .rg{font:500 13px/1 var(--f-mono);color:var(--muted);letter-spacing:.02em}
-.lg-body{max-width:68ch;margin-top:clamp(20px,3vh,28px);color:var(--ink-2);font-size:clamp(16px,1.1vw,17px);line-height:1.8;word-break:keep-all}
+.lg-body{max-width:none;margin-top:clamp(20px,3vh,28px);color:var(--ink-2);font-size:clamp(16px,1.1vw,17px);line-height:1.8;word-break:keep-all}
+/* 12/16 대표님: 본문 폭을 줄 기준으로 넓게 — 지금은 본문 전체(표·카드 포함)가 68ch 에 묶여 1440 화면에서 오른쪽이 비었음.
+   업계 방식(Stripe 법률 · GOV.UK · MDN): 두 너비 — 표·담당자 카드·변경 이력은 칸 끝(기준선)까지, 읽는 문단만 한 줄 길이 제한.
+   한 줄 길이는 읽기 연구 범위(45~75자) 안: 영어 약 75자 · 한글 약 40자 = 72ch. 줄바꿈은 그대로 브라우저(pretty · keep-all) */
+.lg-body > :is(p,ul,ol,h3,.lg-flag){max-width:72ch}
+.lg-body p,.lg-body li{text-wrap:pretty}
 .lg-body p{margin:0 0 14px}
 .lg-body h3{margin:clamp(28px,4vh,40px) 0 12px;color:var(--ink);font:500 clamp(17px,1.25vw,19px)/1.4 var(--f-body);scroll-margin-top:104px}
 .lg-body > h3:first-child{margin-top:0}
