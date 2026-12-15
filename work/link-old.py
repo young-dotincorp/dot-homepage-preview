@@ -20,6 +20,12 @@ MAP = {  # 옛 주소 → 우리 주소. 페이지별 예외는 PAGE 에
     '/ko/product/nemonic-dot': 'nemonic.html',
     '/ko/product/robotics': 'lab.html#robotics',   # 12/15 로보틱스 · 햅틱스 랩 페이지(gen_lab.py)
     '/ko/product/haptics': 'lab.html#haptics',
+    # 12/16 IR 공고 상세(work/gen_irn.py) — 홈 IR 카드 · IR 목록이 같은 창으로 우리 상세 쪽에
+    '/ko/ir/19': 'ir-notice-19.html',
+    '/ko/ir/15': 'ir-notice-15.html',
+    '/ko/ir/9': 'ir-notice-9.html',
+    '/ko/ir/8': 'ir-notice-8.html',
+    '/ko/ir/7': 'ir-notice-7.html',
 }
 PAGE = {  # (파일, 옛 주소) → 우리 주소 · None 이면 그대로 둠
     ('careers.html', '/ko/career'): '#apply',              # 채용 페이지 안에서는 지원서로
