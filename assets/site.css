@@ -277,6 +277,11 @@ footer .inner { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content:
    글자 움직임(메인과 같은 것만): ① fx-reveal 단어 리빌(.hrv.hrv-auto, data-words 로 자동 나눔) — 모든 구역 제목
      ② fx-sweep 빛 띠 — 페이지에 하나(행동을 부르는 제목) ③ fx-grad 낱말 그라데이션 — 숫자·핵심어 한두 곳
      영상 장 위 글자 = 효과 없음 · 본문·카드 = .up(0.6s 떠오름) · 움직임 줄이기 = 모두 정지 */
+/* 12/16 낱말 조각(.hw)은 한 덩어리 — "voice-to-braille" 처럼 하이픈 낱말이 줄 끝에서 둘로 꺾이면 clip-path 가 뒤 조각을 가려 글이 빠지고 밀려 보였음.
+   SplitText(GSAP) · Framer 글자 리빌 관행대로 조각 안에서는 줄바꿈 안 함(줄바꿈은 조각 사이 공백에서만 → balance 그대로) */
+.hw{white-space:nowrap}
+/* 12/16 한글 이름 옆 영어 보조 이름(<b>처방전</b><span class="en">Prescriptions</span>) — 영어 화면에선 같은 말이 두 번 나와 가림(nemonic · kiosk · lab) */
+:lang(en) b+.en{display:none}
 .hrv-auto .hw { clip-path: inset(-10% 100% -20% 0px); opacity: 0; filter: blur(10px); transform: translateY(0.18em); }
 .hrv-auto.rv-in .hw { animation-duration: 0.95s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: both; animation-play-state: running; animation-name: hwin; animation-timeline: auto; animation-range: normal; animation-delay: calc(var(--i) * 90ms); }
 @media (prefers-reduced-motion: reduce){.hrv-auto .hw, .reveal .w { clip-path: none !important; opacity: 1 !important; filter: none !important; transform: none !important; animation: auto ease 0s 1 normal none running none !important; transition: none !important; }}
@@ -385,6 +390,22 @@ a.tile:hover{background:rgba(14,17,19,.07)}
   .idx-head,.qlinks h2{border-right:0;padding-bottom:28px}
   .idx-body{grid-template-columns:1fr}
   .qlinks ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* 12/16 바로가기 링크 줄 맞춤 — 좁은 4칸에서 글이 두세 줄로 꺾여 화살표가 들쭉날쭉하던 것.
+   업계 표준(Apple 지원 · Stripe 문서 · GOV.UK 관련 링크): 링크를 "가는 선 위의 한 줄 행"으로, 화살표는 행 오른쪽 끝 같은 자리에 고정.
+   4개 → 2×2, 3개 → 3칸, 작은 화면 → 한 줄씩. 화살표 있는 목록에만(styleguide 의 글자 바로가기는 그대로) */
+.qlinks ul:has(a>svg){grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3vw,48px)}
+.qlinks ul:has(a>svg):has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.qlinks ul:has(a>svg)>li{border-top:1px solid rgba(14,17,19,.12)}
+.qlinks ul:has(a>svg)>li:nth-child(-n+2){border-top-color:transparent}
+.qlinks ul:has(>li:nth-child(3):last-child):has(a>svg)>li{border-top-color:transparent}
+.qlinks a:has(>svg){display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:100%;padding:18px 0;text-wrap:balance;word-break:keep-all}
+.qlinks a:has(>svg):hover{text-decoration:none}
+.qlinks a>svg{flex:none;box-sizing:border-box;width:36px;height:36px;padding:8px;border:1px solid rgba(14,17,19,.2);border-radius:50%;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.qlinks a:hover>svg,.qlinks a:focus-visible>svg{background:var(--ink);border-color:var(--ink);color:var(--paper);transform:translateX(2px)}
+@media (max-width:860px){
+  .qlinks ul:has(a>svg),.qlinks ul:has(a>svg):has(>li:nth-child(3):last-child){grid-template-columns:1fr}
+  .qlinks ul:has(a>svg)>li:nth-child(2),.qlinks ul:has(>li:nth-child(3):last-child):has(a>svg)>li:not(:first-child){border-top-color:rgba(14,17,19,.12)}
 }
 
 /* 흐름 그림(.flowmap) — TwelveLabs 제품 그림 식 가는 선 도해. Tabler 아이콘(MIT) 1.5px 선.

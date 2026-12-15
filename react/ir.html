@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>IR · Dot Inc. (시안)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"/><link rel="stylesheet" href="../assets/site.css?v=1215f"/><style>
+<html lang="ko"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>IR · Dot Inc. (시안)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"/><link rel="stylesheet" href="../assets/site.css?v=1216a"/><style>
 :root{--line:rgba(14,17,19,.1);--ease-out:cubic-bezier(.22,1,.36,1);--g:var(--gut)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -33,7 +33,9 @@ img{display:block;max-width:100%}a{color:inherit}
 .yrs{list-style:none;margin:0;padding:0;display:grid;gap:clamp(32px,5vh,48px)}
 .yr h3{margin:0 0 6px;font:500 13px/1 var(--f-mono);letter-spacing:.08em;color:var(--muted)}
 .irl{list-style:none;margin:0;padding:0;border-top:1px solid rgba(14,17,19,.14)}
-.ir a{display:grid;grid-template-columns:56px 96px minmax(0,1fr) auto 20px;gap:clamp(12px,2vw,28px);align-items:center;padding:22px 4px;border-bottom:1px solid rgba(14,17,19,.08);text-decoration:none;color:inherit;transition:background .25s,padding .35s var(--ease-out)}
+.ir a{display:grid;grid-template-columns:56px var(--ir-ct,96px) minmax(0,1fr) auto 20px;gap:clamp(12px,2vw,28px);align-items:center;padding:22px 4px;border-bottom:1px solid rgba(14,17,19,.08);text-decoration:none;color:inherit;transition:background .25s,padding .35s var(--ease-out)}
+/* 12/16 영어 분류 칩(Shareholders’ meeting)이 96px 칸을 넘어 제목을 덮던 것 — 표 목록 업계 관행대로 분류 칸은 "가장 긴 이름" 너비로 고정(줄마다 제목 시작선이 같게). 언어별로 칸 너비만 바꿈 */
+:lang(en) .ir a{--ir-ct:11.5rem}
 .ir a:hover{background:rgba(255,255,255,.7);padding-inline:16px}
 .ir .no{font:500 13px/1 var(--f-mono);color:var(--muted)}
 .ir .no.pin{justify-self:start;padding:5px 8px;border-radius:6px;background:var(--ink);color:#fff;font:600 12px/1 var(--f-body)}
