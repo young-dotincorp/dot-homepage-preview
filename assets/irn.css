@@ -1,0 +1,52 @@
+/* IR 공고 상세(ir-notice-N.html · work/gen_irn.py) — 12/16
+   틀은 IR 쪽 그대로: 머리(.sh.ih.aura) → 왼쪽 붙박이 이름표 | 오른쪽 본문(.ps-in) → 다른 공고(.qlinks 행) → 주주 문의.
+   본문은 법적 공고 원문이라 문장을 고치지 않고 짜임만: 번호 목록은 «이름 | 값» 두 칸(정의 목록 관행), 선택 표는 진짜 표(옛 쪽의 그림 표 대신 — 화면낭독기로 읽힘).
+   한 줄 길이 72ch(법률 쪽과 같은 기준). 손 줄바꿈 없음 — 제목 balance · 문장 pretty · keep-all */
+.irn-h.ih .rail{padding:clamp(48px,7vh,88px) var(--g) clamp(36px,5vh,56px)}
+.irn-crumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;font:500 13px/1.4 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.irn-crumb li+li::before{content:"/";margin-right:8px;color:rgba(14,17,19,.3)}
+.irn-crumb a{color:inherit;text-decoration:none}
+.irn-crumb a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.irn-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px}
+.irn-pin{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:6px;background:var(--ink);color:#fff;font:600 12px/1 var(--f-body)}
+.irn-h h1{max-width:22em;margin-top:16px;font-size:clamp(30px,3.4vw,52px);line-height:1.15;text-wrap:balance;word-break:keep-all}
+.irn-meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 0}
+.irn-meta div{display:flex;gap:10px;align-items:baseline}
+.irn-meta dt{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.irn-meta dd{margin:0;font:500 15px/1.4 var(--f-body);color:var(--ink)}
+.irn-side{gap:0}
+.irn-side .obtn{align-self:flex-start}
+.irn-body{padding:0 var(--g);color:var(--ink-2);font-size:clamp(16px,1.1vw,17px);line-height:1.8;word-break:keep-all}
+.irn-body>p{max-width:72ch}
+.irn-body p{margin:0 0 14px;text-wrap:pretty}
+.irn-body .irn-mark{margin:28px 0 8px;color:var(--muted);font:500 13px/1 var(--f-mono);letter-spacing:.3em}
+.irn-list{list-style:none;counter-reset:irn;margin:0 0 28px;padding:0;border-top:1px solid var(--line)}
+.irn-list>li{counter-increment:irn;display:grid;grid-template-columns:2.4em minmax(8em,12em) minmax(0,1fr);column-gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.irn-list>li::before{content:counter(irn,decimal-leading-zero);font:500 13px/1.9 var(--f-mono);color:var(--muted)}
+.irn-list>li>.k{color:var(--ink);font-weight:500;line-height:1.6}
+.irn-list>li>.v,.irn-list>li>ul,.irn-list>li>.irn-tbl{grid-column:3;text-wrap:pretty}
+.irn-list>li:not(:has(>.k))>.v{grid-column:2 / -1}
+.irn-list ul{margin:0;padding-left:1.1em}
+.irn-list ul li{margin:2px 0}
+.irn-tbl{width:100%;max-width:560px;border-collapse:collapse;font-size:15px;line-height:1.5}
+.irn-tbl th,.irn-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.irn-tbl th{color:var(--ink);font-weight:500;border-bottom-color:rgba(14,17,19,.4)}
+.irn-tbl th+th,.irn-tbl td+td{width:6em;text-align:center}
+.irn-pick{color:var(--ink);font-size:14px}
+.irn-note{max-width:72ch;padding:14px 16px;border-radius:12px;background:rgba(14,17,19,.04);font-size:15px;line-height:1.7}
+.irn-note b{color:var(--ink);font-weight:500;margin-right:6px}
+.irn-sign{margin-top:28px}
+.irn-sign p{margin:0 0 4px}
+.irn-sign p:last-child{color:var(--ink);font-weight:500}
+.irn-more{padding:clamp(24px,4vh,40px) var(--g) clamp(48px,7vh,80px)}
+/* 이전 · 다음 공고는 긴 제목이라 한 줄씩 넓은 행(GOV.UK «이전/다음» 쪽 이동 관행) */
+.irn-more .qlinks ul:has(a>svg){grid-template-columns:minmax(0,1fr)}
+.irn-more .qlinks ul:has(a>svg)>li:nth-child(2){border-top-color:rgba(14,17,19,.12)}
+.irn-more .pn{display:flex;flex-direction:column;gap:4px;min-width:0}
+.irn-more .pn small{font:500 12px/1.3 var(--f-mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+@media (max-width:860px){
+  .irn-side{padding-bottom:24px}
+  .irn-list>li{grid-template-columns:2.2em minmax(0,1fr);row-gap:4px}
+  .irn-list>li>.v,.irn-list>li>ul,.irn-list>li>.irn-tbl,.irn-list>li:not(:has(>.k))>.v{grid-column:2}
+}
+:lang(en) .irn-body .irn-mark{letter-spacing:.08em;text-transform:uppercase}
