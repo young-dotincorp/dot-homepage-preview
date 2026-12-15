@@ -223,7 +223,7 @@
 .chero2{position:relative;padding-top:72px;overflow:hidden;isolation:isolate;background:var(--aura);background-color:var(--paper)}
 .chero2 .rail{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--g);padding:clamp(56px,10vh,120px) var(--g) clamp(64px,10vh,120px);border-color:transparent}
 .chero2 .l{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.chero2 h1{margin:0;font:400 clamp(44px,5.6vw,88px)/1.02 var(--f-display);letter-spacing:-.035em;word-break:keep-all}
+.chero2 h1{overflow-wrap:break-word;margin:0;font:400 clamp(44px,5.6vw,88px)/1.02 var(--f-display);letter-spacing:-.035em;word-break:keep-all}
 .chero2 .l > p{margin:0;max-width:40ch;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--ink-2);word-break:keep-all}
 .cbraille{position:absolute;z-index:0;left:24%;top:120px;display:grid;grid-template-columns:repeat(2,var(--bd));grid-template-rows:repeat(3,var(--bd));grid-auto-flow:column;gap:calc(var(--bd) * .28);--bd:clamp(240px,24vw,400px);transform:rotate(-28deg);transform-origin:0 0;pointer-events:none}
 .cbraille i{display:block;border-radius:50%;background:radial-gradient(60% 60% at 50% 40%,rgba(14,17,19,.05) 0%,rgba(14,17,19,.025) 60%,rgba(14,17,19,0) 72%);filter:blur(1px)}
@@ -246,7 +246,7 @@
 .cform .req-note{margin:-12px 0 0;font-size:14px;color:var(--muted)}
 .cform fieldset{margin:0;padding:0;border:0;min-width:0}
 .cform legend,.cform label.lb{display:block;margin-bottom:10px;font-weight:500;font-size:15px}
-.cform .req{color:var(--dot);margin-left:2px}
+.cform .req{color:var(--dot-text);margin-left:2px}
 .cform .types{display:flex;flex-wrap:wrap;gap:8px}
 .cform .types label{position:relative}
 .cform .types input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -290,7 +290,7 @@
   .stat4 li:nth-child(n+3){padding-top:28px}
 }
 @media (max-width:860px){
-  .ptitle .rail.pt-in,.chero2 .rail{grid-template-columns:1fr}
+  .ptitle .rail.pt-in,.chero2 .rail{grid-template-columns:minmax(0,1fr)}
   .lib{grid-template-columns:minmax(0,1fr)}.lib-side{min-width:0}
   .lib-side{border-right:0;border-bottom:1px solid var(--line);padding-top:24px;padding-bottom:16px}
   .lib-side .in{position:static}

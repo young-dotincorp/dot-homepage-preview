@@ -52,7 +52,7 @@ svg.ti{flex:none}
 /* 특징 여섯 — 두 칸, 칸 사이 가는 선 (Jockey 아래 목록) */
 .ask-b{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(16px,2vw,32px)}
 .ask-b li{display:flex;align-items:center;gap:14px;padding:14px 0;font:400 clamp(16px,1.3vw,19px)/1.3 var(--f-display);word-break:keep-all;border-bottom:1px solid var(--line)}
-.ask-b li:nth-last-child(-n+2){border-bottom:0}
+.ask-b li:nth-last-child(-n+2){border-bottom:0}@media (max-width:480px){.ask-b{grid-template-columns:minmax(0,1fr)}.ask-b li:nth-last-child(2){border-bottom:1px solid var(--line)}}.ask-top h3,.ask-top p{overflow-wrap:break-word}
 .ask-b svg{width:34px;height:34px;padding:7px;border:1px solid rgba(14,17,19,.22);border-radius:8px;stroke-width:1.5}
 .ask-m{display:none}
 /* 오른쪽 고정 판 — 옅은 회색 바탕 위 흰 대화 판 */
