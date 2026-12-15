@@ -309,6 +309,7 @@
   .lib-side button[aria-current=true] .n{color:rgba(255,255,255,.7)}
   .lib-ind{border-radius:999px;background:var(--ink)}
   .cgrid,.mcard,.vgrid,.pill3,.steps,.stmt{grid-template-columns:1fr}
+  .cgrid.c2{grid-template-columns:minmax(0,1fr)}  /* 12/15: 두 칸 카드도 좁은 화면에선 한 칸(320 에서 그림 속 글자 잘림) */
   .stmt li{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
   .stat4 li{padding-left:var(--g);padding-right:var(--g)}
   .rgroup,.apply{grid-template-columns:1fr}

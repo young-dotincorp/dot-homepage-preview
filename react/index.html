@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Dot 홈페이지 리뉴얼 · 시안 A+C (1차 취합)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"/><link rel="stylesheet" href="../assets/site.css?v=1215c"/><style>
+<html lang="ko"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Dot 홈페이지 리뉴얼 · 시안 A+C (1차 취합)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"/><link rel="stylesheet" href="../assets/site.css?v=1215d"/><style>
 
 /* Layout: twelvelabs식 — 둥근 프레임 안 영상 히어로 + 핀 격자 오버레이, 가운데 큰 문장(단어별 리빌), 세로 카드 3장, 어두운 탭 섹션(실제 핀 변환 데모), 큰 수치, 어두운 CTA */
 @font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url(../assets/Pretendard-Regular.subset.woff2) format('woff2')}
@@ -530,8 +530,8 @@ html,body{background:#d9dcdf}
 .news-body{max-width:1408px;margin:clamp(40px,5vw,56px) auto 0;text-align:left}
 .ncards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .ncards a{display:block;text-decoration:none;color:var(--ink)}
-.nthumb{position:relative;aspect-ratio:3/1.15;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;color:#f3f4f2;background:radial-gradient(120% 90% at 85% 0%,rgba(251,142,96,.35) 0%,rgba(251,142,96,0) 55%),linear-gradient(150deg,#2a3034 0%,#15191b 100%)}
-.nthumb::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.14) 0 1.2px,transparent 1.6px);background-size:12px 12px;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%);mask-image:linear-gradient(90deg,transparent 35%,#000 100%);pointer-events:none}
+.nthumb{position:relative;aspect-ratio:3/1.15;border-radius:24px;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;color:#f3f4f2;background:radial-gradient(120% 90% at 85% 0%,rgba(251,142,96,.35) 0%,rgba(251,142,96,0) 55%),linear-gradient(150deg,#2a3034 0%,#15191b 100%)}
+.nthumb::after{content:"";position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(circle,rgba(255,255,255,.14) 0 1.2px,transparent 1.6px);background-size:12px 12px;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%);mask-image:linear-gradient(90deg,transparent 35%,#000 100%);pointer-events:none}
 .ncards li:nth-child(2) .nthumb{background:radial-gradient(120% 90% at 85% 0%,rgba(180,98,243,.32) 0%,rgba(180,98,243,0) 55%),linear-gradient(150deg,#2a3034 0%,#15191b 100%)}
 .ncards li:nth-child(3) .nthumb{background:linear-gradient(150deg,#e4e6e7 0%,#cfd3d5 100%);color:var(--ink)}
 .ncards li:nth-child(3) .nthumb::after{background-image:radial-gradient(circle,rgba(14,17,19,.16) 0 1.2px,transparent 1.6px)}
