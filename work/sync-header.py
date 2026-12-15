@@ -16,7 +16,7 @@ SECTION = {  # 페이지 → 주 메뉴 갈래 (sync-footer.py 의 SECTION 과 �
     'software.html': 'software.html', 'tactileworlds.html': 'tactileworlds.html', 'solutions.html': 'solutions.html',
     'company.html': 'company.html', 'news.html': 'company.html', 'ir.html': 'company.html',
     'partners.html': 'company.html', 'careers.html': 'company.html',
-    'contact.html': 'contact.html',  # 전체 메뉴 06 Support(고객지원) — 12/09 부터 우리 문의 페이지
+    'contact.html': 'support.html', 'support.html': 'support.html',  # 전체 메뉴 06 Support(고객지원) — 12/17 부터 고객지원 허브(support.html), 문의는 그 아래
 }
 # index.html 만 다른 곳 — runtime.js 묶음
 INDEX_HEAD = [
@@ -28,7 +28,6 @@ INDEX_MENU = [
     ('<div class="fmenu" id="fmenu" hidden role="dialog"', '<div class="fmenu {{ menuFx }}" role="dialog"'),
     ('<a class="flogo" href="index.html" aria-label="Dot Inc. 홈">', '<a class="flogo" href="#top" onClick="{{ closeMenu }}" aria-label="Dot Inc. 홈">'),
     ('<button type="button" class="fm-x" aria-label="메뉴 닫기">', '<button type="button" class="fm-x" onClick="{{ closeMenu }}" aria-label="메뉴 닫기">'),
-    ('<li style="--i:6"><a href="contact.html">', '<li style="--i:6"><a href="#contact">'),
     ('<a class="f-contact" href="contact.html">', '<a class="f-contact" href="#contact" onClick="{{ closeMenu }}">'),
 ]
 
