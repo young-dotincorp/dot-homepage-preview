@@ -61,7 +61,7 @@ img,video,canvas{max-width:100%;display:block}
 .frame .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 46%,rgba(0,0,0,.66) 100%)}
 .hero-copy{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(24px,4vw,52px);max-width:720px;display:flex;flex-direction:column;gap:20px}
 .hero .hero-h{margin:0;font:400 clamp(44px,6.4vw,92px)/1.06 var(--f-display);letter-spacing:-.025em;word-break:keep-all}
-.hero .hero-h .line{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
+.hero .hero-h .line{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em;overflow-wrap:break-word}
 .hero .hero-h .line>span{display:block;animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
 .hero .hero-h .line:nth-child(2)>span{animation-delay:.08s}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
@@ -91,6 +91,9 @@ img,video,canvas{max-width:100%;display:block}
 .card .top{position:absolute;z-index:1;top:22px;left:24px;right:24px;font-size:16px;line-height:1.4;word-break:keep-all}
 .card .bottom{position:absolute;z-index:1;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:center;font:400 28px/1 var(--f-display);letter-spacing:-.01em}
 .card .arrow{width:30px;height:30px;border:1.5px solid #fff;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+/* 4열 카드가 좁은 폭(1181~1319)에서 긴 영어 이름(Rehabilitation)이 화살표 상자를 눌러 찌그러뜨리던 것 + 글자 간격을 넓혔을 때 잘림 막기 */
+.card .bottom{gap:8px;overflow-wrap:anywhere}.card .arrow{flex:none}
+@media (min-width:1181px) and (max-width:1319px){.card .bottom{font-size:24px}}
 
 /* night section */
 .night{background:var(--grad-band);color:var(--on-night);margin-top:clamp(96px,12vw,160px);padding-block:clamp(96px,11vw,150px)}
@@ -667,6 +670,13 @@ html,body{background:#d9dcdf}
   .hero .pause{right:max(40px,calc((100vw - 1408px) / 2 + 40px))}
   .hero .reader{right:max(48px,calc((100vw - 1408px) / 2 + 48px))}
 }
+/* 글자 간격을 넓혀도(WCAG 1.4.12) 첫 화면 글이 영상 틀 위로 잘리지 않게: 영상과 글을 한 칸에 겹쳐 두고 틀이 글 높이만큼 늘 수 있게 한다. 평소엔 영상(16:9)이 더 높아 모양 같음 */
+@media (min-width:861px){
+  .hero .frame{display:grid}
+  .hero .frame>.media,.hero .frame>.hero-copy{grid-area:1/1}
+  .hero .frame>.hero-copy{position:relative;bottom:auto;align-self:end;justify-self:start;margin-bottom:clamp(24px,4vw,52px)}
+}
+@media (min-width:1200px){.hero .frame>.hero-copy{margin-bottom:64px}}
 
 /* 바닥글·전체 메뉴 링크 hover = Figure 실측(footer__primary-link): 배경 없이 밑줄만 왼쪽→오른쪽 3px, 0.3s ease-in-out.
    마우스(정밀 포인터)·넓은 화면에서만. 키보드 초점은 늘 밑줄 */
