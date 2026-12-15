@@ -109,7 +109,7 @@ col.c1{width:30%}
 .cmp tbody tr:last-child .hl{border-radius:0 0 var(--r-card) var(--r-card)}
 .cmp td.hl i{display:block;height:2px;margin-top:16px;border-radius:2px;background:linear-gradient(90deg,#f77745,#b462f3);opacity:.85}
 .cmp-note{margin:clamp(20px,3vh,28px) 0 0;font-size:14px;color:rgba(243,244,242,.56)}
-@media (max-width:860px){col.c1{width:26%}.cmp th,.cmp td{padding-left:10px;padding-right:10px}.cmp tbody th span{display:none}.cmp thead th b{font-size:18px}}
+@media (max-width:860px){col.c1{width:26%}.cmp th,.cmp td{padding-left:10px;padding-right:10px}.cmp tbody th span{display:none}.cmp thead th b{font-size:18px}}@media (max-width:480px){col.c1{width:34%}.cmp tbody th b{font-size:15px;overflow-wrap:break-word;hyphens:auto}.cmp thead th b{font-size:16px}}
 .s-how{padding:clamp(80px,12vh,140px) 0}
 .s-how .nums li{justify-content:flex-start;gap:28px}
 .s-how .nums div{display:flex;flex-direction:column;gap:10px}
