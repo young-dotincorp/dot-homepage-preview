@@ -13,7 +13,7 @@ src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
 FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1215e" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/lab.js?v=1215a" defer></script>\n<script src="assets/mega.js?v=1215a" defer></script>\n</body></html>\n'
-HEAD = HEAD.replace('<link rel="stylesheet" href="assets/product.css?v=1215b">', '<link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1215e">', 1)   # 제품 상세 부품(.pdx-*) · .night · .stmt 는 hub.css
+HEAD = HEAD.replace('<link rel="stylesheet" href="assets/product.css?v=1215b">', '<link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1216a">', 1)   # 제품 상세 부품(.pdx-*) · .night · .stmt 는 hub.css
 HEAD = re.sub(r'<title>.*?</title>', '<title>로보틱스 · 햅틱스 랩 · Dot Inc. (시안)</title>', HEAD)
 HEAD = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="정밀 액추에이터로 만드는 로봇의 손과 촉각 인터페이스. 닷의 로보틱스 액추에이터 랩과 닷 햅틱스 랩."', HEAD)
 
