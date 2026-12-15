@@ -34,6 +34,9 @@ sub('.news{padding-block:clamp(88px,10vw,140px);text-align:center}',
     '.news{padding-block:clamp(88px,10vw,140px);text-align:center}\n'
     '.trust:has(+ .news){padding-bottom:clamp(32px,4vw,56px)}\n'
     '.trust + .news{padding-top:clamp(40px,4.5vw,64px)}')
+# 12/16 대표님: 쓰임새 위 여유 없음(붙어 보임) · 아래만 여유 — 처음엔 쓰임새 앞에 선언 문구 섹션(.statement)이 있어 그 아래 여백이 위 간격 노릇을 했음.
+#   선언을 회사 소개로 옮기면서 위 간격이 0 이 됨 → 쓰임새 자체에 위·아래 같은 섹션 간격(대칭)
+sub('#uses{padding-bottom:clamp(64px,7vw,104px)}', '#uses{padding-block:clamp(64px,7vw,104px)}')
 # Dot Pad 사양 → 숫자 띠
 dl_end = s.index('</dl>', s.index('id="specTitle"')) + len('</dl>')
 s = s[:dl_end] + '\n      <a class="more" href="dotpadx.html#precision">자세히 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg></a>' + s[dl_end:]
