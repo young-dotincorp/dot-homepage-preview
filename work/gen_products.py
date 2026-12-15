@@ -12,7 +12,7 @@ OLD = 'https://www.dotincorp.com/ko/'
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
-FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1215e" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v=1214a" defer></script>\n<script src="assets/hub.js?v=1214b" defer></script>\n</body>\n</html>\n'
+FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1215e" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v=1215a" defer></script>\n<script src="assets/hub.js?v=1214b" defer></script>\n</body>\n</html>\n'
 HEAD = re.sub(r'<title>.*?</title>', '<title>제품 · Dot Inc. (시안)</title>', HEAD)
 HEAD = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="전 세계적으로 제품의 우수성과 혁신성을 인정받은 닷 제품을 소개합니다."', HEAD)
 
@@ -43,10 +43,10 @@ P = [
   ['8핀 × 20셀', '108 g', 'KC 인증', '조달 등록'], 'public', OLD + 'product/module',
   'assets/prd-module.webp', 'cut', '닷 모듈 2.0. 가로로 긴 몸체에 점자 셀 20개와 양쪽 화살표 버튼.', ''),
  ('tech', '로보틱스 액추에이터 랩', 'Robotics Actuator Lab', '닷은 정밀 액추에이터 기술로 로봇의 손과 촉각 인터페이스를 만듭니다.',
-  ['Fingertip Actuation', '전력 없이 그립 유지'], 'dev', OLD + 'product/robotics',
+  ['Fingertip Actuation', '전력 없이 그립 유지'], 'dev', 'lab.html#robotics',
   'assets/rb-actuator-tip.jpg', 'cover', '로봇 손가락 끝에 촘촘히 박힌 닷 액추에이터.', ''),
  ('tech', '닷 햅틱스 랩', 'Dot Haptics Lab', '햅틱 기술의 새로운 가능성을 탐구하는 연구 센터입니다. 점자 액추에이터로 촉각 경험의 미래를 설계합니다.',
-  ['두피 케어 헬멧', '햅틱 글러브', '햅틱 핑거팁', '서비스 로봇'], 'dev', OLD + 'product/haptics',
+  ['두피 케어 헬멧', '햅틱 글러브', '햅틱 핑거팁', '서비스 로봇'], 'dev', 'lab.html#haptics',
   'assets/rb-gloves-v3.webp', 'cover', '손등과 손가락에 액추에이터가 달린 햅틱 글러브.', ''),
  ('life', '네모닉 닷', 'Nemonic Dot', '음성으로 말하면 AI가 점자로 바꿔, 휴대용으로 라벨을 간편하게 출력하는 점자 프린터입니다.',
   ['음성 → 점자 변환', '6점 · 8점 점자', '카트리지당 최대 3 m'], 'edu daily work public', OLD + 'product/nemonic-dot',
