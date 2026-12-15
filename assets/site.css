@@ -557,6 +557,8 @@ html[lang=en] .nums b{font-size:min(clamp(56px,6vw,96px),17cqi)}
 @media (prefers-reduced-motion:reduce){.mg-panel,.mg-panel .mg-col,.mg-panel .mg-feat,.mg-panel .mg-all,.mg-panel.mg-out{animation:none}.fhead{transition:none}}
 /* 12/08 — 쪽 머리 오른쪽 글 앞 세로선(.lined) 없앰: 글만 남김 */
 html .lined{border-left:0;padding-left:0}
+/* 본문 바로 가기(모든 쪽 · 12/15 Mergel M4) — 키보드 첫 Tab 에 보인다 */
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:200}.skip:focus{left:8px}
 /* ▼ 페이지 공통 바탕(<body class="pb"> 페이지만) — 생성됨: 원본 work/page-base.css 를 고치고 python3 work/sync-all.py 를 돌린다. 여기서 고치지 않는다. */
 /* 페이지 공통 바탕 — 모든 시안 페이지 <style> 맨 앞에 넣음(build-*.py). solutions.html · tactileworlds 와 같은 값.
    assets/site.css 가 머리·바닥·.rail·.split·.chip-o·.obtn·.btn·.idx·.tile·.up·글자 효과·마무리 띠(.end)를 맡고, 여기는 바탕·변수·공통 작은 부품만. */
