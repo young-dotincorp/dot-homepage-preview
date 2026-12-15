@@ -12,7 +12,7 @@ CARD = {   # 열쇠: (주소, 그림, 영어 이름, 이름, 설명) — 그림�
  'dotcell': ('dotcell.html', 'assets/dotcell-iso.svg?v=1209b', 'Dot Cell', '닷 셀', '세계에서 가장 작고 가벼운 촉각 액추에이터'),
  'module': ('module.html', 'assets/module-iso.svg', 'Dot Module 2.0', '닷 모듈 2.0', '키오스크에 넣는 디지털 점자 부품'),
  'nemonic': ('nemonic.html', 'assets/nemonic-iso.svg', 'Nemonic Dot', '네모닉 닷', '음성으로 말하면 점자 라벨을 출력하는 프린터'),
- 'lab': ('lab.html', 'assets/rb-actuator-tip.jpg', 'Robotics · Haptics Lab', '로보틱스 · 햅틱스 랩', '정밀 액추에이터로 만드는 로봇의 손과 촉각 인터페이스'),
+ 'lab': ('lab.html', 'assets/lab-iso.svg', 'Robotics · Haptics Lab', '로보틱스 · 햅틱스 랩', '정밀 액추에이터로 만드는 로봇의 손과 촉각 인터페이스'),
  'tw': ('tactileworlds.html', 'assets/tw-iso.svg?v=1209b', 'Tactile Worlds', 'Tactile Worlds', '촉각 그래픽을 찾고 만들고 나누는 곳'),
  'dev': ('developers.html', 'assets/dev-iso.svg?v=1209b', 'Developers', '개발자 허브', '연결 방식과 데이터 형식 안내'),
 }

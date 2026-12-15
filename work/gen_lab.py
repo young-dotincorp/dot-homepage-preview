@@ -4,13 +4,16 @@
 #   문장: 첫 화면 연구소 구역 · 제품 목록 카드 · 전체 메뉴 설명에 이미 있던 것만 쓴다. 새 문장은 ※ 표시(대표님 확인).
 #   탐색 상자 마크업: work/parts/lab-box.html(첫 화면 템플릿을 첫 항목 상태로 풀어 둔 정적 HTML) · 동작: assets/lab.js
 #   python3 work/gen_lab.py && python3 work/sync-all.py
-from genlib import put_css
-import re, os
+from genlib import put_css, pinart_svg
+import re, os, json
+import gen_hub as H                      # 공용 부품: SectionHead(구역 머리 B)
+import gen_product as GP                  # 제품 상세 부품: Intro(선언 + 오른쪽 번호 목록) · BenefitGrid(번호 카드)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
 FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1215e" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/lab.js?v=1215a" defer></script>\n<script src="assets/mega.js?v=1215a" defer></script>\n</body></html>\n'
+HEAD = HEAD.replace('<link rel="stylesheet" href="assets/product.css?v=1215b">', '<link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1215e">', 1)   # 제품 상세 부품(.pdx-*) · .night · .stmt 는 hub.css
 HEAD = re.sub(r'<title>.*?</title>', '<title>로보틱스 · 햅틱스 랩 · Dot Inc. (시안)</title>', HEAD)
 HEAD = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="정밀 액추에이터로 만드는 로봇의 손과 촉각 인터페이스. 닷의 로보틱스 액추에이터 랩과 닷 햅틱스 랩."', HEAD)
 
@@ -25,11 +28,6 @@ CSS = '''
 .lb-hero h1{margin:14px 0 0;font:400 clamp(44px,5.6vw,88px)/1.02 var(--f-display);letter-spacing:-.035em;word-break:keep-all}
 .lb-hero p{margin:20px 0 0;max-width:30ch;text-wrap:pretty;font-size:clamp(17px,1.35vw,21px);color:rgba(243,244,242,.86);word-break:keep-all}
 .lb-hero .chip-o{color:#fff;border-color:rgba(255,255,255,.5)}
-/* 구역 머리 — 이름표 · 제목 · 설명을 한 줄기로 쌓는다(오른쪽에 짧은 한 줄만 떠 있지 않게). 제목은 balance, 설명은 pretty — 줄바꿈은 브라우저가 폭에 맞춰(손으로 자르지 않음) */
-.lb-head{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
-.lb-head .eyebrow{color:#9e4418}
-.lb-head h2{margin:18px 0 0;max-width:22em;font:400 clamp(32px,3.6vw,52px)/1.14 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
-.lb-head p{margin:20px 0 0;max-width:60ch;color:var(--ink-2);word-break:keep-all;text-wrap:pretty}
 /* 두 연구소 — 제품 목록(products.html) 카드와 같은 판 */
 .lb-two{padding-bottom:clamp(72px,11vh,128px)}
 .prd-list{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
@@ -57,23 +55,22 @@ CSS = '''
 @media (min-width:641px){.prd-spec{min-height:calc(2.8em + 6px);align-content:flex-end}}
 @media (max-width:640px){.prd-list{grid-template-columns:1fr}.prd-foot{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.prd-media img,.prd .go svg{transition:none}}
-/* 핵심 기술 4 · 적용 분야 4 — 번호 + 이름 + 설명 줄(제품 쪽 활용 사례 .ill-list 와 같은 글자 체계, 그림 대신 위 선) */
-.lb-sec{border-top:1px solid var(--line);padding-bottom:clamp(72px,11vh,128px)}
-.lb-steps{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
-.lb-steps li{border-top:2px solid var(--ink);padding-top:20px}
-.lb-steps .k{display:block;font:500 13px/1 var(--f-mono,var(--f-body));letter-spacing:.08em;color:var(--muted)}
-.lb-steps h3{margin:14px 0 8px;font:400 clamp(22px,1.9vw,28px)/1.2 var(--f-display);letter-spacing:-.01em;word-break:keep-all}
-.lb-steps p{margin:0;max-width:34ch;color:var(--ink-2);word-break:keep-all;text-wrap:pretty}
-@media (max-width:1080px){.lb-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(32px,5vh,48px)}}
-@media (max-width:640px){.lb-steps{grid-template-columns:1fr}}
-/* 포용적 모션 기술 — 큰 문장 하나 + 설명(회사 소개 선언 문구와 같은 무게) */
-.lb-inc{border-top:1px solid var(--line);padding:clamp(72px,11vh,128px) var(--g)}
-.lb-inc h2{margin:18px 0 0;max-width:22em;font:400 clamp(30px,3.6vw,56px)/1.18 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
-.lb-inc p{margin:24px 0 0;max-width:60ch;color:var(--ink-2);word-break:keep-all;text-wrap:pretty}
+/* 구역 머리(B) 여백 — 제품 상세(.pdx-ben)와 같은 값 */
+.lb-two .split,.lab .split,.lb-act .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
+.lb-two{padding-bottom:clamp(72px,11vh,128px)}
+/* 닷 액추에이터 어두운 띠 — 세 칸 선언(.stmt) 아래 설명 */
+.lb-act{padding-bottom:clamp(56px,9vh,96px)}
+.lb-act .stmt{border-top:1px solid rgba(255,255,255,.12)}
+.lb-act .stmt p{margin:0;font-size:15px;line-height:1.7;word-break:keep-all;text-wrap:pretty}
+/* 연구 8가지 상자 */
+.lab{border-top:1px solid var(--line);padding:0 0 clamp(72px,11vh,128px);overflow-x:clip}
+.lab .lab-in{padding:0 var(--g)}
+/* 포용적 모션 기술 — .aura 구역 안 선언 + 핀 그림 판 */
+.lb-inc .pdx-intro{border-top:0}
+.lb-inc .pdx-intro-in{align-items:center}
+.lb-pin{padding:0;overflow:hidden}
+.lb-pin .pinart{display:block;width:100%;height:auto;aspect-ratio:16/10}
 /* 연구 8가지 — 첫 화면에 있던 탐색 상자 그대로. 위 카드와 줄 맞춤(--g) */
-.lab{border-top:1px solid var(--line);padding:clamp(72px,11vh,128px) var(--g);overflow-x:clip}
-.lab .lab-top{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:clamp(28px,4vh,44px)}
-.lab .lab-top h2{margin:0;font:400 clamp(28px,2.8vw,44px)/1.12 var(--f-display);letter-spacing:-.015em;word-break:keep-all}
 .lab-list[hidden]{display:none}
 .lab-d:focus{outline:none}
 .lab-d:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
@@ -108,14 +105,35 @@ cards = '\n'.join(f'''      <li class="prd up" id="{i}">
         </a>
       </li>''' for i, k, en, ko, d, spec, img, alt, pos in LABS)
 
-CORE = [('Actuation', '정밀 액추에이션'), ('Transmission', '구동 전달 메커니즘'), ('Sensing', '센싱'), ('Control', '제어')]
-core = '\n'.join(f'      <li class="up"><span class="k">{i+1:02d} · {en}</span><h3>{ko}</h3></li>' for i, (en, ko) in enumerate(CORE))
-# 적용 분야 — 이름은 첫 화면에서 쓰던 것, 설명은 dotincorp.com/ko/product/robotics 적용 분야 문장
-APPS = [('Smart logistics', '스마트 물류', '얇은 비닐부터 울퉁불퉁한 상자까지 형태와 상관없이 바로 잡습니다.'),
-        ('Food · Agriculture', '식품 · 농업', '상처 나기 쉬운 식재료도 파손 없이 부드럽고 단단하게 다룹니다.'),
-        ('Space · Extreme', '우주 · 극한 환경', '연산력과 전력이 극도로 제한된 환경을 위한 생존형 로봇 손입니다.'),
-        ('Home humanoids', '가정용 휴머노이드', '깨지기 쉬운 유리잔부터 청소 도구까지, 일상의 예측할 수 없는 사물을 사람처럼 섬세하게 다룹니다.')]
-apps = '\n'.join(f'      <li class="up"><span class="k">{i+1:02d}</span><h3>{ko}</h3><p>{d}</p></li>' for i, (en, ko, d) in enumerate(APPS))
+# Tabler 아이콘(이 쪽에서만 · path 그대로) — gen_product 의 TI 에 더해 Intro 가 쓴다
+GP.TI.update({k: ' '.join(f'<path d="{d}" />' for d in v) for k, v in json.loads('{"arrows-move-vertical": ["M9 18l3 3l3 -3", "M12 15v6", "M15 6l-3 -3l-3 3", "M12 3v6"], "manual-gearbox": ["M5 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M12 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M19 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M5 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M12 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M5 8l0 8", "M12 8l0 8", "M19 8v2a2 2 0 0 1 -2 2h-12"], "radar": ["M21 12h-8a1 1 0 1 0 -1 1v8a9 9 0 0 0 9 -9", "M16 9a5 5 0 1 0 -7 7", "M20.486 9a9 9 0 1 0 -11.482 11.495"], "adjustments": ["M4 10a2 2 0 1 0 4 0a2 2 0 0 0 -4 0", "M6 4v4", "M6 12v8", "M10 16a2 2 0 1 0 4 0a2 2 0 0 0 -4 0", "M12 4v10", "M12 18v2", "M16 7a2 2 0 1 0 4 0a2 2 0 0 0 -4 0", "M18 4v1", "M18 9v11"]}').items()})
+
+# 로봇 손의 네 가지 핵심 기술 — <Intro is-split>(왼쪽 선언 · 오른쪽 번호 목록, 네모닉 닷 · 키오스크와 같은 부품)
+INTRO = {'intro': {
+  'chip': 'Robot hand', 'head': '로봇 손은 네 가지 핵심 기술로 구성됩니다.',
+  'text': '이러한 요소들은 물체를 안정적으로 파지하고 정밀하게 조작하기 위해 유기적으로 결합됩니다. 닷의 Fingertip Actuation 기술은 손가락 단위의 정밀 제어를 구현하여, 복잡한 환경에서도 섬세한 조작과 안정적인 그립을 가능하게 합니다.',
+  'acc_title': 'Core technology · 4',
+  'access': [('arrows-move-vertical', '정밀 액추에이션', 'Actuation'), ('manual-gearbox', '구동 전달 메커니즘', 'Transmission'),
+             ('radar', '센싱', 'Sensing'), ('adjustments', '제어', 'Control')]}}
+
+# 닷 액추에이터 세 가지 — 어두운 띠(.night) + 세 칸 선언(.stmt, 채용 쪽 비전 · 미션과 같은 부품). 문장은 dotincorp.com 핵심 기술 구역
+ACT = [('Edge AI', '초박형 액추에이터와 엣지 AI가 완성한 그리핑의 새로운 패러다임',
+        '중앙 비전 AI에 집중되던 무거운 연산 부하를 개별 지능을 갖춘 닷 액추에이터 어레이로 분산시킵니다. 수많은 액추에이터가 사물의 굴곡을 즉각 감지해 맞춤형 파지면을 만들고 래칭(Latching)되어, 어떤 비정형 사물도 빠르게 감싸 쥡니다.'),
+       ('Zero-power hold', '전력 없이도 유지되는 효율적인 설계', '한 번 잡은 상태를 별도의 전력 없이 유지해 발열은 줄이고 배터리는 더 오래 사용할 수 있습니다.'),
+       ('Soft · Strong', '부드러움과 힘을 모두 갖춘 안정적인 그립', '물체를 섬세하게 다루면서도, 필요한 힘은 안정적으로 지탱합니다.')]
+act = ''.join(f'<li class="up"><span class="lab">{i+1:02d} · {en}</span><b>{t}</b><p>{d}</p></li>' for i, (en, t, d) in enumerate(ACT))
+
+# 적용 분야 — <BenefitGrid>(흰 카드 · 번호 · 제목 · 설명, 모듈 · 네모닉과 같은 부품). 이름은 첫 화면에서 쓰던 것, 설명은 dotincorp.com
+APPS = {'ben_head': ('Applications · 4', '적용 분야'), 'ben_id': 'apps', 'ben_lead': '학습되지 않은 비정형 사물도 즉각적으로 조작합니다.',
+        'benefits': [('스마트 물류', [], '얇은 비닐부터 울퉁불퉁한 상자까지 형태와 상관없이 바로 잡습니다.'),
+                     ('식품 · 농업', [], '상처 나기 쉬운 식재료도 파손 없이 부드럽고 단단하게 다룹니다.'),
+                     ('우주 · 극한 환경', [], '연산력과 전력이 극도로 제한된 환경을 위한 생존형 로봇 손입니다.'),
+                     ('가정용 휴머노이드', [], '깨지기 쉬운 유리잔부터 청소 도구까지, 일상의 예측할 수 없는 사물을 사람처럼 섬세하게 다룹니다.')]}
+
+# 포용적 모션 기술 — 화사한 그라데이션 구역(.aura) + 오른쪽 핀 그림(.pinart: 점자 → 닷패드 60×40 핀에 솟은 손, 파트너 · 소프트웨어 쪽과 같은 그림)
+HAND = json.loads('["000000000000000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000000000000000000", "000000000000000000000000000001111000000000000000000000000000", "000000000000000000000000000010001000000000000000000000000000", "000000000000000000000000000010000100000000000000000000000000", "000000000000000000000000111110001011100000000000000000000000", "000000000000000000000000100010001000010000000000000000000000", "000000000000000000000001000010001000010000000000000000000000", "000000000000000000000001000010001000011111000000000000000000", "000000000000000000000001000010001000010001000000000000000000", "000000000000000000000001000010001000010000100000000000000000", "000000000000000000000001000010001000010001000000000000000000", "000000000000000000000001000010001000010001000000000000000000", "000000000000000000000001000010001000010001000000000000000000", "000000000000000000000001000010001000010001000000000000000000", "000000000000000000111001000010001000010001000000000000000000", "000000000000000001000101000010001100010001000000000000000000", "000000000000000001000011000000000000000001000000000000000000", "000000000000000001000001100000000000000001000000000000000000", "000000000000000001000000000000000000000001000000000000000000", "000000000000000000100000000000000000000001000000000000000000", "000000000000000000110000000000000000000001000000000000000000", "000000000000000000010000000000000000000001100000000000000000", "000000000000000000001000000000000000000001000000000000000000", "000000000000000000001000000000000000000001000000000000000000", "000000000000000000000100000000000000000001000000000000000000", "000000000000000000000100000000000000000001000000000000000000", "000000000000000000000010000000000000000010000000000000000000", "000000000000000000000001000000000000000100000000000000000000", "000000000000000000000000100000000000001100000000000000000000", "000000000000000000000000010000000000010000000000000000000000", "000000000000000000000000001111101111100000000000000000000000", "000000000000000000000000000000111000000000000000000000000000", "000000000000000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000000000000000000", "000000000000000000000000000000000000000000000000000000000000"]')
+hand_on = {(x, y) for y, row in enumerate(HAND) for x, v in enumerate(row) if v == '1'}
+PIN = pinart_svg(hand_on, json.loads('{"braille": ["M15 5a1 1 0 1 0 2 0a1 1 0 0 0 -2 0z", "M7 5a1 1 0 1 0 2 0a1 1 0 0 0 -2 0z", "M7 19a1 1 0 1 0 2 0a1 1 0 0 0 -2 0z", "M16 12h.01", "M8 12h.01", "M16 19h.01"]}')['braille'], 'DOT PAD PIN → ROBOT HAND')
 
 BOX = open(ROOT + 'work/parts/lab-box.html', encoding='utf-8').read().rstrip()
 
@@ -131,43 +149,46 @@ MAIN = f'''<main id="main">
     </div>
   </section>
 
-  <!-- 두 연구소 한눈에 — 머리는 첫 화면 연구소 구역 문장, 카드는 제품 목록 카드 문장. 카드를 누르면 아래 상자에서 그 묶음이 열린다 -->
+  <!-- 두 연구소 한눈에 — 구역 머리(B: 왼쪽 이름표 · 제목, 오른쪽 설명) + 제품 목록과 같은 카드. 카드를 누르면 아래 상자에서 그 묶음이 열린다 -->
   <section class="rail lb-two" aria-labelledby="twoTitle">
-    <div class="lb-head"><span class="eyebrow">닷 기술 · 로봇 액추에이터 연구소</span><h2 id="twoTitle" data-words>점자를 움직이던 기술로, <em>로봇의 손끝을</em> 만듭니다.</h2><p>닷패드의 핀을 움직이는 초소형 액추에이터가, 이제 로봇의 손과 촉각 기기로 넓어집니다.</p></div>
+{H.SectionHead('Dot technology', 'twoTitle', '점자를 움직이던 기술로, <em>로봇의 손끝을</em> 만듭니다.', '닷패드의 핀을 움직이는 초소형 액추에이터가, 이제 로봇의 손과 촉각 기기로 넓어집니다.')}
     <ul class="prd-list">
 {cards}
     </ul>
   </section>
 
-  <!-- 로봇 손의 네 가지 핵심 기술 — dotincorp.com/ko/product/robotics 둘째 구역 문장 그대로 -->
-  <section class="rail lb-sec" aria-labelledby="coreTitle">
-    <div class="lb-head"><span class="chip-o">Core technology · 4</span><h2 id="coreTitle" data-words>로봇 손은 네 가지 핵심 기술로 구성됩니다.</h2><p>이러한 요소들은 물체를 안정적으로 파지하고 정밀하게 조작하기 위해 유기적으로 결합됩니다. 닷의 Fingertip Actuation 기술은 손가락 단위의 정밀 제어를 구현하여, 복잡한 환경에서도 섬세한 조작과 안정적인 그립을 가능하게 합니다.</p></div>
-    <ol class="lb-steps">
-{core}
-    </ol>
+{GP.Intro(INTRO)}
+
+  <!-- 닷 액추에이터 — 어두운 띠로 강약(채용 쪽 비전 · 미션 띠와 같은 부품) -->
+  <section class="night lb-act" data-tone="dark" aria-labelledby="actTitle">
+    <div class="rail">
+{H.SectionHead('Core technology · Dot Actuator', 'actTitle', '로봇의 완성도는 보이지 않는 디테일에서 시작됩니다.', '닷의 원천 기술이 휴머노이드의 정밀한 움직임을 만듭니다.')}
+      <ul class="stmt">{act}</ul>
+    </div>
   </section>
 
   <!-- 연구 8가지 — 첫 화면에 있던 탐색 상자(로보틱스 4 · 햅틱 4) -->
-  <section class="lab" id="explore" aria-labelledby="exTitle">
+  <section class="rail lab" id="explore" aria-labelledby="exTitle">
+{H.SectionHead('Research · 8', 'exTitle', '연구 살펴보기')}
     <div class="lab-in">
-      <div class="lab-top"><span class="chip-o">Research · 8</span><h2 id="exTitle">연구 살펴보기</h2></div>
       {BOX}
     </div>
   </section>
 
-  <!-- 적용 분야 — 첫 화면에서는 이름 칩 4개뿐이던 것을 설명과 함께 -->
-  <section class="rail lb-sec" aria-labelledby="appTitle">
-    <div class="lb-head"><span class="chip-o">Applications · 4</span><h2 id="appTitle" data-words>적용 분야</h2><p>학습되지 않은 비정형 사물도 즉각적으로 조작합니다.</p></div>
-    <ol class="lb-steps">
-{apps}
-    </ol>
-  </section>
+{GP.BenefitGrid(APPS)}
 
-  <!-- 포용적 모션 기술 — 닷이 왜 로봇 손을 만드는지(시각장애인을 위한 기술에서 출발). dotincorp.com 수상 구역 문장 -->
-  <section class="rail lb-inc" aria-labelledby="incTitle">
-    <span class="chip-o">Award for Inclusive Motion Technology</span>
-    <h2 id="incTitle" data-words>시각장애인을 위해 탄생한 닷의 액추에이터 혁신이, 이제 휴머노이드에 이식되어 세상을 어루만집니다.</h2>
-    <p>상처 없이 부드럽고 단단하게 사물을 쥐어내는 하드웨어 기술력은 장애인과 노약자 등 사회적 약자를 더욱 섬세하고 안전하게 돕는 포용적 로봇 기술(Inclusive Robotics)의 시대를 엽니다. 세계 무대에서 인정받은 차세대 액추에이터로 모두를 위한 더 따뜻한 내일을 향해 움직임을 시작합니다.</p>
+  <!-- 포용적 모션 기술 — 그라데이션 구역 + 핀 그림. dotincorp.com 수상 구역 문장 -->
+  <section class="aura lb-inc" aria-labelledby="incTitle">
+    <div class="rail pdx-intro is-split">
+      <div class="pdx-intro-in">
+        <div class="st">
+          <span class="chip-o">Award for Inclusive Motion Technology</span>
+          <h2 id="incTitle" class="head" data-words>시각장애인을 위해 탄생한 닷의 액추에이터 혁신이, 이제 휴머노이드에 이식되어 세상을 어루만집니다.</h2>
+          <p class="body">상처 없이 부드럽고 단단하게 사물을 쥐어내는 하드웨어 기술력은 장애인과 노약자 등 사회적 약자를 더욱 섬세하고 안전하게 돕는 포용적 로봇 기술(Inclusive Robotics)의 시대를 엽니다. 세계 무대에서 인정받은 차세대 액추에이터로 모두를 위한 더 따뜻한 내일을 향해 움직임을 시작합니다.</p>
+        </div>
+        <div class="acc-box lb-pin up">{PIN}</div>
+      </div>
+    </div>
   </section>
 
   <section class="sol-end" id="contact" aria-labelledby="endTitle">

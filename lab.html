@@ -88,11 +88,6 @@
 .lb-hero h1{margin:14px 0 0;font:400 clamp(44px,5.6vw,88px)/1.02 var(--f-display);letter-spacing:-.035em;word-break:keep-all}
 .lb-hero p{margin:20px 0 0;max-width:30ch;text-wrap:pretty;font-size:clamp(17px,1.35vw,21px);color:rgba(243,244,242,.86);word-break:keep-all}
 .lb-hero .chip-o{color:#fff;border-color:rgba(255,255,255,.5)}
-/* 구역 머리 — 이름표 · 제목 · 설명을 한 줄기로 쌓는다(오른쪽에 짧은 한 줄만 떠 있지 않게). 제목은 balance, 설명은 pretty — 줄바꿈은 브라우저가 폭에 맞춰(손으로 자르지 않음) */
-.lb-head{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
-.lb-head .eyebrow{color:#9e4418}
-.lb-head h2{margin:18px 0 0;max-width:22em;font:400 clamp(32px,3.6vw,52px)/1.14 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
-.lb-head p{margin:20px 0 0;max-width:60ch;color:var(--ink-2);word-break:keep-all;text-wrap:pretty}
 /* 두 연구소 — 제품 목록(products.html) 카드와 같은 판 */
 .lb-two{padding-bottom:clamp(72px,11vh,128px)}
 .prd-list{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
@@ -120,23 +115,22 @@
 @media (min-width:641px){.prd-spec{min-height:calc(2.8em + 6px);align-content:flex-end}}
 @media (max-width:640px){.prd-list{grid-template-columns:1fr}.prd-foot{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.prd-media img,.prd .go svg{transition:none}}
-/* 핵심 기술 4 · 적용 분야 4 — 번호 + 이름 + 설명 줄(제품 쪽 활용 사례 .ill-list 와 같은 글자 체계, 그림 대신 위 선) */
-.lb-sec{border-top:1px solid var(--line);padding-bottom:clamp(72px,11vh,128px)}
-.lb-steps{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
-.lb-steps li{border-top:2px solid var(--ink);padding-top:20px}
-.lb-steps .k{display:block;font:500 13px/1 var(--f-mono,var(--f-body));letter-spacing:.08em;color:var(--muted)}
-.lb-steps h3{margin:14px 0 8px;font:400 clamp(22px,1.9vw,28px)/1.2 var(--f-display);letter-spacing:-.01em;word-break:keep-all}
-.lb-steps p{margin:0;max-width:34ch;color:var(--ink-2);word-break:keep-all;text-wrap:pretty}
-@media (max-width:1080px){.lb-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(32px,5vh,48px)}}
-@media (max-width:640px){.lb-steps{grid-template-columns:1fr}}
-/* 포용적 모션 기술 — 큰 문장 하나 + 설명(회사 소개 선언 문구와 같은 무게) */
-.lb-inc{border-top:1px solid var(--line);padding:clamp(72px,11vh,128px) var(--g)}
-.lb-inc h2{margin:18px 0 0;max-width:22em;font:400 clamp(30px,3.6vw,56px)/1.18 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
-.lb-inc p{margin:24px 0 0;max-width:60ch;color:var(--ink-2);word-break:keep-all;text-wrap:pretty}
+/* 구역 머리(B) 여백 — 제품 상세(.pdx-ben)와 같은 값 */
+.lb-two .split,.lab .split,.lb-act .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
+.lb-two{padding-bottom:clamp(72px,11vh,128px)}
+/* 닷 액추에이터 어두운 띠 — 세 칸 선언(.stmt) 아래 설명 */
+.lb-act{padding-bottom:clamp(56px,9vh,96px)}
+.lb-act .stmt{border-top:1px solid rgba(255,255,255,.12)}
+.lb-act .stmt p{margin:0;font-size:15px;line-height:1.7;word-break:keep-all;text-wrap:pretty}
+/* 연구 8가지 상자 */
+.lab{border-top:1px solid var(--line);padding:0 0 clamp(72px,11vh,128px);overflow-x:clip}
+.lab .lab-in{padding:0 var(--g)}
+/* 포용적 모션 기술 — .aura 구역 안 선언 + 핀 그림 판 */
+.lb-inc .pdx-intro{border-top:0}
+.lb-inc .pdx-intro-in{align-items:center}
+.lb-pin{padding:0;overflow:hidden}
+.lb-pin .pinart{display:block;width:100%;height:auto;aspect-ratio:16/10}
 /* 연구 8가지 — 첫 화면에 있던 탐색 상자 그대로. 위 카드와 줄 맞춤(--g) */
-.lab{border-top:1px solid var(--line);padding:clamp(72px,11vh,128px) var(--g);overflow-x:clip}
-.lab .lab-top{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:clamp(28px,4vh,44px)}
-.lab .lab-top h2{margin:0;font:400 clamp(28px,2.8vw,44px)/1.12 var(--f-display);letter-spacing:-.015em;word-break:keep-all}
 .lab-list[hidden]{display:none}
 .lab-d:focus{outline:none}
 .lab-d:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
@@ -148,7 +142,7 @@
 .sol-end .end p{max-width:46ch}
 @media (max-width:860px){.sol-end .end .copy{min-height:520px;max-width:none;padding-top:72px;padding-bottom:72px}.sol-end .end .end-shade{background:linear-gradient(180deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,.9) 60%)}}
 @media (max-width:640px){.lb-hero .pd-film-shade{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78) 100%)}.lb-hero > img{object-position:58% 50%}}
-</style><link rel="stylesheet" href="assets/product.css?v=1215b"></head>
+</style><link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1215e"></head>
 <body class="pb">
 <a class="skip" href="#main">본문 바로 가기</a>
 <header class="fhead" id="top">
@@ -189,9 +183,12 @@
     </div>
   </section>
 
-  <!-- 두 연구소 한눈에 — 머리는 첫 화면 연구소 구역 문장, 카드는 제품 목록 카드 문장. 카드를 누르면 아래 상자에서 그 묶음이 열린다 -->
+  <!-- 두 연구소 한눈에 — 구역 머리(B: 왼쪽 이름표 · 제목, 오른쪽 설명) + 제품 목록과 같은 카드. 카드를 누르면 아래 상자에서 그 묶음이 열린다 -->
   <section class="rail lb-two" aria-labelledby="twoTitle">
-    <div class="lb-head"><span class="eyebrow">닷 기술 · 로봇 액추에이터 연구소</span><h2 id="twoTitle" data-words>점자를 움직이던 기술로, <em>로봇의 손끝을</em> 만듭니다.</h2><p>닷패드의 핀을 움직이는 초소형 액추에이터가, 이제 로봇의 손과 촉각 기기로 넓어집니다.</p></div>
+    <div class="split">
+      <div><span class="chip-o">Dot technology</span><h2 id="twoTitle" data-words>점자를 움직이던 기술로, <em>로봇의 손끝을</em> 만듭니다.</h2></div>
+      <p class="lined">닷패드의 핀을 움직이는 초소형 액추에이터가, 이제 로봇의 손과 촉각 기기로 넓어집니다.</p>
+    </div>
     <ul class="prd-list">
       <li class="prd up" id="robotics">
         <a class="prd-a" href="#explore" data-lab="r">
@@ -218,21 +215,39 @@
     </ul>
   </section>
 
-  <!-- 로봇 손의 네 가지 핵심 기술 — dotincorp.com/ko/product/robotics 둘째 구역 문장 그대로 -->
-  <section class="rail lb-sec" aria-labelledby="coreTitle">
-    <div class="lb-head"><span class="chip-o">Core technology · 4</span><h2 id="coreTitle" data-words>로봇 손은 네 가지 핵심 기술로 구성됩니다.</h2><p>이러한 요소들은 물체를 안정적으로 파지하고 정밀하게 조작하기 위해 유기적으로 결합됩니다. 닷의 Fingertip Actuation 기술은 손가락 단위의 정밀 제어를 구현하여, 복잡한 환경에서도 섬세한 조작과 안정적인 그립을 가능하게 합니다.</p></div>
-    <ol class="lb-steps">
-      <li class="up"><span class="k">01 · Actuation</span><h3>정밀 액추에이션</h3></li>
-      <li class="up"><span class="k">02 · Transmission</span><h3>구동 전달 메커니즘</h3></li>
-      <li class="up"><span class="k">03 · Sensing</span><h3>센싱</h3></li>
-      <li class="up"><span class="k">04 · Control</span><h3>제어</h3></li>
-    </ol>
+  <section class="rail pdx-intro is-split" aria-labelledby="introTitle">
+    <div class="pdx-intro-in">
+      <div class="st">
+        <span class="chip-o">Robot hand</span>
+        <h2 id="introTitle" class="head" data-words>로봇 손은 네 가지 핵심 기술로 구성됩니다.</h2>
+        <p class="body">이러한 요소들은 물체를 안정적으로 파지하고 정밀하게 조작하기 위해 유기적으로 결합됩니다. 닷의 Fingertip Actuation 기술은 손가락 단위의 정밀 제어를 구현하여, 복잡한 환경에서도 섬세한 조작과 안정적인 그립을 가능하게 합니다.</p>
+        
+      </div>
+      <div class="acc-box">
+        <p class="acc-k">Core technology · 4</p>
+        <ol class="acc"><li><span class="n">01</span><span class="ic"><svg aria-hidden="true" class="ti" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l3 3l3 -3" /> <path d="M12 15v6" /> <path d="M15 6l-3 -3l-3 3" /> <path d="M12 3v6" /></svg></span><b>정밀 액추에이션</b><span class="en">Actuation</span></li><li><span class="n">02</span><span class="ic"><svg aria-hidden="true" class="ti" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M12 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M19 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M5 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M12 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M5 8l0 8" /> <path d="M12 8l0 8" /> <path d="M19 8v2a2 2 0 0 1 -2 2h-12" /></svg></span><b>구동 전달 메커니즘</b><span class="en">Transmission</span></li><li><span class="n">03</span><span class="ic"><svg aria-hidden="true" class="ti" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12h-8a1 1 0 1 0 -1 1v8a9 9 0 0 0 9 -9" /> <path d="M16 9a5 5 0 1 0 -7 7" /> <path d="M20.486 9a9 9 0 1 0 -11.482 11.495" /></svg></span><b>센싱</b><span class="en">Sensing</span></li><li><span class="n">04</span><span class="ic"><svg aria-hidden="true" class="ti" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M6 4v4" /> <path d="M6 12v8" /> <path d="M10 16a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M12 4v10" /> <path d="M12 18v2" /> <path d="M16 7a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M18 4v1" /> <path d="M18 9v11" /></svg></span><b>제어</b><span class="en">Control</span></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 닷 액추에이터 — 어두운 띠로 강약(채용 쪽 비전 · 미션 띠와 같은 부품) -->
+  <section class="night lb-act" data-tone="dark" aria-labelledby="actTitle">
+    <div class="rail">
+    <div class="split">
+      <div><span class="chip-o">Core technology · Dot Actuator</span><h2 id="actTitle" data-words>로봇의 완성도는 보이지 않는 디테일에서 시작됩니다.</h2></div>
+      <p class="lined">닷의 원천 기술이 휴머노이드의 정밀한 움직임을 만듭니다.</p>
+    </div>
+      <ul class="stmt"><li class="up"><span class="lab">01 · Edge AI</span><b>초박형 액추에이터와 엣지 AI가 완성한 그리핑의 새로운 패러다임</b><p>중앙 비전 AI에 집중되던 무거운 연산 부하를 개별 지능을 갖춘 닷 액추에이터 어레이로 분산시킵니다. 수많은 액추에이터가 사물의 굴곡을 즉각 감지해 맞춤형 파지면을 만들고 래칭(Latching)되어, 어떤 비정형 사물도 빠르게 감싸 쥡니다.</p></li><li class="up"><span class="lab">02 · Zero-power hold</span><b>전력 없이도 유지되는 효율적인 설계</b><p>한 번 잡은 상태를 별도의 전력 없이 유지해 발열은 줄이고 배터리는 더 오래 사용할 수 있습니다.</p></li><li class="up"><span class="lab">03 · Soft · Strong</span><b>부드러움과 힘을 모두 갖춘 안정적인 그립</b><p>물체를 섬세하게 다루면서도, 필요한 힘은 안정적으로 지탱합니다.</p></li></ul>
+    </div>
   </section>
 
   <!-- 연구 8가지 — 첫 화면에 있던 탐색 상자(로보틱스 4 · 햅틱 4) -->
-  <section class="lab" id="explore" aria-labelledby="exTitle">
+  <section class="rail lab" id="explore" aria-labelledby="exTitle">
+    <div class="split">
+      <div><span class="chip-o">Research · 8</span><h2 id="exTitle" data-words>연구 살펴보기</h2></div>
+      
+    </div>
     <div class="lab-in">
-      <div class="lab-top"><span class="chip-o">Research · 8</span><h2 id="exTitle">연구 살펴보기</h2></div>
       <div class="lab-box">
       <div class="lab-side">
         <div class="lab-nav"><button type="button" aria-label="이전 연구" aria-disabled="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-up"/></svg></button><button type="button" aria-label="다음 연구" aria-disabled="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button></div>
@@ -247,22 +262,26 @@
     </div>
   </section>
 
-  <!-- 적용 분야 — 첫 화면에서는 이름 칩 4개뿐이던 것을 설명과 함께 -->
-  <section class="rail lb-sec" aria-labelledby="appTitle">
-    <div class="lb-head"><span class="chip-o">Applications · 4</span><h2 id="appTitle" data-words>적용 분야</h2><p>학습되지 않은 비정형 사물도 즉각적으로 조작합니다.</p></div>
-    <ol class="lb-steps">
-      <li class="up"><span class="k">01</span><h3>스마트 물류</h3><p>얇은 비닐부터 울퉁불퉁한 상자까지 형태와 상관없이 바로 잡습니다.</p></li>
-      <li class="up"><span class="k">02</span><h3>식품 · 농업</h3><p>상처 나기 쉬운 식재료도 파손 없이 부드럽고 단단하게 다룹니다.</p></li>
-      <li class="up"><span class="k">03</span><h3>우주 · 극한 환경</h3><p>연산력과 전력이 극도로 제한된 환경을 위한 생존형 로봇 손입니다.</p></li>
-      <li class="up"><span class="k">04</span><h3>가정용 휴머노이드</h3><p>깨지기 쉬운 유리잔부터 청소 도구까지, 일상의 예측할 수 없는 사물을 사람처럼 섬세하게 다룹니다.</p></li>
-    </ol>
+  <section class="rail pdx-ben" id="apps" aria-labelledby="benTitle">
+    <div class="split">
+      <div><span class="chip-o">Applications · 4</span><h2 id="benTitle" class="fx-sweep fx-once" data-words>적용 분야</h2></div>
+      <p class="lined">학습되지 않은 비정형 사물도 즉각적으로 조작합니다.</p>
+    </div>
+    <ol class="pdx-ben-list"><li class="up"><span class="no">01</span><h3>스마트 물류</h3><p>얇은 비닐부터 울퉁불퉁한 상자까지 형태와 상관없이 바로 잡습니다.</p></li><li class="up"><span class="no">02</span><h3>식품 · 농업</h3><p>상처 나기 쉬운 식재료도 파손 없이 부드럽고 단단하게 다룹니다.</p></li><li class="up"><span class="no">03</span><h3>우주 · 극한 환경</h3><p>연산력과 전력이 극도로 제한된 환경을 위한 생존형 로봇 손입니다.</p></li><li class="up"><span class="no">04</span><h3>가정용 휴머노이드</h3><p>깨지기 쉬운 유리잔부터 청소 도구까지, 일상의 예측할 수 없는 사물을 사람처럼 섬세하게 다룹니다.</p></li></ol>
   </section>
 
-  <!-- 포용적 모션 기술 — 닷이 왜 로봇 손을 만드는지(시각장애인을 위한 기술에서 출발). dotincorp.com 수상 구역 문장 -->
-  <section class="rail lb-inc" aria-labelledby="incTitle">
-    <span class="chip-o">Award for Inclusive Motion Technology</span>
-    <h2 id="incTitle" data-words>시각장애인을 위해 탄생한 닷의 액추에이터 혁신이, 이제 휴머노이드에 이식되어 세상을 어루만집니다.</h2>
-    <p>상처 없이 부드럽고 단단하게 사물을 쥐어내는 하드웨어 기술력은 장애인과 노약자 등 사회적 약자를 더욱 섬세하고 안전하게 돕는 포용적 로봇 기술(Inclusive Robotics)의 시대를 엽니다. 세계 무대에서 인정받은 차세대 액추에이터로 모두를 위한 더 따뜻한 내일을 향해 움직임을 시작합니다.</p>
+  <!-- 포용적 모션 기술 — 그라데이션 구역 + 핀 그림. dotincorp.com 수상 구역 문장 -->
+  <section class="aura lb-inc" aria-labelledby="incTitle">
+    <div class="rail pdx-intro is-split">
+      <div class="pdx-intro-in">
+        <div class="st">
+          <span class="chip-o">Award for Inclusive Motion Technology</span>
+          <h2 id="incTitle" class="head" data-words>시각장애인을 위해 탄생한 닷의 액추에이터 혁신이, 이제 휴머노이드에 이식되어 세상을 어루만집니다.</h2>
+          <p class="body">상처 없이 부드럽고 단단하게 사물을 쥐어내는 하드웨어 기술력은 장애인과 노약자 등 사회적 약자를 더욱 섬세하고 안전하게 돕는 포용적 로봇 기술(Inclusive Robotics)의 시대를 엽니다. 세계 무대에서 인정받은 차세대 액추에이터로 모두를 위한 더 따뜻한 내일을 향해 움직임을 시작합니다.</p>
+        </div>
+        <div class="acc-box lb-pin up"><svg class="pinart" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="pinG" gradientUnits="userSpaceOnUse" x1="260" y1="60" x2="610" y2="280"><stop offset="0" stop-color="#f77745"/><stop offset=".5" stop-color="#b462f3"/><stop offset="1" stop-color="#fb8e60"/></linearGradient></defs><g transform="translate(64 140) scale(4.2)"><g class="ln" style="stroke-width:.4"><path d="M15 5a1 1 0 1 0 2 0a1 1 0 0 0 -2 0z"/><path d="M7 5a1 1 0 1 0 2 0a1 1 0 0 0 -2 0z"/><path d="M7 19a1 1 0 1 0 2 0a1 1 0 0 0 -2 0z"/><path d="M16 12h.01"/><path d="M8 12h.01"/><path d="M16 19h.01"/></g></g><foreignObject x="0" y="283" width="228" height="64"><div xmlns="http://www.w3.org/1999/xhtml" style="font:500 13px/1.5 var(--f-mono);letter-spacing:.06em;color:#6e6e73;text-align:center;word-break:keep-all;text-wrap:pretty">DOT PAD PIN → ROBOT HAND</div></foreignObject><path class="ar" d="M178 190 C205 190 220 190 250 190"/><pattern id="pinF" x="259.05" y="81.05" width="5.9" height="5.9" patternUnits="userSpaceOnUse"><circle class="f" cx="2.95" cy="2.95" r=".8"/></pattern><rect x="259.05" y="81.05" width="354.0" height="236.0" fill="url(#pinF)"/><circle class="r" cx="433.1" cy="113.5" r="2.35" style="--d:0"/><circle class="r" cx="439.0" cy="113.5" r="2.35" style="--d:0"/><circle class="r" cx="444.9" cy="113.5" r="2.35" style="--d:1"/><circle class="r" cx="450.8" cy="113.5" r="2.35" style="--d:1"/><circle class="r" cx="427.2" cy="119.4" r="2.35" style="--d:2"/><circle class="r" cx="450.8" cy="119.4" r="2.35" style="--d:2"/><circle class="r" cx="427.2" cy="125.3" r="2.35" style="--d:3"/><circle class="r" cx="456.7" cy="125.3" r="2.35" style="--d:3"/><circle class="r" cx="403.6" cy="131.2" r="2.35" style="--d:3"/><circle class="r" cx="409.5" cy="131.2" r="2.35" style="--d:4"/><circle class="r" cx="415.4" cy="131.2" r="2.35" style="--d:4"/><circle class="r" cx="421.3" cy="131.2" r="2.35" style="--d:5"/><circle class="r" cx="427.2" cy="131.2" r="2.35" style="--d:5"/><circle class="r" cx="450.8" cy="131.2" r="2.35" style="--d:6"/><circle class="r" cx="462.6" cy="131.2" r="2.35" style="--d:6"/><circle class="r" cx="468.5" cy="131.2" r="2.35" style="--d:6"/><circle class="r" cx="474.4" cy="131.2" r="2.35" style="--d:7"/><circle class="r" cx="403.6" cy="137.1" r="2.35" style="--d:7"/><circle class="r" cx="427.2" cy="137.1" r="2.35" style="--d:8"/><circle class="r" cx="450.8" cy="137.1" r="2.35" style="--d:8"/><circle class="r" cx="480.3" cy="137.1" r="2.35" style="--d:9"/><circle class="r" cx="397.7" cy="143.0" r="2.35" style="--d:9"/><circle class="r" cx="427.2" cy="143.0" r="2.35" style="--d:10"/><circle class="r" cx="450.8" cy="143.0" r="2.35" style="--d:10"/><circle class="r" cx="480.3" cy="143.0" r="2.35" style="--d:10"/><circle class="r" cx="397.7" cy="148.9" r="2.35" style="--d:11"/><circle class="r" cx="427.2" cy="148.9" r="2.35" style="--d:11"/><circle class="r" cx="450.8" cy="148.9" r="2.35" style="--d:12"/><circle class="r" cx="480.3" cy="148.9" r="2.35" style="--d:12"/><circle class="r" cx="486.2" cy="148.9" r="2.35" style="--d:13"/><circle class="r" cx="492.1" cy="148.9" r="2.35" style="--d:13"/><circle class="r" cx="498.0" cy="148.9" r="2.35" style="--d:13"/><circle class="r" cx="503.9" cy="148.9" r="2.35" style="--d:14"/><circle class="r" cx="397.7" cy="154.8" r="2.35" style="--d:14"/><circle class="r" cx="427.2" cy="154.8" r="2.35" style="--d:15"/><circle class="r" cx="450.8" cy="154.8" r="2.35" style="--d:15"/><circle class="r" cx="480.3" cy="154.8" r="2.35" style="--d:16"/><circle class="r" cx="503.9" cy="154.8" r="2.35" style="--d:16"/><circle class="r" cx="397.7" cy="160.7" r="2.35" style="--d:16"/><circle class="r" cx="427.2" cy="160.7" r="2.35" style="--d:17"/><circle class="r" cx="450.8" cy="160.7" r="2.35" style="--d:17"/><circle class="r" cx="480.3" cy="160.7" r="2.35" style="--d:18"/><circle class="r" cx="509.8" cy="160.7" r="2.35" style="--d:18"/><circle class="r" cx="397.7" cy="166.6" r="2.35" style="--d:19"/><circle class="r" cx="427.2" cy="166.6" r="2.35" style="--d:19"/><circle class="r" cx="450.8" cy="166.6" r="2.35" style="--d:19"/><circle class="r" cx="480.3" cy="166.6" r="2.35" style="--d:20"/><circle class="r" cx="503.9" cy="166.6" r="2.35" style="--d:20"/><circle class="r" cx="397.7" cy="172.5" r="2.35" style="--d:21"/><circle class="r" cx="427.2" cy="172.5" r="2.35" style="--d:21"/><circle class="r" cx="450.8" cy="172.5" r="2.35" style="--d:22"/><circle class="r" cx="480.3" cy="172.5" r="2.35" style="--d:22"/><circle class="r" cx="503.9" cy="172.5" r="2.35" style="--d:23"/><circle class="r" cx="397.7" cy="178.4" r="2.35" style="--d:23"/><circle class="r" cx="427.2" cy="178.4" r="2.35" style="--d:23"/><circle class="r" cx="450.8" cy="178.4" r="2.35" style="--d:24"/><circle class="r" cx="480.3" cy="178.4" r="2.35" style="--d:24"/><circle class="r" cx="503.9" cy="178.4" r="2.35" style="--d:25"/><circle class="r" cx="397.7" cy="184.3" r="2.35" style="--d:25"/><circle class="r" cx="427.2" cy="184.3" r="2.35" style="--d:26"/><circle class="r" cx="450.8" cy="184.3" r="2.35" style="--d:26"/><circle class="r" cx="480.3" cy="184.3" r="2.35" style="--d:26"/><circle class="r" cx="503.9" cy="184.3" r="2.35" style="--d:27"/><circle class="r" cx="368.2" cy="190.2" r="2.35" style="--d:27"/><circle class="r" cx="374.1" cy="190.2" r="2.35" style="--d:28"/><circle class="r" cx="380.0" cy="190.2" r="2.35" style="--d:28"/><circle class="r" cx="397.7" cy="190.2" r="2.35" style="--d:29"/><circle class="r" cx="427.2" cy="190.2" r="2.35" style="--d:29"/><circle class="r" cx="450.8" cy="190.2" r="2.35" style="--d:29"/><circle class="r" cx="480.3" cy="190.2" r="2.35" style="--d:30"/><circle class="r" cx="503.9" cy="190.2" r="2.35" style="--d:30"/><circle class="r" cx="362.3" cy="196.1" r="2.35" style="--d:31"/><circle class="r" cx="385.9" cy="196.1" r="2.35" style="--d:31"/><circle class="r" cx="397.7" cy="196.1" r="2.35" style="--d:32"/><circle class="r" cx="427.2" cy="196.1" r="2.35" style="--d:32"/><circle class="r" cx="450.8" cy="196.1" r="2.35" style="--d:32"/><circle class="r" cx="456.7" cy="196.1" r="2.35" style="--d:33"/><circle class="r" cx="480.3" cy="196.1" r="2.35" style="--d:33"/><circle class="r" cx="503.9" cy="196.1" r="2.35" style="--d:34"/><circle class="r" cx="362.3" cy="202.0" r="2.35" style="--d:34"/><circle class="r" cx="391.8" cy="202.0" r="2.35" style="--d:35"/><circle class="r" cx="397.7" cy="202.0" r="2.35" style="--d:35"/><circle class="r" cx="503.9" cy="202.0" r="2.35" style="--d:36"/><circle class="r" cx="362.3" cy="207.9" r="2.35" style="--d:36"/><circle class="r" cx="397.7" cy="207.9" r="2.35" style="--d:36"/><circle class="r" cx="403.6" cy="207.9" r="2.35" style="--d:37"/><circle class="r" cx="503.9" cy="207.9" r="2.35" style="--d:37"/><circle class="r" cx="362.3" cy="213.8" r="2.35" style="--d:38"/><circle class="r" cx="503.9" cy="213.8" r="2.35" style="--d:38"/><circle class="r" cx="368.2" cy="219.7" r="2.35" style="--d:39"/><circle class="r" cx="503.9" cy="219.7" r="2.35" style="--d:39"/><circle class="r" cx="368.2" cy="225.6" r="2.35" style="--d:39"/><circle class="r" cx="374.1" cy="225.6" r="2.35" style="--d:40"/><circle class="r" cx="503.9" cy="225.6" r="2.35" style="--d:40"/><circle class="r" cx="374.1" cy="231.5" r="2.35" style="--d:41"/><circle class="r" cx="503.9" cy="231.5" r="2.35" style="--d:41"/><circle class="r" cx="509.8" cy="231.5" r="2.35" style="--d:42"/><circle class="r" cx="380.0" cy="237.4" r="2.35" style="--d:42"/><circle class="r" cx="503.9" cy="237.4" r="2.35" style="--d:42"/><circle class="r" cx="380.0" cy="243.3" r="2.35" style="--d:43"/><circle class="r" cx="503.9" cy="243.3" r="2.35" style="--d:43"/><circle class="r" cx="385.9" cy="249.2" r="2.35" style="--d:44"/><circle class="r" cx="503.9" cy="249.2" r="2.35" style="--d:44"/><circle class="r" cx="385.9" cy="255.1" r="2.35" style="--d:45"/><circle class="r" cx="503.9" cy="255.1" r="2.35" style="--d:45"/><circle class="r" cx="391.8" cy="261.0" r="2.35" style="--d:45"/><circle class="r" cx="498.0" cy="261.0" r="2.35" style="--d:46"/><circle class="r" cx="397.7" cy="266.9" r="2.35" style="--d:46"/><circle class="r" cx="492.1" cy="266.9" r="2.35" style="--d:47"/><circle class="r" cx="403.6" cy="272.8" r="2.35" style="--d:47"/><circle class="r" cx="486.2" cy="272.8" r="2.35" style="--d:48"/><circle class="r" cx="492.1" cy="272.8" r="2.35" style="--d:48"/><circle class="r" cx="409.5" cy="278.7" r="2.35" style="--d:49"/><circle class="r" cx="480.3" cy="278.7" r="2.35" style="--d:49"/><circle class="r" cx="415.4" cy="284.6" r="2.35" style="--d:49"/><circle class="r" cx="421.3" cy="284.6" r="2.35" style="--d:50"/><circle class="r" cx="427.2" cy="284.6" r="2.35" style="--d:50"/><circle class="r" cx="433.1" cy="284.6" r="2.35" style="--d:51"/><circle class="r" cx="439.0" cy="284.6" r="2.35" style="--d:51"/><circle class="r" cx="450.8" cy="284.6" r="2.35" style="--d:52"/><circle class="r" cx="456.7" cy="284.6" r="2.35" style="--d:52"/><circle class="r" cx="462.6" cy="284.6" r="2.35" style="--d:52"/><circle class="r" cx="468.5" cy="284.6" r="2.35" style="--d:53"/><circle class="r" cx="474.4" cy="284.6" r="2.35" style="--d:53"/><circle class="r" cx="439.0" cy="290.5" r="2.35" style="--d:54"/><circle class="r" cx="444.9" cy="290.5" r="2.35" style="--d:54"/><circle class="r" cx="450.8" cy="290.5" r="2.35" style="--d:55"/></svg></div>
+      </div>
+    </div>
   </section>
 
   <section class="rail pdx-rel" aria-labelledby="relTitle">
