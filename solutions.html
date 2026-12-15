@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>공공·교육 기관 · Dot Inc. (시안)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1215a">
+<link rel="stylesheet" href="assets/site.css?v=1215c">
 <style>
 /* 솔루션(공공·교육 기관) — TwelveLabs /solutions 짜임: 가는 세로선 틀 안 나뉜 첫 화면 → 화면 가득 영상 → 함께하는 곳 → 겹겹이 쌓이는 단계 카드 → 큰 숫자 셋 → 현장 사진 띠 + 이야기 → 마무리 띠.
    공용: 머리·전체 메뉴·바닥·로고 띠·마무리 띠·단추는 assets/site.css (메인과 같음). 여기는 이 페이지 짜임만. 내용은 dotincorp.com/ko/sales/b2g 문장. */
@@ -182,10 +182,10 @@ html[lang=en] .nums b{font-size:min(clamp(56px,6vw,96px),17cqi)}
       <p class="hint">팟캐스트를 구독하고 흥미로운 에피소드들을 만나보세요.</p>
       <form class="sub-form" novalidate>
         <label for="subEmail">이메일 주소</label>
-        <input id="subEmail" type="email" placeholder="이메일 주소*" autocomplete="email">
+        <input id="subEmail" type="email" placeholder="이메일 주소*" autocomplete="email" aria-describedby="subMsg">
         <button type="submit">구독하기</button>
       </form>
-      <p class="sub-msg" role="status"></p>
+      <p class="sub-msg" id="subMsg" role="status"></p>
       <div class="social" aria-label="소셜 채널">
         <a href="https://www.youtube.com/@DotIncorporation" target="_blank" rel="noopener" aria-label="유튜브"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-brand-youtube"/></svg></a>
         <a href="https://www.instagram.com/dot__inc" target="_blank" rel="noopener" aria-label="인스타그램"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-brand-instagram"/></svg></a>
@@ -215,8 +215,9 @@ html[lang=en] .nums b{font-size:min(clamp(56px,6vw,96px),17cqi)}
 </footer>
 <a href="#main" class="to-top" aria-label="맨 위로" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-arrow-up"/></svg></a>
 
-<script src="assets/site.js?v=1215b" defer></script>
+<script src="assets/site.js?v=1215c" defer></script>
 <script src="assets/footer.js?v=1208a" defer></script>
+<script src="assets/marquee.js?v=1215b" defer></script>
 <script src="assets/mega.js?v=1214a" defer></script>
 
 </body></html>

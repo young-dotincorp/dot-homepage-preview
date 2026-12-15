@@ -8,6 +8,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 FOOT_V = '1208a'
 PART = re.sub(r'^<!--.*?-->\s*', '', open('work/parts/footer.html', encoding='utf8').read()).strip()
 TAG = f'<script src="assets/footer.js?v={FOOT_V}" defer></script>'
+MQ = '<script src="assets/marquee.js?v=1215b" defer></script>'
 SECTION = {  # 페이지 → 큰 목록 갈래
     'products.html': 'products.html', 'dotpadx.html': 'products.html', 'dotcell.html': 'products.html', 'module.html': 'products.html', 'kiosk.html': 'products.html', 'nemonic.html': 'products.html',
     'software.html': 'software.html', 'tactileworlds.html': 'tactileworlds.html', 'solutions.html': 'solutions.html',
@@ -17,9 +18,9 @@ SECTION = {  # 페이지 → 큰 목록 갈래
 }
 INDEX_BIND = [
     ('<form class="sub-form" novalidate>', '<form class="sub-form" onSubmit="{{ onSub }}" noValidate="{{ yes }}">'),
-    ('<input id="subEmail" type="email" placeholder="이메일 주소*" autocomplete="email">',
-     '<input id="subEmail" ref="{{ subRef }}" type="email" placeholder="이메일 주소*" autoComplete="email">'),
-    ('<p class="sub-msg" role="status"></p>', '<p class="sub-msg" role="status">{{ subMsg }}</p>'),
+    ('<input id="subEmail" type="email" placeholder="이메일 주소*" autocomplete="email" aria-describedby="subMsg">',
+     '<input id="subEmail" ref="{{ subRef }}" type="email" placeholder="이메일 주소*" autoComplete="email" aria-describedby="subMsg">'),
+    ('<p class="sub-msg" id="subMsg" role="status"></p>', '<p class="sub-msg" id="subMsg" role="status">{{ subMsg }}</p>'),
 ]
 for f in sorted(glob.glob('*.html')):
     s = open(f, encoding='utf8').read(); o = s
@@ -47,5 +48,9 @@ for f in sorted(glob.glob('*.html')):
     else:
         i = s.rindex('</body>')
         s = s[:i].rstrip('\n') + '\n' + TAG + '\n' + s[i:]
+    # 로고 흐름(.marquee)이 있는 쪽만 멈춤 버튼 스크립트(assets/marquee.js · 12/15 M6)를 footer.js 바로 뒤에 한 번
+    s = re.sub(r'\n?<script src="assets/marquee\.js[^"]*" defer></script>', '', s)
+    if 'class="marquee"' in s:
+        s = s.replace(TAG, TAG + '\n' + MQ, 1)
     if s != o:
         open(f, 'w', encoding='utf8').write(s); print('footer', f)

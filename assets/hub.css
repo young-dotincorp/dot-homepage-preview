@@ -146,7 +146,7 @@
 /* ---------- <Pillars> 번호 셋 (careers 일하는 방식) ---------- */
 .pill3{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
 .pill3 li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:14px;align-content:start;padding-top:24px;border-top:1px solid rgba(14,17,19,.2)}
-.pill3 .no{font:500 13px/1 var(--f-mono);color:var(--dot);letter-spacing:.06em}
+.pill3 .no{font:500 13px/1 var(--f-mono);color:var(--dot-text);letter-spacing:.06em}
 .pill3 h3{margin:0;font:400 clamp(22px,1.9vw,30px)/1.2 var(--f-display);letter-spacing:-.015em;word-break:keep-all}
 .pill3 p{margin:0;color:var(--ink-2);word-break:keep-all;line-height:1.65}
 .pill3 .ph{margin-top:8px;aspect-ratio:4/3;border-radius:var(--r-card);overflow:hidden;background:#e4e2de}
@@ -533,7 +533,7 @@
 .pdx-notes{margin:0;padding-left:1.2em;color:var(--muted);font-size:14px;line-height:1.7}
 .pdx-ben-list{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
 .pdx-ben-list > li{display:flex;flex-direction:column;gap:12px;padding:28px 24px 30px;border-radius:var(--r-card,20px);background:#fff;box-shadow:0 0 0 1px rgba(14,17,19,.06)}
-.pdx-ben-list .no{font:500 13px/1 var(--f-mono);color:#f15b2b}
+.pdx-ben-list .no{font:500 13px/1 var(--f-mono);color:var(--dot-text)}
 .pdx-ben-list h3{margin:4px 0 0;font:500 clamp(18px,1.4vw,21px)/1.35 var(--f-body);word-break:keep-all}
 .pdx-ben-list ul{margin:0;padding-left:1.1em;color:var(--ink);font-size:15px;line-height:1.6}
 .pdx-ben-list p{margin:auto 0 0;padding-top:8px;color:var(--ink-2);font-size:15px;line-height:1.6;word-break:keep-all}

@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>디자인 기준 · Dot Inc. (시안)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1215a">
+<link rel="stylesheet" href="assets/site.css?v=1215c">
 <style>
 /* 디자인 기준 안내 페이지 — 이 페이지만의 보조 스타일(견본 칸·표). 부품 자체는 모두 site.css */
 :root{--g:var(--gut)}
@@ -186,10 +186,10 @@ a{color:inherit}
       <p class="hint">팟캐스트를 구독하고 흥미로운 에피소드들을 만나보세요.</p>
       <form class="sub-form" novalidate>
         <label for="subEmail">이메일 주소</label>
-        <input id="subEmail" type="email" placeholder="이메일 주소*" autocomplete="email">
+        <input id="subEmail" type="email" placeholder="이메일 주소*" autocomplete="email" aria-describedby="subMsg">
         <button type="submit">구독하기</button>
       </form>
-      <p class="sub-msg" role="status"></p>
+      <p class="sub-msg" id="subMsg" role="status"></p>
       <div class="social" aria-label="소셜 채널">
         <a href="https://www.youtube.com/@DotIncorporation" target="_blank" rel="noopener" aria-label="유튜브"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-brand-youtube"/></svg></a>
         <a href="https://www.instagram.com/dot__inc" target="_blank" rel="noopener" aria-label="인스타그램"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-brand-instagram"/></svg></a>
@@ -224,7 +224,7 @@ a{color:inherit}
 box.getAttribute('data-sw').split(' ').forEach(function(v){var val=cs.getPropertyValue(v).trim(),d=document.createElement('div'),i=document.createElement('i');i.style.background='var('+v+')';
 var b=document.createElement('b');b.textContent=v;var s=document.createElement('span');s.textContent=val.length>40?val.slice(0,40)+'…':val;d.append(i,b,s);box.appendChild(d);});})();
 </script>
-<script src="assets/site.js?v=1215b" defer></script>
+<script src="assets/site.js?v=1215c" defer></script>
 <script src="assets/footer.js?v=1208a" defer></script>
 <script src="assets/mega.js?v=1214a" defer></script>
 </body></html>

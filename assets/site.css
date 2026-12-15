@@ -1,7 +1,7 @@
 /* 공용 머리·바닥·맨 위로 — index.html 에서 그대로 뽑음(12/03). 두 페이지가 같은 모양을 쓰도록. React 때 컴포넌트·토큰으로 옮긴다. */
 @font-face { font-family: Pretendard; font-weight: 400; font-display: swap; src: url("Pretendard-Regular.subset.woff2") format("woff2"); }
 @font-face { font-family: Pretendard; font-weight: 600; font-display: swap; src: url("Pretendard-SemiBold.subset.woff2") format("woff2"); }
-:root { --paper: #f6f6f4; --white: #ffffff; --ink: #1d1d1f; --ink-2: #424245; --muted: #6e6e73; --faint: #c3c7ca; --night: #121618; --night-2: rgba(255,255,255,.05); --night-line: rgba(255,255,255,.12); --grad-deep: radial-gradient(120% 90% at 15% 0%,#3b454b 0%,#22292d 42%,#14181a 100%); --grad-band: linear-gradient(165deg,#2f383d 0%,#1c2225 48%,#121618 100%); --on-night: #f3f4f2; --on-night-2: #a1a1a6; --dot: #f15b2b; --f-display: 'Space Grotesk','Pretendard',system-ui,sans-serif; --f-body: 'Inter','Pretendard',system-ui,sans-serif; --f-mono: 'JetBrains Mono','Pretendard',ui-monospace,monospace; --r-frame: 28px; --r-card: 20px; color-scheme: light; }
+:root { --paper: #f6f6f4; --white: #ffffff; --ink: #1d1d1f; --ink-2: #424245; --muted: #6e6e73; --faint: #c3c7ca; --night: #121618; --night-2: rgba(255,255,255,.05); --night-line: rgba(255,255,255,.12); --grad-deep: radial-gradient(120% 90% at 15% 0%,#3b454b 0%,#22292d 42%,#14181a 100%); --grad-band: linear-gradient(165deg,#2f383d 0%,#1c2225 48%,#121618 100%); --on-night: #f3f4f2; --on-night-2: #a1a1a6; --dot: #f15b2b; --dot-text: #b8431a; --f-display: 'Space Grotesk','Pretendard',system-ui,sans-serif; --f-body: 'Inter','Pretendard',system-ui,sans-serif; --f-mono: 'JetBrains Mono','Pretendard',ui-monospace,monospace; --r-frame: 28px; --r-card: 20px; color-scheme: light; }
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 @media (min-width:861px){.wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
 @media (min-width:1200px){.wrap{padding-left:max(72px,env(safe-area-inset-left,0px));padding-right:max(72px,env(safe-area-inset-right,0px))}}
@@ -559,6 +559,14 @@ html[lang=en] .nums b{font-size:min(clamp(56px,6vw,96px),17cqi)}
 html .lined{border-left:0;padding-left:0}
 /* 본문 바로 가기(모든 쪽 · 12/15 Mergel M4) — 키보드 첫 Tab 에 보인다 */
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:200}.skip:focus{left:8px}
+/* 로고 흐름 멈춤 버튼(assets/marquee.js · 12/15 M6) */
+.marquee.paused .track{animation-play-state:paused}
+.mq-ctl{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:12px 0 0 auto;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:transparent;color:inherit;cursor:pointer}
+.mq-ctl:hover{background:color-mix(in srgb,currentColor 10%,transparent)}.mq-ctl:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* 구독 칸 레이블을 보이게(12/15 Mergel M8 — placeholder 만으로는 입력하면 이름이 사라짐) · 오류 칸 표시 */
+.sub-form{position:relative;margin-top:44px}
+.sub-form label{position:absolute;left:4px;top:-25px;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap;font:500 13px/1.2 var(--f-body);color:var(--ink-2)}
+.sub-form:has(input[aria-invalid="true"]){box-shadow:0 0 0 2px #b42318}
 /* ▼ 페이지 공통 바탕(<body class="pb"> 페이지만) — 생성됨: 원본 work/page-base.css 를 고치고 python3 work/sync-all.py 를 돌린다. 여기서 고치지 않는다. */
 /* 페이지 공통 바탕 — 모든 시안 페이지 <style> 맨 앞에 넣음(build-*.py). solutions.html · tactileworlds 와 같은 값.
    assets/site.css 가 머리·바닥·.rail·.split·.chip-o·.obtn·.btn·.idx·.tile·.up·글자 효과·마무리 띠(.end)를 맡고, 여기는 바탕·변수·공통 작은 부품만. */

@@ -4,7 +4,7 @@
 <title>Dot 홈페이지 리뉴얼 · 시안 A+C (1차 취합)</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1215a">
+<link rel="stylesheet" href="assets/site.css?v=1215c">
 <style>
 
 /* Layout: twelvelabs식 — 둥근 프레임 안 영상 히어로 + 핀 격자 오버레이, 가운데 큰 문장(단어별 리빌), 세로 카드 3장, 어두운 탭 섹션(실제 핀 변환 데모), 큰 수치, 어두운 CTA */
@@ -162,7 +162,7 @@ img,video,canvas{max-width:100%;display:block}
 
 
 .sub-form{display:flex;align-items:center;gap:8px;max-width:460px;background:var(--white);border-radius:999px;padding:6px 6px 6px 22px}
-.sub-form label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sub-form{position:relative;margin-top:44px}.sub-form label{position:absolute;left:4px;top:-25px;white-space:nowrap;font:500 13px/1.2 var(--f-body);color:var(--ink-2)}.sub-form:has(input[aria-invalid="true"]){box-shadow:0 0 0 2px #b42318}
 .sub-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 15px var(--f-body);color:var(--ink);height:44px}
 .sub-form input::placeholder{color:#6b7175}
 .sub-form button{height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--white);font:500 15px var(--f-body);cursor:pointer}
@@ -417,7 +417,7 @@ img,video,canvas{max-width:100%;display:block}
 .trust-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;border-top:1px solid rgba(14,17,19,.14);padding-top:28px}
 .trust-head h2{margin:0;font:400 clamp(22px,2vw,28px)/1.2 var(--f-display)}
 .trust-head p{margin:0;font-size:14px;color:var(--muted)}
-.trust-head em{font-style:normal;color:#b5521f}
+.trust-head em{font-style:normal;color:#9e4418}
 .marquee{position:relative;display:flex;overflow:hidden;margin-top:28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{list-style:none;margin:0;padding:0 8px 0 0;display:flex;gap:8px;flex:none;animation:slide 40s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
@@ -790,7 +790,7 @@ html,body{background:#d9dcdf}
 .lab{padding-block:clamp(96px,11vw,150px) clamp(72px,8vw,112px)}
 .lab-in{max-width:1408px;margin:0 auto}
 .lab-head{display:flex;flex-direction:column;gap:16px;max-width:880px;margin-bottom:clamp(36px,4vw,56px)}
-.lab-head .eyebrow{color:#b5521f}
+.lab-head .eyebrow{color:#9e4418}
 .lab-head h2{margin:0;font:400 clamp(34px,4.4vw,60px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all}
 .lab-head h2 .gt{color:transparent;background:linear-gradient(90deg,#f77745 0%,#b462f3 100%);-webkit-background-clip:text;background-clip:text}
 .lab-head p{margin:0;max-width:600px;color:var(--muted);font-size:17px;line-height:1.6;word-break:keep-all}
@@ -803,7 +803,7 @@ html,body{background:#d9dcdf}
 .lab-nav button:focus-visible,.lab-pill:focus-visible,.lab-seg button:focus-visible{outline:2px solid #f15b2b;outline-offset:2px}
 .lab-col{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .lab-seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:rgba(14,17,19,.07);isolation:isolate}
-.lab-seg button{all:unset;cursor:pointer;padding:10px 20px;font:500 14px/1 var(--f-body);color:var(--muted);text-align:center;transition:color .3s ease}
+.lab-seg button{all:unset;cursor:pointer;padding:10px 20px;font:500 14px/1 var(--f-body);color:var(--ink-2);text-align:center;transition:color .3s ease}
 .lab-seg button[aria-pressed="true"]{color:var(--ink)}
 .lab-seg i{position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(14,17,19,.12);transition:transform .5s cubic-bezier(.32,.72,0,1)}
 .lab-seg i.h{transform:translateX(100%)}
@@ -817,7 +817,7 @@ html,body{background:#d9dcdf}
 .lab-list li.on .lab-d{display:block;padding:24px 28px;border-radius:28px;background:rgba(14,17,19,.06);max-width:440px;animation:labd .6s cubic-bezier(.32,.72,0,1) both}
 .lab-d p{margin:0;font-size:16px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
 .lab-d b{color:var(--ink);font-weight:600}
-.lab-d small{display:inline-block;margin-top:12px;font:500 12px/1 var(--f-mono);letter-spacing:.06em;color:#b5521f}
+.lab-d small{display:inline-block;margin-top:12px;font:500 12px/1 var(--f-mono);letter-spacing:.06em;color:#9e4418}
 @keyframes labd{from{opacity:0;transform:scale(.96);transform-origin:left center}to{opacity:1;transform:none}}
 .lab-stage{position:relative;margin:16px 16px 16px 0;border-radius:26px;overflow:hidden;background:#0b0c0d;isolation:isolate}
 .lab-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);filter:blur(6px);transition:opacity .9s ease,transform 1.6s cubic-bezier(.32,.72,0,1),filter .9s ease}
@@ -854,7 +854,7 @@ html,body{background:#d9dcdf}
 .aw-list svg{color:#d9772f}
 .aw-list b{font:600 16px/1.35 var(--f-body);word-break:keep-all}
 .aw-list small{font-size:13px;color:var(--muted);line-height:1.45;word-break:keep-all}
-.aw-list em{font-style:normal;font:500 12px/1 var(--f-mono);letter-spacing:.06em;color:#b5521f}
+.aw-list em{font-style:normal;font:500 12px/1 var(--f-mono);letter-spacing:.06em;color:#9e4418}
 @media (min-width:861px) and (max-width:1280px){.aw-list li.feat{flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}.aw-list li.feat b{font-size:20px}}
 .aw-list li.feat > div{min-width:0}
 @media (max-width:860px){.aw-list{grid-template-columns:1fr 1fr}.aw-list li.feat{grid-column:1/-1;grid-row:auto}}
@@ -1001,7 +1001,7 @@ html,body{background:#d9dcdf}
   .lab-mc{position:relative;min-height:112px;padding:18px 20px 16px;border-radius:26px;background:rgba(236,237,239,.78);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 18px 40px -22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6)}
   .lab-mc p{margin:0;font-size:15px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
   .lab-mc b{color:var(--ink);font-weight:600}
-  .lab-mi{display:block;margin-top:10px;font:500 11px/1 var(--f-mono);letter-spacing:.08em;color:#b5521f}
+  .lab-mi{display:block;margin-top:10px;font:500 11px/1 var(--f-mono);letter-spacing:.08em;color:#9e4418}
   .lab-mc.a0{animation:mcA .5s cubic-bezier(.32,.72,0,1) both}.lab-mc.a1{animation:mcB .5s cubic-bezier(.32,.72,0,1) both}
   .lab-arr{all:unset;box-sizing:border-box;position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:rgba(236,237,239,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 6px 18px -8px rgba(0,0,0,.35);transition:transform .2s ease,background-color .2s}
   .lab-arr:active{transform:scale(.94)}
@@ -1362,7 +1362,7 @@ html,body{background:#d9dcdf}
 </section>
 
 <section class="film wrap" id="film" aria-labelledby="filmTitle">
-  <a class="film-card" href="https://www.youtube.com/watch?v=AIa1qePwog8" onClick="{{ openFilm }}" aria-haspopup="dialog" aria-label="Dot Pad X 영상 재생">
+  <a class="film-card" href="https://www.youtube.com/watch?v=AIa1qePwog8" onClick="{{ openFilm }}" aria-haspopup="dialog" aria-label="눈을 감고, 처음 만나는 순간 — Dot Pad X 영상 재생">
     <img src="assets/eyes.webp" alt="" class="film-img">
     <span class="film-shade" aria-hidden="true"></span>
     <span class="film-copy">
@@ -1550,14 +1550,14 @@ html,body{background:#d9dcdf}
     </div>
     <div class="lab-box">
       <div class="lab-side">
-        <div class="lab-nav"><button type="button" onClick="{{ rbUp }}" aria-label="이전 항목" aria-disabled="{{ rbUpOff }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-up"/></svg></button><button type="button" onClick="{{ rbDn }}" aria-label="다음 항목" aria-disabled="{{ rbDnOff }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button></div>
+        <div class="lab-nav"><button type="button" onClick="{{ rbUp }}" aria-label="이전 연구" aria-disabled="{{ rbUpOff }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-up"/></svg></button><button type="button" onClick="{{ rbDn }}" aria-label="다음 연구" aria-disabled="{{ rbDnOff }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button></div>
         <div class="lab-col">
           <div class="lab-seg" role="group" aria-label="연구 분야"><button type="button" onClick="{{ rbR }}" aria-pressed="{{ rbIsR }}">로보틱스</button><button type="button" onClick="{{ rbH }}" aria-pressed="{{ rbIsH }}">햅틱</button></div>
           <sc-if value="{{ rbIsR }}" hint-placeholder-val="{{ true }}"><ul class="lab-list"><li class="{{ rbc0 }}"><button type="button" class="lab-pill" onClick="{{ rbGo0 }}" aria-expanded="{{ rbx0 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-circle-plus"/></svg><span>닷 액추에이터</span></button><div class="lab-d"><p><b>닷 액추에이터.</b> 초박형 점자 액추에이터를 촘촘히 배열해, 물체 표면의 굴곡을 읽고 그 모양 그대로 쥐는 면을 만듭니다.</p><small>핵심 기술</small></div></li><li class="{{ rbc1 }}"><button type="button" class="lab-pill" onClick="{{ rbGo1 }}" aria-expanded="{{ rbx1 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-circle-plus"/></svg><span>로봇 손가락</span></button><div class="lab-d"><p><b>로봇 손가락.</b> 액추에이터와 엣지 AI를 손가락 끝에 담았습니다. 부드러움과 힘을 함께 갖춘 안정적인 그립을 만듭니다.</p><small>휴머노이드 손끝</small></div></li><li class="{{ rbc2 }}"><button type="button" class="lab-pill" onClick="{{ rbGo2 }}" aria-expanded="{{ rbx2 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-circle-plus"/></svg><span>로봇 셀</span></button><div class="lab-d"><p><b>로봇 셀.</b> 닷패드 핀을 움직이는 바로 그 셀입니다. 손끝만 한 크기에 구동부를 모두 담아 어디에나 들어갑니다.</p><small>손끝만 한 구동부</small></div></li><li class="{{ rbc3 }}"><button type="button" class="lab-pill" onClick="{{ rbGo3 }}" aria-expanded="{{ rbx3 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-circle-plus"/></svg><span>무전력 유지</span></button><div class="lab-d"><p><b>무전력 유지.</b> 전원을 끊어도 핀이 그 자리를 지킵니다. 쥔 상태를 유지하는 데 전력이 들지 않습니다.</p><small>전원 없이 유지</small></div></li></ul></sc-if>
           <sc-if value="{{ rbIsH }}" hint-placeholder-val="{{ false }}"><ul class="lab-list"><li class="{{ rbc4 }}"><button type="button" class="lab-pill" onClick="{{ rbGo4 }}" aria-expanded="{{ rbx4 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-circle-plus"/></svg><span>햅틱 장갑</span></button><div class="lab-d"><p><b>햅틱 장갑.</b> 가상 공간의 질감·형태·움직임을 손끝에 전합니다. VR, 원격 로봇 제어, 접근성 기기에 쓰입니다.</p><small>VR · 원격 제어</small></div></li><li class="{{ rbc5 }}"><button type="button" class="lab-pill" onClick="{{ rbGo5 }}" aria-expanded="{{ rbx5 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-circle-plus"/></svg><span>서비스 로봇</span></button><div class="lab-d"><p><b>서비스 로봇.</b> 보고 듣는 것 너머의 정보를 촉각으로 건넵니다. 집, 공공장소, 교육·의료 현장을 위해 설계했습니다.</p><small>촉각으로 소통하는 로봇</small></div></li><li class="{{ rbc6 }}"><button type="button" class="lab-pill" onClick="{{ rbGo6 }}" aria-expanded="{{ rbx6 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-circle-plus"/></svg><span>두피 케어 헬멧</span></button><div class="lab-d"><p><b>두피 케어 헬멧.</b> 점자 액추에이터의 섬세한 진동과 LED 광 케어를 하나로 묶었습니다. 눈을 감고도 느껴지는 경험입니다.</p><small>두피 케어 헬멧</small></div></li><li class="{{ rbc7 }}"><button type="button" class="lab-pill" onClick="{{ rbGo7 }}" aria-expanded="{{ rbx7 }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-circle-plus"/></svg><span>닷 햅틱 연구소</span></button><div class="lab-d"><p><b>닷 햅틱 연구소.</b> 점자 디스플레이 기술에서 출발해, 손으로 느끼는 정보의 새로운 가능성을 산업과 함께 연구합니다.</p><small>연구</small></div></li></ul></sc-if>
         </div>
       </div>
-      <div class="lab-stage" aria-hidden="true"><video class="lab-img lab-vid lab-fit {{ rbi0 }}" src="assets/rb-actuator-tip.mp4" poster="assets/rb-actuator-tip.jpg" muted loop playsinline preload="none" aria-label="닷 액추에이터 — 손끝에 촘촘히 배열된 핀"></video><video class="lab-img lab-vid {{ rbi1 }}" src="assets/rb-hand.mp4" poster="assets/rb-hand.jpg" muted loop playsinline preload="none" style="object-position:50% 50%" aria-label="로봇 손가락 — 로봇 손이 펼쳐지며 햅틱 피부를 입은 손으로"></video><img class="lab-img {{ rbi2 }}" src="assets/rb-cell-v4.webp" alt="로봇 셀" style="object-position:50% 45%" loading="lazy"><img class="lab-img {{ rbi3 }}" src="assets/rb-actuator2-v3.webp" alt="무전력 유지" style="object-position:62% 50%" loading="lazy"><img class="lab-img {{ rbi4 }}" src="assets/rb-gloves-v3.webp" alt="햅틱 장갑" style="object-position:45% 80%" loading="lazy"><img class="lab-img {{ rbi5 }}" src="assets/rb-robot-v3.webp" alt="서비스 로봇" style="object-position:50% 60%" loading="lazy"><img class="lab-img {{ rbi6 }}" src="assets/rb-helmet-v3.webp" alt="두피 케어 헬멧" style="object-position:50% 50%" loading="lazy"><img class="lab-img {{ rbi7 }}" src="assets/rb-lab-v4.webp" alt="닷 햅틱 연구소" style="object-position:50% 55%" loading="lazy"><span class="lab-cap"><span class="{{ rbi0 }}">닷 액추에이터</span><span class="{{ rbi1 }}">로봇 손가락</span><span class="{{ rbi2 }}">로봇 셀</span><span class="{{ rbi3 }}">무전력 유지</span><span class="{{ rbi4 }}">햅틱 장갑</span><span class="{{ rbi5 }}">서비스 로봇</span><span class="{{ rbi6 }}">두피 케어 헬멧</span><span class="{{ rbi7 }}">닷 햅틱 연구소</span></span></div><div class="lab-m"><button type="button" class="lab-arr l" onClick="{{ rbPrev }}" aria-label="이전 항목"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-left"/></svg></button><div class="lab-mc {{ rbAnim }}" aria-live="polite"><p><b>{{ rbT }}.</b> {{ rbD }}</p><span class="lab-mi">{{ rbN }}</span></div><button type="button" class="lab-arr r" onClick="{{ rbNext }}" aria-label="다음 항목"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-right"/></svg></button></div>
+      <div class="lab-stage" aria-hidden="true"><video class="lab-img lab-vid lab-fit {{ rbi0 }}" src="assets/rb-actuator-tip.mp4" poster="assets/rb-actuator-tip.jpg" muted loop playsinline preload="none" aria-label="닷 액추에이터 — 손끝에 촘촘히 배열된 핀"></video><video class="lab-img lab-vid {{ rbi1 }}" src="assets/rb-hand.mp4" poster="assets/rb-hand.jpg" muted loop playsinline preload="none" style="object-position:50% 50%" aria-label="로봇 손가락 — 로봇 손이 펼쳐지며 햅틱 피부를 입은 손으로"></video><img class="lab-img {{ rbi2 }}" src="assets/rb-cell-v4.webp" alt="로봇 셀" style="object-position:50% 45%" loading="lazy"><img class="lab-img {{ rbi3 }}" src="assets/rb-actuator2-v3.webp" alt="무전력 유지" style="object-position:62% 50%" loading="lazy"><img class="lab-img {{ rbi4 }}" src="assets/rb-gloves-v3.webp" alt="햅틱 장갑" style="object-position:45% 80%" loading="lazy"><img class="lab-img {{ rbi5 }}" src="assets/rb-robot-v3.webp" alt="서비스 로봇" style="object-position:50% 60%" loading="lazy"><img class="lab-img {{ rbi6 }}" src="assets/rb-helmet-v3.webp" alt="두피 케어 헬멧" style="object-position:50% 50%" loading="lazy"><img class="lab-img {{ rbi7 }}" src="assets/rb-lab-v4.webp" alt="닷 햅틱 연구소" style="object-position:50% 55%" loading="lazy"><span class="lab-cap"><span class="{{ rbi0 }}">닷 액추에이터</span><span class="{{ rbi1 }}">로봇 손가락</span><span class="{{ rbi2 }}">로봇 셀</span><span class="{{ rbi3 }}">무전력 유지</span><span class="{{ rbi4 }}">햅틱 장갑</span><span class="{{ rbi5 }}">서비스 로봇</span><span class="{{ rbi6 }}">두피 케어 헬멧</span><span class="{{ rbi7 }}">닷 햅틱 연구소</span></span></div><div class="lab-m"><button type="button" class="lab-arr l" onClick="{{ rbPrev }}" aria-label="이전 연구"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-left"/></svg></button><div class="lab-mc {{ rbAnim }}" aria-live="polite"><p><b>{{ rbT }}.</b> {{ rbD }}</p><span class="lab-mi">{{ rbN }}</span></div><button type="button" class="lab-arr r" onClick="{{ rbNext }}" aria-label="다음 연구"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-right"/></svg></button></div>
     </div>
     <div class="lab-foot">
       <ul class="lab-apps" aria-label="적용 분야"><li>스마트 물류</li><li>식품 · 농업</li><li>우주 · 극한 환경</li><li>가정용 휴머노이드</li></ul>
@@ -1639,10 +1639,10 @@ html,body{background:#d9dcdf}
       <p class="hint">팟캐스트를 구독하고 흥미로운 에피소드들을 만나보세요.</p>
       <form class="sub-form" onSubmit="{{ onSub }}" noValidate="{{ yes }}">
         <label for="subEmail">이메일 주소</label>
-        <input id="subEmail" ref="{{ subRef }}" type="email" placeholder="이메일 주소*" autoComplete="email">
+        <input id="subEmail" ref="{{ subRef }}" type="email" placeholder="이메일 주소*" autoComplete="email" aria-describedby="subMsg">
         <button type="submit">구독하기</button>
       </form>
-      <p class="sub-msg" role="status">{{ subMsg }}</p>
+      <p class="sub-msg" id="subMsg" role="status">{{ subMsg }}</p>
       <div class="social" aria-label="소셜 채널">
         <a href="https://www.youtube.com/@DotIncorporation" target="_blank" rel="noopener" aria-label="유튜브"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-brand-youtube"/></svg></a>
         <a href="https://www.instagram.com/dot__inc" target="_blank" rel="noopener" aria-label="인스타그램"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-brand-instagram"/></svg></a>
@@ -1865,8 +1865,8 @@ this.onUpload = function (e) {
 this.onSub = function (e) {
   e.preventDefault();
   var v = self.subEl ? self.subEl.value : '';
-  if (!v || (self.subEl && !self.subEl.checkValidity())) { self.setState({ subMsg: T('이메일 주소를 확인해 주세요. 예: name@example.com') }); if (self.subEl) self.subEl.focus(); return; }
-  self.setState({ subMsg: T('시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.') });
+  if (!v || (self.subEl && !self.subEl.checkValidity())) { if (self.subEl) self.subEl.setAttribute('aria-invalid', 'true'); self.setState({ subMsg: T('이메일 주소를 확인해 주세요. 예: name@example.com') }); if (self.subEl) self.subEl.focus(); return; }
+  if (self.subEl) self.subEl.removeAttribute('aria-invalid'); self.setState({ subMsg: T('시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.') });
 };
 document.addEventListener('focusin', function (e) { if (self.state.hdrHidden && e.target && e.target.closest && e.target.closest('.fhead')) self.setState({ hdrHidden: false }); });
 this.onScroll = function () {
@@ -2099,4 +2099,5 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
 </script>
 <script src="assets/mega.js?v=1214a" defer></script>
 <script src="assets/footer.js?v=1208a" defer></script>
+<script src="assets/marquee.js?v=1215b" defer></script>
 </body></html>
