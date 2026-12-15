@@ -3,6 +3,6 @@
 #   python3 work/sync-all.py
 import subprocess, sys, os
 here = os.path.dirname(os.path.abspath(__file__))
-for name in ('link-contact.py', 'link-old.py', 'sync-header.py', 'sync-footer.py', 'sync-css.py', 'sync-icons.py', 'sync-arrows.py', 'i18n_extract.py', 'ui_extract.py'):
+for name in ('link-contact.py', 'link-old.py', 'sync-header.py', 'sync-footer.py', 'sync-css.py', 'sync-icons.py', 'sync-arrows.py', 'sync-related.py', 'i18n_extract.py', 'ui_extract.py'):
     print('▶', name)
     subprocess.run([sys.executable, os.path.join(here, name)], check=True)

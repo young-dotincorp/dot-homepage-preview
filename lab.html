@@ -106,15 +106,35 @@
 .prd-en{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .prd-body h3{margin:0;font:400 clamp(24px,2vw,32px)/1.15 var(--f-display);letter-spacing:-.015em;word-break:keep-all}
 .prd-d{color:var(--ink-2);word-break:keep-all;line-height:1.6}
-.prd-spec{list-style:none;margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;font:500 14px/1.4 var(--f-body);color:var(--ink)}
+.prd-d{margin-bottom:14px}
+.prd-spec{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font:500 14px/1.4 var(--f-body);color:var(--ink);min-width:0}
 .prd-spec li{position:relative;padding-left:12px}
 .prd-spec li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;border-radius:50%;background:var(--dot)}
-.prd-foot{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:flex-end}
+/* 카드 아래 한 줄: 왼쪽 주요 연구 · 오른쪽 자세히 보기 — 제품 목록 카드 아래 줄(쓰임새 · 자세히 보기)과 같은 짜임 */
+.prd-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 24px}
+.prd-foot .go{justify-self:end}
 .prd .go{display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
 .prd .go svg{width:16px;height:16px;transition:transform .3s var(--ease-out)}
 .prd-a:hover .go svg{transform:translateY(3px)}
-@media (max-width:640px){.prd-list{grid-template-columns:1fr}}
+@media (max-width:640px){.prd-list{grid-template-columns:1fr}.prd-foot{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.prd-media img,.prd .go svg{transition:none}}
+/* 핵심 기술 4 · 적용 분야 4 — 번호 + 이름 + 설명 줄(제품 쪽 활용 사례 .ill-list 와 같은 글자 체계, 그림 대신 위 선) */
+.lb-sec{border-top:1px solid var(--line);padding-bottom:clamp(72px,11vh,128px)}
+.lb-sec .ill-head{padding-top:clamp(72px,11vh,128px);padding-bottom:clamp(40px,6vh,64px)}
+.lb-sec .ill-head h2{margin:18px 0 0;font:400 clamp(30px,3.4vw,52px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.lb-sec .ill-head .r{align-self:end;max-width:520px}
+.lb-sec .ill-head .r p{margin:0;color:var(--ink-2);word-break:keep-all}
+.lb-steps{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.lb-steps li{border-top:2px solid var(--ink);padding-top:20px}
+.lb-steps .k{display:block;font:500 13px/1 var(--f-mono,var(--f-body));letter-spacing:.08em;color:var(--muted)}
+.lb-steps h3{margin:14px 0 8px;font:400 clamp(22px,1.9vw,28px)/1.2 var(--f-display);letter-spacing:-.01em;word-break:keep-all}
+.lb-steps p{margin:0;max-width:34ch;color:var(--ink-2);word-break:keep-all}
+@media (max-width:1080px){.lb-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(32px,5vh,48px)}}
+@media (max-width:640px){.lb-steps{grid-template-columns:1fr}}
+/* 포용적 모션 기술 — 큰 문장 하나 + 설명(회사 소개 선언 문구와 같은 무게) */
+.lb-inc{border-top:1px solid var(--line);padding:clamp(72px,11vh,128px) var(--g)}
+.lb-inc h2{margin:18px 0 0;max-width:24ch;font:400 clamp(30px,3.6vw,56px)/1.18 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.lb-inc p{margin:28px 0 0;max-width:62ch;color:var(--ink-2);word-break:keep-all}
 /* 연구 8가지 — 첫 화면에 있던 탐색 상자 그대로. 위 카드와 줄 맞춤(--g) */
 .lab{border-top:1px solid var(--line);padding:clamp(72px,11vh,128px) var(--g);overflow-x:clip}
 .lab .lab-top{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:clamp(28px,4vh,44px)}
@@ -130,7 +150,7 @@
 .sol-end .end p{max-width:46ch}
 @media (max-width:860px){.sol-end .end .copy{min-height:520px;max-width:none;padding-top:72px;padding-bottom:72px}.sol-end .end .end-shade{background:linear-gradient(180deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,.9) 60%)}}
 @media (max-width:640px){.lb-hero .pd-film-shade{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78) 100%)}.lb-hero > img{object-position:58% 50%}}
-</style><link rel="stylesheet" href="assets/product.css?v=1215a"></head>
+</style><link rel="stylesheet" href="assets/product.css?v=1215b"></head>
 <body class="pb">
 <a class="skip" href="#main">본문 바로 가기</a>
 <header class="fhead" id="top">
@@ -174,7 +194,7 @@
   <!-- 두 연구소 한눈에 — 머리는 첫 화면 연구소 구역 문장, 카드는 제품 목록 카드 문장. 카드를 누르면 아래 상자에서 그 묶음이 열린다 -->
   <section class="rail lb-two" aria-labelledby="twoTitle">
     <div class="split ill-head">
-      <div><span class="eyebrow">닷 기술 · 로봇 액추에이터 연구소</span><h2 id="twoTitle" class="hrv hrv-auto"><span class="hw" style="--i:0">점자를</span> <span class="hw" style="--i:1">움직이던</span> <span class="hw" style="--i:2">기술로,</span> <span class="hw fx-grad" style="--i:3">로봇의 손끝을</span> <span class="hw" style="--i:4">만듭니다.</span></h2></div>
+      <div><span class="eyebrow">닷 기술 · 로봇 액추에이터 연구소</span><h2 id="twoTitle" data-words>점자를 움직이던 기술로, <em>로봇의 손끝을</em> 만듭니다.</h2></div>
       <div class="r lined"><p>닷패드의 핀을 움직이는 초소형 액추에이터가, 이제 로봇의 손과 촉각 기기로 넓어집니다.</p></div>
     </div>
     <ul class="prd-list">
@@ -182,11 +202,10 @@
         <a class="prd-a" href="#explore" data-lab="r">
           <span class="prd-media"><img src="assets/rb-actuator-tip.jpg" alt="로봇 손가락 끝에 촘촘히 박힌 닷 액추에이터." loading="lazy" decoding="async" style="object-position:50% 50%"></span>
           <span class="prd-body">
-            <span class="prd-en">Robotics Actuator Lab</span>
+            <span class="prd-en">Robotics · 4</span>
             <h3>로보틱스 액추에이터 랩</h3>
             <span class="prd-d">닷은 정밀 액추에이터 기술로 로봇의 손과 촉각 인터페이스를 만듭니다.</span>
-            <ul class="prd-spec" aria-label="로보틱스 액추에이터 랩 주요 사양"><li>Fingertip Actuation</li><li>전력 없이 그립 유지</li></ul>
-            <span class="prd-foot"><span class="go">자세히 보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-down"/></svg></span></span>
+            <span class="prd-foot"><ul class="prd-spec" aria-label="로보틱스 액추에이터 랩 주요 사양"><li>Fingertip Actuation</li><li>전력 없이 그립 유지</li></ul><span class="go">자세히 보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-down"/></svg></span></span>
           </span>
         </a>
       </li>
@@ -194,15 +213,28 @@
         <a class="prd-a" href="#explore" data-lab="h">
           <span class="prd-media"><img src="assets/rb-gloves-v3.webp" alt="손등과 손가락에 액추에이터가 달린 햅틱 글러브." loading="lazy" decoding="async" style="object-position:45% 70%"></span>
           <span class="prd-body">
-            <span class="prd-en">Dot Haptics Lab</span>
+            <span class="prd-en">Haptics · 4</span>
             <h3>닷 햅틱스 랩</h3>
             <span class="prd-d">햅틱 기술의 새로운 가능성을 탐구하는 연구 센터입니다. 점자 액추에이터로 촉각 경험의 미래를 설계합니다.</span>
-            <ul class="prd-spec" aria-label="닷 햅틱스 랩 주요 사양"><li>두피 케어 헬멧</li><li>햅틱 글러브</li><li>햅틱 핑거팁</li><li>서비스 로봇</li></ul>
-            <span class="prd-foot"><span class="go">자세히 보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-down"/></svg></span></span>
+            <span class="prd-foot"><ul class="prd-spec" aria-label="닷 햅틱스 랩 주요 사양"><li>두피 케어 헬멧</li><li>햅틱 글러브</li><li>햅틱 핑거팁</li><li>서비스 로봇</li></ul><span class="go">자세히 보기 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-down"/></svg></span></span>
           </span>
         </a>
       </li>
     </ul>
+  </section>
+
+  <!-- 로봇 손의 네 가지 핵심 기술 — dotincorp.com/ko/product/robotics 둘째 구역 문장 그대로 -->
+  <section class="rail lb-sec" aria-labelledby="coreTitle">
+    <div class="split ill-head">
+      <div><span class="chip-o">Core technology · 4</span><h2 id="coreTitle" data-words>로봇 손은 네 가지 핵심 기술로 구성됩니다.</h2></div>
+      <div class="r lined"><p>이러한 요소들은 물체를 안정적으로 파지하고 정밀하게 조작하기 위해 유기적으로 결합됩니다. 닷의 Fingertip Actuation 기술은 손가락 단위의 정밀 제어를 구현하여, 복잡한 환경에서도 섬세한 조작과 안정적인 그립을 가능하게 합니다.</p></div>
+    </div>
+    <ol class="lb-steps">
+      <li class="up"><span class="k">01 · Actuation</span><h3>정밀 액추에이션</h3></li>
+      <li class="up"><span class="k">02 · Transmission</span><h3>구동 전달 메커니즘</h3></li>
+      <li class="up"><span class="k">03 · Sensing</span><h3>센싱</h3></li>
+      <li class="up"><span class="k">04 · Control</span><h3>제어</h3></li>
+    </ol>
   </section>
 
   <!-- 연구 8가지 — 첫 화면에 있던 탐색 상자(로보틱스 4 · 햅틱 4) -->
@@ -220,19 +252,41 @@
       </div>
       <div class="lab-stage" aria-hidden="true"><video class="lab-img lab-vid lab-fit on" src="assets/rb-actuator-tip.mp4" poster="assets/rb-actuator-tip.jpg" muted loop playsinline preload="none" aria-label="닷 액추에이터 — 손끝에 촘촘히 배열된 핀"></video><video class="lab-img lab-vid" src="assets/rb-hand.mp4" poster="assets/rb-hand.jpg" muted loop playsinline preload="none" style="object-position:50% 50%" aria-label="로봇 손가락 — 로봇 손이 펼쳐지며 햅틱 피부를 입은 손으로"></video><img class="lab-img" src="assets/rb-cell-v4.webp" alt="로봇 셀" style="object-position:50% 45%" loading="lazy"><img class="lab-img" src="assets/rb-actuator2-v3.webp" alt="무전력 유지" style="object-position:62% 50%" loading="lazy"><img class="lab-img" src="assets/rb-gloves-v3.webp" alt="햅틱 장갑" style="object-position:45% 80%" loading="lazy"><img class="lab-img" src="assets/rb-robot-v3.webp" alt="서비스 로봇" style="object-position:50% 60%" loading="lazy"><img class="lab-img" src="assets/rb-helmet-v3.webp" alt="두피 케어 헬멧" style="object-position:50% 50%" loading="lazy"><img class="lab-img" src="assets/rb-lab-v4.webp" alt="닷 햅틱 연구소" style="object-position:50% 55%" loading="lazy"><span class="lab-cap"><span class="on">닷 액추에이터</span><span class="">로봇 손가락</span><span class="">로봇 셀</span><span class="">무전력 유지</span><span class="">햅틱 장갑</span><span class="">서비스 로봇</span><span class="">두피 케어 헬멧</span><span class="">닷 햅틱 연구소</span></span></div><div class="lab-m"><button type="button" class="lab-arr l" aria-label="이전 연구"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-left"/></svg></button><div class="lab-mc a0" aria-live="polite"><p><b>닷 액추에이터.</b> 초박형 점자 액추에이터를 촘촘히 배열해, 물체 표면의 굴곡을 읽고 그 모양 그대로 쥐는 면을 만듭니다.</p><span class="lab-mi">로보틱스 · 1 / 4</span></div><button type="button" class="lab-arr r" aria-label="다음 연구"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-right"/></svg></button></div>
     </div>
-      <div class="lab-foot">
-        <ul class="lab-apps" aria-label="적용 분야"><li>스마트 물류</li><li>식품 · 농업</li><li>우주 · 극한 환경</li><li>가정용 휴머노이드</li></ul>
-        <div class="lab-cta"><a class="btn btn-line" href="dotcell.html">닷 셀 자세히 보기</a></div>
-      </div>
     </div>
+  </section>
+
+  <!-- 적용 분야 — 첫 화면에서는 이름 칩 4개뿐이던 것을 설명과 함께 -->
+  <section class="rail lb-sec" aria-labelledby="appTitle">
+    <div class="split ill-head">
+      <div><span class="chip-o">Applications · 4</span><h2 id="appTitle" data-words>적용 분야</h2></div>
+      <div class="r lined"><p>학습되지 않은 비정형 사물도 즉각적으로 조작합니다.</p></div>
+    </div>
+    <ol class="lb-steps">
+      <li class="up"><span class="k">01</span><h3>스마트 물류</h3><p>얇은 비닐부터 울퉁불퉁한 상자까지 형태와 상관없이 바로 잡습니다.</p></li>
+      <li class="up"><span class="k">02</span><h3>식품 · 농업</h3><p>상처 나기 쉬운 식재료도 파손 없이 부드럽고 단단하게 다룹니다.</p></li>
+      <li class="up"><span class="k">03</span><h3>우주 · 극한 환경</h3><p>연산력과 전력이 극도로 제한된 환경을 위한 생존형 로봇 손입니다.</p></li>
+      <li class="up"><span class="k">04</span><h3>가정용 휴머노이드</h3><p>깨지기 쉬운 유리잔부터 청소 도구까지, 일상의 예측할 수 없는 사물을 사람처럼 섬세하게 다룹니다.</p></li>
+    </ol>
+  </section>
+
+  <!-- 포용적 모션 기술 — 닷이 왜 로봇 손을 만드는지(시각장애인을 위한 기술에서 출발). dotincorp.com 수상 구역 문장 -->
+  <section class="rail lb-inc" aria-labelledby="incTitle">
+    <span class="chip-o">Award for Inclusive Motion Technology</span>
+    <h2 id="incTitle" data-words>시각장애인을 위해 탄생한 닷의 액추에이터 혁신이, 이제 휴머노이드에 이식되어 세상을 어루만집니다.</h2>
+    <p>상처 없이 부드럽고 단단하게 사물을 쥐어내는 하드웨어 기술력은 장애인과 노약자 등 사회적 약자를 더욱 섬세하고 안전하게 돕는 포용적 로봇 기술(Inclusive Robotics)의 시대를 엽니다. 세계 무대에서 인정받은 차세대 액추에이터로 모두를 위한 더 따뜻한 내일을 향해 움직임을 시작합니다.</p>
+  </section>
+
+  <section class="rail pdx-rel" aria-labelledby="relTitle">
+    <h2 id="relTitle">함께 보면 좋은 것</h2>
+    <ul><li><a href="dotcell.html"><span class="ph ill"><img src="assets/dotcell-iso.svg?v=1209b" alt="" loading="lazy"></span><span class="k">Dot Cell</span><b>닷 셀</b><span class="d">세계에서 가장 작고 가벼운 촉각 액추에이터</span><span class="go">자세히 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg></span></a></li><li><a href="module.html"><span class="ph ill"><img src="assets/module-iso.svg" alt="" loading="lazy"></span><span class="k">Dot Module 2.0</span><b>닷 모듈 2.0</b><span class="d">키오스크에 넣는 디지털 점자 부품</span><span class="go">자세히 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg></span></a></li><li><a href="developers.html"><span class="ph ill"><img src="assets/dev-iso.svg?v=1209b" alt="" loading="lazy"></span><span class="k">Developers</span><b>개발자 허브</b><span class="d">연결 방식과 데이터 형식 안내</span><span class="go">자세히 <svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg></span></a></li></ul>
   </section>
 
   <section class="sol-end" id="contact" aria-labelledby="endTitle">
     <div class="end media">
       <div class="copy">
-        <h2 id="endTitle">로봇의 손끝, 함께 만들어요</h2>
-        <p>구매와 프로젝트 문의 모두 빠르게 답변드리겠습니다. 닷과 함께 다양한 프로젝트를 만들 수 있습니다.</p>
-        <div class="actions"><a class="btn btn-light" href="contact.html?type=dev">파트너십 문의</a><a class="btn btn-ghost" href="contact.html?type=b2b">프로젝트 문의</a></div>
+        <h2 id="endTitle">협력의 시작</h2>
+        <p>로보틱스의 마지막 퍼즐, 닷의 액추에이터 기술로 완성하십시오.</p>
+        <div class="actions"><a class="btn btn-light" href="contact.html?type=dev">협력 및 도입 문의</a><a class="btn btn-ghost" href="contact.html?type=b2b">프로젝트 문의</a></div>
         <span class="contact">TEL 02-864-1113 · FAX 02-864-1989</span>
       </div>
       <img class="end-bg lb-end-bg" src="assets/rb-lab-v4.webp" alt="" aria-hidden="true" loading="lazy" width="1600" height="1600">
