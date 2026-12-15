@@ -409,11 +409,22 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 /* 넓은 도표(.wide · 틀 너비 거의 전부)는 틀 600px 이하, 두 칸 카드 안 도표(틀의 약 40%)는 틀 1060px 이하에서 쌓는다 */
 @container (max-width:600px){.flowmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:center;justify-items:center;aspect-ratio:auto;padding:22px 14px}
 .flowmap .fm-lines{display:none}
+figure.flowmap.wide{aspect-ratio:auto}
 .flowmap .fm-chip,.flowmap .fm-core{position:static;transform:none;max-width:100%}
 .flowmap .fm-chip{white-space:normal;line-height:1.25;text-align:left}
 .flowmap .fm-chip[style*="top:16%"]{order:0}
 .flowmap .fm-core{order:1;grid-column:1/-1;margin:10px 0}
 .flowmap .fm-chip[style*="top:84%"]{order:2}}
+/* 넓은 도표도 틀 860px 이하에서 쌓는다(12/15 · 태블릿 768 에서 정사각 틀 + 글자 간격 넓힘 때 아래 칩이 잘림) · 쌓인 도표는 칸을 넘는 글이 잘리지 않게 overflow 를 연다(WCAG 1.4.12) */
+@container (max-width:860px){figure.flowmap.wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:center;justify-items:center;aspect-ratio:auto;padding:22px 14px}
+figure.flowmap.wide .fm-lines{display:none}
+figure.flowmap.wide .fm-chip,figure.flowmap.wide .fm-core{position:static;transform:none;max-width:100%}
+figure.flowmap.wide .fm-chip{white-space:normal;line-height:1.25;text-align:left}
+figure.flowmap.wide .fm-chip[style*="top:16%"]{order:0}
+figure.flowmap.wide .fm-core{order:1;grid-column:1/-1;margin:10px 0}
+figure.flowmap.wide .fm-chip[style*="top:84%"]{order:2}
+figure.flowmap.wide{overflow:visible}}
+@container (max-width:1060px){figure.flowmap:not(.wide){overflow:visible}}
 @container (max-width:1060px){.flowmap:not(.wide){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:center;justify-items:center;aspect-ratio:auto;padding:22px 14px}
 .flowmap:not(.wide) .fm-lines{display:none}
 .flowmap:not(.wide) .fm-chip,.flowmap:not(.wide) .fm-core{position:static;transform:none;max-width:100%}
