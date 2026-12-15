@@ -988,7 +988,7 @@ html,body{background:#d9dcdf}
 /* 영상 띠 — 위아래 간격 없이 붙임 */
 .film.wrap{padding-block:0!important;margin-block:0!important}
 .film + .night{margin-top:0!important}
-#uses{padding-bottom:clamp(64px,7vw,104px)}
+#uses{padding-block:clamp(64px,7vw,104px)}
 
 /* 큰 문장 줄바꿈 표시(|) */
 .statement .br,.big-line .br{display:block;width:100%;height:0}
@@ -1289,4 +1289,4 @@ function init(){var st=document.querySelector('.lab-stage');if(!st){return setTi
 new MutationObserver(sync).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){st.__vis=e.isIntersecting;});sync();},{threshold:.2}).observe(st);else{st.__vis=true;sync();}}
 if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();
-</script><script src="../../assets/mega.js?v=1215a" defer=""></script><script src="../../assets/footer.js?v=1208a" defer=""></script><script src="../../assets/marquee.js?v=1215b" defer=""></script></body></html>
+</script><script src="../../assets/icon-sprite.js?v=1216a" defer=""></script><script src="../../assets/mega.js?v=1215a" defer=""></script><script src="../../assets/footer.js?v=1208a" defer=""></script><script src="../../assets/marquee.js?v=1215b" defer=""></script></body></html>
