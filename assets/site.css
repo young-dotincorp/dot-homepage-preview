@@ -1,7 +1,7 @@
 /* 공용 머리·바닥·맨 위로 — index.html 에서 그대로 뽑음(12/03). 두 페이지가 같은 모양을 쓰도록. React 때 컴포넌트·토큰으로 옮긴다. */
 @font-face { font-family: Pretendard; font-weight: 400; font-display: swap; src: url("Pretendard-Regular.subset.woff2") format("woff2"); }
 @font-face { font-family: Pretendard; font-weight: 600; font-display: swap; src: url("Pretendard-SemiBold.subset.woff2") format("woff2"); }
-:root { --paper: #f6f6f4; --white: #ffffff; --ink: #1d1d1f; --ink-2: #424245; --muted: #6e6e73; --faint: #c3c7ca; --night: #121618; --night-2: rgba(255,255,255,.05); --night-line: rgba(255,255,255,.12); --grad-deep: radial-gradient(120% 90% at 15% 0%,#3b454b 0%,#22292d 42%,#14181a 100%); --grad-band: linear-gradient(165deg,#2f383d 0%,#1c2225 48%,#121618 100%); --on-night: #f3f4f2; --on-night-2: #a1a1a6; --dot: #f15b2b; --dot-text: #b8431a; --f-display: 'Space Grotesk','Pretendard',system-ui,sans-serif; --f-body: 'Inter','Pretendard',system-ui,sans-serif; --f-mono: 'JetBrains Mono','Pretendard',ui-monospace,monospace; --r-frame: 28px; --r-card: 20px; color-scheme: light; }
+:root { --paper: #f6f6f4; --white: #ffffff; --ink: #1d1d1f; --ink-2: #424245; --muted: #6e6e73; --faint: #c3c7ca; --night: #121618; --night-2: rgba(255,255,255,.05); --night-line: rgba(255,255,255,.12); --grad-deep: radial-gradient(120% 90% at 15% 0%,#3b454b 0%,#22292d 42%,#14181a 100%); --grad-band: linear-gradient(165deg,#2f383d 0%,#1c2225 48%,#121618 100%); --on-night: #f3f4f2; --on-night-2: #a1a1a6; --dot: #f15b2b; --dot-text: #b8431a; --f-display: 'Space Grotesk','Pretendard',system-ui,sans-serif; --f-body: 'Inter','Pretendard',system-ui,sans-serif; --f-mono: 'JetBrains Mono','Pretendard',ui-monospace,monospace; --r-frame: 28px; --r-card: 20px; --focus: #1d1d1f; --focus-w: 2px; --focus-off: 3px; --fs-label: 12px; --fs-small: 14px; color-scheme: light; }
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 @media (min-width:861px){.wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
 @media (min-width:1200px){.wrap{padding-left:max(72px,env(safe-area-inset-left,0px));padding-right:max(72px,env(safe-area-inset-right,0px))}}
@@ -45,11 +45,11 @@
 /* <Media> 멈춤 버튼(.vctl) 기본 — 유리 원 44px, 영상 틀 오른쪽 아래(12/09 · 한 벌). 마무리 띠는 아래 .end > .vctl 이 위치만 바꾼다 */
 .vctl { position: absolute; right: var(--g); bottom: 24px; z-index: 2; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); background: rgba(0,0,0,.28); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .vctl:hover { background: rgba(0,0,0,.45); }
-.vctl:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.vctl:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: 3px; }
 /* 마무리 띠 영상 멈춤 버튼 — 페이지마다 같은 모양(유리 원) */
 .end > .vctl { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); background: rgba(0,0,0,.28); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .end > .vctl:hover { background: rgba(0,0,0,.45); }
-.end > .vctl:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.end > .vctl:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: 3px; }
 .f-legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 40px; font-size: 14px; color: var(--ink-2); }
 .f-legal nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
 .f-legal a { text-underline-offset: 3px; }
@@ -94,7 +94,7 @@
 .f-nav a:hover .t { background-size: 0px 3px; }
 @media (hover: hover) and (pointer: fine){.f-nav a:hover .t { background-size: 100% 3px; }}
 .f-nav a:focus-visible .t { background-size: 100% 3px; }
-.f-nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.f-nav a:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: 4px; }
 .f-nav .chev { transition: transform 0.3s ease-in-out, color 0.3s ease-in-out; }
 .f-nav .t { display: inline-block; }
 .f-nav .k { white-space: nowrap; padding-left: 12px; }
@@ -114,7 +114,7 @@
 .fm-x { width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(14, 17, 19, 0.55); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background-color 0.2s, transform 0.2s; }
 .fm-x:hover { background: rgba(14, 17, 19, 0.06); }
 .fm-x:active { transform: scale(0.95); }
-.fm-x:focus-visible { outline: rgb(241, 91, 43) solid 2px; outline-offset: 2px; }
+.fm-x:focus-visible { outline: var(--focus) solid var(--focus-w); outline-offset: 2px; }
 @media (max-width: 420px){.fmenu .f-nav .t { font-size: 32px !important; }
 .fmenu .f-nav .k { font-size: 12px; white-space: nowrap; }}
 .fmenu { animation: 0.35s cubic-bezier(0.32, 0.72, 0, 1) 0s 1 normal both running fmin; padding-top: 84px !important; }
@@ -147,7 +147,7 @@
 .to-top { position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 60; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(14, 17, 19, 0.12); box-shadow: rgba(14, 17, 19, 0.35) 0px 8px 24px -12px; backdrop-filter: blur(12px); text-decoration: none; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .3s var(--ease-out),transform .3s var(--ease-out),background-color .25s ease,color .25s ease; }
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 .to-top:hover { background: var(--ink); color: rgb(255, 255, 255); }
-.to-top:focus-visible { outline: 2px solid var(--dot); outline-offset: 3px; }
+.to-top:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce){.to-top { transition: none; }}
 @keyframes fmin { 
   0% { opacity: 0; transform: translateY(-8px); }
@@ -351,7 +351,7 @@ body{word-break:keep-all}
 .sx-tabs .k{font-size:14px}
 .sx-tabs button:hover,.sx-tabs button[aria-selected="true"]{color:var(--ink)}
 .sx-tabs button[aria-selected="true"] .t::before{content:"";position:absolute;left:-16px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--dot)}
-.sx-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.sx-tabs button:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:4px;border-radius:4px}
 .sx-panel{margin-top:auto;padding-top:clamp(32px,6vh,72px)}
 .sx-q{margin:0;font:400 clamp(26px,2.7vw,44px)/1.25 var(--f-display);letter-spacing:-.015em;color:var(--ink)}
 .sx-who{margin:clamp(16px,2vh,24px) 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
@@ -402,7 +402,7 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 .fm-core b{font:500 13px/1 var(--f-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .fm-core::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid var(--dot);opacity:0;animation:fmpulse 2.8s ease-out infinite}
 @keyframes fmpulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
-@media (max-width:520px){.flowmap{aspect-ratio:1/1}.fm-chip{font-size:12px;padding:6px 10px 6px 8px;gap:6px}.fm-chip .ti{width:15px;height:15px}.fm-core{padding:10px 14px 8px;gap:6px}.fm-core .ti{width:24px;height:24px}.fm-core b{font-size:11px}}
+@media (max-width:520px){.flowmap{aspect-ratio:1/1}.fm-chip{font-size:12px;padding:6px 10px 6px 8px;gap:6px}.fm-chip .ti{width:15px;height:15px}.fm-core{padding:10px 14px 8px;gap:6px}.fm-core .ti{width:24px;height:24px}.fm-core b{font-size:var(--fs-label)}}
 @media (prefers-reduced-motion:reduce){.fm-lines path,.fm-core::after{animation:none}}
 /* 좁은 틀(칩 셋이 한 줄에 안 들어갈 때 · QA 12/14 라벨 겹침): 틀 너비로 판단(컨테이너 쿼리) — 위 칩 → 가운데 판 → 아래 칩 순서로 두 칸 격자에 쌓는다 */
 :where(*:has(> .flowmap)){container-type:inline-size}
@@ -471,7 +471,7 @@ html[lang=en] .nums b{font-size:min(clamp(56px,6vw,96px),17cqi)}
 .seg-pill.on-dark::before{background:var(--on-night)}
 .seg-pill.on-dark.on-dark button{color:rgba(243,244,242,.68)}
 .seg-pill.on-dark.on-dark button:is([aria-pressed="true"],[aria-selected="true"]){color:var(--ink)}
-.seg-pill button:focus-visible{outline:2px solid #f15b2b;outline-offset:2px}
+.seg-pill button:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
 /* 링크판(12/09) — 문서 사이 이동(약관 DocSwitch 등): a[aria-current=page] 가 진한 알약. 누르면 site.js 가 알약을 먼저 미끄러뜨린 뒤 이동 */
 .seg-pill:has(> a:nth-child(2)[aria-current="page"])::before,.seg-pill.seg-pill.seg-pill.seg-pill.to-1::before{transform:translateX(100%)}
 .seg-pill.seg-pill.seg-pill.seg-pill.to-0::before{transform:none}
@@ -479,7 +479,7 @@ html[lang=en] .nums b{font-size:min(clamp(56px,6vw,96px),17cqi)}
 .seg-pill.seg-pill a:hover{color:var(--ink)}
 .seg-pill.seg-pill a[aria-current="page"],.seg-pill.seg-pill a.is-on{color:#fff}
 .seg-pill.seg-pill.to-0 a[aria-current="page"]:nth-child(2),.seg-pill.seg-pill.to-1 a[aria-current="page"]:nth-child(1){color:var(--ink-2)}
-.seg-pill a:focus-visible{outline:2px solid #f15b2b;outline-offset:2px}
+.seg-pill a:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.seg-pill::before,.seg-pill button,.seg-pill a{transition:none}}
 
 /* ── 더 보기(Load More) 공용 — 회사소식 언론 보도 · 회사 소개 연혁 (12/08) ── */
@@ -521,7 +521,7 @@ html[lang=en] .nums b{font-size:min(clamp(56px,6vw,96px),17cqi)}
 .mg-fimg{display:block;aspect-ratio:16/10;border-radius:var(--r-card,20px);overflow:hidden;background:#000;margin-bottom:10px}
 .mg-fimg img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
 .mg-feat:hover .mg-fimg img{transform:scale(1.04)}
-.mg-chip{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;background:#fff;color:#111;font:600 11px/1 var(--f-body);letter-spacing:.04em}
+.mg-chip{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;background:#fff;color:#111;font:600 var(--fs-label)/1 var(--f-body);letter-spacing:.04em}
 .mg-all{display:flex;justify-content:flex-end;align-items:center;gap:6px;max-width:1264px;margin:24px auto 0;padding-top:16px;border-top:1px solid rgba(14,17,19,.08);font:500 14px/1 var(--f-body);color:inherit;text-decoration:none}
 .fhead.dark .mg-all{border-color:rgba(255,255,255,.1)}
 .mg-panel .sr,.mg-sub .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -562,13 +562,19 @@ html .lined{border-left:0;padding-left:0}
 /* 로고 흐름 멈춤 버튼(assets/marquee.js · 12/15 M6) */
 .marquee.paused .track{animation-play-state:paused}
 .mq-ctl{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:12px 0 0 auto;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:transparent;color:inherit;cursor:pointer}
-.mq-ctl:hover{background:color-mix(in srgb,currentColor 10%,transparent)}.mq-ctl:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.mq-ctl:hover{background:color-mix(in srgb,currentColor 10%,transparent)}.mq-ctl:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:3px}
 /* 구독 칸 레이블을 보이게(12/15 Mergel M8 — placeholder 만으로는 입력하면 이름이 사라짐) · 오류 칸 표시 */
 .sub-form{position:relative;margin-top:44px}
 .sub-form label{position:absolute;left:4px;top:-25px;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap;font:500 13px/1.2 var(--f-body);color:var(--ink-2)}
 .sub-form:has(input[aria-invalid="true"]){box-shadow:0 0 0 2px #b42318}
 /* 글자 간격 넓힘(WCAG 1.4.12 · 12/15 M10): 바닥글 큰 메뉴 설명이 좁은 화면에서 밖으로 밀리지 않게 줄을 넘긴다 */
-.f-nav a{flex-wrap:wrap}.f-nav .t{min-width:0;overflow-wrap:anywhere}
+.f-nav .t{min-width:0;flex:0 1 auto;overflow-wrap:break-word}.f-nav .k,.f-nav .chev{flex:none;white-space:nowrap}
+/* 초점 표시 표준(12/15 · 대표님 승인 · WCAG 2.4.7·2.4.11·1.4.11): 색은 --focus 하나 — 밝은 바탕 --ink, 어두운 구역·영상 위는 흰색. 요소마다 색을 따로 쓰지 않는다 */
+:where(.night,.tour,.frame,.end,.lab-m,[data-tone=dark],.p-dark,.on-dark,.fhead.dark,.scrim,.media,.vbox,.pd-voice,.ch,.stage,.duo,.hero-card,.s-cmp,.code,.fmenu.dark){--focus:#fff}
+.marquee:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:-2px}
+.rs-find:has(input:focus-visible),.sub-form:has(input:focus-visible){outline:var(--focus-w) solid var(--focus);outline-offset:var(--focus-off)}
+/* 닫힌 전체 메뉴는 키보드로도 닿지 않게(hidden 이어도 .fmenu 의 display 가 살아 있어 Tab 이 보이지 않는 메뉴 안으로 들어갔음 · 12/15 초점 검사에서 찾음) */
+.fmenu[hidden]{display:none!important}
 /* ▼ 페이지 공통 바탕(<body class="pb"> 페이지만) — 생성됨: 원본 work/page-base.css 를 고치고 python3 work/sync-all.py 를 돌린다. 여기서 고치지 않는다. */
 /* 페이지 공통 바탕 — 모든 시안 페이지 <style> 맨 앞에 넣음(build-*.py). solutions.html · tactileworlds 와 같은 값.
    assets/site.css 가 머리·바닥·.rail·.split·.chip-o·.obtn·.btn·.idx·.tile·.up·글자 효과·마무리 띠(.end)를 맡고, 여기는 바탕·변수·공통 작은 부품만. */
@@ -578,7 +584,7 @@ html:where(:has(> body.pb)){scroll-behavior:smooth}
 body:where(.pb){margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.pb) img,:where(.pb) video{display:block;max-width:100%}
 :where(.pb) a{color:inherit}
-:where(.pb) :focus-visible{outline:2px solid #2f7bff;outline-offset:3px;border-radius:6px}
+:where(.pb) :focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:3px;border-radius:6px}
 :where(.pb) .skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:50}:where(.pb) .skip:focus{left:8px}
 :where(.pb) svg.ti{flex:none}
 :where(.pb) .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -607,7 +613,7 @@ body:where(.pb){margin:0;background:var(--paper);color:var(--ink);font-family:va
 :where(.pb) .fq{border-bottom:1px solid var(--line)}
 :where(.pb) .fq h3{margin:0}
 :where(.pb) .fq button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;cursor:pointer;font:400 clamp(18px,1.5vw,22px)/1.35 var(--f-display);word-break:keep-all}
-:where(.pb) .fq button:focus-visible{outline:2px solid #2f7bff;outline-offset:2px;border-radius:6px}
+:where(.pb) .fq button:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px;border-radius:6px}
 :where(.pb) .pm{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(14,17,19,.18);border-radius:50%;transition:transform .35s cubic-bezier(.65,0,.35,1),background-color .2s,color .2s}
 :where(.pb) .pm svg{width:18px;height:18px}
 :where(.pb) .fq button[aria-expanded="true"] .pm{transform:rotate(45deg);background:var(--ink);color:#fff;border-color:var(--ink)}
