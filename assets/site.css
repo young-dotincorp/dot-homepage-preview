@@ -567,6 +567,8 @@ html .lined{border-left:0;padding-left:0}
 .sub-form{position:relative;margin-top:44px}
 .sub-form label{position:absolute;left:4px;top:-25px;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap;font:500 13px/1.2 var(--f-body);color:var(--ink-2)}
 .sub-form:has(input[aria-invalid="true"]){box-shadow:0 0 0 2px #b42318}
+/* 글자 간격 넓힘(WCAG 1.4.12 · 12/15 M10): 바닥글 큰 메뉴 설명이 좁은 화면에서 밖으로 밀리지 않게 줄을 넘긴다 */
+.f-nav a{flex-wrap:wrap}.f-nav .t{min-width:0;overflow-wrap:anywhere}
 /* ▼ 페이지 공통 바탕(<body class="pb"> 페이지만) — 생성됨: 원본 work/page-base.css 를 고치고 python3 work/sync-all.py 를 돌린다. 여기서 고치지 않는다. */
 /* 페이지 공통 바탕 — 모든 시안 페이지 <style> 맨 앞에 넣음(build-*.py). solutions.html · tactileworlds 와 같은 값.
    assets/site.css 가 머리·바닥·.rail·.split·.chip-o·.obtn·.btn·.idx·.tile·.up·글자 효과·마무리 띠(.end)를 맡고, 여기는 바탕·변수·공통 작은 부품만. */
