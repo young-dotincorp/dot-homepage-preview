@@ -12,7 +12,7 @@
 #   python3 work/sync-css.py --check   # 바꿀 곳이 남았으면 종료 코드 1
 import glob, os, re, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-V = '1215a'
+V = '1215b'
 V_SITE = '1215f'   # site.css 가 바뀌면 올린다
 MARK_A = '/* ▼ 페이지 공통 바탕(<body class="pb"> 페이지만) — 생성됨: 원본 work/page-base.css 를 고치고 python3 work/sync-all.py 를 돌린다. 여기서 고치지 않는다. */'
 MARK_B = '/* ▲ 페이지 공통 바탕 끝 */'
