@@ -4,7 +4,7 @@
 <title>Dot 홈페이지 리뉴얼 · 시안 A+C (1차 취합)</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1214b">
+<link rel="stylesheet" href="assets/site.css?v=1215a">
 <style>
 
 /* Layout: twelvelabs식 — 둥근 프레임 안 영상 히어로 + 핀 격자 오버레이, 가운데 큰 문장(단어별 리빌), 세로 카드 3장, 어두운 탭 섹션(실제 핀 변환 데모), 큰 수치, 어두운 CTA */
@@ -111,7 +111,7 @@ img,video,canvas{max-width:100%;display:block}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button,.upload{height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--night-line);background:transparent;color:var(--on-night-2);font:500 13px/1 var(--f-body);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .seg button[aria-pressed="true"]{background:var(--on-night);color:var(--ink);border-color:var(--on-night)}
-.upload input{position:absolute;width:1px;height:1px;opacity:0}
+.upload input{position:absolute;width:1px;height:1px;opacity:0}.upload:has(input:focus-visible){outline:2px solid #fff;outline-offset:3px}
 .pinboard{width:100%;aspect-ratio:3/2;border-radius:12px;background:#15191b}
 .stage-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:500 11px/1.4 var(--f-mono);color:#7d8488;letter-spacing:.04em}
 .shot{border-radius:14px;overflow:hidden;background:#000}
@@ -1223,6 +1223,7 @@ html,body{background:#d9dcdf}
 </head><body>
 <template id="dc-template">
 <div class="ac-root">
+<a class="skip" href="#top">본문 바로 가기</a>
 <header class="fhead {{ hdrTone }} {{ hdrHide }}">
   <a class="flogo" href="#top" aria-label="Dot Inc. 홈"><img src="assets/dot_logo_noaccent.svg" alt=""></a>
   <nav class="flinks" aria-label="주 메뉴">
@@ -1384,7 +1385,7 @@ html,body{background:#d9dcdf}
     </div>
 
     <sc-if value="{{ showPad }}" hint-placeholder-val="{{ true }}">
-    <div class="panel" role="tabpanel" aria-label="Dot Pad">
+    <div class="panel" role="tabpanel" tabindex="0" aria-label="Dot Pad">
       <div class="pcopy">
         <div class="seg2" role="group" aria-label="Dot Pad 보기">
           <button type="button" onClick="{{ pickSine }}" aria-pressed="{{ prSine }}">그래프</button>
@@ -1416,7 +1417,7 @@ html,body{background:#d9dcdf}
     </sc-if>
 
     <sc-if value="{{ showTw }}" hint-placeholder-val="{{ false }}">
-    <div class="panel" role="tabpanel" aria-label="Tactile Worlds">
+    <div class="panel" role="tabpanel" tabindex="0" aria-label="Tactile Worlds">
       <div class="pcopy">
         <div class="seg2" role="group" aria-label="찾는 방법">
           <button type="button" onClick="{{ q0 }}" aria-pressed="{{ prQ0 }}">키워드</button>
@@ -1449,7 +1450,7 @@ html,body{background:#d9dcdf}
     </sc-if>
 
     <sc-if value="{{ showAi }}" hint-placeholder-val="{{ false }}">
-    <div class="panel" role="tabpanel" aria-label="Dot Veronica">
+    <div class="panel" role="tabpanel" tabindex="0" aria-label="Dot Veronica">
       <div class="pcopy">
         <div class="seg2" role="group" aria-label="예시"><button type="button" aria-pressed="true">그래프 설명</button></div>
         <h3>음성으로 대화하고, 손끝으로 읽는 AI</h3>
@@ -1740,7 +1741,7 @@ this.toggleEnd = function () { var v = self.endVid; if (!v) return; if (v.paused
 this.subEl = null;
 this.subRef = function (el) { self.subEl = el; };
 this.toggleMenu = function () { if (self.state.menuOpen) { self.closeMenu(); return; } clearTimeout(self.mT); self.setState({ menuOpen: true, menuMount: true, menuFx: '' }); requestAnimationFrame(function () { requestAnimationFrame(function () { self.setState({ menuFx: 'in' }); }); }); try { document.documentElement.style.overflow = 'hidden'; } catch (e) {} setTimeout(function () { var x = document.querySelector('.fm-x'); if (x) x.focus({ preventScroll: true }); }, 420); };
-this.closeMenu = function () { if (!self.state.menuMount) return; clearTimeout(self.mT); self.setState({ menuOpen: false, menuFx: 'out' }); try { document.documentElement.style.overflow = ''; } catch (e) {} self.mT = setTimeout(function () { self.setState({ menuMount: false, menuFx: '' }); if (self.menuReturn) { self.menuReturn = false; var b = document.querySelector('.fburger'); if (b) b.focus(); } }, self.reduce ? 0 : 800); }; document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && self.state.menuOpen) { self.menuReturn = true; self.closeMenu(); } }); /* 제품 탭(WAI-ARIA APG Tabs): ← → ↑ ↓ Home End — QA 12/14 */ document.addEventListener('keydown', function (e) { var t = e.target; if (!t || !t.closest || t.getAttribute('role') !== 'tab') return; var l = t.closest('.tabs[role=tablist]'); if (!l) return; var bs = [].slice.call(l.querySelectorAll('[role=tab]')), i = bs.indexOf(t), n = bs.length; var j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key]; if (j === undefined) return; e.preventDefault(); j = (j + n) % n; bs[j].click(); bs[j].focus(); });
+this.closeMenu = function () { if (!self.state.menuMount) return; clearTimeout(self.mT); /* 12/15 QA: 메뉴 안에 초점이 있으면 닫는 즉시 메뉴 버튼으로 */ var fm = document.querySelector('.fmenu'), fb = document.querySelector('.fburger'); if (fm && fb && fm.contains(document.activeElement)) fb.focus({ preventScroll: true }); self.setState({ menuOpen: false, menuFx: 'out' }); try { document.documentElement.style.overflow = ''; } catch (e) {} self.mT = setTimeout(function () { self.setState({ menuMount: false, menuFx: '' }); if (self.menuReturn) { self.menuReturn = false; var b = document.querySelector('.fburger'); if (b) b.focus(); } }, self.reduce ? 0 : 800); }; document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && self.state.menuOpen) { self.menuReturn = true; self.closeMenu(); } }); /* 제품 탭(WAI-ARIA APG Tabs): ← → ↑ ↓ Home End — QA 12/14 */ document.addEventListener('keydown', function (e) { var t = e.target; if (!t || !t.closest || t.getAttribute('role') !== 'tab') return; var l = t.closest('.tabs[role=tablist]'); if (!l) return; var bs = [].slice.call(l.querySelectorAll('[role=tab]')), i = bs.indexOf(t), n = bs.length; var j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key]; if (j === undefined) return; e.preventDefault(); j = (j + n) % n; bs[j].click(); bs[j].focus(); });
 this.toggleVid = function () { if (!self.vid) return; if (self.vid.paused) { var p = self.vid.play(); if (p && p.catch) p.catch(function () {}); self.setState({ vidPaused: false }); } else { self.vid.pause(); self.setState({ vidPaused: true }); } };
 this.tVidRef = function (el) { if (!el) return; el.muted = true; el.playsInline = true; if (self.reduce) return; el.addEventListener('ended', function () { self.tStart(); }); var p = el.play(); if (p && p.catch) p.catch(function () { self.tStart(); }); };
 this.cmpK = 'cell'; this.cmpAuto = !this.reduce; this.cmpT0 = 0;
@@ -1843,7 +1844,7 @@ this.ntIr = function () { self.setState({ nt: 'ir' }); };
 this.tabPad = function () { self.setState({ tab: 'pad' }); };
 this.tabTw = function () { self.setState({ tab: 'tw' }); };
 this.tabAi = function () { self.setState({ tab: 'ai' }); };
-this.openFilm = function (e) { if (e && e.preventDefault) e.preventDefault(); self.lastFocus = document.activeElement; self.setState({ filmOpen: true }); try { document.documentElement.style.overflow = 'hidden'; } catch (x) {} setTimeout(function () { var b = document.querySelector('.vm-x'); if (b) b.focus(); }, 80); };this.closeFilm = function () { self.setState({ filmOpen: false }); try { document.documentElement.style.overflow = ''; } catch (x) {} if (self.lastFocus && self.lastFocus.focus) self.lastFocus.focus(); };this.closeFilmBg = function (e) { if (e && e.target === e.currentTarget) self.closeFilm(); };document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && self.state.filmOpen) self.closeFilm(); });
+this.openFilm = function (e) { if (e && e.preventDefault) e.preventDefault(); self.lastFocus = document.activeElement; self.setState({ filmOpen: true }); try { document.documentElement.style.overflow = 'hidden'; } catch (x) {} setTimeout(function () { var b = document.querySelector('.vm-x'); if (b) b.focus(); }, 80); };this.closeFilm = function () { self.setState({ filmOpen: false }); try { document.documentElement.style.overflow = ''; } catch (x) {} if (self.lastFocus && self.lastFocus.focus) self.lastFocus.focus(); };this.closeFilmBg = function (e) { if (e && e.target === e.currentTarget) self.closeFilm(); };document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && self.state.filmOpen) self.closeFilm(); /* 12/15 영상 창 안에 초점 가두기(Tab · Shift+Tab 이 창 밖으로 나가지 않게) */ if (e.key === 'Tab' && self.state.filmOpen) { var m = document.querySelector('.vmodal'); if (!m) return; var f = [].slice.call(m.querySelectorAll('button,a[href],iframe')); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });document.addEventListener('focusin', function (e) { if (!self.state.filmOpen) return; var m = document.querySelector('.vmodal'); if (m && !m.contains(e.target)) { var b = m.querySelector('.vm-x'); if (b) b.focus(); } });
 this.rbSet = function (i) { self.setState({ rb: i }); };this.rbItems = [[T("닷 액추에이터"), T("초박형 점자 액추에이터를 촘촘히 배열해, 물체 표면의 굴곡을 읽고 그 모양 그대로 쥐는 면을 만듭니다."), T("핵심 기술")], [T("로봇 손가락"), T("액추에이터와 엣지 AI를 손가락 끝에 담았습니다. 부드러움과 힘을 함께 갖춘 안정적인 그립을 만듭니다."), T("휴머노이드 손끝")], [T("로봇 셀"), T("닷패드 핀을 움직이는 바로 그 셀입니다. 손끝만 한 크기에 구동부를 모두 담아 어디에나 들어갑니다."), T("손끝만 한 구동부")], [T("무전력 유지"), T("전원을 끊어도 핀이 그 자리를 지킵니다. 쥔 상태를 유지하는 데 전력이 들지 않습니다."), T("전원 없이 유지")], [T("햅틱 장갑"), T("가상 공간의 질감·형태·움직임을 손끝에 전합니다. VR, 원격 로봇 제어, 접근성 기기에 쓰입니다."), T("VR · 원격 제어")], [T("서비스 로봇"), T("보고 듣는 것 너머의 정보를 촉각으로 건넵니다. 집, 공공장소, 교육·의료 현장을 위해 설계했습니다."), T("촉각으로 소통하는 로봇")], [T("두피 케어 헬멧"), T("점자 액추에이터의 섬세한 진동과 LED 광 케어를 하나로 묶었습니다. 눈을 감고도 느껴지는 경험입니다."), T("두피 케어 헬멧")], [T("닷 햅틱 연구소"), T("점자 디스플레이 기술에서 출발해, 손으로 느끼는 정보의 새로운 가능성을 산업과 함께 연구합니다."), T("연구")]];this.rbPrev = function () { self.rbSet((self.state.rb + 7) % 8); }; this.rbNext = function () { self.rbSet((self.state.rb + 1) % 8); };this.rbGo0 = function () { self.rbSet(0); };this.rbGo1 = function () { self.rbSet(1); };this.rbGo2 = function () { self.rbSet(2); };this.rbGo3 = function () { self.rbSet(3); };this.rbGo4 = function () { self.rbSet(4); };this.rbGo5 = function () { self.rbSet(5); };this.rbGo6 = function () { self.rbSet(6); };this.rbGo7 = function () { self.rbSet(7); };this.rbR = function () { if (self.state.rb > 3) self.rbSet(0); }; this.rbH = function () { if (self.state.rb < 4) self.rbSet(4); };this.rbUp = function () { var r = self.state.rb; if (r % 4 > 0) self.rbSet(r - 1); }; this.rbDn = function () { var r = self.state.rb; if (r % 4 < 3) self.rbSet(r + 1); };
 this.pickSine = function () { self.showSample('sine'); };
 this.pickShapes = function () { self.showSample('shapes'); };
