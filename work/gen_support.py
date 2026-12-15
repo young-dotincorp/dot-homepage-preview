@@ -59,7 +59,8 @@ def page(lang):
             qn += 1
             rows += (f'<div class="fq"><h4><button type="button" aria-expanded="false" aria-controls="sa{qn}" id="sb{qn}">{e(q)}{PLUS}</button></h4>'
                      f'<div class="fa" id="sa{qn}" role="region" aria-labelledby="sb{qn}" hidden>{"".join(faq_block(b, lang) for b in blocks)}</div></div>')
-        faq += f'<h3 class="sp-sub">{e(gname)}</h3><div class="faq" data-faq>{rows}</div>'
+        # 12/17 묶음 머리 — 이름 + 질문 수 + 굵은 선(질문 사이 가는 선과 구분), 묶음 사이 넓은 간격
+        faq += f'<div class="sp-grp"><h3 class="sp-gh"><span>{e(gname)}</span><span class="sp-n" aria-hidden="true">{len(items)}</span></h3><div class="faq" data-faq>{rows}</div></div>'
     # A/S
     fee = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in A['fee'])
     paid = ''.join(f'<div><dt>{e(k)}</dt><dd>' + (e(v[0]) if len(v) == 1 else '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in v) + '</ul>') + '</dd></div>' for k, v in A['paid'])
@@ -80,7 +81,7 @@ def page(lang):
                 f'<ul class="sp-files">{lis}</ul></div>')
     more = ''.join(f'<li><a href="{h}">{e(t)} {ICON("i-arrow-right")}</a></li>' for h, t in M['items'])
     main = f'''<main id="main">
-  <section class="ptitle" aria-labelledby="sTitle">
+  <section class="ptitle aura sp-top" aria-labelledby="sTitle">
     <div class="rail pt-in">
       <div><span class="chip-o">{e(P["chip"])}</span><h1 id="sTitle" data-words>{e(P["h1"])}</h1></div>
       <div class="r lined"><p>{e(P["lead"])}</p></div>
@@ -119,7 +120,7 @@ def page(lang):
 
 {END}'''
     head = HEAD.replace('<title>가이드와 자료 · Dot Inc. (시안)</title>', f'<title>{e(P["title"])}</title>')
-    head = head.replace('<link rel="stylesheet" href="assets/hub.css?v=1216a">', '<link rel="stylesheet" href="assets/hub.css?v=1216a">\n<link rel="stylesheet" href="assets/support.css?v=1217a">', 1)
+    head = head.replace('<link rel="stylesheet" href="assets/hub.css?v=1216a">', '<link rel="stylesheet" href="assets/hub.css?v=1216a">\n<link rel="stylesheet" href="assets/support.css?v=1217b">', 1)
     return head + main + TAIL
 
 
