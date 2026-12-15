@@ -16,7 +16,7 @@ BASE_CSS = ''':root{--line:rgba(14,17,19,.1);--ease-out:cubic-bezier(.22,1,.36,1
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}a{color:inherit}
-:focus-visible{outline:2px solid #2f7bff;outline-offset:3px;border-radius:6px}
+:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{left:8px}
 .sh{padding-top:72px}
 .sh .rail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--g);padding:clamp(56px,8vh,96px) var(--g) clamp(48px,7vh,80px)}
@@ -436,7 +436,7 @@ part_css = """
 .rc.many{grid-column:span 2}
 .rc-h{display:flex;flex-direction:column;gap:6px;padding-right:48px}
 .rc-h b{font:600 17px/1.35 var(--f-body);word-break:keep-all}
-.rc-h span{font:500 11px/1.5 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rc-h span{font:500 var(--fs-label)/1.5 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .rc-n{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid rgba(14,17,19,.08);display:grid;gap:6px;color:var(--ink-2);font-size:15px;line-height:1.45}
 .rc.wide .rc-n{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));column-gap:24px}
 .rc-c{position:absolute;top:clamp(20px,1.8vw,26px);right:clamp(20px,1.8vw,26px);font:500 12px/1 var(--f-mono);color:var(--muted)}

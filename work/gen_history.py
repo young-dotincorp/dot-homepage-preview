@@ -35,12 +35,12 @@ css = '''/* 연혁 (gen_history.py) */
 .hist .yr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);padding:clamp(36px,5vh,60px) 0;border-bottom:1px solid var(--line)}
 .hist .yr[hidden]{display:none}
 .hist .y{position:sticky;top:clamp(84px,12vh,110px);align-self:start;margin:0;font:400 clamp(48px,5.4vw,88px)/.85 var(--f-display);letter-spacing:-.04em;outline:none}
-.hist .y:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:6px}
+.hist .y:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:6px;border-radius:6px}
 .hist ol{list-style:none;margin:0;padding:0}
 .hist li{display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:12px;padding:10px 0;font-size:clamp(17px,1.35vw,20px);color:var(--ink-2)}
 .hist li[hidden]{display:none}
 .hist li b{font:500 15px/1.9 var(--f-display);color:var(--muted)}
-.hist li .tag{font:500 11px/1 var(--f-mono);font-style:normal;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.hist li .tag{font:500 var(--fs-label)/1 var(--f-mono);font-style:normal;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap}
 @media (max-width:860px){.hist .yr{grid-template-columns:1fr;gap:18px}.hist .y{position:static}.hist li{grid-template-columns:44px 1fr}.hist li .tag{grid-column:2;justify-self:start}}
 '''
 js = '''<script>/* 연혁: 분류 거르기 + 더 보기(3개 해씩) — gen_history.py */

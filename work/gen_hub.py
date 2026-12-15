@@ -8,14 +8,14 @@ import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 OLD = 'https://www.dotincorp.com/ko/'
 TW = 'https://tactileworlds.com'
-V_CSS, V_JS = '1215b', '1210a'
+V_CSS, V_JS = '1215c', '1210a'
 
 src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 BASE_HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
 FOOT = FOOT[:FOOT.index('<script src="assets/site.js')]
 MEGA_V = re.search(r'mega\.js\?v=([0-9a-z]+)', src).group(1)
-FOOT += f'<script src="assets/site.js?v=1215c" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v={MEGA_V}" defer></script>\n<script src="assets/count-up.js?v=1210a" defer></script>\n<script src="assets/hub.js?v={V_JS}" defer></script>\n</body>\n</html>\n'
+FOOT += f'<script src="assets/site.js?v=1215e" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v={MEGA_V}" defer></script>\n<script src="assets/count-up.js?v=1210a" defer></script>\n<script src="assets/hub.js?v={V_JS}" defer></script>\n</body>\n</html>\n'
 
 def head(title, desc):
     h = re.sub(r'<title>.*?</title>', f'<title>{title} · Dot Inc. (시안)</title>', BASE_HEAD)
@@ -483,7 +483,7 @@ def code_block(key, v=None, hidden=False):
     fn, src = CODE[key]
     va = f' data-v="{v}"' if v else ''
     return (f'<div class="code"{va}{" hidden" if hidden else ""}><div class="fn"><span>{e(fn)}</span>'
-            f'<button type="button" class="cbtn">{I("copy")}<span class="t">복사</span></button></div><pre><code>{code_lines(src)}</code></pre></div>')
+            f'<button type="button" class="cbtn">{I("copy")}<span class="t">복사</span></button></div><pre tabindex="0"><code>{code_lines(src)}</code></pre></div>')
 
 def developers():
     stats = [('2,400', '핀', '닷 패드 60×40', '셀 300개로 그리는 기본 화면'),
