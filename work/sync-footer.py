@@ -14,7 +14,7 @@ SECTION = {  # 페이지 → 큰 목록 갈래
     'software.html': 'software.html', 'tactileworlds.html': 'tactileworlds.html', 'solutions.html': 'solutions.html',
     'company.html': 'company.html', 'news.html': 'company.html', 'ir.html': 'company.html',
     'partners.html': 'company.html', 'careers.html': 'company.html',
-    'contact.html': 'contact.html', 'guides.html': 'contact.html', 'developers.html': 'contact.html',
+    'contact.html': 'support.html', 'guides.html': 'support.html', 'developers.html': 'support.html', 'support.html': 'support.html',  # 12/17 06 Support = support.html
 }
 INDEX_BIND = [
     ('<form class="sub-form" novalidate>', '<form class="sub-form" onSubmit="{{ onSub }}" noValidate="{{ yes }}">'),
