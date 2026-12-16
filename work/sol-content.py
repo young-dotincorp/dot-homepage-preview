@@ -41,3 +41,9 @@ STATS = {
  'en': dict(h='Education for blind learners, designed with technology.', p='Technology lowers the barriers to learning, for classrooms where everyone learns equally.',
   items=[('5', 'countries', 'Classrooms in Korea · the US · Paraguay · Cambodia · Uzbekistan'), ('300', 'units', 'Supply contract with the government of Paraguay'), ('23', 'countries', 'Official partnership with PARLATINO'), ('2,400', 'pins', 'Tactile and braille education for all')]),
 }
+
+# 미국 = 모나크 관계도(12/17 대표님: 의미가 처음 내용보다 약함 → 함께 만든 곳 → 모나크 → 넓어지는 곳 순서로 그려지는 그림)
+MONARCH = {
+ 'ko': dict(aria='Dot · Humanware · APH 파트너십에서 모나크 프로젝트로, 북미에서 아시아 · 전 세계 공교육으로 확장', top='함께 만든 곳', bot='넓어지는 곳', core='국제 표준', partners=['Dot', 'Humanware', 'APH'], dests=['북미', '아시아', '전 세계']),
+ 'en': dict(aria='From the Dot · Humanware · APH partnership to the Monarch project, expanding from North America to public education in Asia and worldwide', top='Built together', bot='Expanding to', core='Global standard', partners=['Dot', 'Humanware', 'APH'], dests=['North America', 'Asia', 'Worldwide']),
+}

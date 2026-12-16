@@ -71,19 +71,44 @@ def dotpad(I, x, y, z, w=150, d=96):
 
 
 def sol():
-    I = Iso(330, 70, 1.15)
-    I.shadow(-10, -10, 300, 190)
-    I.box(0, 0, 0, 280, 170, 14)                        # 책상 판
-    for k, (yy, hh) in enumerate([(20, 10), (20, 20), (20, 30)]):
-        pass
-    I.box(16, 18, 14, 70, 96, 9); I.box(20, 22, 23, 66, 90, 9); I.box(18, 20, 32, 68, 92, 8)   # 책 세 권
-    dotpad(I, 112, 46, 14)
-    # 학사모 — 책 위
-    I.box(34, 46, 40, 32, 32, 8)
-    I.poly([I.p(22, 34, 52), I.p(78, 34, 52), I.p(78, 90, 52), I.p(22, 90, 52)])
-    cx, cy = I.p(50, 62, 52); ex, ey = I.p(80, 62, 52)
-    I.els.append(f'<path d="M{cx:.1f} {cy:.1f} L{ex:.1f} {ey:.1f} L{ex:.1f} {ey + 18:.1f}" fill="none" stroke="{ORG}" stroke-width="1.6" stroke-linecap="round"/><circle cx="{ex:.1f}" cy="{ey + 20:.1f}" r="2.6" fill="{ORG}"/>')
-    return I.svg('공공·교육 선화. 책상 위에 책 세 권과 학사모, 그 옆 닷패드에 주황 핀으로 화산 모양이 올라와 있습니다.', '20 40 600 400')
+    # 공공·교육 기관(12/17 다시) — 교실: 뒤 칠판(점자 핀 판에 주황 삼각형) + 책상 두 개(각자 닷패드) + 앞 책 · 학사모 없이 «교실» 한 장면
+    I = Iso(330, 60, 1.0)
+    I.shadow(-14, -14, 360, 260)
+    I.box(0, 0, 0, 340, 240, 8)                          # 교실 바닥
+    # 칠판(세운 판) + 받침
+    I.box(40, 14, 8, 230, 10, 6)
+    I.box(48, 16, 14, 214, 6, 118, '#ffffff')
+    fx, fy = 48, 22                                      # 칠판 앞면(y=22)
+    P = I.p
+    I.poly([P(fx + 8, fy, 126), P(fx + 206, fy, 126), P(fx + 206, fy, 22), P(fx + 8, fy, 22)], '#2a2a2c')
+    # 칠판: 흐린 핀 격자 위에 점자 «dot»(⠙⠕⠞) 세 칸이 주황으로 올라옴 — 마무리 띠(EndPins)와 같은 낱말
+    BR = {'d': (1, 4, 5), 'o': (1, 3, 5), 't': (2, 3, 4, 5)}
+    n, m = 20, 9
+    on = set()
+    for ci, ch in enumerate('dot'):
+        for k in BR[ch]:
+            col, row = (0 if k <= 3 else 1), (k - 1) % 3
+            on.add((5 + ci * 4 + col, 3 + row))
+    for i in range(n):
+        for j in range(m):
+            cx, cy = P(fx + 14 + i * 192 / n, fy, 118 - j * 92 / m)
+            hit = (i, j) in on
+            I.els.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{3.2 if hit else 1.2:.1f}" fill="{ORG if hit else "#5d5d62"}"/>')
+    # 책상 두 개(다리 넷 + 상판) · 각자 닷패드
+    def desk(x, y, shape):
+        for lx, ly in ((4, 4), (82, 4), (4, 54), (82, 54)):
+            I.box(x + lx, y + ly, 8, 4, 4, 40)
+        I.box(x, y, 48, 90, 62, 6)
+        I.box(x + 14, y + 12, 54, 62, 40, 4)
+        nn, mm = 8, 5
+        I.dots_top(x + 18, y + 15, 58, 54, 26, nn, mm, shape, 1.5)
+        I.box(x + 20, y + 44, 58, 50, 4, 1)
+    tri = {(3, 0), (4, 0), (2, 1), (5, 1), (1, 2), (6, 2), (0, 3), (7, 3)} | {(i, 4) for i in range(8)}   # 책상 1: 삼각형(수학)
+    sq = {(i, j) for i in range(8) for j in range(5) if (i in (1, 6) and j <= 4) or (j in (0, 4) and 1 <= i <= 6)}       # 책상 2: 네모
+    desk(60, 120, tri)
+    desk(200, 110, sq)
+    I.box(22, 196, 8, 40, 28, 5); I.box(24, 198, 13, 36, 24, 5, '#fff4ee')   # 앞 바닥 책 두 권
+    return I.svg('공공·교육 기관 선화. 교실 뒤 칠판의 핀 판에 점자 dot 세 칸이 주황으로 올라와 있고, 앞 책상 두 개에 놓인 닷패드에도 각각 삼각형과 네모가 주황 핀으로 올라와 있습니다.', '0 0 700 500')
 
 
 def veronica():

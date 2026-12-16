@@ -10,7 +10,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 C = {}
 exec(open(os.path.join(ROOT, 'work', 'sol-content.py'), encoding='utf-8').read(), C)
 e = html.escape
-V = '1217a'
+V = '1217b'
 TAB = '/tmp/claude-0/s/547966584017/scratchpad/tab/package/icons/outline/'
 _IC = {}
 def tb(n, w=20):
@@ -49,6 +49,22 @@ def approach(lang, flow=None):
   </section>'''
 
 
+def monarch(lang):
+    # 미국 사례 그림 — 위 세 곳(함께 만든 곳)의 선이 가운데 모나크로 모이고, 아래 세 곳(넓어지는 곳)으로 차례로 퍼짐. .on 이 되면 그려짐(CSS)
+    M = C['MONARCH'][lang]
+    xs = [140, 350, 560]
+    top_ic = ['braille', 'users', 'school']; bot_ic = ['map-pin', 'route', 'world']
+    lines = ''.join(f'<path class="mn-up" style="--i:{i}" pathLength="1" d="M{x} 138 C{x} 220 350 200 350 262"/>' for i, x in enumerate(xs))
+    lines += ''.join(f'<path class="mn-dn" style="--i:{i}" pathLength="1" d="M350 338 C350 390 {x} 360 {x} 428"/>' for i, x in enumerate(xs))
+    flows = ''.join(f'<path class="mn-flow" style="--i:{i}" d="M350 338 C350 390 {x} 360 {x} 428"/>' for i, x in enumerate(xs))
+    chips = ''.join(f'<span class="mn-chip mn-t{" is-dot" if i == 0 else ""}" style="--x:{x / 7}%;--y:{108 / 6}%;--i:{i}">{tb(top_ic[i], 18)}{e(n)}</span>' for i, (x, n) in enumerate(zip(xs, M['partners'])))
+    chips += ''.join(f'<span class="mn-chip mn-b" style="--x:{x / 7}%;--y:{456 / 6}%;--i:{i}">{tb(bot_ic[i], 18)}{e(n)}</span>' for i, (x, n) in enumerate(zip(xs, M['dests'])))
+    return (f'<div class="mn" role="img" aria-label="{e(M["aria"])}">'
+            f'<span class="mn-lab mn-lab-t">{e(M["top"])}</span><span class="mn-lab mn-lab-b">{e(M["bot"])}</span>'
+            f'<svg class="mn-svg" viewBox="0 0 700 600" preserveAspectRatio="none" aria-hidden="true">{lines}{flows}</svg>'
+            f'{chips}<span class="mn-core">{tb("device-tablet", 28)}<b>Monarch</b><small>{e(M["core"])}</small></span></div>')
+
+
 def stats(lang):
     P = C['STATS'][lang]
     cells = ''.join(f'<li class="up"><b><span class="n">{e(n)}</span><small>{e(u)}</small></b><span class="d">{e(d)}</span></li>' for n, u, d in P['items'])
@@ -65,8 +81,8 @@ def cases(lang, flow):
     rows, stage, dots = '', '', ''
     for i, (k, name, en, t, d, tags) in enumerate(P['rows']):
         if k == 'us':
-            fig = f'<figure class="sc-fig is-map">{flow}</figure>'
-            sfig = f'<figure class="sc-fig is-map" data-k="{k}">{flow}</figure>'
+            fig = f'<figure class="sc-fig is-map">{monarch(lang)}</figure>'
+            sfig = f'<figure class="sc-fig is-map" data-k="{k}">{monarch(lang)}</figure>'
         else:
             src, w, h = C['PHOTO'][k]
             fig = f'<figure class="sc-fig"><img src="{src}" alt="{e(C["ALT"][lang][k])}" width="{w}" height="{h}" loading="lazy" decoding="async"></figure>'
@@ -125,7 +141,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--en':
         src = open(p, encoding='utf-8').read()
         import subprocess
-        base = subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:solutions.html'], capture_output=True, text=True).stdout
+        base = open(os.path.join(ROOT, '..', 'sol-base.html'), encoding='utf-8').read()   # rework 전 원본(scratchpad/sol-base.html)
         open(sys.argv[2], 'w', encoding='utf-8').write(rework(base, 'en'))
     else:
         src = open(p, encoding='utf-8').read()
