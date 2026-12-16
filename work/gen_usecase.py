@@ -1,7 +1,8 @@
+# 12/17 Dot Vista 구역 뺌(대표님: 이제 없어도 되는 내용)
 # 적용사례 쪽(usecase.html) 만들기 — 12/17 다음 순서 2-2 ③. 옛 dotincorp.com 적용사례(/usecase) · 닷과 함께(/story) · 스크린리더(/service/sr)를 한 쪽으로.
 #   업계 비교: Apple 접근성(쓰임새별 장면 + 함께 쓰는 기능) · Microsoft 고객 사례(사람 이야기 카드) · HumanWare/Freedom Scientific(스크린리더 호환 표)
-#     → «어디서 · 무엇으로» 를 먼저(일터 · 일상의 스크린리더) → 기술 사례(Dot Vista) → 공간(배리어-프리 · 키오스크 설치 곳) → 사람 이야기 → 이어지는 쪽
-#   강약: 밝은 첫 화면(.aura) → 흰 사진 카드 + 4종 표 → 어두운 띠(JAWS 자세히 · .night .stmt) → 그라데이션(Dot Vista · .aura) → 흰(공간 · 키오스크) → 어두운(이야기) → 함께 보면 좋은 것 → 마무리 띠
+#     → «어디서 · 무엇으로» 를 먼저(일터 · 일상의 스크린리더) → 공간(배리어-프리 · 키오스크 설치 곳) → 사람 이야기 → 이어지는 쪽
+#   강약: 밝은 첫 화면(.aura) → 흰 사진 카드 + 4종 표 → 어두운 띠(JAWS 자세히 · .night .stmt) → 흰(공간 · 키오스크) → 어두운(이야기) → 함께 보면 좋은 것 → 마무리 띠
 #   부품: SectionHead · .stmt · .pdx-intro.is-split · .pdx-ben-list · .pdx-rel · CtaBand(핀 격자) — 새 모양은 assets/usecase.css 에만
 #   문장은 work/usecase-content.py(옛 사이트 한·영 그대로). 영어는 같은 틀을 영어로 그려 같은 열쇠의 글을 뽑는다(gen_support 방식).
 #   python3 work/gen_usecase.py && python3 work/sync-all.py
@@ -19,7 +20,7 @@ V = '1217a'
 src = open(os.path.join(ROOT, 'dotpadx.html'), encoding='utf-8').read()
 HEAD0 = src[:src.index('<main')]
 TAIL = src[src.index('</main>'):]
-TAIL = TAIL[:TAIL.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1215e" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v=1217a" defer></script>\n</body>\n</html>\n'
+TAIL = TAIL[:TAIL.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1215e" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v=1217b" defer></script>\n</body>\n</html>\n'
 HEAD0 = HEAD0.replace('<link rel="stylesheet" href="assets/product.css?v=1215b">', f'<link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1216a"><link rel="stylesheet" href="assets/usecase.css?v={V}">', 1)
 assert 'usecase.css' in HEAD0
 
@@ -34,10 +35,10 @@ NEWWIN = {'ko': '(새 창)', 'en': '(opens in a new window)'}
 
 # 함께 보면 좋은 것 — 같은 갈래(Impact)의 솔루션 · 키오스크 + 소프트웨어 · 회사(이야기의 다음). 이름 · 설명은 전체 메뉴 · 제품 쪽 문구 그대로
 REL = {
- 'ko': [('공공·교육 기관', 'B to G', '기술로 구현하는 포용적인 스마트 교육 환경', 'solutions.html', 'icon:users-group'),
+ 'ko': [('공공·교육 기관', 'B to G', '기술로 구현하는 포용적인 스마트 교육 환경', 'solutions.html', 'assets/sol-iso.svg?v=1217a'),
         ('배리어프리 키오스크', 'Barrier-free Kiosk', '촉각·점자, 수어와 음성 안내를 갖춘 키오스크', 'kiosk.html', 'assets/kiosk-iso.svg'),
         ('Tactile Worlds', 'Tactile Worlds', '촉각 그래픽을 찾고 만들고 나누는 곳', 'tactileworlds.html', 'assets/tw-iso.svg?v=1209b')],
- 'en': [('Public · education', 'B to G', 'An inclusive smart learning environment, built with technology', 'solutions.html', 'icon:users-group'),
+ 'en': [('Public · education', 'B to G', 'An inclusive smart learning environment, built with technology', 'solutions.html', 'assets/sol-iso.svg?v=1217a'),
         ('Barrier-free Kiosk', 'Barrier-free Kiosk', 'A kiosk with tactile and braille, sign language and voice guidance', 'kiosk.html', 'assets/kiosk-iso.svg'),
         ('Tactile Worlds', 'Tactile Worlds', 'Find, make and share tactile graphics', 'tactileworlds.html', 'assets/tw-iso.svg?v=1209b')],
 }
@@ -57,7 +58,6 @@ def page(lang):
     rd = ''.join(f'''<li class="up"><span class="no">{i:02d}</span><h3>{e(n)}</h3><span class="uc-by">{e(by)} · {e(uselab[w])}</span><p class="uc-lead">{e(head1)}</p><ul>{''.join(f'<li>{e(x)}</li>' for x in pts)}</ul></li>'''
                  for i, (n, by, w, head1, pts) in enumerate(P['readers'], 1))
     jw = ''.join(f'<li class="up"><span class="lab">{i:02d}</span><b>{e(t)}</b><p>{e(d)}</p></li>' for i, (t, d) in enumerate(P['jw'], 1))
-    demo = ''.join(f'<li><span class="n">{i:02d}</span><span class="ic">{GP.ti(ic, 26)}</span><b>{e(t)}</b></li>' for i, (ic, t) in enumerate(P['vs_demo'], 1))
     bf = ''.join(f'<li class="up"><span class="ic">{GP.ti(ic, 28)}</span><h3>{e(t)}</h3></li>' for ic, t in P['bf'])
     sites = ''.join(f'<li>{e(s)}</li>' for s in P['sites'])
     stories = ''.join(f'''<li class="uc-st up"><figure><img src="{img}" alt="{e(alt)}" loading="lazy" decoding="async"></figure>
@@ -86,24 +86,6 @@ def page(lang):
 {H.SectionHead(e(P['jw_chip']), 'jwTitle', e(P['jw_h']))}
       <ul class="stmt">{jw}</ul>
       <figure class="uc-q"><blockquote><p>{e(P['jw_q'])}</p></blockquote><figcaption>{e(P['jw_by'])}</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- Dot Vista — 그라데이션 구역 · 선언 + 오른쪽 시연 두 가지 + 인용 -->
-  <section class="aura uc-vs" id="vista" aria-labelledby="vsTitle">
-    <div class="rail pdx-intro is-split">
-      <div class="pdx-intro-in">
-        <div class="st">
-          <span class="chip-o">{e(P['vs_chip'])}</span>
-          <h2 id="vsTitle" class="head" data-words>{e(P['vs_h'])}</h2>
-          {''.join(f'<p class="body">{e(x)}</p>' for x in P['vs_p'])}
-        </div>
-        <div class="acc-box">
-          <p class="acc-k">{e(P['vs_k'])}</p>
-          <ol class="acc">{demo}</ol>
-        </div>
-      </div>
-      <figure class="uc-q uc-q-light"><blockquote><p>{e(P['vs_q'])}</p></blockquote><figcaption>{e(P['vs_by'])}</figcaption></figure>
     </div>
   </section>
 
