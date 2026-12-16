@@ -63,10 +63,10 @@ def tri(n, m):   # 닷패드 위 화산 모양 핀(가로 n · 세로 m 격자�
     return on
 
 
-def dotpad(I, x, y, z, w=150, d=96):
+def dotpad(I, x, y, z, w=150, d=96, on=None):
     I.box(x, y, z, w, d, 8)
     n, m = 15, 9
-    I.dots_top(x + 12, y + 10, z + 8, w - 24, d - 30, n, m, tri(n, m))
+    I.dots_top(x + 12, y + 10, z + 8, w - 24, d - 30, n, m, tri(n, m) if on is None else on)
     I.box(x + 14, y + d - 16, z + 8, w - 28, 8, 1.5)   # 앞쪽 점자 줄
 
 
@@ -127,16 +127,49 @@ def veronica():
     return I.svg('베로니카 선화. 노트북 화면에 말풍선과 주황 마이크가 있고, 옆 닷패드에 같은 그림이 주황 핀으로 올라와 있습니다.', '40 30 580 380')
 
 
+HOUSE = ['....#....',
+         '...#.#...',
+         '..#...#..',
+         '.#######.',
+         '.#.....#.',
+         '.#..#..#.',
+         '.#######.']
+def house(n, m):   # 집 모양 픽셀 그림(9×7)을 n×m 핀 판 가운데에 — 닷 캔버스에서 그린 그림이 닷패드에 그대로
+    ox, oy = (n - 9) // 2, (m - 7) // 2
+    return {(ox + i, oy + j) for j, row in enumerate(HOUSE) for i, ch in enumerate(row) if ch == '#'}
+
+
 def apps():
-    I = Iso(320, 80, 1.15)
-    I.shadow(-10, -10, 320, 180)
-    for k in range(3):                                   # 폴더 세 장(드라이브)
-        I.box(10 + k * 6, 10 + k * 6, k * 7, 110, 80, 6, '#ffffff' if k < 2 else '#fff4ee')
-    I.box(150, 20, 0, 140, 150, 7)                       # 태블릿
-    n, m = 12, 13
-    on = {(i, j) for i in range(n) for j in range(m) if (i in (3, 8) and 3 <= j <= 9) or (j in (3, 9) and 3 <= i <= 8)}
-    I.dots_top(162, 32, 7, 116, 126, n, m, on, 1.4)
-    return I.svg('Dot Apps 선화. 태블릿 캔버스에 주황 핀으로 네모를 그리고 있고, 옆에 폴더 세 장이 겹쳐 있습니다.', '30 40 590 390')
+    # Dot Apps(12/17 다시) — 세운 앱 창(닷 캔버스: 왼쪽 도구 · 가운데 그림판에 집) → 앞 닷패드에 같은 집이 실시간으로 + 왼쪽 앞 드라이브(폴더와 문서)
+    I = Iso(330, 70, 1.0)
+    I.shadow(-20, -20, 370, 250)
+    P = I.p
+    # 앱 창(세운 판) + 받침
+    I.box(30, 8, 0, 230, 16, 6)
+    I.box(36, 12, 6, 218, 6, 150)
+    fy = 18; z0, z1 = 12, 150
+    I.poly([P(42, fy, z1), P(248, fy, z1), P(248, fy, z0), P(42, fy, z0)])
+    I.line_front(42, fy, z1 - 16, [(0, 0), (206, 0)])                       # 제목 줄
+    for k in range(3):
+        cx, cy = P(52 + k * 9, fy, z1 - 8)
+        I.els.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2" fill="{ORG if k == 0 else GRID}"/>')
+    for k in range(5):                                                       # 왼쪽 도구 칸
+        I.poly([P(50, fy, z1 - 26 - k * 20), P(62, fy, z1 - 26 - k * 20), P(62, fy, z1 - 38 - k * 20), P(50, fy, z1 - 38 - k * 20)], '#ffffff' if k else '#fff4ee', 1)
+    I.line_front(70, fy, z1 - 16, [(0, 0), (0, 122)], GRID, 1)
+    n, m = 15, 9
+    I.dots_front(80, fy, z0 + 10, 156, 100, n, m, house(n, m), 1.5)
+    # 실시간 연결(점선 곡선) — 창 그림판 → 닷패드
+    ax, ay = P(240, fy, 40); bx, by = P(250, 120, 12)
+    I.els.append(f'<path d="M{ax:.1f} {ay:.1f} C{ax + 40:.1f} {ay + 10:.1f} {bx + 30:.1f} {by - 40:.1f} {bx:.1f} {by:.1f}" fill="none" stroke="{ORG}" stroke-width="1.4" stroke-dasharray="3 5" stroke-linecap="round"/><circle cx="{bx:.1f}" cy="{by:.1f}" r="3" fill="{ORG}"/>')
+    # 닷패드(같은 집)
+    dotpad(I, 150, 110, 0, 150, 96, house(15, 9))
+    # 드라이브 — 폴더(탭) + 문서 두 장이 삐죽
+    I.box(-6, 140, 0, 96, 70, 6, '#ffffff')
+    I.box(2, 136, 6, 78, 58, 3, '#ffffff')
+    I.box(8, 132, 9, 72, 56, 3, '#fff4ee')
+    I.box(-6, 146, 12, 96, 64, 5, '#ffffff')
+    I.box(-6, 140, 17, 34, 12, 3, '#ffffff')
+    return I.svg('Dot Apps 선화. 세운 앱 창의 그림판에 주황 핀으로 집을 그리고, 점선으로 이어진 앞 닷패드에 같은 집이 올라와 있으며, 왼쪽 앞에는 문서가 든 폴더가 놓여 있습니다.', '0 0 700 500')
 
 
 def ai():
