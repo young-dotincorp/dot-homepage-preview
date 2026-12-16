@@ -1,12 +1,24 @@
+/* 12/17 첫 화면 바로가기 · 숫자 줄 / 구역 머리 왼쪽 제목 | 오른쪽 설명으로 통일(한 칸 덮어쓰기 뺌) */
 /* 적용사례(usecase.html · work/gen_usecase.py) — 12/17
    부품(SectionHead · .stmt · .pdx-intro.is-split · .pdx-ben-list · .pdx-rel · CtaBand)은 hub.css · product.css 그대로. 여기는 이 쪽에만 있는 짜임.
    한 줄 길이: 설명 46~60ch · 제목 balance · 문장 pretty · keep-all(손 줄바꿈 없음) */
 .uc-top{border-bottom:0}
+/* 첫 화면 — 오른쪽 설명 아래 «이 쪽에서» 바로가기 넷(번호 · 이름 · ↓) + 아래 핵심 숫자 줄(키오스크 첫 화면 .pdx-facts) */
+.uc-top .pt-in{padding-bottom:clamp(32px,5vh,56px)}
+.uc-jump{width:100%}
+.uc-jump ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.uc-jump li{border-bottom:1px solid var(--line)}
+.uc-jump li:nth-child(odd){border-right:1px solid var(--line)}
+.uc-jump a{display:flex;align-items:center;gap:12px;padding:16px 14px;color:var(--ink);text-decoration:none;font:500 16px/1.35 var(--f-body);word-break:keep-all}
+.uc-jump li:nth-child(odd) a{padding-left:0}
+.uc-jump .n{font:500 12px/1 var(--f-mono);color:var(--dot-text)}
+.uc-jump .ti{margin-left:auto;flex:none;color:var(--muted);transition:transform .2s}
+.uc-jump a:hover .ti{transform:translateY(3px);color:var(--ink)}
+.uc-facts-w{padding:0 var(--g) clamp(56px,9vh,104px)}
+.uc-facts{margin-top:0}
+.uc-facts small{margin-left:2px}
 .uc-rd,.uc-bf{padding-bottom:clamp(72px,11vh,128px)}
 .uc-rd .split,.uc-bf .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
-/* 설명 없는 구역 머리(스크린리더 · JAWS)는 한 칸으로 — 제목이 반쪽 폭에 갇혀 서너 줄로 꺾이지 않게 */
-.uc-rd .split,.uc-jw .split{grid-template-columns:minmax(0,1fr)}
-.uc-rd .split h2,.uc-jw .split h2{max-width:22em}
 
 /* 일터 · 일상 — 사진 카드 두 장(홈 쓰임새 카드와 같은 사진 · 문장, 제품 목록 카드와 같은 판) */
 .uc-uses{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
@@ -24,12 +36,13 @@
 .uc-readers .uc-lead{margin:0;padding:0;color:var(--ink);font-weight:500;text-wrap:pretty}
 .uc-readers ul{color:var(--ink-2);text-wrap:pretty;word-break:keep-all}
 
-/* 인용 — JAWS(어두운 띠) · Dot Vista(밝은 구역) 같은 짜임 */
-.uc-q{margin:clamp(40px,6vh,64px) var(--g) 0;padding:clamp(28px,3vw,40px) 0 0;border-top:1px solid rgba(255,255,255,.12);max-width:60ch}
-.uc-q blockquote{margin:0}
-.uc-q p{margin:0;font:400 clamp(20px,1.7vw,26px)/1.45 var(--f-display);letter-spacing:-.01em;color:var(--on-night);text-wrap:pretty;word-break:keep-all}
-.uc-q figcaption{margin-top:16px;font:500 13px/1.4 var(--f-mono);letter-spacing:.04em;color:var(--on-night-2)}
-.uc-q-light{margin:clamp(48px,7vh,80px) 0 0;border-top-color:var(--line)}
+/* 인용 — 구역 머리와 같은 두 칸(.split 1.1fr | 1fr): 왼쪽 큰 따옴표 + 말한 사람, 오른쪽 인용문. 반쪽만 차고 오른쪽이 비던 것(12/17) */
+.uc-q{margin:clamp(48px,7vh,80px) var(--g) 0;padding:clamp(32px,4vh,48px) 0 0;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px var(--gut,clamp(24px,4vw,64px));align-items:start}
+.uc-q blockquote{margin:0;grid-column:2;grid-row:1}
+.uc-q p{margin:0;font:400 clamp(20px,1.7vw,26px)/1.5 var(--f-display);letter-spacing:-.01em;color:var(--on-night);text-wrap:pretty;word-break:keep-all}
+.uc-q figcaption{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:14px;font:500 13px/1.5 var(--f-mono);letter-spacing:.04em;color:var(--on-night-2);word-break:keep-all}
+.uc-q figcaption::before{content:"“" / "";font:400 clamp(72px,7vw,112px)/.7 var(--f-display);color:#ff7a45}
+.uc-q-light{border-top-color:var(--line)}
 .uc-q-light p{color:var(--ink)}
 .uc-q-light figcaption{color:var(--muted)}
 .uc-jw{padding-bottom:clamp(72px,11vh,112px)}
@@ -69,5 +82,5 @@
 .uc-st-end .obtn .sr{position:absolute}
 
 @media (max-width:1100px){.uc-readers{grid-template-columns:repeat(2,minmax(0,1fr))}.uc-st-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:860px){.uc-uses,.uc-feat,.uc-st-list,.uc-ks,.uc-st-end{grid-template-columns:minmax(0,1fr)}.uc-st-end .obtn{grid-column:auto}}
-@media (max-width:640px){.uc-readers{grid-template-columns:minmax(0,1fr)}.uc-tag{margin-left:0}}
+@media (max-width:860px){.uc-q{grid-template-columns:minmax(0,1fr)}.uc-q blockquote{grid-column:1;grid-row:2}.uc-q figcaption{grid-row:1}.uc-uses,.uc-feat,.uc-st-list,.uc-ks,.uc-st-end{grid-template-columns:minmax(0,1fr)}.uc-st-end .obtn{grid-column:auto}}
+@media (max-width:640px){.uc-jump ol{grid-template-columns:minmax(0,1fr)}.uc-jump li:nth-child(odd){border-right:0}.uc-jump li a{padding-left:0}.uc-readers{grid-template-columns:minmax(0,1fr)}.uc-tag{margin-left:0}}

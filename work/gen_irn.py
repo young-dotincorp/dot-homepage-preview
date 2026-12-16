@@ -67,7 +67,7 @@ def page(n, lang):
         if m:
             pn += f'<li><a href="ir-notice-{m}.html"><span class="pn"><small>{e(lab)}</small>{e(N[m][lang]["title"])}</span> {ICON("i-arrow-right")}</a></li>'
     head = HEAD.replace('<title>IR · Dot Inc. (시안)</title>', f'<title>{e(u["title"].format(t=t["title"]))}</title>')
-    head = head.replace('<link rel="stylesheet" href="assets/site.css?v=1217a">', '<link rel="stylesheet" href="assets/site.css?v=1217a">\n<link rel="stylesheet" href="assets/irn.css?v=1216a">', 1)
+    head = head.replace('<link rel="stylesheet" href="assets/site.css?v=1217b">', '<link rel="stylesheet" href="assets/site.css?v=1217b">\n<link rel="stylesheet" href="assets/irn.css?v=1216a">', 1)
     pin = f'<span class="irn-pin">{e(u["pin"])}</span>' if d.get('pin') else ''
     main = f'''<main id="main">
   <section class="sh ih aura irn-h" aria-labelledby="nTitle">
