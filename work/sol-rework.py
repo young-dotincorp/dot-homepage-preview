@@ -10,7 +10,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 C = {}
 exec(open(os.path.join(ROOT, 'work', 'sol-content.py'), encoding='utf-8').read(), C)
 e = html.escape
-V = '1217b'
+V = '1217c'
 TAB = '/tmp/claude-0/s/547966584017/scratchpad/tab/package/icons/outline/'
 _IC = {}
 def tb(n, w=20):
@@ -43,7 +43,7 @@ def approach(lang, flow=None):
         </div>
       </li>'''
     return f'''<section class="ap" id="approach" aria-labelledby="apTitle">
-    <div class="rail ap-head"><span class="chip-o">{e(P['chip'])}</span><h2 id="apTitle" data-words>{e(P['h'])}</h2><p>{e(P['p'])}</p></div>
+    <div class="rail ap-head"><span class="chip-o">{e(P['chip'])}</span><h2 id="apTitle" class="fx-sweep fx-once" data-words>{e(P['h'])}</h2><p>{e(P['p'])}</p></div>
     <ol class="ap-list">{rows}
     </ol>
   </section>'''
