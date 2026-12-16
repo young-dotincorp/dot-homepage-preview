@@ -15,7 +15,7 @@ var MENU={
     groups:[
       {t:T('촉각 디스플레이'),items:[
         {t:T('닷패드 X'),d:T('300셀 촉각 그래픽과 20셀 점자 디스플레이'),h:'dotpadx.html'},
-        {t:T('닷 패드'),d:T('점자와 촉각 그래픽을 동시에 구현'),h:OLD+'product/pad'}]},
+        {t:T('닷 패드'),d:T('점자와 촉각 그래픽을 동시에 구현'),h:'dotpad.html'}]},
       {t:T('촉각 기술'),items:[
         {t:T('닷 셀'),d:T('세계에서 가장 작고 가벼운 액추에이터'),h:'dotcell.html'},
         {t:T('닷 모듈 2.0'),d:T('데이터를 점자로 출력하는 디지털 점자 안내판'),h:'module.html'},
@@ -52,6 +52,7 @@ var MENU={
         {t:T('회사 소개'),d:T('모두가 동등하게 경험하는 미래를 꿈꿉니다'),h:'company.html'},
         {t:T('회사소식'),d:T('닷의 새 소식과 언론 보도'),h:'news.html'},
         {t:'IR',d:T('공시와 투자 정보'),h:'ir.html'},
+        {t:T('브랜딩'),d:T('로고 · 소개서 · 브로슈어'),h:'branding.html'},
         {t:T('인재채용'),d:T('함께 만들 사람을 찾습니다'),h:'careers.html'}]},
       {t:T('지원'),items:[
         {t:T('문의하기'),d:T('구매, 시연, 도입, 개발 협력 문의'),h:'contact.html'},

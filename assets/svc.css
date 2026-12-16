@@ -118,3 +118,7 @@
 @media (max-width:860px){#use .stmt li{padding-block:28px}#use .stmt li:first-child{padding-top:0}#use .stmt li:last-child{padding-bottom:0;border-bottom:0}.sv-say,.sv-cards.c2,.sv-feat,.sv-tr-body,.sv-tr-end,.sv-gm,.stmt.c2{grid-template-columns:minmax(0,1fr)}.sv-tr-end .obtn{justify-self:start}}
 @media (max-width:640px){.sv-cards.c3,.sv-core{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.sv-flow{padding:20px 14px}.sv-node{width:52px;height:52px;border-radius:15px}.sv-flow li+li::before{top:26px;right:calc(50% + 32px);width:calc(100% - 64px)}.sv-flow b{font-size:14px}}
+/* 닷 패드(dotpad.html · gen_dotpad.py) */
+.dp-go{margin:clamp(28px,4vh,44px) var(--g) 0}
+.dp-shot{margin-bottom:clamp(20px,2.6vw,32px)}
+.dp-shot img{max-width:960px;border-radius:var(--r-card)}
