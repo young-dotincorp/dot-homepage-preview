@@ -662,3 +662,7 @@ body:where(.pb){margin:0;background:var(--paper);color:var(--ink);font-family:va
 @media (prefers-reduced-motion:reduce){:where(.pb) .pm{transition:none}}
 :where(.pb) .split h2.fx-sweep{display:block;width:fit-content}
 /* ▲ 페이지 공통 바탕 끝 */
+/* 12/17 손 줄바꿈(<br>) 없앤 제목들 — 제목은 기본으로 줄 길이를 고르게(balance). :where 로 특이도 0 → 쪽마다 정한 pretty · nowrap 이 이김 */
+:where(h1,h2,h3){text-wrap:balance}
+/* 마무리 띠 제목: 640px 칸에서 «차이를 느껴 / 보고, 직접 / 차이를…» 처럼 세 줄로 꺾이던 것 → 제목만 10.5em(두 줄 balance) */
+.end .copy > h2{max-width:min(100%,10.5em)}

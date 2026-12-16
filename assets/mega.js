@@ -26,7 +26,7 @@ var MENU={
         {t:T('배리어프리 키오스크'),d:T('촉각·점자, 수어와 음성 안내를 갖춘 키오스크'),h:'kiosk.html'}]},
       {t:T('도입'),items:[
         {t:T('기업 도입 (B2B)'),h:'partners.html'},
-        {t:T('공공 도입 (B2G)'),h:OLD+'sales/b2g'},
+        {t:T('공공 도입 (B2G)'),h:'solutions.html'},
         {t:T('제품 구매처'),h:'partners.html#resellers'}]}],
     feature:{img:B+'assets/dotcell-act-poster.jpg',chip:'New',t:T('닷 셀'),d:T('20분의 1로 작아진 차세대 촉각 셀'),h:'dotcell.html'}},
   'software.html':{key:'software',label:'Software',
