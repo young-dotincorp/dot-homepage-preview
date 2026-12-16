@@ -8,6 +8,14 @@
 .sv-sec{padding-bottom:clamp(72px,11vh,128px)}
 .sv-sec .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
 .sv-dk{padding-bottom:clamp(72px,11vh,112px)}
+/* 12/17 베로니카 쓰는 장면 — 위아래 같은 여백, 두 칸 끝에 숫자 한 줄로 높이를 맞춤(아래 빈 공간 정리) */
+#use.sv-dk{padding-block:clamp(56px,8vh,96px)}
+#use .stmt li{padding-block:clamp(8px,1.4vh,16px)}
+#use .stmt p{color:var(--on-night-2)}
+.sv-m{margin-top:auto;padding-top:clamp(20px,3vh,32px);border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.sv-m em{font:400 clamp(30px,3vw,46px)/1 var(--f-display);font-style:normal;letter-spacing:-.02em;color:var(--on-night)}
+.sv-m small{font-size:14px;color:var(--on-night-2);word-break:keep-all}
+#use .stmt p+.sv-m{margin-top:auto}
 .sv-dk .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
 .sv-dk > .stmt{border-top:0}
 .stmt.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -25,6 +33,11 @@
 .sv-pin{margin:0;border-radius:var(--r-card);overflow:hidden;aspect-ratio:16/10;box-shadow:0 0 0 1px rgba(14,17,19,.06)}
 .sv-say-b{display:flex;flex-direction:column;gap:14px}
 .sv-say-b p{margin:0;max-width:40ch;color:var(--ink-2);line-height:1.7;word-break:keep-all;text-wrap:pretty}
+.sv-two{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.sv-two li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.sv-two .sv-ic{width:44px;height:44px;border-radius:12px}
+.sv-two h3{margin:6px 0 4px;font:500 clamp(17px,1.3vw,20px)/1.35 var(--f-body);word-break:keep-all;text-wrap:balance}
+.sv-two p{font-size:15px}
 .sv-say-b .sv-q{font:400 clamp(26px,2.6vw,40px)/1.25 var(--f-display);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
 
 /* 카드 — 기능 둘 · 앱 셋 */
@@ -56,7 +69,7 @@
 
 /* Dot Apps — 화면 한 장 */
 .sv-apps{padding-top:0}
-.sv-shot{margin:0 var(--g);border-radius:var(--r-frame,28px);overflow:hidden;background:#f1f0ee}
+.sv-shot{margin:0 var(--g)}   /* 12/17 사진에 둥근 판이 이미 들어 있어 틀을 덧씌우지 않음(겹친 모서리가 어색했던 것) */
 .sv-shot img{display:block;width:100%;height:auto}
 
 /* 점자 번역기 — 숫자 셋 · 왜/어떻게 두 칸 · 맺음 */
@@ -70,6 +83,9 @@
 .sv-tr-end p{margin:0;max-width:70ch;line-height:1.8;word-break:keep-all;text-wrap:pretty}
 .sv-tr-end .obtn,.sv-dk .obtn{color:#fff}
 
+.sv-tr-steps{margin-top:0;border-top:0;border-bottom:1px solid rgba(255,255,255,.12)}
+.sv-tr-steps b{font-size:clamp(20px,1.7vw,26px)}
+.sv-tr-steps p{margin:0;font-size:15px;line-height:1.75;color:var(--on-night-2);word-break:keep-all;text-wrap:pretty;max-width:42ch}
 /* Dot AI — Google 협업 */
 .sv-gm{margin:0 var(--g);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,3.4vw,56px);border-radius:var(--r-card);background:#fff;box-shadow:0 0 0 1px rgba(14,17,19,.06)}
 .sv-logo{display:grid;place-items:center;aspect-ratio:16/10;border-radius:calc(var(--r-card) - 6px);background:var(--paper)}
@@ -79,5 +95,5 @@
 .sv-gm p+p{margin-top:12px}
 
 @media (max-width:1100px){.sv-cards.c3,.sv-core{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:860px){.sv-say,.sv-cards.c2,.sv-feat,.sv-tr-body,.sv-tr-end,.sv-gm,.stmt.c2{grid-template-columns:minmax(0,1fr)}.sv-tr-end .obtn{justify-self:start}}
+@media (max-width:860px){#use .stmt li{padding-block:28px}#use .stmt li:first-child{padding-top:0}#use .stmt li:last-child{padding-bottom:0;border-bottom:0}.sv-say,.sv-cards.c2,.sv-feat,.sv-tr-body,.sv-tr-end,.sv-gm,.stmt.c2{grid-template-columns:minmax(0,1fr)}.sv-tr-end .obtn{justify-self:start}}
 @media (max-width:640px){.sv-cards.c3,.sv-core{grid-template-columns:minmax(0,1fr)}}
