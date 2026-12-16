@@ -63,7 +63,7 @@ CSS = '''
 .lb-act .stmt{border-top:1px solid rgba(255,255,255,.12)}
 .lb-act .stmt p{margin:0;font-size:15px;line-height:1.7;word-break:keep-all;text-wrap:pretty}
 /* 연구 8가지 상자 */
-.lab{border-top:1px solid var(--line);padding:0 0 clamp(72px,11vh,128px);overflow-x:clip}
+section.lab{border-top:1px solid var(--line);padding:0 0 clamp(72px,11vh,128px);overflow-x:clip}
 .lab .lab-in{padding:0 var(--g)}
 /* 포용적 모션 기술 — .aura 구역 안 선언 + 핀 그림 판 */
 .lb-inc .pdx-intro{border-top:0}
@@ -117,8 +117,8 @@ INTRO = {'intro': {
              ('radar', '센싱', 'Sensing'), ('adjustments', '제어', 'Control')]}}
 
 # 닷 액추에이터 세 가지 — 어두운 띠(.night) + 세 칸 선언(.stmt, 채용 쪽 비전 · 미션과 같은 부품). 문장은 dotincorp.com 핵심 기술 구역
-ACT = [('Edge AI', '초박형 액추에이터와 엣지 AI가 완성한 그리핑의 새로운 패러다임',
-        '중앙 비전 AI에 집중되던 무거운 연산 부하를 개별 지능을 갖춘 닷 액추에이터 어레이로 분산시킵니다. 수많은 액추에이터가 사물의 굴곡을 즉각 감지해 맞춤형 파지면을 만들고 래칭(Latching)되어, 어떤 비정형 사물도 빠르게 감싸 쥡니다.'),
+ACT = [('Edge AI', '엣지 AI로 완성한 새로운 그리핑',   # 12/17 대표님: 세 칸 글 양 맞춤 — 옛 문장을 줄임
+        '연산을 액추에이터 어레이로 나눠, 사물의 굴곡을 바로 감지하고 맞춤형 파지면으로 감싸 쥡니다.'),
        ('Zero-power hold', '전력 없이도 유지되는 효율적인 설계', '한 번 잡은 상태를 별도의 전력 없이 유지해 발열은 줄이고 배터리는 더 오래 사용할 수 있습니다.'),
        ('Soft · Strong', '부드러움과 힘을 모두 갖춘 안정적인 그립', '물체를 섬세하게 다루면서도, 필요한 힘은 안정적으로 지탱합니다.')]
 act = ''.join(f'<li class="up"><span class="lab">{i+1:02d} · {en}</span><b>{t}</b><p>{d}</p></li>' for i, (en, t, d) in enumerate(ACT))

@@ -13,7 +13,7 @@ exec(open(os.path.join(ROOT, 'work', 'svc-content.py'), encoding='utf-8').read()
 import i18n_extract as X
 import gen_hub as H
 e = html.escape
-V = '1217a'
+V = '1217c'
 TAB = '/tmp/claude-0/s/547966584017/scratchpad/tab/package/icons/outline/'
 
 src = open(os.path.join(ROOT, 'dotpadx.html'), encoding='utf-8').read()
@@ -93,8 +93,8 @@ def end(lang, hid):
 def veronica(lang):
     P = C['V'][lang]
     pin = PIN.replace('“화산 단면을 그려 줘”', e(P['say']))
-    two = ''.join(f'''<li class="sv-card up"><span class="sv-ic">{tb('microphone' if ic == 'mic' else 'hand-finger', 26)}</span><span class="prd-en">{e(k)}</span><h3>{e(t)}</h3><ul>{''.join(f'<li>{e(x)}</li>' for x in pts)}</ul></li>''' for ic, k, t, pts in P['two'])
-    use = ''.join(f'<li class="up"><span class="lab">{e(k)}</span><b>{e(t)}</b><p>{e(d)}</p></li>' for k, t, d in P['use'])
+    two = ''.join(f'''<li><span class="sv-ic">{tb('microphone' if ic == 'mic' else 'hand-finger', 24)}</span><div><span class="sv-k">{e(k)}</span><h3>{e(t)}</h3><p>{e(pts[0])}</p></div></li>''' for ic, k, t, pts in P['two'])
+    use = ''.join(f'<li class="up"><span class="lab">{e(k)}</span><b>{e(t)}</b><p>{e(d)}</p><span class="sv-m"><em>{e(m)}</em><small>{e(mc)}</small></span></li>' for k, t, d, m, mc in P['use'])
     ws = ''.join(f'<li class="up"><span class="no">{i:02d}</span><span class="uc-by">{e(k)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (k, t, d) in enumerate(P['ws'], 1))
     lab = ''.join(f'<li class="up"><span class="ic">{tb(ic, 28)}</span><h3>{e(t)}</h3></li>' for ic, t in P['lab'])
     get = f'<div class="sv-get"><span class="sv-k">{e(P["on_k"])}</span><b>{e(P["on"])}</b>{xbtn(lang, P["dl"], C["STORE"], "btn btn-ink")}</div>'
@@ -105,9 +105,9 @@ def veronica(lang):
 {H.SectionHead(e(P['two_chip']), 'agTitle', e(P['two_h']), e(P['two_p']), sweep='once')}
     <div class="sv-say up">
       <figure class="sv-pin">{pin}</figure>
-      <div class="sv-say-b"><span class="sv-k">{e(P['say_k'])}</span><p class="sv-q">{e(P['say'])}</p><p>{e(P['say_p'])}</p></div>
+      <div class="sv-say-b"><span class="sv-k">{e(P['say_k'])}</span><p class="sv-q">{e(P['say'])}</p><p>{e(P['say_p'])}</p>
+        <ul class="sv-two">{two}</ul></div>
     </div>
-    <ul class="sv-cards c2">{two}</ul>
   </section>
 
   <!-- 쓰는 장면 — 선생님 · 누구나(어두운 띠) -->
@@ -141,6 +141,7 @@ def apps(lang):
     cards = ''.join(f'''<li class="sv-card up" id="{['canvas', 'public-drive', 'my-drive'][i]}"><span class="sv-ic">{tb(ic, 26)}</span><span class="prd-en">{e(en)}</span><h3>{e(n)}</h3><p class="sv-lead">{e(t)}</p><ul>{''.join(f'<li>{e(x)}</li>' for x in pts)}</ul>{xbtn(lang, P['more'], C['APPS'][u])}</li>''' for i, (u, ic, en, n, t, pts) in enumerate(P['apps']))
     stats = ''.join(f'<li class="up"><b>{e(n)}</b><p>{e(d)}</p></li>' for n, d in P['tr_stats'])
     feat = ''.join(f'<li class="up"><span class="ic">{tb(ic, 26)}</span><h3>{e(t)}</h3></li>' for ic, t in P['tr_feat'])
+    steps = ''.join(f'<li class="up"><span class="lab">{i:02d} · {e(k)}</span><b>{e(t)}</b><p>{e(d)}</p></li>' for i, (k, t, d) in enumerate(P['tr_steps'], 1))
     main = f'''<main id="main">
 {hero('sv-ap', 'svTitle', P['chip'], P['h'], P['p'], modes)}
   <section class="rail sv-sec sv-apps" id="apps" aria-label="Dot Apps">
@@ -153,10 +154,7 @@ def apps(lang):
     <div class="rail">
 {H.SectionHead(e(P['tr_chip']), 'trTitle', e(P['tr_h']), e(P['tr_p']))}
       <ul class="stmt sv-stat">{stats}</ul>
-      <div class="sv-tr-body">
-        <div>{''.join(f'<p>{e(x)}</p>' for x in P['tr_why'])}</div>
-        <div><span class="sv-k">{e(P['tr_how_k'])}</span>{''.join(f'<p>{e(x)}</p>' for x in P['tr_how'])}</div>
-      </div>
+      <ol class="stmt sv-tr-steps">{steps}</ol>
       <ul class="sv-feat on-dark">{feat}</ul>
       <div class="sv-tr-end"><p>{e(P['tr_end'])}</p>{xbtn(lang, P['tr_go'], C['TRANSLATOR'][lang])}</div>
     </div>
