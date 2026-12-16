@@ -34,8 +34,15 @@ var MENU={
       {t:T('소프트웨어'),items:[
         {t:'Tactile Worlds',d:T('손끝으로 읽는 촉각 학습 자료 플랫폼'),h:'tactileworlds.html'},
         {t:T('베로니카'),d:T('시각장애인을 위한 촉각 AI 에이전트'),h:'software.html'},
-        {t:T('스크린리더'),d:T('센스리더, JAWS, NVDA, VoiceOver와 함께 쓰기'),h:OLD+'service/sr'}]}],
+        {t:T('스크린리더'),d:T('센스리더, JAWS, NVDA, VoiceOver와 함께 쓰기'),h:'usecase.html#readers'}]}],
     feature:{img:B+'assets/co-tib.webp',t:'Tactile Worlds',d:T('촉각 그래픽, 점자 도서, 게임을 한곳에서'),h:'tactileworlds.html'}},
+  'solutions.html':{key:'impact',label:'Impact',
+    groups:[
+      {t:T('임팩트'),items:[
+        {t:T('공공·교육 기관'),d:T('기술로 구현하는 포용적인 스마트 교육 환경'),h:'solutions.html'},
+        {t:T('적용사례'),d:T('닷이 꿈꾸는 미래를 더 견고하게 만들겠습니다.'),h:'usecase.html'},
+        {t:T('닷과 함께'),d:T('우리들이 사는 세상'),h:'usecase.html#stories'}]}],
+    feature:{img:B+'assets/co-story-1.webp',t:T('닷과 함께'),d:T('장애인들의 삶이 우리와 다르지 않음을 이야기합니다.'),h:'usecase.html#stories'}},
   'company.html':{key:'company',label:'Company',
     groups:[
       {t:T('회사'),items:[

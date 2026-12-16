@@ -271,7 +271,7 @@ PRODUCTS = {
   'related': [
    ('닷 모듈 2.0', 'Dot Module 2.0', '키오스크에 넣는 디지털 점자 부품.', 'module.html', 'assets/module-iso.svg'),
    ('Tactile Worlds', 'Tactile Worlds', '촉각 그래픽을 찾고 만들고 나누는 곳.', 'tactileworlds.html', 'assets/tw-iso.svg?v=1209b'),
-   ('설치 사례', 'Use cases', '전국에 설치된 닷 배리어프리 키오스크.', 'https://www.dotincorp.com/ko/usecase', 'assets/usecase-iso.svg?v=1209b'),
+   ('설치 사례', 'Use cases', '전국에 설치된 닷 배리어프리 키오스크.', 'usecase.html#barrier-free', 'assets/usecase-iso.svg?v=1209b'),
   ],
  },
 
