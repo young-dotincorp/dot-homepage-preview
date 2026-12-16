@@ -14,7 +14,8 @@ MAP = {  # 옛 주소 → 우리 주소. 페이지별 예외는 PAGE 에
     '/ko/terms': 'terms.html',
     '/ko/career': 'careers.html',
     '/ko/customer/reseller': 'partners.html#resellers',
-    '/ko/service/veronica': 'software.html',
+    '/ko/service/veronica': 'veronica.html',   # 12/17 소프트웨어 상세(work/gen_svc.py)
+    '/ko/service/dot-apps': 'apps.html', '/ko/service/translate': 'apps.html#translate', '/ko/service/ai': 'ai.html',
     '/ko/product/module': 'module.html',
     '/ko/product/kiosk': 'kiosk.html',
     '/ko/product/nemonic-dot': 'nemonic.html',
@@ -33,7 +34,7 @@ MAP = {  # 옛 주소 → 우리 주소. 페이지별 예외는 PAGE 에
 }
 PAGE = {  # (파일, 옛 주소) → 우리 주소 · None 이면 그대로 둠
     ('careers.html', '/ko/career'): '#apply',              # 채용 페이지 안에서는 지원서로
-    ('software.html', '/ko/service/veronica'): None,       # 베로니카 상세 페이지는 아직 없음
+    ('apps.html', '/ko/service/translate'): None,          # 번역 창(옛 사이트 기능)은 도메인 연결 때 옮김 — 그때까지 옛 쪽으로
 }
 LABEL = {('careers.html', '#apply'): ('인재채용 페이지', '지원서 쓰기')}  # 같은 쪽으로 바뀌어 뜻이 달라진 버튼 이름(시안 문구)
 A = re.compile(r'<a([^>]*?) href="' + re.escape(OLD) + r'(/[a-z]{2}/[^"#?]*)"([^>]*)>(.*?)</a>', re.S)

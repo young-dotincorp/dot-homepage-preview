@@ -1,0 +1,140 @@
+# 소프트웨어 상세 세 쪽(veronica.html · apps.html · ai.html) 문장 — 12/17 HP-next 2-2 ④
+# 옛 dotincorp.com /ko|en/service/veronica · dot-apps · translate · ai 문장을 그대로 옮김.
+# ※ 표시만 새 문장(대표님 12/17 결정: 옛 사이트 기준으로 먼저 반영 → 피드백으로 고침)
+# 12/17 카드 글 양 맞춤(대표님: 들쭉날쭉 말고 기준에 맞춰 함축) — 앱 카드 두 줄씩 · 임팩트 세 문장 비슷한 길이
+# Dot AI 의 Microsoft · Dot Vista 협업은 빼기로 함(12/17 대표님: Dot Vista 는 이제 없어도 되는 내용)
+
+STORE = 'https://store.dotincorp.com/'
+APPS = {'canvas': 'https://apps-dotincorp.com/canvas', 'cloud': 'https://apps-dotincorp.com/cloud'}
+TRANSLATOR = {'ko': 'https://www.dotincorp.com/ko/service/translate', 'en': 'https://www.dotincorp.com/en/service/translate'}
+
+V = {
+ 'ko': dict(
+  title='베로니카 | 닷', desc='시각장애인을 위한 촉각 AI 에이전트 베로니카. 말로 묻고 답을 들으며, 사진과 그림은 닷패드에서 직접 만져 읽습니다.',
+  chip='Veronica', h='말 한마디로, 수업 자료가 닷패드 위에 올라옵니다.',
+  p='시각장애인을 위한 촉각 AI 에이전트, 베로니카. 말로 묻고 답을 들으며 일상 작업을 수행합니다. 사진과 그림은 닷패드에서 직접 만져 읽습니다. 화면 없이도 온전히 사용할 수 있도록 설계되었습니다.',
+  say_k='Say to Veronica', say='“화산 단면을 그려 줘”', say_p='의도를 이해하고, 닷패드에서 읽을 수 있는 촉각 그래픽으로 생성합니다.',
+  on_k='Available on', on='macOS · Windows · Android', dl='베로니카 다운로드',
+  two_chip='Tactile AI Agent', two_h='말로 묻고, 듣고, 손끝으로 확인하세요.',
+  two_p='베로니카는 시각장애인을 위한 촉각 AI 에이전트입니다. 음성으로 일상 작업을 돕고, 결과를 말로 안내합니다. 사진과 그림은 닷패드 촉각 디스플레이에서 직접 만져 읽을 수 있어요.',
+  two=[('mic', 'Voice first', '말로 묻고, 답을 듣습니다.', ['음성으로 필요한 작업을 요청', '대화 흐름과 결과를 음성으로 안내', '화면 없이도 바로 이어서 사용']),
+       ('hand', 'DotPad tactile', '사진과 그림을 손끝으로 읽습니다.', ['사진·그림·PDF를 점형 그래픽으로 변환', '닷패드 촉각 디스플레이에서 직접 탐색', '필요한 정보만 듣고 만져 확인'])],
+  use=[('For teachers', '사진과 PDF가 수업 자료가 됩니다.', '외부 제작을 기다리지 않아도 됩니다. 사진이나 PDF를 올리면, 베로니카가 수업에 맞는 촉각 그래픽으로 바꿉니다. 한 시간 수업 분량도 10분이면 준비할 수 있어요.'),
+       ('For everyone', '말로 묻고, 귀로 듣고, 손으로 확인합니다.', '단축키나 “베로니카”라는 호출로 말을 걸면, 베로니카가 화면을 대신 보고 지금 상황을 소리로 알려 줍니다. 사진·그림은 닷패드에서 직접 만지고, 복잡한 웹사이트도 말 한마디로 탐색해요.')],
+  ws_chip='Veronica Workspace', ws_h='대화하고, 만들고, 다시 탐색하세요.', ws_p='음성 대화부터 촉각 그래픽·자료 관리까지, 베로니카의 작업 흐름입니다.',
+  ws=[('Voice conversation', '대화로 시작하는 촉각 작업', '요청부터 생성 과정과 결과까지, 음성 중심의 흐름으로 안내합니다.'),
+      ('Tactile graphic', '그림을 점형으로 바꾸는 과정', '이미지의 핵심 윤곽을 점형 그래픽으로 바꾸고 닷패드에서 확인합니다.'),
+      ('Content library', '대화 기록을 언제든 다시', '이전에 만든 콘텐츠와 대화를 기록에서 이어 탐색하고 다시 활용합니다.')],
+  lab_chip='Veronica Lab', lab_h='베로니카를 내게 맞게, 더 확장하세요.', lab_p='필요한 기능을 켜고, 나만의 작업 흐름을 만들어 보세요. 베로니카는 실험실에서 더 다양한 촉각 경험으로 확장됩니다.',
+  lab=[('device-gamepad-2', '촉각 게임 만들기'), ('chart-bar', '주간 차트 읽기'), ('brand-youtube', '유튜브 장면 촉각화')],
+ ),
+ 'en': dict(
+  title='Veronica | Dot', desc='Veronica, a tactile AI agent for blind and low-vision users. Ask by voice, hear the answers, and feel photos and images directly on Dot Pad.',
+  chip='Veronica', h='Say it, and lesson materials appear on Dot Pad.',
+  p='Veronica, a Tactile AI Agent for Blind and Low-Vision Users. Ask by voice, hear the answers, and get everyday tasks done. Feel photos and images directly on Dot Pad. Designed to be fully usable without a screen.',
+  say_k='Say to Veronica', say='“Draw a volcano cutaway”', say_p='Veronica understands what you mean and creates a tactile graphic you can read on Dot Pad.',
+  on_k='Available on', on='macOS · Windows · Android', dl='Download Veronica',
+  two_chip='Tactile AI Agent', two_h='Ask, listen, and confirm by touch.',
+  two_p='Veronica is a tactile AI agent for people who are blind or have low vision. It helps with everyday tasks by voice and reads the results aloud. Photos and images can be explored by touch on Dot Pad.',
+  two=[('mic', 'Voice first', 'Ask by voice, hear the answer.', ['Request tasks by voice', 'Hear the conversation and results aloud', 'Keep going without a screen']),
+       ('hand', 'DotPad tactile', 'Read photos and images with your fingertips.', ['Convert photos, images, and PDFs into dot graphics', 'Explore directly on the Dot Pad tactile display', 'Hear and feel just what you need'])],
+  use=[('For teachers', 'Photos and PDFs become lesson materials.', 'No more waiting for outside production. Upload a photo or PDF, and Veronica turns it into tactile graphics that fit your lesson. An hour-long lesson can be ready in just 10 minutes.'),
+       ('For everyone', 'Ask by voice, listen, and confirm by hand.', 'Press a shortcut or just say “Veronica,” and Veronica looks at the screen for you and describes what’s happening aloud. Touch photos and images on Dot Pad, and navigate complex websites with a single voice command.')],
+  ws_chip='Veronica Workspace', ws_h='Talk, create, and explore.', ws_p='From voice conversations to tactile graphics and content management, this is how Veronica works.',
+  ws=[('Voice conversation', 'Tactile Work by Conversation', 'From request to creation and results, every step is guided by voice.'),
+      ('Tactile graphic', 'Turning Images into Dot Graphics', 'Turns an image’s key outlines into dot graphics you can check on Dot Pad.'),
+      ('Content library', 'Revisit Conversations Anytime', 'Pick up past content and conversations from your history and use them again.')],
+  lab_chip='Veronica Lab', lab_h='Make Veronica your own and go further.', lab_p='Turn on the features you need and build your own workflow. In the Lab, Veronica expands into even more tactile experiences.',
+  lab=[('device-gamepad-2', 'Create tactile games'), ('chart-bar', 'Read weekly charts'), ('brand-youtube', 'Turn YouTube scenes into tactile graphics')],
+ ),
+}
+
+A = {
+ 'ko': dict(
+  title='Dot Apps · 점자 번역기 | 닷', desc='촉각 그래픽을 만드는 닷 캔버스, 촉각 콘텐츠를 찾고 보관하는 공용·개인 드라이브, 그리고 닷 AI 점자 번역 엔진.',
+  chip='Dot Apps', h='Dot Apps', p='다양한 Dot Apps 서비스를 이용해보세요.',
+  img_alt='노트북과 태블릿 두 대에 닷 캔버스, 촉각 그래픽 편집 화면, 드라이브 목록이 떠 있는 모습',
+  apps=[('canvas', 'pencil', 'Dot Canvas', '닷 캔버스', '촉각 그래픽을 쉽고 빠르게 제작하세요.', ['접근성 높은 도구로 쉽고 빠르게 제작', '만든 그림은 닷 패드에서 바로 확인']),
+        ('cloud', 'folders', 'Public Drive', '공용 드라이브', '다양한 촉각 콘텐츠를 탐색해보세요.', ['촉각 동화·웹툰·STEM 교육 자료', '주제별로 정리돼 찾기 쉬운 구성']),
+        ('cloud', 'lock', 'My Drive', '개인 드라이브', '개인 파일을 안전하게 관리하세요.', ['만든 그래픽과 점자 자료를 안전하게 보관', '언제든 고치고 닷 패드로 바로 출력'])],
+  modes_k='화면 두 가지', modes=['표준모드 UI', '간편모드 UI'],
+  more='자세히 보기',
+  tr_chip='Braille Translator', tr_h='닷, 점자 번역 소프트웨어', tr_p='닷에서 개발한 점자 번역 엔진으로 글자를 점자로 번역할 수 있어요.',
+  tr_why=['전세계적으로 대략 2억 8천 5백만 명의 시각장애인이 살고 있어요. 비장애인들에게는 어쩌면 자연스럽고 당연한 책과 방대한 자료들이 시각장애인 분들에게는 쉽게 접근하기 어려운 상황이에요.',
+          '점자 번역은 복잡하고 많은 노력을 필요로 하며, 점자책 제작 과정은 복잡하고, 많은 노력과 비용이 들죠. 한 권의 점자책은 일반 책보다 약 5배 높은 가격으로 제작되기 때문에, 점자책과 촉각 자료가 많이 부족해요.'],
+  tr_stats=[('2억 8천 5백만', '전 세계 시각장애인'), ('약 5배', '일반 책 대비 점자책 제작비'), ('60만 문장', '검증된 번역물로 훈련')],
+  tr_how_k='AI Braille Translation Engine · Collaborate with Serviceplan',
+  tr_how=['닷은 이를 해결하고자 글로벌 에이전시 서비스플랜과 함께 기존의 번역 소프트웨어가 실패하게 된 원인들인 언어의 규칙과 분야들을 연구했어요. 가능한 최상의 결과를 도출하고자 여러 방식으로 연구했으며, 여기에는 AI 머신 러닝 방식 뿐만 아니라 문법 기반 번역 방식도 포함되었어요.',
+          '해당 분야의 연구는 큰 주목을 받지 못하고 있었고, 정확하고 잘 구성된 영어-점자 간 번역물을 찾는 것도 굉장히 어려웠어요. 그래서 닷은 훈련할 수 있는 알고리즘을 자체 개발하였고 검증된 번역물로 이루어진 60만 문장을 훈련 알고리즘에 입력하여, 기존 규칙기반 오픈 소스 툴에서 얻은 동일한 번역물과 비교 대조하며 수정하는 과정을 진행했어요.',
+          '이후 점자의 복잡한 규칙에 맞춘 RNN 기반의 아키텍처를 가진 신경망을 구축하였고 훈련의 결과를 바탕으로 규칙을 단독으로 학습하는 것이 가능해 졌고, 더 나아가 특별히 설계한 웹 인터페이스는 점자 번역기 기능을 가지게 되었어요.'],
+  tr_feat=[('file-upload', 'PDF나 텍스트 파일을 끌어다 놓아 점역'),   # ※ 영어 판에만 있던 항목 — 한국어 새 문장
+           ('edit', '편집 기능을 통해서 수동이나 자동으로 점역 수정 가능'),
+           ('world-www', '홈페이지 URL 주소를 입력하여 홈페이지 내 콘텐츠를 점역')],
+  tr_end='닷 점자 번역 엔진은 최초 AI 점자 번역 엔진보다 규칙기반 소프트웨어의 기능 대비 정확성 뿐만 아니라 속도면에서도 크게 향상되었습니다. 책 전체 내용, 웹사이트, PDF 파일 역시 빠른 시간 내에 번역 될 수 있으며, 현재도 계속 고도화 작업중에 있습니다. 점자번역엔진은 매번 활용할 때마다 학습이 이루어지고 이를 통해 전체적인 정확도를 높여갈 수 있습니다. 닷은 번역 엔진 소프트웨어 개발을 통해 전 세계의 정보 접근성에 한 걸음 더 가까워질 수 있다고 믿습니다.',
+  tr_go='점자 번역기 열기',
+ ),
+ 'en': dict(
+  title='Dot Apps · Braille Translator | Dot', desc='Dot Canvas for making tactile graphics, Public and My Drive for finding and keeping tactile content, and Dot’s AI braille translation engine.',
+  chip='Dot Apps', h='Dot Apps', p='Explore various Dot Apps services',
+  img_alt='A laptop and two tablets showing Dot Canvas, a tactile graphic editor and a drive list',
+  apps=[('canvas', 'pencil', 'Dot Canvas', 'Dot Canvas', 'Create Tactile Graphics Easily and Quickly', ['Accessible tools for quick creation', 'See your work live on Dot Pad']),
+        ('cloud', 'folders', 'Public Drive', 'Public Drive', 'Explore a Variety of Tactile Content', ['Tactile storybooks, webtoons and STEM', 'Organized by topic for easy browsing']),
+        ('cloud', 'lock', 'My Drive', 'My Drive', 'Securely Manage Your Personal Files', ['Keep your graphics and braille safe', 'Edit anytime, send straight to Dot Pad'])],
+  modes_k='Two interfaces', modes=['Standard Mode UI', 'Accessible Mode UI'],
+  more='Read More',
+  tr_chip='Braille Translator', tr_h='Dot, Braille translation software', tr_p='Dot’s braille translation engine converts text into braille.',
+  tr_why=['Around 285 million visually impaired individuals live around the world. Access to books and information, which is readily available to sighted individuals, is limited for visually impaired individuals.',
+          'Braille’s complexity and high production costs (5x print books) lead to a scarcity of braille and tactile materials.'],
+  tr_stats=[('285 million', 'Visually impaired people worldwide'), ('5x', 'Cost of a braille book vs. print'), ('600,000 sentences', 'Verified translations used in training')],
+  tr_how_k='AI Braille Translation Engine · Collaborate with Serviceplan',
+  tr_how=['To overcome the limitations of existing translation software in handling language nuances and diverse fields, DOT partnered with Serviceplan, a global agency. Their research explored AI machine learning and grammar-based translation to achieve optimal results.',
+          'Recognizing the lack of research in accurate English-to-Braille translation, DOT developed a trainable algorithm. By inputting 600,000 verified sentences, they refined the algorithm’s output against existing rule-based open-source tools.',
+          'With this foundation, they designed a neural network architecture featuring an RNN tailored to Braille’s complex rules. This allowed the system to learn the rules independently and ultimately led to a custom-built web interface with Braille translation capabilities.'],
+  tr_feat=[('file-upload', 'Drag and drop PDF or text files for Braille translation'),
+           ('edit', 'Braille translations are editable, both manually and automatically'),
+           ('world-www', 'Translate website content by entering the URL')],
+  tr_end='DOT’s Braille engine is faster and more accurate than previous AI and rule-based systems. It quickly translates books, websites, and PDFs, learning and improving with every use. DOT believes this will significantly improve global information access.',
+  tr_go='Open the Braille Translator',
+ ),
+}
+
+I = {
+ 'ko': dict(
+  title='Dot AI | 닷', desc='모두를 위한 AI, 닷이 함께합니다. Google 크롬북 · Gemini 협업과 AI 기반 촉각 학습 기술.',
+  chip='Dot AI', h='모두를 위한 AI, 닷이 함께합니다.', p='AI 선도 기업들과 함께, 시각장애인을 위한 AI 기반 촉각 학습의 미래를 제시합니다.',
+  g_chip='Google', g_h='Google: 크롬북과 Gemini로 시각장애 학생의 정보 접근성 혁신',
+  g_p='닷(Dot)과 Google의 Chromebook 최신 모델인 Gemini의 협업을 통해 시각장애 학생들의 학습 환경을 혁신하는 특수 환경을 제공합니다. Chromebook의 발전된 기능은 Gemini를 결합해 학습의 자유를 더욱 높여 줍니다. 닷의 기술력과 접근성을 통해 학생들은 이제 어느 곳에서든 손쉽게 정보를 탐색하고, 학습의 효율성과 창의력을 함께 높일 수 있습니다.',
+  gm_h='Gemini와 함께 실시간으로 확인하는 핵심 정보, 더 편리하게!',
+  gm_p=['Google Chromebook의 접근성 기능과 Gemini AI가 결합되어, 실시간 웹 정보와 학습 자료를 즉각적으로 요약·분석합니다. 분석된 정보는 점자로 변환되어 닷 패드 출력까지 지원합니다.',
+        'PPT 파일을 업로드하면, 핵심 내용 요약과 구조 분석을 자동으로 제공합니다. 요약된 정보는 점자로 변환되어 닷패드 출력까지 지원합니다.'],
+  lg_chip='Dot AI', lg_h='AI가 도와주는 나만의 맞춤형 학습 가이드', lg_p='복잡한 학습 자료도 쉽게 이해할 수 있도록 AI 가 요약하고 정리해주는 스마트한 학습 경험은 닷패드와 함께 합니다.',
+  core=[('cpu', 'NPU 기반 AI 콘텐츠 자동 인식', '텍스트, 이미지, 인포그래픽 자동 탐지 및 분석'),
+        ('braille', 'LLM 기반 요약 및 점자 변환', '핵심 내용 요약 및 점자로 변환'),
+        ('layout-board', '이미지 및 문서 구조 분석 자동화', '텍스트, 이미지, 도형 간의 시각적 구조 정밀 분석'),
+        ('chart-pie', '복합 정보 인식 촉각 출력', '스마트아트, 차트 등 시각 중심 데이터를 촉각 정보로 제공')],
+  im_chip='Tech Impact', im_h='기술은 혁신을 넘어, 변화를 만들어야 합니다.',
+  im_p='닷은 AI와 촉각 기술을 통해 시각장애인의 정보 접근성을 혁신하고, 모두가 동등하게 소통하는 사회를 위한 진정한 임팩트 테크를 실현합니다.',
+  im=[('Innovation Award', '혁신상', 'CES·레드닷·iF 수상과 함께, 단순한 보조기기를 넘어 정보 접근성의 새 기준으로 인정받았습니다.'),
+      ('Groundbreaking', '최초', '세계 최초로 점자 촉각 디스플레이를 상용화하고, AI 점자 디스플레이를 이끄는 글로벌 기업입니다.'),
+      ('Accessibility', '접근성', '이미지·글·영상 무엇이든 AI로 바꿔 촉각·점자·음성 중 가장 알맞은 방식으로 전합니다.')],
+ ),
+ 'en': dict(
+  title='Dot AI | Dot', desc='AI for All, by Dot. Chromebook and Gemini with Google, and AI-powered tactile learning.',
+  chip='Dot AI', h='AI for All, by Dot.', p='Pioneering the future of tactile learning for the visually impaired, powered by leading AI.',
+  g_chip='Google', g_h='Google: Chromebooks and Gemini boost access for visually impaired students.',
+  g_p='Dot and Google (Chromebook/Gemini) are transforming learning for visually impaired students. By combining key accessibility features with Gemini’s AI and the Dot Pad, students can seamlessly access complex information and unlock their full potential.',
+  gm_h='Get Instant Insights with Gemini.',
+  gm_p=['Chromebook and Gemini deliver instant analysis of web content and course materials. The system provides seamless Braille conversion for Dot Pad display.',
+        'Upload a PPT file to get an automatic summary of the key points and its structure, converted into Braille for Dot Pad.'],   # ※ 영어 새 문장(한국어 판에만 있던 문단)
+  lg_chip='Dot AI', lg_h='Your Personalized Learning Guide with AI', lg_p='To easily grasp complex learning materials, AI summarizes and organizes them into a smart learning experience in partnership with the Dot Pad.',
+  core=[('cpu', 'NPU based AI Content Recognition', 'Automatic detection and analysis of text, images, and infographics'),
+        ('braille', 'LLM-based Summaries & Braille Conversion', 'Summaries of key points converted into Braille'),
+        ('layout-board', 'Automated Image & Document Structure Analysis', 'Precise analysis of visual structures among text, images, and shapes'),
+        ('chart-pie', 'Tactile Output for Complex Data', 'Visual data like SmartArt and charts are rendered as tactile information')],
+  im_chip='Tech Impact', im_h='Technology must go beyond innovation and create change.',   # ※ 영어 새 문장(옛 영어 판엔 제목 없음)
+  im_p='Dot pioneers true Impact Tech, using AI and tactile solutions to revolutionize accessibility and build a world where everyone communicates as equals.',
+  im=[('Innovation Award', 'Innovation Award', 'More than an assistive device—it’s the new standard in accessibility, acclaimed by CES, Red Dot, and iF.'),
+      ('Groundbreaking', 'Groundbreaking', 'The pioneer of the world’s first tactile display, now the global leader in AI-powered Braille technology.'),
+      ('Accessibility', 'Accessibility', 'Whether images, text, or videos, content is converted via AI into the optimal format for each user: tactile feedback, Braille, or voice.')],
+ ),
+}

@@ -1,4 +1,5 @@
 # work/usecase-content.py — 적용사례(usecase.html) 내용 · 12/17
+# 12/17 스크린리더 네 카드: 대표님 피드백(글 양 들쭉날쭉) → 카드마다 한 줄 머리 + 짧은 두 줄로 맞춤(옛 사이트 문장을 줄임)
 # 출처(문장 그대로): dotincorp.com/ko·en/usecase(Dot Vista · 배리어-프리 관람공간 · 키오스크 설치 20곳) ·
 #   /ko·en/story(닷과 함께 — 교육 · 게임 · 엔터테인먼트) · /ko·en/service/sr(스크린리더 4종 + JAWS 자세히 창)
 # 쓰임새 카드 이름(고용 · 일상)과 문장은 우리 홈 쓰임새 카드 그대로. ※ = 새 문장(대표님 확인 — 12/17 «먼저 진행 · 뒤에 고침»)
@@ -11,15 +12,12 @@ L = {
   rd_chip='Screen readers', rd_h='스크린 리더와의 완벽한 호환! 더욱 업그레이드 된 접근성',
   uses=[('employment', '고용', 'Employment', '멀티라인 점자로 코드 리뷰.', 'assets/nvda-code.webp', '노트북 옆 닷패드에서 코드를 점자로 읽는 손'),
         ('daily', '일상', 'Daily life', 'iPhone, iPad와 함께.', 'assets/with-ipad.webp', '닷패드를 읽으며 iPad를 함께 쓰는 모습')],
-  readers=[('센스리더', 'Sense Reader', 'employment', '엑스비전 테크놀로지의 센스리더와의 자유로운 호환!', ['국내에서 가장 사랑 받는 스크린 리더를 닷패드와 함께 더욱 편리하게 사용']),
-           ('JAWS', 'Freedom Scientific', 'employment', 'Freedom Scientific의 Jaws와 함께 더욱 강력해진 접근성', ['전세계에서 가장 사랑받는 스크린 리더와의 완벽한 호환', 'JAWS의 새로운 Split Braille 기능으로 여러 줄의 표와 스프레드시트를 이전과는 전혀 다른 방식으로 탐색']),
-           ('NVDA', 'NV Access', 'employment', 'NV Acess의 NVDA와 함께 더욱 스마트해진 문서 탐색', ['Excel, Word와 함께 사용하며 그래프와 테이블을 촉각 그래픽으로 표시', 'NVDA의 음성 및 점자 출력을 닷패드X로 더욱 속도감 있게 탐색 가능']),
-           ('VoiceOver', 'Apple', 'daily', 'Apple의 Voice Over와 함께 이미지까지 선명하게.', ['텍스트 뿐만 아니라 그림 및 사진, 아이콘 모양 까지 촉각 정보로 출력'])],
+  readers=[('센스리더', 'Sense Reader', 'employment', '국내에서 가장 많이 쓰는 스크린리더', ['닷패드와 자유롭게 호환', '점자 출력을 닷패드로 편리하게']), ('JAWS', 'Freedom Scientific', 'employment', '전 세계가 신뢰하는 스크린리더', ['Split Braille로 여러 줄 점자 출력', '표와 스프레드시트를 한눈에 탐색']), ('NVDA', 'NV Access', 'employment', '더 스마트해진 문서 탐색', ['Excel·Word의 그래프와 표를 촉각으로', '음성·점자 출력을 닷패드 X로 빠르게']), ('VoiceOver', 'Apple', 'daily', '텍스트 너머 이미지까지', ['그림과 사진을 촉각 그래픽으로', '아이콘 모양까지 손끝으로 확인'])],
   # JAWS 자세히(옛 사이트 «더 알아보기» 창)
   jw_chip='JAWS · Split Braille', jw_h='전세계에서 가장 사랑받는 스크린 리더와 닷패드의 반가운 만남!',
-  jw=[('더 넓은 화면을 느껴보세요!', '닷패드의 멀티라인 디스플레이를 활용해 한 번에 더 많은 문서와 웹사이트 콘텐츠를 탐색해보세요. 끊임없이 스크롤할 필요가 줄어듭니다!'),
-      ('더 쉽게 표와 스프레드시트를 탐색하세요!', '똑똑하게 구성된 표를 통해 데이터를 더욱 명확하게 탐색하실 수 있습니다.'),
-      ('더 완벽한 제어!', '닷패드의 기능 키 조작을 통해 페이지, 표, 분할 점자 보기 등 Jaws를 손쉽게 활용하실 수 있습니다. 손을 읽는 위치에서 뗄 필요 없이 편리하게 조작해보세요!')],
+  jw=[('더 넓은 화면을 한 번에', '멀티라인 디스플레이로 문서와 웹사이트를 한 번에 더 많이 읽어, 스크롤이 줄어듭니다.'),
+      ('표와 스프레드시트를 더 쉽게', '똑똑하게 정리된 표로, 화면에 보이는 그대로 세로 줄을 맞춰 데이터를 읽습니다.'),
+      ('닷패드 버튼으로 완벽한 제어', '닷패드 기능 키로 페이지·표·분할 점자 보기를 바로 바꿔, 읽던 자리에서 손을 떼지 않습니다.')],
   jw_q='“닷패드와의 만남으로 가능해진 Jaws의 멀티 라인 점자 기능은, 스크린 리더와 점자 디스플레이의 사용 방식을 획기적으로 바꿔놓을 것입니다.”', jw_by='Gary, 前 영국 왕립 시각장애인 연구소(RNIB) 소속',
   # Dot Vista
   vs_chip='Accessibility for the next generation', vs_k='AI기반 이미지 변환의 새로운 시대', vs_h='상상했던 이미지를 실제로, Dot Vista',
@@ -51,14 +49,11 @@ L = {
   rd_chip='Screen readers', rd_h='Perfectly compatible with screen readers! Enhanced accessibility like never before.',
   uses=[('employment', 'Employment', 'Employment', 'Code review in multi-line braille.', 'assets/nvda-code.webp', 'A hand reading code in braille on a Dot Pad next to a laptop'),
         ('daily', 'Daily life', 'Daily life', 'With iPhone and iPad.', 'assets/with-ipad.webp', 'Reading a Dot Pad while using an iPad')],
-  readers=[('Sense Reader', 'Sense Reader', 'employment', 'Free compatibility with Xvision Technology’s Sense Reader!', ['Use Korea’s most loved screen reader even more conveniently with Dot Pad']),
-           ('JAWS', 'Freedom Scientific', 'employment', 'Even more powerful accessibility with Freedom Scientific’s JAWS', ['Perfect compatibility with the world’s most trusted screen reader', 'Use Windows more productively via multiline Braille support. Experience multiline tables and spreadsheets like never before with new enhancements to the JAWS Split Braille feature.']),
-           ('NVDA', 'NV Access', 'employment', 'Smarter document navigation with NV Access’s NVDA', ['Use with Excel and Word to display graphs and tables as tactile graphics', 'Navigate NVDA’s braille output faster and more smoothly with Dot Pad X']),
-           ('VoiceOver', 'Apple', 'daily', 'Go beyond text with Apple’s VoiceOver.', ['Experience images, photos, and icons as tactile graphics.'])],
+  readers=[('Sense Reader', 'Sense Reader', 'employment', 'Korea’s most-used screen reader', ['Works freely with Dot Pad', 'Braille output, right on Dot Pad']), ('JAWS', 'Freedom Scientific', 'employment', 'The world’s most trusted screen reader', ['Multiline braille with Split Braille', 'Tables and spreadsheets at a glance']), ('NVDA', 'NV Access', 'employment', 'Smarter document navigation', ['Excel and Word charts and tables by touch', 'Faster speech and braille on Dot Pad X']), ('VoiceOver', 'Apple', 'daily', 'Beyond text, into images', ['Pictures and photos as tactile graphics', 'Even icon shapes, by touch'])],
   jw_chip='JAWS · Split Braille', jw_h='Perfect compatibility with the world’s most trusted screen reader',
-  jw=[('See the Bigger Picture!', 'JAWS utilizes the Dot Pad’s entire multi-line display to show you more of your documents and websites at once, reducing the need for constant panning.'),
-      ('Conquer Tables and Spreadsheets!', 'Intelligently formatted tables allow you to feel the data in clear, vertically-aligned columns, just as they appear visually.'),
-      ('Stay in Full Control!', 'Effortlessly navigate pages, tables, and split Braille views directly from the Dot Pad’s controls, keeping your hands where you read.')],
+  jw=[('See more at once', 'JAWS uses Dot Pad’s full multi-line display to show more of a document or website at once, with less panning.'),
+      ('Tables and spreadsheets, made easy', 'Smartly formatted tables let you feel data in clear, aligned columns, just as it appears on screen.'),
+      ('Full control from Dot Pad', 'Move through pages, tables and Split Braille views with Dot Pad’s keys, without lifting your hands.')],
   jw_q='“The coming multi-line features of Jaws will be a game changer in using Braille with a screen reader.”', jw_by='Gary, former member of RNIB',
   vs_chip='Accessibility for the next generation', vs_k='A new era of AI-based image conversion', vs_h='Imagined images made real, Dot Vista',
   vs_p=['Dot Vista turns imagined images into reality on the Dot Pad using AI technology and NPU computing.',

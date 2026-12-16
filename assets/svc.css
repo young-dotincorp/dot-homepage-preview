@@ -1,0 +1,83 @@
+/* 소프트웨어 상세(veronica.html · apps.html · ai.html · work/gen_svc.py) — 12/17
+   부품(.ptitle · SectionHead · .stmt · .pdx-ben-list · .pdx-rel · CtaBand)은 hub.css 그대로. 여기는 이 세 쪽에만 있는 짜임.
+   줄바꿈은 손으로 넣지 않음: 제목 balance · 문장 pretty · keep-all, 길이는 ch 로만 */
+.sv-top{border-bottom:0}
+.sv-top h1{font-size:clamp(40px,4.8vw,76px);line-height:1.08;text-wrap:balance}
+.sv-k{display:block;font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.night .sv-k{color:var(--on-night-2)}
+.sv-sec{padding-bottom:clamp(72px,11vh,128px)}
+.sv-sec .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
+.sv-dk{padding-bottom:clamp(72px,11vh,112px)}
+.sv-dk .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
+.sv-dk > .stmt{border-top:0}
+.stmt.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stmt p{margin:0;font-size:15px;line-height:1.75;word-break:keep-all;text-wrap:pretty;max-width:52ch}
+
+/* 첫 화면 오른쪽 — 쓸 수 있는 곳 + 다운로드 / 화면 두 가지 */
+.sv-get{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.sv-get .sv-k{flex-basis:100%}
+.sv-get b{font:500 17px/1.4 var(--f-body)}
+.sv-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sv-chips li{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink-2)}
+
+/* 베로니카 — 말로 부탁하는 예(핀 그림) */
+.sv-say{margin:0 var(--g);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+.sv-pin{margin:0;border-radius:var(--r-card);overflow:hidden;aspect-ratio:16/10;box-shadow:0 0 0 1px rgba(14,17,19,.06)}
+.sv-say-b{display:flex;flex-direction:column;gap:14px}
+.sv-say-b p{margin:0;max-width:40ch;color:var(--ink-2);line-height:1.7;word-break:keep-all;text-wrap:pretty}
+.sv-say-b .sv-q{font:400 clamp(26px,2.6vw,40px)/1.25 var(--f-display);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+
+/* 카드 — 기능 둘 · 앱 셋 */
+.sv-cards{list-style:none;margin:clamp(14px,1.6vw,24px) 0 0;padding:0 var(--g);display:grid;gap:clamp(14px,1.6vw,24px)}
+.sv-cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sv-cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sv-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(24px,2.4vw,34px);border-radius:var(--r-card);background:#fff;box-shadow:0 0 0 1px rgba(14,17,19,.06);scroll-margin-top:96px}
+.sv-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff1ea;color:#f15b2b}
+.sv-card .prd-en,.sv-ws .uc-by,.sv-core .uc-by{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sv-card h3{margin:0;font:400 clamp(22px,1.8vw,28px)/1.25 var(--f-display);letter-spacing:-.015em;word-break:keep-all;text-wrap:balance}
+.sv-card .sv-lead{margin:0;font-weight:500;color:var(--ink);word-break:keep-all;text-wrap:pretty}
+.sv-card ul{margin:0;padding-left:1.1em;color:var(--ink-2);line-height:1.7;word-break:keep-all;text-wrap:pretty}
+.sv-card ul li+li{margin-top:6px}
+.sv-card .obtn{margin-top:auto;padding-top:8px}
+
+/* 작업 공간 · Dot AI 기술 — 번호 카드 */
+.sv-ws h3,.sv-core h3{margin:0;font:400 clamp(20px,1.6vw,24px)/1.3 var(--f-display);letter-spacing:-.01em;word-break:keep-all;text-wrap:balance}
+.sv-ws p,.sv-core p{margin:0;color:var(--ink-2);line-height:1.7;word-break:keep-all;text-wrap:pretty}
+.sv-core .sv-ic{margin:4px 0}
+
+/* 아이콘 · 이름 세 가지(실험실 · 번역기 기능) */
+.sv-feat{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.sv-feat li{display:flex;align-items:center;gap:16px;padding:22px 24px;border-radius:var(--r-card);background:#fff;box-shadow:0 0 0 1px rgba(14,17,19,.06)}
+.sv-feat .ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff1ea;color:#f15b2b}
+.sv-feat h3{margin:0;font:500 clamp(16px,1.25vw,19px)/1.4 var(--f-body);word-break:keep-all;text-wrap:pretty}
+.sv-feat.on-dark{margin-top:clamp(40px,6vh,64px)}
+.sv-feat.on-dark li{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.sv-feat.on-dark .ic{background:rgba(247,119,69,.16);color:#ff9a6e}
+
+/* Dot Apps — 화면 한 장 */
+.sv-apps{padding-top:0}
+.sv-shot{margin:0 var(--g);border-radius:var(--r-frame,28px);overflow:hidden;background:#f1f0ee}
+.sv-shot img{display:block;width:100%;height:auto}
+
+/* 점자 번역기 — 숫자 셋 · 왜/어떻게 두 칸 · 맺음 */
+.sv-stat{border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.sv-stat b{font-size:clamp(30px,3.2vw,48px);line-height:1.1}
+.sv-tr-body{margin:clamp(40px,6vh,64px) var(--g) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(32px,6vw,112px)}
+.sv-tr-body p{margin:0;line-height:1.8;word-break:keep-all;text-wrap:pretty;max-width:60ch}
+.sv-tr-body p+p{margin-top:14px}
+.sv-tr-body .sv-k{margin-bottom:14px}
+.sv-tr-end{margin:clamp(48px,7vh,80px) var(--g) 0;padding-top:clamp(28px,4vh,40px);border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px clamp(32px,6vw,96px);align-items:end}
+.sv-tr-end p{margin:0;max-width:70ch;line-height:1.8;word-break:keep-all;text-wrap:pretty}
+.sv-tr-end .obtn,.sv-dk .obtn{color:#fff}
+
+/* Dot AI — Google 협업 */
+.sv-gm{margin:0 var(--g);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,3.4vw,56px);border-radius:var(--r-card);background:#fff;box-shadow:0 0 0 1px rgba(14,17,19,.06)}
+.sv-logo{display:grid;place-items:center;aspect-ratio:16/10;border-radius:calc(var(--r-card) - 6px);background:var(--paper)}
+.sv-logo img{width:min(62%,220px);height:auto}
+.sv-gm h3{margin:0 0 16px;font:400 clamp(24px,2.2vw,34px)/1.25 var(--f-display);letter-spacing:-.015em;word-break:keep-all;text-wrap:balance}
+.sv-gm p{margin:0;max-width:60ch;color:var(--ink-2);line-height:1.75;word-break:keep-all;text-wrap:pretty}
+.sv-gm p+p{margin-top:12px}
+
+@media (max-width:1100px){.sv-cards.c3,.sv-core{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.sv-say,.sv-cards.c2,.sv-feat,.sv-tr-body,.sv-tr-end,.sv-gm,.stmt.c2{grid-template-columns:minmax(0,1fr)}.sv-tr-end .obtn{justify-self:start}}
+@media (max-width:640px){.sv-cards.c3,.sv-core{grid-template-columns:minmax(0,1fr)}}

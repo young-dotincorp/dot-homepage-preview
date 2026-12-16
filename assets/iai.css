@@ -47,3 +47,4 @@
   .iai-list .ic svg{width:18px;height:18px}
 }
 @media (prefers-reduced-motion:reduce){.iai-head h2.fx-sweep.lit,.iai-lead h3::after,.iai-fig img{animation:none}.iai-head h2.fx-sweep.lit{background:none}.iai-head h2.fx-sweep.lit .hw{color:#7a2cf2}}
+.iai-lead .obtn{margin-top:24px}

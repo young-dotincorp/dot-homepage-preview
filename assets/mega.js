@@ -33,7 +33,10 @@ var MENU={
     groups:[
       {t:T('소프트웨어'),items:[
         {t:'Tactile Worlds',d:T('손끝으로 읽는 촉각 학습 자료 플랫폼'),h:'tactileworlds.html'},
-        {t:T('베로니카'),d:T('시각장애인을 위한 촉각 AI 에이전트'),h:'software.html'},
+        {t:T('베로니카'),d:T('시각장애인을 위한 촉각 AI 에이전트'),h:'veronica.html'},
+        {t:'Dot Apps',d:T('촉각 그래픽을 만들고 보관하는 웹 도구'),h:'apps.html'},
+        {t:T('점자 번역기'),d:T('닷 AI 점자 번역 엔진'),h:'apps.html#translate'},
+        {t:'Dot AI',d:T('모두를 위한 AI, 닷이 함께합니다.'),h:'ai.html'},
         {t:T('스크린리더'),d:T('센스리더, JAWS, NVDA, VoiceOver와 함께 쓰기'),h:'usecase.html#readers'}]}],
     feature:{img:B+'assets/co-tib.webp',t:'Tactile Worlds',d:T('촉각 그래픽, 점자 도서, 게임을 한곳에서'),h:'tactileworlds.html'}},
   'solutions.html':{key:'impact',label:'Impact',

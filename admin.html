@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>관리자 · Dot Inc. (시안)</title>
-<link rel="stylesheet" href="assets/site.css?v=1216a">
+<link rel="stylesheet" href="assets/site.css?v=1217a">
 <style>
 /* v3(12/11): 업계 편집기(Shopify 테마 편집기 · Storyblok · Sanity Presentation · Payload Live Preview) 기준으로 다듬음 —
    미리보기를 넓게 + 사이 막대로 너비 조절 · 화면 높이에 맞춘 작업대(칸마다 스크롤) · 목차에서 고른 구역만 보기(이전/다음) ·
@@ -543,12 +543,13 @@ const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/
 const fmt=n=>Number(n).toLocaleString('ko-KR');
 
 // 페이지 묶음 — 사이트 메뉴 순서. MAIN5 = 영어 1차(주요 5쪽, 12/10 결정)
-const GROUPS=[
+const GROUPS=[   // 12/17 사이트 메뉴(mega.js)와 같은 순서 · 새 쪽(랩 · 베로니카 · Dot Apps · Dot AI · 적용사례 · 고객지원) 넣음
   ['메인',[['index','메인']]],
-  ['제품',[['products','제품 전체'],['dotpadx','닷 패드'],['dotcell','닷 셀'],['kiosk','키오스크'],['module','모듈'],['nemonic','네모닉']]],
-  ['소프트웨어',[['software','소프트웨어 · AI'],['tactileworlds','Tactile Worlds'],['developers','개발자'],['guides','가이드']]],
-  ['회사',[['company','회사 소개'],['solutions','활용 사례'],['news','회사소식'],['ir','IR'],['partners','파트너 · 구매처'],['careers','인재채용']]],
-  ['지원 · 약관',[['contact','도입 · 제휴 문의'],['privacy','개인정보처리방침'],['terms','이용약관']]],
+  ['제품',[['products','제품 전체'],['dotpadx','닷 패드'],['dotcell','닷 셀'],['module','모듈'],['lab','로보틱스 · 햅틱스 랩'],['nemonic','네모닉'],['kiosk','키오스크']]],
+  ['소프트웨어',[['software','소프트웨어 · AI'],['tactileworlds','Tactile Worlds'],['veronica','베로니카'],['apps','Dot Apps · 점자 번역기'],['ai','Dot AI']]],
+  ['임팩트',[['solutions','공공·교육 기관'],['usecase','적용사례']]],
+  ['회사',[['company','회사 소개'],['news','회사소식'],['ir','IR'],['ir-notice-19','IR 공고 19'],['ir-notice-15','IR 공고 15'],['ir-notice-9','IR 공고 9'],['ir-notice-8','IR 공고 8'],['ir-notice-7','IR 공고 7'],['careers','인재채용']]],
+  ['지원 · 약관',[['support','고객지원'],['contact','도입 · 제휴 문의'],['guides','가이드와 자료'],['developers','개발자 허브'],['partners','파트너 · 구매처'],['privacy','개인정보처리방침'],['terms','이용약관']]],
 ];
 const MAIN5=['index','products','software','tactileworlds','company'];
 const NAME=Object.fromEntries(GROUPS.flatMap(g=>g[1]));NAME.common='머리말 · 메뉴 · 바닥글';
