@@ -36,10 +36,10 @@ NEWWIN = {'ko': '(새 창)', 'en': '(opens in a new window)'}
 
 # 함께 보면 좋은 것 — 같은 갈래(Impact)의 솔루션 · 키오스크 + 소프트웨어 · 회사(이야기의 다음). 이름 · 설명은 전체 메뉴 · 제품 쪽 문구 그대로
 REL = {
- 'ko': [('공공·교육 기관', 'B to G', '기술로 구현하는 포용적인 스마트 교육 환경', 'solutions.html', 'assets/sol-iso.svg?v=1217a'),
+ 'ko': [('공공·교육 기관', 'B to G', '기술로 구현하는 포용적인 스마트 교육 환경', 'solutions.html', 'assets/sol-iso.svg?v=1217b'),
         ('배리어프리 키오스크', 'Barrier-free Kiosk', '촉각·점자, 수어와 음성 안내를 갖춘 키오스크', 'kiosk.html', 'assets/kiosk-iso.svg'),
         ('Tactile Worlds', 'Tactile Worlds', '촉각 그래픽을 찾고 만들고 나누는 곳', 'tactileworlds.html', 'assets/tw-iso.svg?v=1209b')],
- 'en': [('Public · education', 'B to G', 'An inclusive smart learning environment, built with technology', 'solutions.html', 'assets/sol-iso.svg?v=1217a'),
+ 'en': [('Public · education', 'B to G', 'An inclusive smart learning environment, built with technology', 'solutions.html', 'assets/sol-iso.svg?v=1217b'),
         ('Barrier-free Kiosk', 'Barrier-free Kiosk', 'A kiosk with tactile and braille, sign language and voice guidance', 'kiosk.html', 'assets/kiosk-iso.svg'),
         ('Tactile Worlds', 'Tactile Worlds', 'Find, make and share tactile graphics', 'tactileworlds.html', 'assets/tw-iso.svg?v=1209b')],
 }

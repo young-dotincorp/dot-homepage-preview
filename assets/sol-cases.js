@@ -2,6 +2,7 @@
    IntersectionObserver(가운데 한 줄 rootMargin) · 동작 줄이기면 전환 효과만 끔(CSS) · 넓은 화면에서만 무대가 보임 */
 (function () {
   var sec = document.getElementById('cases'); if (!sec) return;
+  sec.classList.add('sc-js');   /* 스크립트가 있을 때만 그림을 숨겼다가 차례로 그림(없으면 다 보임) */
   var rows = [].slice.call(sec.querySelectorAll('.sc-row'));
   var figs = [].slice.call(sec.querySelectorAll('.sc-pin .sc-fig'));
   var dots = [].slice.call(sec.querySelectorAll('.sc-dots li'));
