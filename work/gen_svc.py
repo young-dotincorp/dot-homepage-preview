@@ -13,7 +13,7 @@ exec(open(os.path.join(ROOT, 'work', 'svc-content.py'), encoding='utf-8').read()
 import i18n_extract as X
 import gen_hub as H
 e = html.escape
-V = '1217c'
+V = '1217d'
 TAB = '/tmp/claude-0/s/547966584017/scratchpad/tab/package/icons/outline/'
 
 src = open(os.path.join(ROOT, 'dotpadx.html'), encoding='utf-8').read()
@@ -137,15 +137,16 @@ def veronica(lang):
 
 def apps(lang):
     P = C['A'][lang]
-    modes = '<ul class="sv-chips">' + ''.join(f'<li>{e(m)}</li>' for m in P['modes']) + '</ul>'
+    modes = f'<div class="sv-get"><span class="sv-k">{e(P["modes_k"])}</span><ul class="sv-chips">' + ''.join(f'<li>{e(m)}</li>' for m in P['modes']) + '</ul></div>'
     cards = ''.join(f'''<li class="sv-card up" id="{['canvas', 'public-drive', 'my-drive'][i]}"><span class="sv-ic">{tb(ic, 26)}</span><span class="prd-en">{e(en)}</span><h3>{e(n)}</h3><p class="sv-lead">{e(t)}</p><ul>{''.join(f'<li>{e(x)}</li>' for x in pts)}</ul>{xbtn(lang, P['more'], C['APPS'][u])}</li>''' for i, (u, ic, en, n, t, pts) in enumerate(P['apps']))
     stats = ''.join(f'<li class="up"><b>{e(n)}</b><p>{e(d)}</p></li>' for n, d in P['tr_stats'])
     feat = ''.join(f'<li class="up"><span class="ic">{tb(ic, 26)}</span><h3>{e(t)}</h3></li>' for ic, t in P['tr_feat'])
     steps = ''.join(f'<li class="up"><span class="lab">{i:02d} · {e(k)}</span><b>{e(t)}</b><p>{e(d)}</p></li>' for i, (k, t, d) in enumerate(P['tr_steps'], 1))
     main = f'''<main id="main">
 {hero('sv-ap', 'svTitle', P['chip'], P['h'], P['p'], modes)}
-  <section class="rail sv-sec sv-apps" id="apps" aria-label="Dot Apps">
-    <figure class="sv-shot up"><img src="assets/sol-apps.webp" alt="{e(P['img_alt'])}" loading="lazy" decoding="async" width="1600" height="791"></figure>
+  <section class="rail sv-sec sv-apps" id="apps" aria-labelledby="apTitle">
+{H.SectionHead(e(P['ap_chip']), 'apTitle', e(P['ap_h']), e(P['ap_p']), sweep='once')}
+    <figure class="sv-shot up"><img src="assets/sol-apps-cut.webp" alt="{e(P['img_alt'])}" loading="lazy" decoding="async" width="1600" height="784"></figure>
     <ul class="sv-cards c3">{cards}</ul>
   </section>
 
@@ -169,14 +170,17 @@ def apps(lang):
 def ai(lang):
     P = C['I'][lang]
     core = ''.join(f'<li class="up"><span class="no">{i:02d}</span><span class="sv-ic">{tb(ic, 26)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (ic, t, d) in enumerate(P['core'], 1))
+    jump = ''.join(f'<li><a href="#{a}"><span class="n">{i:02d}</span>{e(t)}<span class="ti">{tb('arrow-down', 18)}</span></a></li>' for i, (a, t) in enumerate(P['jump'], 1))
+    flow = ''.join(f'<li><span class="sv-node">{tb(ic, 28)}</span><b>{e(n)}</b><small>{e(d)}</small></li>' for ic, n, d in P['flow'])
+    gm = ''.join(f'<li><span class="sv-ic">{tb(ic, 24)}</span><div><span class="sv-k">{e(k)}</span><h4>{e(t)}</h4><p>{e(d)}</p></div></li>' for ic, k, t, d in P['gm'])
     im = ''.join(f'<li class="up"><span class="lab">{e(k)}</span><b>{e(t)}</b><p>{e(d)}</p></li>' for k, t, d in P['im'])
     main = f'''<main id="main">
-{hero('sv-ai', 'svTitle', P['chip'], P['h'], P['p'])}
+{hero('sv-ai', 'svTitle', P['chip'], P['h'], P['p'], f'<nav class="sv-jump" aria-label="{e(P["jump_k"])}"><ol>{jump}</ol></nav>')}
   <section class="rail sv-sec" id="google" aria-labelledby="gTitle">
 {H.SectionHead(e(P['g_chip']), 'gTitle', e(P['g_h']), e(P['g_p']), sweep='once')}
     <div class="sv-gm up">
-      <span class="sv-logo"><img src="assets/logo_google.png" alt="Google" loading="lazy" decoding="async"></span>
-      <div><h3>{e(P['gm_h'])}</h3>{''.join(f'<p>{e(x)}</p>' for x in P['gm_p'])}</div>
+      <figure class="sv-flow"><span class="sv-k">{e(P['flow_k'])}</span><ol>{flow}</ol></figure>
+      <div><h3>{e(P['gm_h'])}</h3><ul class="sv-two">{gm}</ul></div>
     </div>
   </section>
 

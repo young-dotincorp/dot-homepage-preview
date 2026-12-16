@@ -45,7 +45,7 @@ var MENU={
         {t:T('공공·교육 기관'),d:T('기술로 구현하는 포용적인 스마트 교육 환경'),h:'solutions.html'},
         {t:T('적용사례'),d:T('닷이 꿈꾸는 미래를 더 견고하게 만들겠습니다.'),h:'usecase.html'},
         {t:T('닷과 함께'),d:T('우리들이 사는 세상'),h:'usecase.html#stories'}]}],
-    feature:{img:B+'assets/co-story-1.webp',t:T('닷과 함께'),d:T('장애인들의 삶이 우리와 다르지 않음을 이야기합니다.'),h:'usecase.html#stories'}},
+    feature:{img:B+'assets/co-story-1.webp',pos:'50% 100%',t:T('닷과 함께'),d:T('장애인들의 삶이 우리와 다르지 않음을 이야기합니다.'),h:'usecase.html#stories'}},
   'company.html':{key:'company',label:'Company',
     groups:[
       {t:T('회사'),items:[
@@ -67,7 +67,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function isExt(h){return /^https?:/.test(h)}
 function link(it,cls){var x=isExt(it.h);return '<a class="'+cls+'" href="'+esc(it.h)+'"'+(x?' target="_blank" rel="noopener"':'')+'><span class="mg-t">'+esc(it.t)+(x?EXT+'<span class="sr">'+T('(새 창)')+'</span>':'')+'</span>'+(it.d?'<span class="mg-d">'+esc(it.d)+'</span>':'')+'</a>'}
 function panelHTML(m,id){var g=m.groups.map(function(gr){return '<div class="mg-col"><p class="mg-h">'+esc(gr.t)+'</p><ul>'+gr.items.map(function(it){return '<li>'+link(it,'mg-a')+'</li>'}).join('')+'</ul></div>'}).join('');
-  var f=m.feature?'<a class="mg-feat" href="'+esc(m.feature.h)+'"><span class="mg-fimg"><img src="'+esc(m.feature.img)+'" alt="" loading="lazy"></span>'+(m.feature.chip?'<span class="mg-chip">'+esc(m.feature.chip)+'</span>':'')+'<span class="mg-t">'+esc(m.feature.t)+'</span><span class="mg-d">'+esc(m.feature.d)+'</span></a>':'';
+  var f=m.feature?'<a class="mg-feat" href="'+esc(m.feature.h)+'"><span class="mg-fimg"><img src="'+esc(m.feature.img)+'" alt="" loading="lazy"'+(m.feature.pos?' style="object-position:'+esc(m.feature.pos)+'"':'')+'></span>'+(m.feature.chip?'<span class="mg-chip">'+esc(m.feature.chip)+'</span>':'')+'<span class="mg-t">'+esc(m.feature.t)+'</span><span class="mg-d">'+esc(m.feature.d)+'</span></a>':'';
   var all=m.all?'<a class="mg-all" href="'+esc(m.all.h)+'"'+(isExt(m.all.h)?' target="_blank" rel="noopener"':'')+'>'+esc(m.all.t)+(isExt(m.all.h)?EXT:ARW)+'</a>':'';
   return '<div class="mg-panel'+(m.groups.length===1?' mg-one':'')+'" id="'+id+'" hidden><div class="mg-in"><div class="mg-cols">'+g+'</div>'+f+'</div>'+all+'</div>'}
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
