@@ -25,7 +25,7 @@ IC = {
 def I(k, s=22): return ti(IC[k], s)
 
 UPDATED, UPDATED_ISO = '2017. 2. 24.', '2017-02-24'
-DOCS = [('privacy.html', '개인정보 처리방침'), ('terms.html', '이용약관')]
+DOCS = [('privacy.html', '개인정보 처리방침'), ('terms.html', '이용약관'), ('accessibility.html', '접근성 정책')]   # 12/17 접근성 정책 추가(gen_a11y.py)
 
 def p(t): return f'<p>{t}</p>'
 def ul(items): return '<ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
