@@ -103,16 +103,18 @@ def page(lang):
                   f'<td><a href="{LINKS[doc]}" target="_blank" rel="noopener">{e(t["b_doc"])}<span class="sr"> · {e(t["b_name"])} {e(lg)} {e(t["nw"])}</span> {EXT}</a></td></tr>'
                   for lg, d, pdf, doc in t['b_rows'])
     head = HEAD.replace('<title>IR · Dot Inc. (시안)</title>', f'<title>{e(t["title"])}</title>')
-    head = re.sub(r'(<link rel="stylesheet" href="assets/site\.css\?v=[0-9a-z]+">)', r'\1\n<link rel="stylesheet" href="assets/irn.css?v=1217b">', head, count=1)
+    head = re.sub(r'(<link rel="stylesheet" href="assets/site\.css\?v=[0-9a-z]+">)', r'\1\n<link rel="stylesheet" href="assets/irn.css?v=1217c">', head, count=1)
     ci = ''.join(f'<p>{e(x)}</p>' for x in t['ci'])
     main = f'''<main id="main">
   <section class="sh ih aura irn-h br-h" aria-labelledby="bTitle">
     <div class="rail">
-      <nav class="irn-crumb" aria-label="{e(t["crumb"])}"><ol><li><a href="company.html">{e(t["company"])}</a></li><li><a href="branding.html" aria-current="page">{e(t["page"])}</a></li></ol></nav>
-      <div class="irn-tags"><span class="chip-o">{e(t["chip"])}</span></div>
-      <h1 id="bTitle" data-words>{e(t["h"])}</h1>
-      <p class="br-lead">{e(t["lead"])}</p>
-      <nav class="br-jump" aria-label="{e(t["jump"])}"><ol>{jump}</ol></nav>
+      <div class="br-top">
+        <div class="l"><nav class="irn-crumb" aria-label="{e(t["crumb"])}"><ol><li><a href="company.html">{e(t["company"])}</a></li><li><a href="branding.html" aria-current="page">{e(t["page"])}</a></li></ol></nav>
+        <div><div class="irn-tags"><span class="chip-o">{e(t["chip"])}</span></div>
+        <h1 id="bTitle" data-words>{e(t["h"])}</h1></div></div>
+        <div class="r"><p class="br-lead">{e(t["lead"])}</p>
+        <nav class="br-jump" aria-label="{e(t["jump"])}"><ol>{jump}</ol></nav></div>
+      </div>
     </div>
   </section>
 

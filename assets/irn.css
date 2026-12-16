@@ -67,6 +67,19 @@
 .br-jump a:hover{border-color:var(--ink)}
 .br-jump .n{font:500 12px/1 var(--f-mono);color:var(--dot-text)}
 .br-jump .ti-d{color:var(--muted)}
+/* 12/17 머리 재구성: IR · 가이드 · 파트너 쪽과 같은 두 칸 — 왼쪽 이름표 + 제목 | 오른쪽 소개 + 이 쪽 차례(세로 줄) */
+.br-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.br-top .l{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.br-top .l .irn-tags{margin-top:0}
+.br-h .br-top .r{align-self:end;align-items:stretch;gap:24px;max-width:480px}
+.br-top .br-jump{display:block}
+.br-top .br-lead{margin:0}
+.br-top .br-jump ol{width:100%;flex-direction:column;gap:0;margin-top:0;border-top:1px solid var(--line)}
+.br-top .br-jump a{display:flex;width:100%;min-height:52px;padding:0 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font-size:15px;transition:color .2s,padding .2s}
+.br-top .br-jump a:hover{color:var(--dot-text);padding-left:10px}
+.br-top .br-jump .ti-d{margin-left:auto}
+@media (max-width:860px){.br-top{grid-template-columns:1fr;gap:20px}.br-h .br-top .r{max-width:none}}
+@media (prefers-reduced-motion:reduce){.br-top .br-jump a{transition:none}}
 .br-ci{padding:0 var(--g)}
 .br-ci p{max-width:62ch;margin:0 0 12px;color:var(--ink);font:400 clamp(20px,1.7vw,26px)/1.45 var(--f-display);letter-spacing:-.01em;word-break:keep-all;text-wrap:pretty}
 .br-ci p+p{color:var(--ink-2);font:400 clamp(16px,1.15vw,18px)/1.7 var(--f-body);letter-spacing:0}
