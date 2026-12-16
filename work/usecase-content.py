@@ -7,6 +7,10 @@ L = {
  'ko': dict(
   title='적용사례 · Dot Inc. (시안)',
   desc='스크린리더와 함께 일하고, 촉각으로 보고, 모두를 위한 공간을 만듭니다. 닷의 적용사례와 닷과 함께하는 이야기.',  # ※ meta 설명
+  hero_nav='이 쪽에서', hero_jump=[('readers','스크린리더'),('jaws','JAWS 자세히'),('barrier-free','배리어-프리 공간'),('stories','닷과 함께')],
+  hero_facts=[('스크린리더','4','종'),('배리어-프리 공간','20','곳'),('닷과 함께','3','편'),('쓰는 곳',None,'일터 · 일상')],
+  rd_p='센스리더, JAWS, NVDA, VoiceOver와 함께 닷패드를 씁니다. 일터에서는 코드와 문서를, 일상에서는 iPhone · iPad의 그림까지 손끝으로 읽습니다.',   # ※ 12/17 새 문장(구역 머리 짜임 맞춤)
+  jw_p='닷패드의 여러 줄 점자로 JAWS 화면을 한 번에 더 넓게 읽고, 표와 스프레드시트를 보이는 그대로 탐색합니다.',   # ※
   hero_chip='Use cases', hero_h='적용사례', hero_p='닷이 꿈꾸는 미래를 더 견고하게 만들겠습니다.',
   # 스크린리더 — 일터 · 일상
   rd_chip='Screen readers', rd_h='스크린 리더와의 완벽한 호환! 더욱 업그레이드 된 접근성',
@@ -45,8 +49,13 @@ L = {
  'en': dict(
   title='Use cases · Dot Inc. (draft)',
   desc='Work with screen readers, see by touch, and build spaces for everyone. Dot use cases and stories with Dot.',
+  hero_nav='On this page', hero_jump=[('readers','Screen readers'),('jaws','JAWS in detail'),('barrier-free','Barrier-free spaces'),('stories','With Dot')],
+  hero_facts=[('Screen readers','4','readers'),('Barrier-free spaces','20','sites'),('With Dot stories','3','stories'),('Where it’s used',None,'Work · Daily life')],
+  rd_p='Use Dot Pad with Sense Reader, JAWS, NVDA and VoiceOver: code and documents at work, pictures on iPhone and iPad in daily life.',
+  jw_p='With Dot Pad’s multi-line braille, JAWS shows more of the screen at once and lets you explore tables just as they appear.',
   hero_chip='Use cases', hero_h='Application', hero_p='We will strengthen the future Dot envisions.',
-  rd_chip='Screen readers', rd_h='Perfectly compatible with screen readers! Enhanced accessibility like never before.',
+  rd_chip='Screen readers', rd_h='Perfectly compatible with the screen readers you use',   # ※ 12/17 영어 줄임(네 줄 → 두 줄)
+ 
   uses=[('employment', 'Employment', 'Employment', 'Code review in multi-line braille.', 'assets/nvda-code.webp', 'A hand reading code in braille on a Dot Pad next to a laptop'),
         ('daily', 'Daily life', 'Daily life', 'With iPhone and iPad.', 'assets/with-ipad.webp', 'Reading a Dot Pad while using an iPad')],
   readers=[('Sense Reader', 'Sense Reader', 'employment', 'Korea’s most-used screen reader', ['Works freely with Dot Pad', 'Braille output, right on Dot Pad']), ('JAWS', 'Freedom Scientific', 'employment', 'The world’s most trusted screen reader', ['Multiline braille with Split Braille', 'Tables and spreadsheets at a glance']), ('NVDA', 'NV Access', 'employment', 'Smarter document navigation', ['Excel and Word charts and tables by touch', 'Faster speech and braille on Dot Pad X']), ('VoiceOver', 'Apple', 'daily', 'Beyond text, into images', ['Pictures and photos as tactile graphics', 'Even icon shapes, by touch'])],
