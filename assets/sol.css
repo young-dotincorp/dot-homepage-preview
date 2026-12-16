@@ -66,9 +66,9 @@
 .sc-fig.is-map{background:radial-gradient(60% 50% at 50% 50%,rgba(247,119,69,.10),rgba(180,98,243,.06) 55%,transparent 80%),#fff}
 .mn{position:absolute;inset:0;font:500 15px/1.2 var(--f-body);color:var(--ink)}
 .mn-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.mn-up,.mn-dn{fill:none;stroke:rgba(14,17,19,.28);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke}
-.mn-dn{stroke:rgba(241,91,43,.55)}
-.mn-flow{fill:none;stroke:#f15b2b;stroke-width:2;stroke-linecap:round;stroke-dasharray:6 14;opacity:0;vector-effect:non-scaling-stroke}
+.mn-up,.mn-dn{fill:none;stroke:rgba(14,17,19,.16);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke}
+.mn-dn{stroke:rgba(241,91,43,.2)}   /* 12/17 바탕 선은 옅게, 그 위를 작은 점이 흐르게(두 겹이 탁해 보이던 것) */
+.mn-flow{fill:none;stroke:#f15b2b;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:0 12;opacity:0;vector-effect:non-scaling-stroke}
 .mn-chip{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(14,17,19,.08),0 10px 24px -14px rgba(14,17,19,.35);white-space:nowrap}
 .mn-chip .ti{color:var(--ink-2)}
 .mn-chip.is-dot .ti{color:#f15b2b}
@@ -90,9 +90,9 @@
 .sc-js .on .mn-core::after{animation:mnPulse 1.4s ease-out 1.2s 1}
 .sc-js .on .mn-dn{stroke-dashoffset:0;transition:stroke-dashoffset .7s cubic-bezier(.4,0,.2,1) calc(1.4s + var(--i)*.3s)}
 .sc-js .on .mn-b{opacity:1;transition:opacity .45s calc(1.9s + var(--i)*.3s)}
-.sc-js .on .mn-flow{opacity:.75;transition:opacity .6s 2.9s;animation:mnFlow 1.6s linear infinite}
+.sc-js .on .mn-flow{opacity:.9;transition:opacity .6s 2.9s;animation:mnFlow 1.6s linear infinite}
 @keyframes mnPulse{0%{box-shadow:0 0 0 0 rgba(241,91,43,.4)}100%{box-shadow:0 0 0 22px rgba(241,91,43,0)}}
-@keyframes mnFlow{to{stroke-dashoffset:-40}}
+@keyframes mnFlow{to{stroke-dashoffset:-24}}
 @media (prefers-reduced-motion:reduce){.sc-js .mn *{transition:none!important;animation:none!important}.sc-js .mn-chip,.sc-js .mn-core,.sc-js .mn-lab{opacity:1}.sc-js .mn-up,.sc-js .mn-dn{stroke-dashoffset:0}}
 @media (max-width:560px){.mn-lab{display:none}.mn{font-size:13px}.mn-chip{padding:7px 11px;gap:6px}.mn-chip .ti{width:15px;height:15px}.mn-core{padding:12px 16px}.mn-lab{left:14px}}
 @media (prefers-reduced-motion:reduce){.sc-pin .sc-fig{transition:none;transform:none}}
