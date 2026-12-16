@@ -43,12 +43,12 @@ _a = sw.index('<svg class="pinart"'); PIN = sw[_a:sw.index('</svg>', sw.index('<
 # 함께 보면 좋은 것 — 이름 · 설명은 전체 메뉴 문구 그대로(※ Dot Apps · Dot AI 설명만 새로)
 R = {
  'ko': {'veronica': ('베로니카', 'Veronica', '시각장애인을 위한 촉각 AI 에이전트', 'veronica.html', 'assets/veronica-iso.svg?v=1217a'),
-        'apps': ('Dot Apps', 'Dot Apps', '촉각 그래픽을 만들고 보관하는 웹 도구', 'apps.html', 'assets/apps-iso.svg?v=1217a'),
+        'apps': ('Dot Apps', 'Dot Apps', '촉각 그래픽을 만들고 보관하는 웹 도구', 'apps.html', 'assets/apps-iso.svg?v=1217b'),
         'ai': ('Dot AI', 'Dot AI', '모두를 위한 AI, 닷이 함께합니다.', 'ai.html', 'assets/ai-iso.svg?v=1217a'),
         'tw': ('Tactile Worlds', 'Tactile Worlds', '손끝으로 읽는 촉각 학습 자료 플랫폼', 'tactileworlds.html', 'assets/tw-iso.svg?v=1209b'),
         'sw': ('소프트웨어 전체', 'Software', '기관에는 베로니카, 개인에게는 내 AI', 'software.html', 'assets/dev-iso.svg')},
  'en': {'veronica': ('Veronica', 'Veronica', 'A tactile AI agent for blind and low-vision users', 'veronica.html', 'assets/veronica-iso.svg?v=1217a'),
-        'apps': ('Dot Apps', 'Dot Apps', 'Web tools to make and keep tactile graphics', 'apps.html', 'assets/apps-iso.svg?v=1217a'),
+        'apps': ('Dot Apps', 'Dot Apps', 'Web tools to make and keep tactile graphics', 'apps.html', 'assets/apps-iso.svg?v=1217b'),
         'ai': ('Dot AI', 'Dot AI', 'AI for All, by Dot.', 'ai.html', 'assets/ai-iso.svg?v=1217a'),
         'tw': ('Tactile Worlds', 'Tactile Worlds', 'A tactile learning platform you read with your fingertips', 'tactileworlds.html', 'assets/tw-iso.svg?v=1209b'),
         'sw': ('All software', 'Software', 'Veronica for institutions, your own AI for individuals', 'software.html', 'assets/dev-iso.svg')},
