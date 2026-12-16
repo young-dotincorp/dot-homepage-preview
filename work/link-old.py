@@ -32,7 +32,6 @@ MAP = {  # 옛 주소 → 우리 주소. 페이지별 예외는 PAGE 에
 }
 PAGE = {  # (파일, 옛 주소) → 우리 주소 · None 이면 그대로 둠
     ('careers.html', '/ko/career'): '#apply',              # 채용 페이지 안에서는 지원서로
-    ('partners.html', '/ko/customer/reseller'): None,       # 구매처 연락처(전화 · 메일)는 아직 옛 페이지에만 있음
     ('software.html', '/ko/service/veronica'): None,       # 베로니카 상세 페이지는 아직 없음
 }
 LABEL = {('careers.html', '#apply'): ('인재채용 페이지', '지원서 쓰기')}  # 같은 쪽으로 바뀌어 뜻이 달라진 버튼 이름(시안 문구)
