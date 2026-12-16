@@ -20,6 +20,7 @@ MAP = {  # 옛 주소 → 우리 주소. 페이지별 예외는 PAGE 에
     '/ko/product/nemonic-dot': 'nemonic.html',
     '/ko/product/robotics': 'lab.html#robotics',   # 12/15 로보틱스 · 햅틱스 랩 페이지(gen_lab.py)
     '/ko/product/haptics': 'lab.html#haptics',
+    '/ko/usecase': 'usecase.html', '/ko/story': 'usecase.html#stories', '/ko/service/sr': 'usecase.html#readers',   # 12/17 적용사례(gen_usecase.py)
     # 12/17 고객지원 허브(work/gen_support.py) — 옛 고객센터 다섯 쪽
     '/ko/faq': 'support.html#s-faq', '/ko/payment': 'support.html#s-fee', '/ko/policy': 'support.html#s-policy',
     '/ko/request': 'support.html#s-request', '/ko/resources': 'support.html#s-res',
