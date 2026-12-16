@@ -59,3 +59,35 @@
 .nwn-facts>li{grid-template-columns:2.4em minmax(7em,10em) minmax(0,1fr)}
 .nwn-cite{margin-top:20px!important;font-size:14px;color:var(--muted)}
 @media (max-width:640px){.nwn-facts>li{grid-template-columns:2.4em minmax(0,1fr)}.nwn-facts>li>.v{grid-column:2}}
+
+/* 브랜딩(branding.html · work/gen_branding.py) — 12/17. 회사소식 · IR 상세와 같은 머리 + 왼쪽 이름표 | 오른쪽 자료 줄(이름 · 형식 · 날짜 · 열기) */
+.br-lead{max-width:60ch;margin:20px 0 0;color:var(--ink-2);font-size:clamp(16px,1.2vw,18px);line-height:1.7;word-break:keep-all;text-wrap:pretty}
+.br-jump ol{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.br-jump a{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink);text-decoration:none;font:500 14px/1 var(--f-body)}
+.br-jump a:hover{border-color:var(--ink)}
+.br-jump .n{font:500 12px/1 var(--f-mono);color:var(--dot-text)}
+.br-jump .ti-d{color:var(--muted)}
+.br-ci{padding:0 var(--g)}
+.br-ci p{max-width:62ch;margin:0 0 12px;color:var(--ink);font:400 clamp(20px,1.7vw,26px)/1.45 var(--f-display);letter-spacing:-.01em;word-break:keep-all;text-wrap:pretty}
+.br-ci p+p{color:var(--ink-2);font:400 clamp(16px,1.15vw,18px)/1.7 var(--f-body);letter-spacing:0}
+.br-ci .obtn{margin-top:16px}
+.br-body{padding:0 var(--g)}
+.br-gh{margin:0 0 4px;font:500 13px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.br-gh:not(:first-child){margin-top:clamp(32px,4vw,48px)}
+.br-list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
+.br-list li{border-bottom:1px solid var(--line)}
+.br-list a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;color:var(--ink);text-decoration:none}
+.br-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff1ea;color:#f15b2b}
+.br-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.br-t b{font:500 clamp(16px,1.2vw,18px)/1.35 var(--f-body);word-break:keep-all}
+.br-m{font-size:14px;color:var(--muted)}
+.br-go{display:inline-flex;align-items:center;gap:6px;font:500 14px/1 var(--f-body);color:var(--ink-2);white-space:nowrap}
+.br-list a:hover .br-go{color:var(--ink)}
+.br-list a:hover b{text-decoration:underline;text-underline-offset:3px}
+.br-tbl{width:100%;margin:8px 0 0;border-collapse:collapse;font-size:15px}
+.br-tbl th,.br-tbl td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.br-tbl thead th{font:500 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line)}
+.br-tbl tbody th{font-weight:500;color:var(--ink)}
+.br-tbl a{display:inline-flex;align-items:center;gap:4px;color:var(--ink);text-underline-offset:3px}
+.br-tbl+.br-list{margin-top:24px}
+@media (max-width:560px){.br-list a{grid-template-columns:40px minmax(0,1fr)}.br-go{grid-column:2}.br-tbl{font-size:14px}.br-tbl th,.br-tbl td{padding-right:8px}}

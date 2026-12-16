@@ -12,7 +12,8 @@ MQ = '<script src="assets/marquee.js?v=1215b" defer></script>'
 SECTION = {  # 페이지 → 큰 목록 갈래
     'products.html': 'products.html', 'dotpadx.html': 'products.html', 'dotcell.html': 'products.html', 'module.html': 'products.html', 'kiosk.html': 'products.html', 'nemonic.html': 'products.html',
     'software.html': 'software.html', 'tactileworlds.html': 'tactileworlds.html', 'solutions.html': 'solutions.html',
-    'company.html': 'company.html', 'news.html': 'company.html', 'ir.html': 'company.html',
+    'company.html': 'company.html', 'news.html': 'company.html', 'ir.html': 'company.html', 'news-7.html': 'company.html', 'branding.html': 'company.html',
+    'dotpad.html': 'products.html',
     'partners.html': 'company.html', 'careers.html': 'company.html',
     'contact.html': 'support.html', 'guides.html': 'support.html', 'developers.html': 'support.html', 'support.html': 'support.html',  # 12/17 06 Support = support.html
 }
