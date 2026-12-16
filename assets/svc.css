@@ -36,7 +36,7 @@
 .sv-two{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
 .sv-two li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
 .sv-two .sv-ic{width:44px;height:44px;border-radius:12px}
-.sv-two h3{margin:6px 0 4px;font:500 clamp(17px,1.3vw,20px)/1.35 var(--f-body);word-break:keep-all;text-wrap:balance}
+.sv-two h3,.sv-two h4{margin:6px 0 4px;font:500 clamp(17px,1.3vw,20px)/1.35 var(--f-body);word-break:keep-all;text-wrap:balance}
 .sv-two p{font-size:15px}
 .sv-say-b .sv-q{font:400 clamp(26px,2.6vw,40px)/1.25 var(--f-display);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
 
@@ -70,7 +70,7 @@
 /* Dot Apps — 화면 한 장 */
 .sv-apps{padding-top:0}
 .sv-shot{margin:0 var(--g)}   /* 12/17 사진에 둥근 판이 이미 들어 있어 틀을 덧씌우지 않음(겹친 모서리가 어색했던 것) */
-.sv-shot img{display:block;width:100%;height:auto}
+.sv-shot img{display:block;width:100%;max-width:1120px;height:auto;margin:0 auto}   /* 12/17 바탕 판을 지운 그림(sol-apps-cut) — 기기만 떠 있게 */
 
 /* 점자 번역기 — 숫자 셋 · 왜/어떻게 두 칸 · 맺음 */
 .sv-stat{border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
@@ -86,14 +86,35 @@
 .sv-tr-steps{margin-top:0;border-top:0;border-bottom:1px solid rgba(255,255,255,.12)}
 .sv-tr-steps b{font-size:clamp(20px,1.7vw,26px)}
 .sv-tr-steps p{margin:0;font-size:15px;line-height:1.75;color:var(--on-night-2);word-break:keep-all;text-wrap:pretty;max-width:42ch}
+/* Dot AI — 첫 화면 바로가기(적용사례 .uc-jump 와 같은 결, 세 줄) */
+.sv-jump{width:100%}
+.sv-jump ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sv-jump li{border-bottom:1px solid var(--line)}
+.sv-jump a{display:flex;align-items:center;gap:12px;padding:15px 0;color:var(--ink);text-decoration:none;font:500 16px/1.35 var(--f-body);word-break:keep-all}
+.sv-jump .n{font:500 12px/1 var(--f-mono);color:var(--dot-text)}
+.sv-jump .ti{margin-left:auto;flex:none;color:var(--muted);transition:transform .2s}
+.sv-jump a:hover .ti{transform:translateY(3px);color:var(--ink)}
+/* Dot AI — Google 협업: 흐름 그림(크롬북 → Gemini → 닷 패드) + 두 줄. 흐린 로고 그림 대신 12/17 */
+.sv-flow{margin:0;display:flex;flex-direction:column;justify-content:center;gap:28px;min-height:100%;padding:clamp(24px,3vw,40px);border-radius:calc(var(--r-card) - 6px);background:radial-gradient(120% 90% at 50% 100%,rgba(247,119,69,.12),transparent 60%),radial-gradient(90% 80% at 100% 0,rgba(168,111,224,.12),transparent 60%),var(--paper)}
+.sv-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.sv-flow li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;position:relative;z-index:1}
+.sv-flow li+li::before{content:"";position:absolute;z-index:-1;top:32px;right:calc(50% + 40px);width:calc(100% - 80px);height:2px;background:repeating-linear-gradient(90deg,rgba(241,91,43,.55) 0 4px,transparent 4px 10px);background-size:20px 2px;animation:svflow 1.2s linear infinite}
+@keyframes svflow{to{background-position:20px 0}}
+.sv-node{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(14,17,19,.06),0 8px 24px -12px rgba(14,17,19,.25);margin-bottom:6px}
+.sv-flow li:last-child .sv-node{background:#f15b2b;color:#fff}
+.sv-flow b{font:500 15px/1.3 var(--f-body)}
+.sv-flow small{font-size:13px;color:var(--muted);word-break:keep-all}
+@media (prefers-reduced-motion:reduce){.sv-flow li+li::before{animation:none}}
 /* Dot AI — Google 협업 */
-.sv-gm{margin:0 var(--g);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,3.4vw,56px);border-radius:var(--r-card);background:#fff;box-shadow:0 0 0 1px rgba(14,17,19,.06)}
+.sv-gm{margin:0 var(--g);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,3.4vw,56px);border-radius:var(--r-card);background:#fff;box-shadow:0 0 0 1px rgba(14,17,19,.06)}
 .sv-logo{display:grid;place-items:center;aspect-ratio:16/10;border-radius:calc(var(--r-card) - 6px);background:var(--paper)}
 .sv-logo img{width:min(62%,220px);height:auto}
 .sv-gm h3{margin:0 0 16px;font:400 clamp(24px,2.2vw,34px)/1.25 var(--f-display);letter-spacing:-.015em;word-break:keep-all;text-wrap:balance}
 .sv-gm p{margin:0;max-width:60ch;color:var(--ink-2);line-height:1.75;word-break:keep-all;text-wrap:pretty}
 .sv-gm p+p{margin-top:12px}
+.sv-gm .sv-two p{max-width:40ch}
 
 @media (max-width:1100px){.sv-cards.c3,.sv-core{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){#use .stmt li{padding-block:28px}#use .stmt li:first-child{padding-top:0}#use .stmt li:last-child{padding-bottom:0;border-bottom:0}.sv-say,.sv-cards.c2,.sv-feat,.sv-tr-body,.sv-tr-end,.sv-gm,.stmt.c2{grid-template-columns:minmax(0,1fr)}.sv-tr-end .obtn{justify-self:start}}
 @media (max-width:640px){.sv-cards.c3,.sv-core{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.sv-flow{padding:20px 14px}.sv-node{width:52px;height:52px;border-radius:15px}.sv-flow li+li::before{top:26px;right:calc(50% + 32px);width:calc(100% - 64px)}.sv-flow b{font-size:14px}}
