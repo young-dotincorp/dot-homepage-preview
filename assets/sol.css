@@ -1,0 +1,77 @@
+/* 공공·교육 기관(solutions.html · work/sol-rework.py) — 12/17
+   컨설팅 네 단계(.ap) · 숫자 띠(.sol-st) · 나라별 사례(.sc 고정 무대). 공용 부품(.split · .chip-o · .flowmap · .up)은 site.css 그대로
+   줄바꿈은 손으로 넣지 않음: 제목 balance · 문장 pretty · keep-all · 길이는 ch */
+
+/* ── 컨설팅 네 단계: 가운데 머리 + 번호 붙은 좌우 교차 행(왼쪽 세로선 글 | 선화 카드), 행마다 바탕 띠 교차 ── */
+.ap{padding:clamp(88px,12vh,140px) 0 0}
+.ap-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:0 var(--g) clamp(48px,7vh,80px)}
+.ap-head::before{content:"";width:1px;height:clamp(40px,6vh,64px);background:rgba(14,17,19,.22);order:1}
+.ap-head .chip-o{order:0}
+.ap-head h2{order:2;margin:0;max-width:20em;font:400 clamp(32px,3.6vw,54px)/1.14 var(--f-display);letter-spacing:-.02em;text-wrap:balance;word-break:keep-all}
+.ap-head p{order:3;margin:0;max-width:46ch;color:var(--ink-2);line-height:1.7;text-wrap:pretty;word-break:keep-all}
+.ap-list{list-style:none;margin:0;padding:0}
+.ap-row{padding:clamp(56px,9vh,104px) 0;background:var(--paper)}
+.ap-row.is-alt{background:#efeeeb}
+.ap-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,112px);align-items:center;padding:0 var(--g)}
+.ap-row.is-alt .ap-txt{order:2}
+.ap-txt{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding-left:clamp(20px,2vw,28px);border-left:1px solid rgba(14,17,19,.18)}
+.ap-no{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 var(--f-mono);letter-spacing:.06em;color:var(--dot-text)}
+.ap-no .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(14,17,19,.08);color:var(--ink)}
+.ap-txt h3{margin:0;font:400 clamp(28px,2.6vw,40px)/1.18 var(--f-display);letter-spacing:-.02em;text-wrap:balance;word-break:keep-all}
+.ap-txt p{margin:0;max-width:46ch;color:var(--ink-2);line-height:1.75;text-wrap:pretty;word-break:keep-all}
+.ap-tags{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ap-tags li{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(14,17,19,.08);font-size:14px;color:var(--ink-2);white-space:nowrap}
+.ap-fig{margin:0;border-radius:var(--r-frame);overflow:hidden;background:#f4f3f0;box-shadow:0 24px 48px -32px rgba(14,17,19,.35),0 0 0 1px rgba(14,17,19,.05)}
+.ap-row.is-alt .ap-fig{background:#fff}
+.ap-fig img{display:block;width:100%;height:auto}
+
+/* ── 숫자 띠: 어두운 바탕 + 가운데 머리 + 둥근 판 안 네 칸(세로선으로 나눔) ── */
+.sol-st{position:relative;background:#0e1113;color:var(--on-night);overflow:hidden;isolation:isolate;padding:clamp(88px,12vh,136px) 0}
+.sol-st::before{content:"";position:absolute;inset:-30% -10% auto;height:120%;z-index:-1;background:radial-gradient(40% 50% at 15% 20%,rgba(247,119,69,.16),transparent 70%),radial-gradient(40% 50% at 85% 10%,rgba(180,98,243,.16),transparent 70%)}
+.st-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:0 var(--g) clamp(40px,6vh,64px)}
+.st-head h2{margin:0;max-width:20em;font:400 clamp(30px,3.4vw,50px)/1.15 var(--f-display);letter-spacing:-.02em;color:var(--on-night);text-wrap:balance;word-break:keep-all}
+.st-head p{margin:0;max-width:44ch;color:var(--on-night-2);line-height:1.7;text-wrap:pretty;word-break:keep-all}
+.st-board{list-style:none;margin:0 var(--g);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:var(--r-card);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.st-board li{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,2.6vw,36px);border-left:1px solid rgba(255,255,255,.1);min-width:0}
+.st-board li:first-child{border-left:0}
+.st-board b{display:flex;align-items:baseline;gap:6px;font-weight:400}
+.st-board .n{font:400 clamp(40px,4.2vw,64px)/1 var(--f-display);letter-spacing:-.03em;color:var(--on-night)}
+.st-board small{font:500 15px/1.2 var(--f-body);color:var(--on-night-2)}
+.st-board .d{font-size:14px;line-height:1.55;color:var(--on-night-2);word-break:keep-all;text-wrap:pretty}
+
+/* ── 나라별 사례: 왼쪽 글을 내리면 오른쪽 고정 무대의 그림이 바뀜(Tactile Worlds 쪽 .ask 와 같은 방식) ── */
+.sc{padding:clamp(88px,12vh,140px) 0 clamp(72px,10vh,120px)}
+.sc-head{padding:0 var(--g) clamp(40px,6vh,64px)}
+.sc-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,112px);padding:0 var(--g)}
+.sc-row{min-height:min(72vh,640px);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:clamp(24px,4vh,40px) 0 clamp(24px,4vh,40px) clamp(20px,2vw,28px);border-left:1px solid rgba(14,17,19,.14);transition:border-color .4s;scroll-margin-top:96px}
+.sc-row.on{border-left-color:var(--ink)}
+.sc-k{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sc-k .n{color:var(--dot-text)}
+.sc-row h3{margin:0;font:400 clamp(26px,2.4vw,36px)/1.2 var(--f-display);letter-spacing:-.02em;text-wrap:balance;word-break:keep-all}
+.sc-row p{margin:0;max-width:46ch;color:var(--ink-2);line-height:1.75;text-wrap:pretty;word-break:keep-all}
+.sc-tags{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sc-tags li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink-2);white-space:nowrap}
+.sc-row .sc-fig{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}   /* 넓은 화면: 그림은 오른쪽 무대(aria-hidden)로, 대체 글은 여기서 읽힘 */
+.sc-stage{position:relative}
+.sc-pin{position:sticky;top:calc(50vh - min(30vw,330px));aspect-ratio:7/6;max-height:660px;border-radius:var(--r-frame);overflow:hidden;background:#eceae6}
+.sc-pin .sc-fig{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.03);transition:opacity .6s ease,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.sc-pin .sc-fig.on{opacity:1;transform:none}
+.sc-fig img{width:100%;height:100%;object-fit:cover}
+.sc-fig.is-map{display:grid;place-items:center;background:#fff}
+.sc-pin .sc-fig.is-map .flowmap{width:86%;border-radius:var(--r-card)}
+.sc-dots{position:absolute;left:16px;right:16px;bottom:16px;list-style:none;margin:0;padding:8px;display:flex;gap:4px;border-radius:14px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sc-dots li{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border-radius:10px;font:500 13px/1.2 var(--f-body);color:var(--muted);white-space:nowrap;transition:background .3s,color .3s}
+.sc-dots .n{font:500 11px/1 var(--f-mono);letter-spacing:.04em}
+.sc-dots li.on{background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){.sc-pin .sc-fig{transition:none;transform:none}}
+
+@media (max-width:1100px){.st-board{grid-template-columns:repeat(2,minmax(0,1fr))}.st-board li:nth-child(3){border-left:0}.st-board li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}.sc-dots .n{display:none}}
+@media (max-width:860px){
+  .ap-in,.sc-body{grid-template-columns:minmax(0,1fr)}
+  .ap-row.is-alt .ap-txt{order:0}
+  .sc-stage{display:none}
+  .sc-row{min-height:0;padding-top:28px;padding-bottom:28px}
+  .sc-row .sc-fig{position:static;width:auto;height:auto;clip:auto;display:block;margin:8px 0 0;border-radius:var(--r-card);overflow:hidden;aspect-ratio:4/3;background:#eceae6}
+  .sc-row .sc-fig.is-map{display:grid;aspect-ratio:auto;padding:12px}
+}
+@media (max-width:560px){.st-board{grid-template-columns:minmax(0,1fr)}.st-board li{border-left:0!important}.st-board li+li{border-top:1px solid rgba(255,255,255,.1)}}
