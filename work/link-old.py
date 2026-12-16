@@ -31,6 +31,8 @@ MAP = {  # 옛 주소 → 우리 주소. 페이지별 예외는 PAGE 에
     '/ko/ir/9': 'ir-notice-9.html',
     '/ko/ir/8': 'ir-notice-8.html',
     '/ko/ir/7': 'ir-notice-7.html',
+    '/ko/news/7': 'news-7.html',   # 12/17 회사소식 상세(work/gen_nwn.py) — 옛 사이트 안에만 글이 있던 소식 하나
+    '/ko/sales/b2g': 'solutions.html',   # 12/17 공공 도입(B2G) → 공공·교육 기관 쪽(contact · products 바로가기)
 }
 PAGE = {  # (파일, 옛 주소) → 우리 주소 · None 이면 그대로 둠
     ('careers.html', '/ko/career'): '#apply',              # 채용 페이지 안에서는 지원서로
