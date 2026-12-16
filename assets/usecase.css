@@ -1,0 +1,73 @@
+/* 적용사례(usecase.html · work/gen_usecase.py) — 12/17
+   부품(SectionHead · .stmt · .pdx-intro.is-split · .pdx-ben-list · .pdx-rel · CtaBand)은 hub.css · product.css 그대로. 여기는 이 쪽에만 있는 짜임.
+   한 줄 길이: 설명 46~60ch · 제목 balance · 문장 pretty · keep-all(손 줄바꿈 없음) */
+.uc-top{border-bottom:0}
+.uc-rd,.uc-bf{padding-bottom:clamp(72px,11vh,128px)}
+.uc-rd .split,.uc-bf .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
+/* 설명 없는 구역 머리(스크린리더 · JAWS)는 한 칸으로 — 제목이 반쪽 폭에 갇혀 서너 줄로 꺾이지 않게 */
+.uc-rd .split,.uc-jw .split{grid-template-columns:minmax(0,1fr)}
+.uc-rd .split h2,.uc-jw .split h2{max-width:22em}
+
+/* 일터 · 일상 — 사진 카드 두 장(홈 쓰임새 카드와 같은 사진 · 문장, 제품 목록 카드와 같은 판) */
+.uc-uses{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.uc-use{display:flex;flex-direction:column;border-radius:var(--r-card);background:rgba(14,17,19,.04);overflow:hidden;scroll-margin-top:96px}
+.uc-use figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:#0b0c0d;border-radius:var(--r-card) var(--r-card) 8px 8px}
+.uc-use img{width:100%;height:100%;object-fit:cover}
+.uc-use-b{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;padding:clamp(20px,2.2vw,30px)}
+.uc-use-b .prd-en{flex-basis:100%;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.uc-use-b h3{margin:0;font:400 clamp(24px,2vw,32px)/1.2 var(--f-display);letter-spacing:-.015em;word-break:keep-all;text-wrap:balance}
+.uc-tag{margin:0 0 0 auto;padding:4px 12px;border-radius:999px;background:var(--ink);color:#fff;font:500 14px/1.4 var(--f-body)}
+/* 스크린리더 4종 — 번호 카드(.pdx-ben-list). 이름 아래 만든 곳 · 쓰는 곳(고용/일상) */
+.uc-readers{margin-top:clamp(14px,1.6vw,24px)}
+.uc-readers h3{font:400 clamp(22px,1.8vw,28px)/1.2 var(--f-display);letter-spacing:-.01em}
+.uc-by{font:500 12px/1.4 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.uc-readers .uc-lead{margin:0;padding:0;color:var(--ink);font-weight:500;text-wrap:pretty}
+.uc-readers ul{color:var(--ink-2);text-wrap:pretty;word-break:keep-all}
+
+/* 인용 — JAWS(어두운 띠) · Dot Vista(밝은 구역) 같은 짜임 */
+.uc-q{margin:clamp(40px,6vh,64px) var(--g) 0;padding:clamp(28px,3vw,40px) 0 0;border-top:1px solid rgba(255,255,255,.12);max-width:60ch}
+.uc-q blockquote{margin:0}
+.uc-q p{margin:0;font:400 clamp(20px,1.7vw,26px)/1.45 var(--f-display);letter-spacing:-.01em;color:var(--on-night);text-wrap:pretty;word-break:keep-all}
+.uc-q figcaption{margin-top:16px;font:500 13px/1.4 var(--f-mono);letter-spacing:.04em;color:var(--on-night-2)}
+.uc-q-light{margin:clamp(48px,7vh,80px) 0 0;border-top-color:var(--line)}
+.uc-q-light p{color:var(--ink)}
+.uc-q-light figcaption{color:var(--muted)}
+.uc-jw{padding-bottom:clamp(72px,11vh,112px)}
+.uc-jw .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
+.uc-jw .stmt{border-top:1px solid rgba(255,255,255,.12)}
+.uc-jw .stmt p{margin:0;font-size:15px;line-height:1.7;word-break:keep-all;text-wrap:pretty}
+.uc-vs .pdx-intro{border-top:0}
+.uc-vs .pdx-intro .body + .body{margin-top:14px}
+
+/* 배리어-프리 관람공간 — 세 가지(아이콘 · 이름) + 키오스크 설치 곳 */
+.uc-feat{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.uc-feat li{display:flex;align-items:center;gap:16px;padding:22px 24px;border-radius:var(--r-card);background:#fff;box-shadow:0 0 0 1px rgba(14,17,19,.06)}
+.uc-feat .ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff1ea;color:#f15b2b}
+.uc-feat h3{margin:0;font:500 clamp(17px,1.3vw,20px)/1.35 var(--f-body);word-break:keep-all;text-wrap:balance}
+.uc-ks{margin:clamp(40px,6vh,64px) var(--g) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.uc-ks figure{margin:0;border-radius:var(--r-card);overflow:hidden;background:#eceae6;aspect-ratio:4/3}
+.uc-ks img{width:100%;height:100%;object-fit:cover}
+.uc-ks-b h3{margin:0;font:400 clamp(24px,2.2vw,34px)/1.25 var(--f-display);letter-spacing:-.015em;text-wrap:balance;word-break:keep-all}
+.uc-ks-b .nw{white-space:nowrap}
+.uc-sites{list-style:none;margin:24px 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.uc-sites li{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink-2);word-break:keep-all}
+
+/* 닷과 함께 — 이야기 세 편(사진 · 분야 · 한 줄 · 이야기). 어두운 구역 */
+.uc-sts{padding-bottom:clamp(72px,11vh,128px)}
+.uc-sts .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
+.uc-st-list{list-style:none;margin:0;padding:0 var(--g);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.uc-st{display:flex;flex-direction:column;border-radius:var(--r-card);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.uc-st figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#0b0c0d}
+.uc-st img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.uc-st-b{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(22px,2.2vw,30px)}
+.uc-st-b h3{margin:0;font:400 clamp(20px,1.6vw,24px)/1.4 var(--f-display);letter-spacing:-.01em;word-break:keep-all;text-wrap:balance}
+.uc-st-b p{margin:0;font-size:15px;line-height:1.75;word-break:keep-all;text-wrap:pretty}
+.uc-st-end{margin:clamp(56px,8vh,96px) var(--g) 0;padding-top:clamp(32px,4vh,48px);border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,112px);align-items:start}
+.uc-st-end h3{margin:0;font:400 clamp(28px,3vw,46px)/1.2 var(--f-display);letter-spacing:-.02em;text-wrap:balance;word-break:keep-all}
+.uc-st-end p{margin:0;max-width:52ch;line-height:1.75;word-break:keep-all;text-wrap:pretty}
+.uc-st-end .obtn{grid-column:2;justify-self:start;color:#fff}
+.uc-st-end .obtn .sr{position:absolute}
+
+@media (max-width:1100px){.uc-readers{grid-template-columns:repeat(2,minmax(0,1fr))}.uc-st-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.uc-uses,.uc-feat,.uc-st-list,.uc-ks,.uc-st-end{grid-template-columns:minmax(0,1fr)}.uc-st-end .obtn{grid-column:auto}}
+@media (max-width:640px){.uc-readers{grid-template-columns:minmax(0,1fr)}.uc-tag{margin-left:0}}
