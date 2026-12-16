@@ -37,13 +37,15 @@ N = {
            '닷워치는 화면 대신 점자 셀 4개(핀 24개)로, 블루투스로 이어진 스마트폰의 시간 · 문자 · 앱 알림을 점자로 보여 줍니다. 전달식에는 닷과 이베이코리아, 시청각장애인 대표가 함께했습니다.'],
      facts=[('전달한 곳', '이베이코리아 옥션 케어플러스'), ('받은 분', '시청각장애인 30명'), ('제품', '닷워치 — 점자 셀 4개 · 핀 24개, 블루투스 연결'),
             ('할 수 있는 것', '시간 · 문자 메시지 · 앱 알림 · 전화 발신자 확인, 점자 배우기')],
-     cite='지디넷코리아 2018년 10월 25일 보도를 닷이 요약했습니다.'),
+     cite='지디넷코리아 2018년 10월 25일 보도를 닷이 요약했습니다.',
+     alt='옥션 케어플러스 점자 스마트워치 지원 전달식 현수막 앞에서 네 사람이 전달식 기념 사진을 찍고 있습니다.'),
    en=dict(source='ZDNet Korea', title='Care Plus delivers the Dot Watch braille smartwatch to deafblind people',
      body=['Care Plus, the accessibility store of eBay Korea’s Auction, delivered Dot’s braille smartwatch, Dot Watch, to 30 deafblind people.',
            'Instead of a screen, Dot Watch uses four braille cells (24 pins) to show the time, messages and app notifications from a Bluetooth-connected smartphone. Dot, eBay Korea and representatives of deafblind people attended the handover.'],
      facts=[('Delivered by', 'Care Plus, eBay Korea Auction'), ('Recipients', '30 deafblind people'), ('Product', 'Dot Watch — 4 braille cells · 24 pins, Bluetooth'),
             ('What it does', 'Time, messages, app notifications, caller ID and braille practice')],
-     cite='Summarized by Dot from a ZDNet Korea report of October 25, 2018.')),
+     cite='Summarized by Dot from a ZDNet Korea report of October 25, 2018.',
+     alt='Four people pose in front of a banner for the Auction Care Plus braille smartwatch handover ceremony.')),
 }
 
 
@@ -73,7 +75,7 @@ def page(n, lang):
     <div class="rail ps-in">
       <div class="ps-h irn-side"><a class="obtn" href="news.html#press">{e(u["list"])} {ICON("i-arrow-right", 16)}</a></div>
       <article class="irn-body nwn-body">
-        <figure class="nwn-fig"><img src="{S3}{d["img"]}" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="nwn-fig"><img src="{S3}{d["img"]}" alt="{e(t["alt"])}" width="450" height="240" loading="lazy" decoding="async"></figure>
         {"".join(f"<p>{e(x)}</p>" for x in t["body"])}
         <h2 class="nwn-h">{e(u["facts"])}</h2>
         {facts}
