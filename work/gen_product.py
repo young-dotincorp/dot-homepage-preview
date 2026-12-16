@@ -248,8 +248,8 @@ PRODUCTS = {
   'cta': ('도입 문의', 'b2b'), 'jump': ('종류 보기', '#models'),
   'facts': [('종류', '<b>3</b><small>가지</small>'), ('정보 접근', '<b>5</b><small>가지</small>'), ('화면 높이', '<b class="t">사용자에 맞게 조절</b>'), ('수상', '<b class="t">유니버설 디자인 대상</b>')],
   'intro': {'chip': 'What it is', 'title': '배리어프리 키오스크란',
-            'head': '닷 키오스크를 통해 장벽 없이<br>다양한 정보에 접근할 수 있는<br>포용적인 세상으로',
-            'text': '사회적 약자(장애인, 휠체어 사용자, 노약자 등)를 포함한 모든 사용자들의 장벽을 없애고자 점자, 촉각 그래픽, 수어, 음성 안내, 큰글씨 기능 등을 포함한 정보접근성을 높여줄 수 있는 배리어프리 키오스크입니다.',
+            'head': '닷 키오스크를 통해 장벽 없이 다양한 정보에 접근할 수 있는 포용적인 세상으로',
+            'text': '사회적 약자(장애인, 휠체어 사용자, 노약자 등)⁠를 포함한 모든 사용자들의 장벽을 없애고자 점자, 촉각 그래픽, 수어, 음성 안내, 큰글씨 기능 등을 포함한 정보접근성을 높여줄 수 있는 배리어프리 키오스크입니다.',
             'acc_title': '정보 접근 5가지',
             'access': [('braille', '점자', 'Braille'), ('grid-dots', '촉각 그래픽', 'Tactile graphics'), ('hand-love-you', '수어', 'Sign language'), ('volume', '음성 안내', 'Voice guide'), ('text-size', '큰 글씨', 'Large text')],
             'who': [('users-group', '장애인'), ('wheelchair', '휠체어 사용자'), ('old', '노약자')]},
@@ -289,7 +289,7 @@ PRODUCTS = {
             'acc_title': '점자가 빠지기 쉬운 정보',
             'access': [('pill', '맞춤 처방전', 'Prescriptions'), ('book', '수업 자료', 'Class materials'), ('file-text', '업무 자료', 'Work documents'), ('sign-right', '임시 표지판', 'Temporary signs')],
             'text': '전 세계 약 2.2억 명의 시각장애인에게 맞춤 처방전, 수업 · 업무 자료, 임시 표지판처럼 가장 필요한 정보에는 대부분 점자가 없습니다. 네모닉 닷은 직원과 사용자 누구나 쉽고 빠르게 라벨을 만들어, 더 안전하고 당당하게 길을 찾고 구분하게 합니다.'},
-  'stat': {'id': 'pharmacy', 'chip': 'Healthcare &amp; Pharmacy', 'title': '더 안전한 복약,<br>내가 확인하는 복용 정보', 'scene': 'pharmacy',
+  'stat': {'id': 'pharmacy', 'chip': 'Healthcare &amp; Pharmacy', 'title': '더 안전한 복약, 내가 확인하는 복용 정보', 'scene': 'pharmacy',
            'lead': '모든 환자는 약을 제대로 이해할 권리가 있습니다. 시각장애가 있는 환자에게는 개인별 복용량 안내가 빠지기 쉬워, 더 확실한 안내가 필요합니다.',
            'k': '약물 오류율', 'from': '46%', 'to': '5%', 'aria': '약물 오류율 46%에서 5%로',
            'cap': '연구 결과, 점자 라벨링은 약물 오류를 46%에서 5%로 낮출 수 있는 것으로 나타났습니다.',
@@ -340,7 +340,7 @@ def build(key):
     if p.get('uses') and not p.get('uses_first'): secs.append(UseTiles(p))
     if p.get('tech'): secs.append(PartnerPair(p))
     secs.append(Related(p['related']))
-    secs.append(CtaBand('pEnd', '차이를 느껴 보고,<br>직접 차이를 만드세요', '구매와 프로젝트 문의 모두 빠르게 답변드리겠습니다. 닷과 함께 다양한 프로젝트를 만들 수 있습니다.', [('구매 문의', 'contact.html?type=purchase'), ('프로젝트 문의', 'contact.html?type=b2b')], p.get('end_img'), '60% 50%'))
+    secs.append(CtaBand('pEnd', '차이를 느껴 보고, 직접 차이를 만드세요', '구매와 프로젝트 문의 모두 빠르게 답변드리겠습니다. 닷과 함께 다양한 프로젝트를 만들 수 있습니다.', [('구매 문의', 'contact.html?type=purchase'), ('프로젝트 문의', 'contact.html?type=b2b')], p.get('end_img'), '60% 50%'))
     main = '<main id="main">\n' + '\n\n'.join(secs) + '\n'
     n = H.page(p['file'], p['name'], p['desc'], main)
     # 장면 파일: iso-ill.js(공용) 다음에 이 제품 장면
