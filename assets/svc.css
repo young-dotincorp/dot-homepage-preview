@@ -122,3 +122,5 @@
 .dp-go{margin:clamp(28px,4vh,44px) var(--g) 0}
 .dp-shot{margin-bottom:clamp(20px,2.6vw,32px)}
 .dp-shot img{max-width:960px;border-radius:var(--r-card)}
+/* 닷 패드 제품 무대 영상(12/17) — 좁은 화면에서는 두 대 사이 빈 곳 대신 오른쪽 기기(핀 화면 · 점자 줄이 보이는 쪽)에 맞춤 */
+@media (max-width:860px){.dp-stage video{object-position:82% 50%}}

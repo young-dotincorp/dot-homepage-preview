@@ -16,7 +16,7 @@ TAB = '/tmp/claude-0/s/547966584017/scratchpad/tab/package/icons/outline/'
 src = open(os.path.join(ROOT, 'dotpadx.html'), encoding='utf-8').read()
 HEAD0 = src[:src.index('<main')]
 HEAD0 = HEAD0.replace('<link rel="stylesheet" href="assets/product.css?v=1215b">',
-                      '<link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1216a"><link rel="stylesheet" href="assets/svc.css?v=1217d">', 1)
+                      '<link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1216a"><link rel="stylesheet" href="assets/svc.css?v=1217e">', 1)
 HEAD0 = HEAD0.replace('<link rel="stylesheet" href="assets/scale.css?v=1216a">\n', '')
 assert 'svc.css' in HEAD0
 TAIL = src[src.index('</main>'):]
@@ -45,6 +45,7 @@ P = {
   t=[('촉각 그래픽 디스플레이', '300셀 다중 점자 그래픽 디스플레이'), ('점자 디스플레이', '20셀 점자 디스플레이'), ('크기', '273.5 × 228.5 × 31 mm'),
      ('무게', '1.2 kg'), ('배터리', '내장 10,000 mAh / 3.7 V, 완충 시 8~11시간(사용량에 따라 다름)'), ('통신', '저전력 블루투스(BLE) 5.0'),
      ('함께 쓰는 소프트웨어', '닷 캔버스 · NVDA · VoiceOver')],
+  f_h='그림과 점자를 한 기기에서', f_p='위쪽 300셀 핀 화면은 그림을, 아래쪽 20셀 점자 줄은 글을 보여 줍니다.', vctl='배경 영상 멈춤',
   c_chip='Dot Image', c_h='사진이 촉각 그래픽이 되기까지', c_p='닷 AI 엔진이 사진과 이미지를 닷 패드 해상도에 맞춘 촉각 그래픽으로 바꿉니다.',
   c=[('Upload', '사진 올리기', '확인하고 싶은 사진이나 이미지를 올립니다.'), ('Analyze', 'AI 분석', '닷 AI 엔진이 윤곽과 구조를 분석합니다.'),
      ('Tactile', '촉각 그래픽', '닷 패드 해상도에 맞춰 손끝에 올라옵니다.')],
@@ -73,6 +74,7 @@ P = {
   t=[('Tactile graphic display', '300-cell multi-braille graphic display'), ('Braille display', '20-cell braille display'), ('Dimensions', '273.5 × 228.5 × 31 mm'),
      ('Weight', '1.2 kg'), ('Battery', 'Built-in 10,000 mAh / 3.7 V, 8–11 hours on a full charge (varies by usage)'), ('Communication', 'Low-energy Bluetooth (BLE) 5.0'),
      ('Works with', 'Dot Canvas · NVDA · VoiceOver')],
+  f_h='Graphics and braille in one device', f_p='The 300-cell pin display shows images, and the 20-cell braille line below shows text.', vctl='Pause background video',
   c_chip='Dot Image', c_h='From photo to tactile graphic', c_p='Dot’s AI engine converts photos and images into tactile graphics optimized for Dot Pad’s resolution.',
   c=[('Upload', 'Upload a photo', 'Upload the photo or image you want to explore.'), ('Analyze', 'AI analysis', 'Dot’s AI engine analyzes outlines and structure.'),
      ('Tactile', 'Tactile graphic', 'It rises under your fingertips at Dot Pad’s resolution.')],
@@ -138,6 +140,17 @@ def page(lang):
         <tbody>{rows}</tbody>
       </table>
     </div>
+  </section>
+
+  <!-- 제품 무대 영상(12/17) — 닷 패드 X 의 .media.pd-film 과 같은 부품. 회사 CG 렌더(dotpad-showcase) 중 한 장면을 앞뒤로 이어 7초 반복(잘라 붙이기만, 그림 수정 없음) -->
+  <section class="media pd-film dp-stage" data-tone="dark" aria-labelledby="filmTitle">
+    <video src="assets/dotpad-stage.mp4" poster="assets/dotpad-stage-poster.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
+    <div class="pd-film-shade" aria-hidden="true"></div>
+    <div class="rail pd-film-copy">
+      <h2 id="filmTitle">{e(p["f_h"])}</h2>
+      <p>{e(p["f_p"])}</p>
+    </div>
+    <button class="vctl" type="button" aria-label="{e(p["vctl"])}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti"><use href="assets/icons.svg?v=1209a#i-player-pause"/></svg></button>
   </section>
 
   <section class="aura sv-sec" id="image" aria-labelledby="cTitle">
