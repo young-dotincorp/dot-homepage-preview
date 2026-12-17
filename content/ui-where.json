@@ -3,12 +3,14 @@
   "assets/mega.js"
  ],
  "+ 도형": [
+  "home-m0.html",
   "index.html"
  ],
  "20분의 1로 작아진 차세대 촉각 셀": [
   "assets/mega.js"
  ],
  "20셀 점자 디스플레이": [
+  "home-m0.html",
   "index.html"
  ],
  "2번 출구": [
@@ -25,6 +27,7 @@
   "assets/module-ill.js"
  ],
  "60 × 40 · 2,400핀": [
+  "home-m0.html",
   "index.html"
  ],
  "60×40 · 생물": [
@@ -42,7 +45,23 @@
  "60×40 · 하트": [
   "tactileworlds.html"
  ],
+ "Dot Games 시연 영상(영어 화면) — Tactile Play에서 핀으로 올라온 도형을 만져 보고 이름을 고릅니다.": [
+  "tactileworlds.html#data"
+ ],
+ "Dot Library 시연 영상(영어 화면) — Kids 책장에서 그림책을 골라, 핀 그림과 점자로 한 쪽씩 읽습니다.": [
+  "tactileworlds.html#data"
+ ],
+ "Dot Maps 시연 영상(영어 화면) — 예시 장소를 열어 촉각 지도를 보고, 버스 정류장이 어느 쪽에 있는지 확인합니다.": [
+  "tactileworlds.html#data"
+ ],
+ "Dot Mate 시연 영상(영어 화면) — Gong Cha를 검색해 매장을 고르고, 메뉴를 분류별로 읽습니다.": [
+  "tactileworlds.html#data"
+ ],
+ "Dot Prep 시연 영상(영어 화면) — SAT 수학 문제 세트를 열어 문제와 보기를 읽고, 닷패드에 나올 점자를 미리 봅니다.": [
+  "tactileworlds.html#data"
+ ],
  "IR 공시 전체 보기": [
+  "home-m0.html",
   "index.html"
  ],
  "MCP 연결과 핀 데이터": [
@@ -60,6 +79,7 @@
   "work/tw-script.js"
  ],
  "VR · 원격 제어": [
+  "home-m0.html",
   "index.html"
  ],
  "y = x² − 2 그래프를 닷패드에 그려줘": [
@@ -118,6 +138,7 @@
   "assets/hub.js"
  ],
  "{n}개 찾음 · 잘 맞는 순서 · {l}": [
+  "home-m0.html",
   "index.html"
  ],
  "{n}건": [
@@ -127,6 +148,7 @@
   "tactileworlds.html#data"
  ],
  "가상 공간의 질감·형태·움직임을 손끝에 전합니다. VR, 원격 로봇 제어, 접근성 기기에 쓰입니다.": [
+  "home-m0.html",
   "index.html"
  ],
  "가이드와 자료": [
@@ -152,6 +174,9 @@
  "공공 도입 (B2G)": [
   "assets/mega.js"
  ],
+ "공공·교육 기관": [
+  "assets/mega.js"
+ ],
  "공시와 투자 정보": [
   "assets/mega.js"
  ],
@@ -159,9 +184,11 @@
   "tactileworlds.html#data"
  ],
  "교과 · 중학 수학": [
+  "home-m0.html",
   "index.html"
  ],
  "교과 · 초등": [
+  "home-m0.html",
   "index.html"
  ],
  "교과서 그림, 지도, 도형, 명화를 촉각 그래픽으로 제작해 제공합니다. 모든 자료는 점역사 검수를 거칩니다.": [
@@ -171,6 +198,7 @@
   "assets/mega.js"
  ],
  "그래프": [
+  "home-m0.html",
   "index.html"
  ],
  "그래프를 그렸습니다. 좌표축은 굵게, 곡선은 한 줄로 표현했습니다.": [
@@ -194,7 +222,11 @@
   "assets/nemonic-ill.js"
  ],
  "기능 버튼": [
+  "home-m0.html",
   "index.html"
+ ],
+ "기술로 구현하는 포용적인 스마트 교육 환경": [
+  "assets/mega.js"
  ],
  "기업 도입 (B2B)": [
   "assets/mega.js"
@@ -218,13 +250,19 @@
   "work/tw-script.js"
  ],
  "넓이 = ½ × 밑변 × 높이": [
+  "assets/tstrip.js",
+  "home-m0.html",
   "index.html"
  ],
  "네모닉 닷": [
   "assets/mega.js"
  ],
  "뉴스 전체 보기": [
+  "home-m0.html",
   "index.html"
+ ],
+ "닷 AI 점자 번역 엔진": [
+  "assets/mega.js"
  ],
  "닷 모듈 2.0": [
   "assets/mega.js"
@@ -233,21 +271,30 @@
   "assets/mega.js"
  ],
  "닷 액추에이터": [
+  "home-m0.html",
   "index.html"
  ],
  "닷 패드": [
   "assets/mega.js"
  ],
  "닷 햅틱 연구소": [
+  "home-m0.html",
   "index.html"
  ],
  "닷 햅틱스 랩": [
   "assets/mega.js"
  ],
+ "닷과 함께": [
+  "assets/mega.js"
+ ],
  "닷의 새 소식과 언론 보도": [
   "assets/mega.js"
  ],
+ "닷이 꿈꾸는 미래를 더 견고하게 만들겠습니다.": [
+  "assets/mega.js"
+ ],
  "닷패드 60×40 핀 미리보기. {l}": [
+  "home-m0.html",
   "index.html"
  ],
  "닷패드 X": [
@@ -261,6 +308,7 @@
   "tactileworlds.html"
  ],
  "닷패드 핀을 움직이는 바로 그 셀입니다. 손끝만 한 크기에 구동부를 모두 담아 어디에나 들어갑니다.": [
+  "home-m0.html",
   "index.html"
  ],
  "닷패드로 하는 촉각 게임입니다. 미로, 리듬, 도형, 별자리 게임을 제공합니다.": [
@@ -285,6 +333,7 @@
   "work/tw-script.js"
  ],
  "두피 케어 헬멧": [
+  "home-m0.html",
   "index.html"
  ],
  "라벨 붙이기": [
@@ -296,19 +345,26 @@
  "라이브러리 둘러보기": [
   "tactileworlds.html#data"
  ],
+ "로고 · 소개서 · 브로슈어": [
+  "assets/mega.js"
+ ],
  "로보틱스": [
+  "home-m0.html",
   "index.html"
  ],
  "로보틱스 액추에이터 랩": [
   "assets/mega.js"
  ],
  "로봇 셀": [
+  "home-m0.html",
   "index.html"
  ],
  "로봇 손가락": [
+  "home-m0.html",
   "index.html"
  ],
  "막대 그래프": [
+  "home-m0.html",
   "index.html"
  ],
  "만들고 즐기기": [
@@ -318,9 +374,11 @@
   "assets/module-ill.js"
  ],
  "메뉴 닫기": [
+  "home-m0.html",
   "index.html"
  ],
  "메뉴 열기": [
+  "home-m0.html",
   "index.html"
  ],
  "메뉴 찾기": [
@@ -329,10 +387,15 @@
  "모두가 동등하게 경험하는 미래를 꿈꿉니다": [
   "assets/mega.js"
  ],
+ "모두를 위한 AI, 닷이 함께합니다.": [
+  "assets/mega.js"
+ ],
  "모두에게 열린 세상을, 점 하나씩 | 보는 대신 만져서 읽는 사람들을 위해": [
+  "home-m0.html",
   "index.html"
  ],
  "무전력 유지": [
+  "home-m0.html",
   "index.html"
  ],
  "문의하기": [
@@ -352,6 +415,7 @@
   "work/tw-script.js"
  ],
  "방향 키 2 · 기능 키 4": [
+  "home-m0.html",
   "index.html"
  ],
  "배리어프리 키오스크": [
@@ -361,9 +425,11 @@
   "assets/mega.js"
  ],
  "별": [
+  "home-m0.html",
   "index.html"
  ],
  "보고 듣는 것 너머의 정보를 촉각으로 건넵니다. 집, 공공장소, 교육·의료 현장을 위해 설계했습니다.": [
+  "home-m0.html",
   "index.html"
  ],
  "보고 찾아가기": [
@@ -378,19 +444,26 @@
  "복사했습니다": [
   "assets/hub.js"
  ],
+ "브랜딩": [
+  "assets/mega.js"
+ ],
  "사각형": [
+  "home-m0.html",
   "index.html"
  ],
  "사용 안내, 교육 자료, 백서": [
   "assets/mega.js"
  ],
  "사인 그래프": [
+  "home-m0.html",
   "index.html"
  ],
  "삼각형": [
+  "home-m0.html",
   "index.html"
  ],
  "삼각형 넓이": [
+  "home-m0.html",
   "index.html"
  ],
  "생활 · 공공": [
@@ -400,6 +473,7 @@
   "assets/nemonic-ill.js"
  ],
  "서비스 로봇": [
+  "home-m0.html",
   "index.html"
  ],
  "선택된 파일 없음": [
@@ -415,6 +489,7 @@
   "assets/mega.js"
  ],
  "손끝만 한 구동부": [
+  "home-m0.html",
   "index.html"
  ],
  "손끝으로 읽는 기술을 함께 만들 동료": [
@@ -424,6 +499,7 @@
   "assets/mega.js"
  ],
  "손끝을 위해, 정밀하게": [
+  "home-m0.html",
   "index.html"
  ],
  "손으로 감상": [
@@ -440,6 +516,7 @@
  ],
  "시안이라 실제로 저장되지는 않습니다. 개발 단계에서 구독 서비스와 연결합니다.": [
   "assets/site.js",
+  "home-m0.html",
   "index.html"
  ],
  "시연 영상을 준비하고 있습니다.": [
@@ -447,6 +524,8 @@
   "work/tw-script.js"
  ],
  "식물 세포": [
+  "assets/tstrip.js",
+  "home-m0.html",
   "index.html"
  ],
  "안쪽에 같은 모양의 선이 한 줄 더 있습니다.": [
@@ -454,6 +533,7 @@
   "work/tw-script.js"
  ],
  "액추에이터와 엣지 AI를 손가락 끝에 담았습니다. 부드러움과 힘을 함께 갖춘 안정적인 그립을 만듭니다.": [
+  "home-m0.html",
   "index.html"
  ],
  "연결됨": [
@@ -461,6 +541,7 @@
   "work/tw-script.js"
  ],
  "연구": [
+  "home-m0.html",
   "index.html"
  ],
  "연습 세트 보기": [
@@ -478,32 +559,44 @@
   "work/tw-script.js"
  ],
  "영상 재생": [
+  "home-m0.html",
   "index.html",
   "tactileworlds.html",
   "work/tw-script.js"
  ],
  "영상 정지": [
+  "home-m0.html",
   "index.html"
  ],
  "오른쪽 옆면": [
+  "home-m0.html",
   "index.html"
  ],
  "올라온 핀 {n} / 2,400": [
+  "home-m0.html",
   "index.html"
  ],
  "올린 이미지 {n}": [
+  "home-m0.html",
   "index.html"
  ],
+ "우리들이 사는 세상": [
+  "assets/mega.js"
+ ],
  "원": [
+  "home-m0.html",
   "index.html"
  ],
  "원, 사각형, 삼각형": [
+  "home-m0.html",
   "index.html"
  ],
  "원그래프": [
+  "home-m0.html",
   "index.html"
  ],
  "원본 → 60 × 40 핀": [
+  "home-m0.html",
   "index.html"
  ],
  "위쪽 두 개의 둥근 봉우리에서 바깥 선을 따라갑니다.": [
@@ -515,12 +608,15 @@
  ],
  "이메일 주소를 확인해 주세요. 예: name@example.com": [
   "assets/site.js",
+  "home-m0.html",
   "index.html"
  ],
  "이미지를 읽지 못했습니다": [
+  "home-m0.html",
   "index.html"
  ],
  "이차함수": [
+  "home-m0.html",
   "index.html"
  ],
  "인재채용": [
@@ -529,32 +625,46 @@
  "읽고 배우기": [
   "tactileworlds.html#data"
  ],
+ "임팩트": [
+  "assets/mega.js"
+ ],
  "입력하신 내용을 확인했습니다.": [
   "assets/hub.js"
  ],
  "자동 넘기기 멈춤": [
+  "home-m0.html",
   "index.html"
  ],
  "자동 넘기기 시작": [
+  "home-m0.html",
   "index.html"
  ],
  "잔액 {n}": [
   "assets/module-ill.js"
  ],
+ "장애인들의 삶이 우리와 다르지 않음을 이야기합니다.": [
+  "assets/mega.js"
+ ],
  "저장됨": [
   "tactileworlds.html",
   "work/tw-script.js"
+ ],
+ "적용사례": [
+  "assets/mega.js"
  ],
  "전시품 고르기": [
   "assets/kiosk-ill.js"
  ],
  "전원 · USB-C 충전": [
+  "home-m0.html",
   "index.html"
  ],
  "전원 없이 유지": [
+  "home-m0.html",
   "index.html"
  ],
  "전원을 끊어도 핀이 그 자리를 지킵니다. 쥔 상태를 유지하는 데 전력이 들지 않습니다.": [
+  "home-m0.html",
   "index.html"
  ],
  "전체": [
@@ -571,12 +681,18 @@
   "tactileworlds.html#data"
  ],
  "점자 디스플레이 기술에서 출발해, 손으로 느끼는 정보의 새로운 가능성을 산업과 함께 연구합니다.": [
+  "home-m0.html",
   "index.html"
  ],
+ "점자 번역기": [
+  "assets/mega.js"
+ ],
  "점자 액추에이터의 섬세한 진동과 LED 광 케어를 하나로 묶었습니다. 눈을 감고도 느껴지는 경험입니다.": [
+  "home-m0.html",
   "index.html"
  ],
  "점자 한 줄": [
+  "home-m0.html",
   "index.html"
  ],
  "점자로 결과 읽기": [
@@ -601,6 +717,7 @@
   "assets/module-ill.js"
  ],
  "좌표 평면": [
+  "home-m0.html",
   "index.html"
  ],
  "주문 번호 127": [
@@ -619,6 +736,7 @@
   "assets/mega.js"
  ],
  "집": [
+  "home-m0.html",
   "index.html"
  ],
  "차선 이탈 경고": [
@@ -628,12 +746,17 @@
   "partners.html"
  ],
  "초박형 점자 액추에이터를 촘촘히 배열해, 물체 표면의 굴곡을 읽고 그 모양 그대로 쥐는 면을 만듭니다.": [
+  "home-m0.html",
   "index.html"
  ],
  "촉각 그래픽 디스플레이": [
+  "home-m0.html",
   "index.html"
  ],
  "촉각 그래픽, 점자 도서, 게임을 한곳에서": [
+  "assets/mega.js"
+ ],
+ "촉각 그래픽을 만들고 보관하는 웹 도구": [
   "assets/mega.js"
  ],
  "촉각 기술": [
@@ -646,6 +769,7 @@
   "assets/mega.js"
  ],
  "촉각으로 소통하는 로봇": [
+  "home-m0.html",
   "index.html"
  ],
  "측정 중": [
@@ -679,6 +803,7 @@
   "assets/marquee.js"
  ],
  "포물선": [
+  "home-m0.html",
   "index.html"
  ],
  "피부 마사지": [
@@ -689,6 +814,7 @@
   "work/tw-script.js"
  ],
  "하나의 기기 | 손끝까지 이어지는 생태계": [
+  "home-m0.html",
   "index.html"
  ],
  "하루 2번": [
@@ -698,6 +824,7 @@
   "assets/nemonic-ill.js"
  ],
  "하트": [
+  "home-m0.html",
   "index.html",
   "tactileworlds.html"
  ],
@@ -716,18 +843,22 @@
   "assets/mega.js"
  ],
  "핵심 기술": [
+  "home-m0.html",
   "index.html"
  ],
  "햅틱": [
+  "home-m0.html",
   "index.html"
  ],
  "햅틱 기술의 새로운 가능성을 탐구하는 연구 센터": [
   "assets/mega.js"
  ],
  "햅틱 장갑": [
+  "home-m0.html",
   "index.html"
  ],
  "화살표": [
+  "home-m0.html",
   "index.html"
  ],
  "확인할 항목이 {n}개 있습니다": [
@@ -743,6 +874,7 @@
   "assets/mega.js"
  ],
  "휴머노이드 손끝": [
+  "home-m0.html",
   "index.html"
  ]
 }
