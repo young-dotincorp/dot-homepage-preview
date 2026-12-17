@@ -205,6 +205,9 @@ MAIN = f'''<main id="main">
     </div>
   </section>
 '''
+# 12/17: 지금 lab.html 과 같게 — 랩은 scale.css(숫자 띠)를 쓰지 않음 · 아이콘 스프라이트(icon-sprite.js)는 문서 안에
+HEAD = re.sub(r'<link rel="stylesheet" href="assets/scale\.css\?v=[^"]*">\n?', '', HEAD)
+if 'icon-sprite.js' not in FOOT: FOOT = FOOT.replace('<script src="assets/mega.js', '<script src="assets/icon-sprite.js?v=1216a" defer></script>\n<script src="assets/mega.js', 1)
 out = HEAD + MAIN + FOOT
 open(ROOT + 'lab.html', 'w', encoding='utf-8').write(out)
 print('lab ok', len(out))

@@ -2,6 +2,10 @@
 # 문장은 dotincorp.com/ko/product/dotcell 그대로(띄어쓰기·합니다체만 다듬음 — ※ 표시, 대표님 확인).
 # 영상: assets/dotcell-act.mp4 (팀원 작업 «act motion» 3840 → 1920 웹용) · 그림: assets/dotcell-explode.webp(같은 영상 7초 장면).
 # 활용 사례 그림: assets/iso-ill.js(공용 아이소 선화 부품) + assets/dotcell-ill.js(이 페이지 6장면).
+import sys as _sys
+if __name__ == '__main__' and '--force' not in _sys.argv:   # 은퇴(12/17) — 업계 기준: 원본은 하나(단일 원천)
+    print('⚠ gen_dotcell.py 은퇴(12/17): dotcell.html 은 생성 뒤 html 에서 직접 다듬어 왔다(생성 결과와 다름). 지금 돌리면 그 고침이 사라진다.\n'
+          '  고칠 때는 html 을 직접 고치고 python3 work/sync-all.py. 꼭 다시 만들어야 하면 --force 뒤 git diff 로 하나씩 확인.'); _sys.exit(0)
 from genlib import put_css
 import re, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'   # 12/10: 고정 경로(/home/claude/hp) 대신 저장소 기준

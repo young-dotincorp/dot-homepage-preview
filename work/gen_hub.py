@@ -3,6 +3,10 @@
 # 머리·메뉴·바닥·공통 <style> 은 dotpadx.html 그대로, 이 네 페이지 부품은 assets/hub.css · assets/hub.js 한 벌.
 # React 때: 아래 함수 하나 = 컴포넌트 하나(이름은 주석 <> ), 내용은 work/hub-content.json 으로 빼 둠 → content/*.json → CMS.
 # 문장: 연락처·비전·연혁·제품 문장은 dotincorp.com 그대로. 그 밖의 새 문장, 채용 공고·복지·과정은 «시안» — 대표님 확인 전.
+import sys as _sys
+if __name__ == '__main__' and '--force' not in _sys.argv:   # 은퇴(12/17) — 업계 기준: 원본은 하나(단일 원천)
+    print('⚠ gen_hub.py 은퇴(12/17): careers · contact · developers · guides.html 은 생성 뒤 html 에서 직접 다듬어 왔다(생성 결과와 다름). 지금 돌리면 그 고침이 사라진다.\n'
+          '  고칠 때는 html 을 직접 고치고 python3 work/sync-all.py. 꼭 다시 만들어야 하면 --force 뒤 git diff 로 하나씩 확인.'); _sys.exit(0)
 from genlib import put_css
 import re, html, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'

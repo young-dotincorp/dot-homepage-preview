@@ -1,7 +1,11 @@
 # 뉴스룸(news.html) · 파트너(partners.html) 만들기 — 머리·메뉴·바닥은 solutions.html 에서 그대로 가져온다.
 # 내용은 dotincorp.com/ko/news · /sales/b2b · /customer/reseller 문장(새 문구는 ※ 표시, 대표님 확인).
+import sys as _sys
+if __name__ == '__main__' and '--force' not in _sys.argv:   # 은퇴(12/17) — 업계 기준: 원본은 하나(단일 원천)
+    print('⚠ gen_np.py 은퇴(12/17): news.html · partners.html 은 생성 뒤 html 에서 직접 다듬어 왔다(생성 결과와 다름). 지금 돌리면 그 고침이 사라진다.\n'
+          '  고칠 때는 html 을 직접 고치고 python3 work/sync-all.py. 꼭 다시 만들어야 하면 --force 뒤 git diff 로 하나씩 확인.'); _sys.exit(0)
 import re, html
-ROOT = '/home/claude/hp/'
+ROOT = __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))) + '/'
 sol = open(ROOT + 'solutions.html', encoding='utf-8').read()
 head_end = sol.index('<style>')
 HEAD = sol[:head_end]

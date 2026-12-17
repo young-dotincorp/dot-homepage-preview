@@ -2,8 +2,12 @@
 # 내용 = dotincorp.com/ko/ir 실제 공고 5건(제목·날짜·원문 링크 그대로). 새 문구는 대표님 확인.
 # 짜임: 업계 표준 «전자공고» 게시판(연도별 묶음 · 분류 거르기 · 번호/분류/제목/게시일 · 원문 새 창)을
 #       TwelveLabs /press 의 왼쪽 붙박이 이름표 | 오른쪽 목록 틀에 얹는다.
+import sys as _sys
+if __name__ == '__main__' and '--force' not in _sys.argv:   # 은퇴(12/17) — 업계 기준: 원본은 하나(단일 원천)
+    print('⚠ gen_ir.py 은퇴(12/17): ir.html 은 생성 뒤 html 에서 직접 다듬어 왔다(생성 결과와 다름). 지금 돌리면 그 고침이 사라진다.\n'
+          '  고칠 때는 html 을 직접 고치고 python3 work/sync-all.py. 꼭 다시 만들어야 하면 --force 뒤 git diff 로 하나씩 확인.'); _sys.exit(0)
 import re
-ROOT = '/home/claude/hp/'
+ROOT = __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))) + '/'
 src = open(ROOT + 'work/gen_np.py', encoding='utf-8').read()
 exec(src[:src.index('# 5) 구매처')])
 

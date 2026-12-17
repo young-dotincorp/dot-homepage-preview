@@ -214,7 +214,9 @@ for name, fn in (('veronica', veronica), ('apps', apps), ('ai', ai)):
     open(os.path.join(ROOT, name + '.html'), 'w', encoding='utf-8').write(ko)
     kk, ek = page_keys(ko), page_keys(en)
     miss = [k for k in kk if k not in ek]
-    ek = {k: ek.get(k, kk[k]) for k in kk}
-    with open(os.path.join(ROOT, f'content/en/{name}.json'), 'w', encoding='utf-8') as f:
+    _p = os.path.join(ROOT, f'content/en/{name}.json')
+    old = json.load(open(_p, encoding='utf-8')) if os.path.exists(_p) else {}   # 12/17: sync 가 넣은 칸(본문 바로 가기 등)의 영어를 지킨다
+    ek = {k: ek[k] if k in ek and ek[k] != kk[k] else old.get(k, ek.get(k, kk[k])) for k in kk}   # 영어 판이 한국어 그대로인 칸도 기존 영어 우선
+    with open(_p, 'w', encoding='utf-8') as f:
         json.dump(ek, f, ensure_ascii=False, indent=1); f.write('\n')
     print(name, '· 문구', len(kk), '· 영어 판에 없는 열쇠', miss[:6], '· 영어=한국어 칸', sum(1 for k in kk if ek[k] == kk[k]))

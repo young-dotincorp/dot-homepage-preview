@@ -191,6 +191,12 @@ def ai():
     return I.svg('Dot AI 선화. 칩 위로 주황 반짝임이 떠 있고, 옆 닷패드에 결과가 주황 핀으로 올라와 있습니다.', '40 0 580 400')
 
 
+# 12/17: 그림 둘레에 꼭 맞춘 viewBox(카드 판에서 선화 크기를 맞추려고 실제 그림 범위로 다듬은 값) — 다시 만들어도 같게
+FIT = {'sol-iso': ('94.8 -50.0 557.0 416.0', 557, 416), 'veronica-iso': ('140.7 -17.7 518.0 393.7', 518, 394),
+       'apps-iso': ('103.5 -72.0 556.9 442.0', 557, 442), 'ai-iso': ('140.7 55.7 518.0 320.3', 518, 320)}
+import re as _re
 for name, fn in (('sol-iso', sol), ('veronica-iso', veronica), ('apps-iso', apps), ('ai-iso', ai)):
-    open(os.path.join(ROOT, 'assets', name + '.svg'), 'w', encoding='utf-8').write(fn())
+    vb, w, h = FIT[name]
+    svg = _re.sub(r'viewBox="[^"]*"', f'viewBox="{vb}" width="{w}" height="{h}"', fn(), count=1)
+    open(os.path.join(ROOT, 'assets', name + '.svg'), 'w', encoding='utf-8').write(svg)
     print(name)
