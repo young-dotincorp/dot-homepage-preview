@@ -1,9 +1,13 @@
+import sys as _sys
+if __name__ == '__main__' and '--force' not in _sys.argv:   # 은퇴(12/17) — 업계 기준: 원본은 하나(단일 원천)
+    print('⚠ gen_history.py 은퇴(12/17): company.html 연혁 은 생성 뒤 html 에서 직접 다듬어 왔다(생성 결과와 다름). 지금 돌리면 그 고침이 사라진다.\n'
+          '  고칠 때는 html 을 직접 고치고 python3 work/sync-all.py. 꼭 다시 만들어야 하면 --force 뒤 git diff 로 하나씩 확인.'); _sys.exit(0)
 """회사 소개(company.html) «Our History» 를 데이터(work/history.json)로 다시 만든다.
 - 2016–2024 전체(옛 dotincorp.com 더 보기 포함) · 분류 칩(전체·수상·투자·협력·사업·인증) · 더 보기(3개 해씩)
 - 공용 부품: .chips(site.css) · .lm/.lm-in(site.css «더 보기» 모듈) — 회사소식 언론 보도와 같은 움직임·접근성
 실행: python3 work/gen_history.py  (저장소 루트)"""
 import json, html, re
-ROOT = '/home/claude/hp/'
+ROOT = __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))) + '/'
 D = json.load(open(ROOT + 'work/history.json', encoding='utf-8'))
 CATS = D['cats']; YEARS = D['years']
 esc = html.escape

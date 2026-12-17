@@ -5,6 +5,10 @@
 #       제품 탭 Tactile Worlds → tactileworlds.html#start(시작하기) · Dot Veronica → software.html#inclusive-ai(DOT Inclusive AI)
 #   - 검토용 꼬리표(m0-note) · 이중 noindex 줄을 빼고, m0-* 이름을 쓰임새 이름(uses-*)으로
 #   python3 work/apply-m0.py   (home-m0.html 을 읽어 index.html 을 쓴다. 다시 돌려도 같은 결과)
+import sys as _sys
+if __name__ == '__main__' and '--force' not in _sys.argv:   # 은퇴(12/17) — 업계 기준: 원본은 하나(단일 원천)
+    print('⚠ apply-m0.py 은퇴(12/17): index.html(홈 — home-m0 검토본은 은퇴) 은 생성 뒤 html 에서 직접 다듬어 왔다(생성 결과와 다름). 지금 돌리면 그 고침이 사라진다.\n'
+          '  고칠 때는 html 을 직접 고치고 python3 work/sync-all.py. 꼭 다시 만들어야 하면 --force 뒤 git diff 로 하나씩 확인.'); _sys.exit(0)
 import re, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 s = open(ROOT + 'home-m0.html', encoding='utf-8').read()

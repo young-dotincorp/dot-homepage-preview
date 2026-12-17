@@ -5,6 +5,10 @@
 #   새로 쓴 말은 구역 이름뿐(쓰임새로 찾기 · 수상 내역 · 함께 쓰는 소프트웨어 · 도입과 구매) — 대표님 확인.
 # 사진: 실제 촬영·공식 제품 이미지만. prd-module · prd-kiosk 는 dotincorp.com 공식 이미지의 배경 원(장식)만 흰색으로 정리,
 #   prd-nemonic 은 공식 사진을 잘라냄, prd-padx · prd-pad 는 기존 촬영본을 흰 판에 앉힘(제품 자체는 손대지 않음).
+import sys as _sys
+if __name__ == '__main__' and '--force' not in _sys.argv:   # 은퇴(12/17) — 업계 기준: 원본은 하나(단일 원천)
+    print('⚠ gen_products.py 은퇴(12/17): products.html 은 생성 뒤 html 에서 직접 다듬어 왔다(생성 결과와 다름). 지금 돌리면 그 고침이 사라진다.\n'
+          '  고칠 때는 html 을 직접 고치고 python3 work/sync-all.py. 꼭 다시 만들어야 하면 --force 뒤 git diff 로 하나씩 확인.'); _sys.exit(0)
 from genlib import put_css
 import re, html, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'   # 12/10: 고정 경로(/home/claude/hp) 대신 저장소 기준

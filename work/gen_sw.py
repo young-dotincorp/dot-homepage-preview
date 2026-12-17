@@ -1,8 +1,12 @@
 # Software(software.html) — 두 갈래: 기관 = 베로니카 / 개인 = Tactile Worlds + 내 AI.
 # 머리·메뉴·바닥·공용 모듈·핀 그림은 gen_np.py 앞부분을 그대로 쓴다. 새 문구는 대표님 확인 필요(※).
 # 「할 수 있는 일」은 지금 실제로 되는 MCP 도구만 적는다(촉각 놀이 · 사진 변환은 아직 아님 → 넣지 않음).
+import sys as _sys
+if __name__ == '__main__' and '--force' not in _sys.argv:   # 은퇴(12/17) — 업계 기준: 원본은 하나(단일 원천)
+    print('⚠ gen_sw.py 은퇴(12/17): software.html 은 생성 뒤 html 에서 직접 다듬어 왔다(생성 결과와 다름). 지금 돌리면 그 고침이 사라진다.\n'
+          '  고칠 때는 html 을 직접 고치고 python3 work/sync-all.py. 꼭 다시 만들어야 하면 --force 뒤 git diff 로 하나씩 확인.'); _sys.exit(0)
 import json, re
-ROOT = '/home/claude/hp/'
+ROOT = __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))) + '/'
 src = open(ROOT + 'work/gen_np.py', encoding='utf-8').read()
 exec(src[:src.index('# 5) 구매처')])          # HEAD/TOP/FOOT · page() · ti/IC · shape/pinart · BIZ · sol(=solutions.html)
 

@@ -7,6 +7,10 @@
 #   모양 assets/hub.css «제품 상세» 묶음(.pdx-*) · 장면 assets/<제품>-ill.js · 동작 site.js / hub.js 그대로.
 # 문장: dotincorp.com/ko/product/<이름> 그대로(띄어쓰기 · 합니다체만 다듬음). 새 문장은 «시안» 표시 → 대표님 확인.
 # 생성 뒤: python3 work/sync-all.py
+import sys as _sys
+if __name__ == '__main__' and '--force' not in _sys.argv:   # 은퇴(12/17) — 업계 기준: 원본은 하나(단일 원천)
+    print('⚠ gen_product.py 은퇴(12/17): kiosk · module · nemonic.html 은 생성 뒤 html 에서 직접 다듬어 왔다(생성 결과와 다름). 지금 돌리면 그 고침이 사라진다.\n'
+          '  고칠 때는 html 을 직접 고치고 python3 work/sync-all.py. 꼭 다시 만들어야 하면 --force 뒤 git diff 로 하나씩 확인.'); _sys.exit(0)
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_hub as H
