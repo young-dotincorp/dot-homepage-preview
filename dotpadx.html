@@ -5,7 +5,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css?v=1217b">
 <link rel="stylesheet" href="assets/scale.css?v=1216a">
-<link rel="stylesheet" href="assets/product.css?v=1215b"></head>
+<link rel="stylesheet" href="assets/product.css?v=1215b">
+<link rel="stylesheet" href="assets/pd-stage.css?v=1217a"></head>
 <body class="pb">
 <a class="skip" href="#main">본문 바로 가기</a>
 <header class="fhead" id="top">
@@ -62,15 +63,23 @@
     </div>
   </section>
 
-  <!-- 화면 가득 실제 영상 + 왼쪽 아래 제목 (Figure «Made to move through our world») -->
-  <section class="media pd-film" data-tone="dark" aria-labelledby="filmTitle">
-    <video src="assets/dotpad-beauty.mp4" poster="assets/dotpad-beauty-poster.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
-    <div class="pd-film-shade" aria-hidden="true"></div>
-    <div class="rail pd-film-copy">
-      <h2 id="filmTitle">새로운 내일을 여는 혁신적 촉각 기술</h2>
-      <p>300셀 촉각 그래픽 디스플레이와 20셀 점자 디스플레이를 결합해, 텍스트와 도형, 지도, 그래프를 손끝으로 탐색합니다.</p>
+  <!-- 스크롤 제품 무대(12/17, Apple 제품 페이지 방식) — 회사 CG 렌더(dotpad-showcase) 중 한 번에 이어 찍은 1.4~5초 장면을 낱장 108장으로(자르기만 · 그림 수정 없음).
+       스크롤하는 만큼 기기가 움직이고 사양이 차례로 켜짐 · assets/pd-stage.css · pd-stage.js. 글은 예전 영상 띠 · 사양 표 문구 그대로 -->
+  <section class="media pd-film pd-stage" data-tone="dark" aria-labelledby="filmTitle" data-stage="assets/pd-stage/" data-frames="108">
+    <div class="pd-stage-pin">
+      <img class="pd-stage-img" src="assets/pd-stage/f054.webp" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
+      <canvas class="pd-stage-cv" aria-hidden="true"></canvas>
+      <div class="pd-film-shade" aria-hidden="true"></div>
+      <div class="rail pd-film-copy">
+        <h2 id="filmTitle">새로운 내일을 여는 혁신적 촉각 기술</h2>
+        <p>300셀 촉각 그래픽 디스플레이와 20셀 점자 디스플레이를 결합해, 텍스트와 도형, 지도, 그래프를 손끝으로 탐색합니다.</p>
+        <ul class="pd-stage-facts" id="stageFacts">
+          <li data-at="0.12"><span class="k">촉각 그래픽 디스플레이</span><b>300</b><span>셀</span></li>
+          <li data-at="0.42"><span class="k">점자 디스플레이</span><b>20</b><span>셀</span></li>
+          <li data-at="0.72"><span class="k">무게 · 273 × 228 × 16 mm</span><b>1.2</b><span>kg</span></li>
+        </ul>
+      </div>
     </div>
-    <button class="vctl" type="button" aria-label="배경 영상 멈춤"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti" ><use href="assets/icons.svg?v=1209a#i-player-pause"/></svg></button>
   </section>
 
   <!-- 누구에게 — 색인 구역 -->
@@ -255,6 +264,7 @@
 <script src="assets/footer.js?v=1208a" defer></script>
 <script src="assets/tstrip.js?v=1216a" defer></script>
 <script src="assets/icon-sprite.js?v=1216a" defer></script>
+<script src="assets/pd-stage.js?v=1217a" defer></script>
 <script src="assets/mega.js?v=1217b" defer></script>
 <script>
 /* 제품 페이지 — FAQ 하나만 열림 */
