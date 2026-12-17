@@ -5,13 +5,13 @@
 <title>Dot Pad · Dot Inc. (시안)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css?v=1217b">
-<link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1216a"><link rel="stylesheet" href="assets/svc.css?v=1217d"></head>
+<link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1216a"><link rel="stylesheet" href="assets/svc.css?v=1217e"></head>
 <body class="pb">
 <a class="skip" href="#main">본문 바로 가기</a>
 <header class="fhead" id="top">
   <a class="flogo" href="index.html" aria-label="Dot Inc. 홈"><img src="assets/dot_logo_noaccent.svg" alt=""></a>
   <nav class="flinks" aria-label="주 메뉴">
-    <a href="products.html">Products</a>
+    <a href="products.html" aria-current="page">Products</a>
     <a href="software.html">Software</a>
     <a href="tactileworlds.html">Tactile Worlds</a>
     <a href="solutions.html">Impact</a>
@@ -24,7 +24,7 @@
 </header>
 <div class="fmenu" id="fmenu" hidden role="dialog" aria-modal="true" aria-label="전체 메뉴"><div class="fm-top"><a class="flogo" href="index.html" aria-label="Dot Inc. 홈"><img src="assets/dot_logo_noaccent.svg" alt=""></a><button type="button" class="fm-x" aria-label="메뉴 닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-x"/></svg></button></div>
   <ol class="f-nav">
-    <li style="--i:1"><a href="products.html"><span class="n">01</span><span class="t">Products</span><span class="k">제품</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-right"/></svg></a></li>
+    <li style="--i:1"><a href="products.html" aria-current="page"><span class="n">01</span><span class="t">Products</span><span class="k">제품</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-right"/></svg></a></li>
     <li style="--i:2"><a href="software.html"><span class="n">02</span><span class="t">Software</span><span class="k">소프트웨어 · AI</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-right"/></svg></a></li>
     <li style="--i:3"><a href="tactileworlds.html"><span class="n">03</span><span class="t">Tactile Worlds</span><span class="k">촉각 콘텐츠</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-right"/></svg></a></li>
     <li style="--i:4"><a href="solutions.html"><span class="n">04</span><span class="t">Impact</span><span class="k">활용 사례</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-chevron-right"/></svg></a></li>
@@ -75,6 +75,17 @@
         <tbody><tr><th scope="row">촉각 그래픽 디스플레이</th><td>300셀 다중 점자 그래픽 디스플레이</td></tr><tr><th scope="row">점자 디스플레이</th><td>20셀 점자 디스플레이</td></tr><tr><th scope="row">크기</th><td>273.5 × 228.5 × 31 mm</td></tr><tr><th scope="row">무게</th><td>1.2 kg</td></tr><tr><th scope="row">배터리</th><td>내장 10,000 mAh / 3.7 V, 완충 시 8~11시간(사용량에 따라 다름)</td></tr><tr><th scope="row">통신</th><td>저전력 블루투스(BLE) 5.0</td></tr><tr><th scope="row">함께 쓰는 소프트웨어</th><td>닷 캔버스 · NVDA · VoiceOver</td></tr></tbody>
       </table>
     </div>
+  </section>
+
+  <!-- 제품 무대 영상(12/17) — 닷 패드 X 의 .media.pd-film 과 같은 부품. 회사 CG 렌더(dotpad-showcase) 중 한 장면을 앞뒤로 이어 7초 반복(잘라 붙이기만, 그림 수정 없음) -->
+  <section class="media pd-film dp-stage" data-tone="dark" aria-labelledby="filmTitle">
+    <video src="assets/dotpad-stage.mp4" poster="assets/dotpad-stage-poster.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
+    <div class="pd-film-shade" aria-hidden="true"></div>
+    <div class="rail pd-film-copy">
+      <h2 id="filmTitle">그림과 점자를 한 기기에서</h2>
+      <p>위쪽 300셀 핀 화면은 그림을, 아래쪽 20셀 점자 줄은 글을 보여 줍니다.</p>
+    </div>
+    <button class="vctl" type="button" aria-label="배경 영상 멈춤"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ti"><use href="assets/icons.svg?v=1209a#i-player-pause"/></svg></button>
   </section>
 
   <section class="aura sv-sec" id="image" aria-labelledby="cTitle">
