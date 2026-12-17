@@ -15,6 +15,8 @@ SECTION = {  # 페이지 → 큰 목록 갈래
     'company.html': 'company.html', 'news.html': 'company.html', 'ir.html': 'company.html', 'news-7.html': 'company.html', 'branding.html': 'company.html',
     'dotpad.html': 'products.html',
     'partners.html': 'company.html', 'careers.html': 'company.html',
+    'dotpad.html': 'products.html', 'lab.html': 'products.html', 'veronica.html': 'software.html', 'apps.html': 'software.html', 'ai.html': 'software.html', 'usecase.html': 'solutions.html',
+    'news-7.html': 'company.html', 'branding.html': 'company.html', 'ir-notice-19.html': 'company.html', 'ir-notice-15.html': 'company.html', 'ir-notice-9.html': 'company.html', 'ir-notice-8.html': 'company.html', 'ir-notice-7.html': 'company.html',  # 12/17 새 쪽도 지금 갈래 표시
     'contact.html': 'support.html', 'guides.html': 'support.html', 'developers.html': 'support.html', 'support.html': 'support.html',  # 12/17 06 Support = support.html
 }
 INDEX_BIND = [

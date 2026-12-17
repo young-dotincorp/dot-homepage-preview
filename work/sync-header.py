@@ -16,6 +16,8 @@ SECTION = {  # 페이지 → 주 메뉴 갈래 (sync-footer.py 의 SECTION 과 �
     'software.html': 'software.html', 'tactileworlds.html': 'tactileworlds.html', 'solutions.html': 'solutions.html',
     'company.html': 'company.html', 'news.html': 'company.html', 'ir.html': 'company.html',
     'partners.html': 'company.html', 'careers.html': 'company.html',
+    'dotpad.html': 'products.html', 'lab.html': 'products.html', 'veronica.html': 'software.html', 'apps.html': 'software.html', 'ai.html': 'software.html', 'usecase.html': 'solutions.html',
+    'news-7.html': 'company.html', 'branding.html': 'company.html', 'ir-notice-19.html': 'company.html', 'ir-notice-15.html': 'company.html', 'ir-notice-9.html': 'company.html', 'ir-notice-8.html': 'company.html', 'ir-notice-7.html': 'company.html',  # 12/17 새 쪽도 지금 갈래 표시
     'contact.html': 'support.html', 'support.html': 'support.html',  # 전체 메뉴 06 Support(고객지원) — 12/17 부터 고객지원 허브(support.html), 문의는 그 아래
 }
 # index.html 만 다른 곳 — runtime.js 묶음
