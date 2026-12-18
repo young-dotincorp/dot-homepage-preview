@@ -385,6 +385,11 @@
   .shell,.adm.is-rail .shell{grid-template-columns:minmax(0,1fr)}
   .side{position:fixed;z-index:40;left:0;top:0;width:min(300px,86vw);transform:translateX(-100%);transition:transform .35s var(--ease)}
   .adm.nav-open .side{transform:none;box-shadow:24px 0 48px -24px rgba(0,0,0,.3)}
+  /* 【12/18】 휴대폰 서랍: 사용자 칸이 화면 맨 아래에 따로 붙어 메뉴와 떨어져 보였다(빈 칸 + 위 선). Tactile Worlds 관리자처럼 메뉴 바로 뒤에 이어 붙이고,
+     서랍 전체가 한 번에 스크롤한다. 높이는 top·bottom 0 — 주소창이 접히거나 펴져도 서랍이 화면 끝까지 닿는다(100vh 는 휴대폰에서 어긋남). */
+  .side{bottom:0;height:auto;overflow-y:auto;overscroll-behavior:contain}
+  .side-scroll{flex:none;overflow:visible}
+  .side-foot{margin-top:var(--s2)}
   .adm.nav-open .scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(18,22,24,.3)}
   .burger{display:inline-grid}.rail-btn{display:none}
   .top,.save{padding:0 var(--s4)}.view{padding:var(--s4) var(--s4) var(--s8)}
