@@ -19,6 +19,7 @@ function pauseBtn(btn,on,label){btn.innerHTML=on?I_PLAY:I_PAUSE;btn.setAttribute
    data-hash       주소를 바꿀 때 붙일 #(예: find)
    data-reanim     고를 때 남은 항목 모두 다시 등장(.in) + 처음부터 보이게(.rv-in) ---- */
 function filterGroup(box){
+  if(box.closest&&box.closest('dot-island'))return;  /* React 섬이 맡은 곳(src/islands)은 손대지 않음 */
   if(box.hasAttribute('data-spy'))return spyNav(box);
   var name=box.getAttribute('data-filter'),param=box.getAttribute('data-param');
   var btns=$$('button[data-f]',box),items=$$('[data-filter-item="'+name+'"]');
@@ -136,6 +137,7 @@ function copy(btn){
 /* ---- 공고 고르기(<SelectFilter> + <RoleGroups>): [data-rolefilter] 의 select[data-by] 들(AND)로 [data-role] 을 거른다.
    빈 분야 묶음은 접고, 개수를 읽어 준다. ?team= / ?loc= 로 처음 값을 받는다. ---- */
 function roleFilter(box){
+  if(box.closest&&box.closest('dot-island'))return;  /* React 섬이 맡은 곳(src/islands)은 손대지 않음 */
   var sels=$$('select[data-by]',box),items=$$('[data-role]'),groups=$$('[data-rgroup]');
   var status=document.getElementById(box.getAttribute('data-status')||''),empty=document.getElementById(box.getAttribute('data-empty')||'');
   var q=new URLSearchParams(location.search);
@@ -219,6 +221,7 @@ var CHEV='<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="non
 var CHECK='<svg class="ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>';
 var selN=0;
 function cselect(sel){
+  if(sel.closest&&sel.closest('dot-island'))return;  /* React 섬이 맡은 곳(src/islands)은 손대지 않음 */
   var id='cs'+(++selN),lab=document.querySelector('label[for="'+sel.id+'"]');
   var wrap=document.createElement('div');wrap.className='csel-w';
   var btn=document.createElement('button');btn.type='button';btn.className='csel-b';btn.id=id+'b';
@@ -251,6 +254,7 @@ function cselect(sel){
 
 /* ---- 파일 고르기(<FilePick>): 고른 파일 이름과 크기를 보여 주고 읽어 준다 ---- */
 function filePick(inp){
+  if(inp.closest&&inp.closest('dot-island'))return;  /* React 섬이 맡은 곳(src/islands)은 손대지 않음 */
   var nm=document.getElementById(inp.id+'N');
   inp.addEventListener('change',function(){var f=inp.files&&inp.files[0];
     nm.textContent=f?f.name+' ('+(f.size>1048576?(f.size/1048576).toFixed(1)+'MB':Math.max(1,Math.round(f.size/1024))+'KB')+')':T('선택된 파일 없음');
