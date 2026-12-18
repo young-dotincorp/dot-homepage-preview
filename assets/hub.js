@@ -94,12 +94,14 @@ function spyNav(box){
 /* ---- 숫자 카운트업(<CountUp>): [data-count] — 메인 스펙 숫자와 같은 방식(0 → 값, 1.3초, 차례로 90ms).
    다 세면 .lit 를 붙여 그라데이션 빛 띠가 한 번 지나간다. 움직임 줄이기 = 값 그대로. ---- */
 function countUp(list){
+  if(list.closest&&list.closest('dot-island'))return;  /* React 섬이 맡은 곳은 손대지 않음(12/19: 남은 부품도 미리 막아 둠) */
   /* 본체는 assets/count-up.js(메인 스펙 숫자와 한 벌). 구역이 다 떠오른 뒤(.up 0.6초) 시작 — 움직임 둘이 겹치지 않게 */
   if(window.DotCountUp)DotCountUp($$('[data-count]',list),{watch:list,wait:650,sweep:true});
 }
 
 /* ---- 탭: [data-tabs] 안의 role=tab / role=tabpanel. 화살표 · Home · End 로 옮긴다. ---- */
 function tabs(box){
+  if(box.closest&&box.closest('dot-island'))return;  /* React 섬이 맡은 곳은 손대지 않음(12/19: 남은 부품도 미리 막아 둠) */
   if(window.DOT_REACT&&window.DOT_REACT.tabs)return;  /* React 섬(src/islands/Tabs.jsx)이 맡으면 손대지 않음 */
   var list=box.querySelector('[role=tablist]');if(!list)return;
   var ts=$$('[role=tab]',list);
@@ -118,6 +120,7 @@ function tabs(box){
 
 /* ---- 코드 묶음 안 언어 바꾸기: [data-variants] 안의 button[data-v] 가 .code[data-v] 를 바꾼다 ---- */
 function variants(box){
+  if(box.querySelector('dot-island'))return;  /* React 섬(src/islands/CodeVariants.jsx)이 맡으면 손대지 않음 */
   var bs=$$('button[data-v]',box),cs=$$('.code[data-v]',box);
   bs.forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-v');
     bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
@@ -126,6 +129,7 @@ function variants(box){
 
 /* ---- 복사: button.cbtn 가 같은 .code 의 pre 글자를 복사하고, 결과를 읽어 준다 ---- */
 function copy(btn){
+  if(btn.closest&&btn.closest('dot-island'))return;  /* React 섬(src/islands/CopyButton.jsx)이 맡으면 손대지 않음 */
   btn.addEventListener('click',function(){
     var pre=btn.closest('.code').querySelector('pre');var txt=$$('.l',pre).map(function(l){return l.textContent}).join('\n');
     var live=document.getElementById('copyLive');
@@ -155,6 +159,7 @@ function roleFilter(box){
 
 /* ---- 지원하기 연결: a[data-pick] 을 누르면 지원서의 분야(radio name=team)를 미리 고르고, 이동 뒤 그 칸으로 초점 ---- */
 function pick(a){
+  if(a.closest&&a.closest('dot-island'))return;  /* React 섬이 맡은 곳은 손대지 않음(12/19: 남은 부품도 미리 막아 둠) */
   a.addEventListener('click',function(){
     var r=document.querySelector('form input[name=team][value="'+a.getAttribute('data-pick')+'"]');if(!r)return;
     r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));
@@ -168,6 +173,7 @@ var MSG={valueMissing:T('{f}{을} 입력해 주세요.'),typeMismatch:T('{f} 형
 /* 받침에 맞춰 을/를 · 에 */
 function josa(w){var c=w.charCodeAt(w.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'을':'를'}
 function contactForm(f){
+  if(f.closest&&f.closest('dot-island'))return;  /* React 섬이 맡은 곳은 손대지 않음(12/19: 남은 부품도 미리 막아 둠) */
   var sum=f.querySelector('.esum'),done=f.querySelector('.done');
   var qn=f.getAttribute('data-q'),q=qn&&new URLSearchParams(location.search).get(qn);
   if(q){var r=f.querySelector('input[name="'+qn+'"][value="'+q+'"]');if(r)r.checked=true}
@@ -209,6 +215,7 @@ function contactForm(f){
 
 /* ---- 자주 묻는 질문(<Faq>): .fq button 하나만 펼친다 (제품 페이지와 같은 모양) ---- */
 function faq(box){
+  if(box.closest&&box.closest('dot-island'))return;  /* React 섬이 맡은 곳은 손대지 않음(12/19: 남은 부품도 미리 막아 둠) */
   var bs=$$('.fq button',box);
   bs.forEach(function(b){b.addEventListener('click',function(){if(window.DOT_REACT&&window.DOT_REACT.faq)return;var open=b.getAttribute('aria-expanded')==='true';
     bs.forEach(function(o){o.setAttribute('aria-expanded','false');var p=document.getElementById(o.getAttribute('aria-controls'));if(p)p.hidden=true});
