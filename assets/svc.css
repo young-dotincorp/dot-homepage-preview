@@ -125,3 +125,45 @@
 .dp-shot img{max-width:960px;border-radius:var(--r-card)}
 /* 닷 패드 제품 무대 영상(12/17) — 좁은 화면에서는 두 대 사이 빈 곳 대신 오른쪽 기기(핀 화면 · 점자 줄이 보이는 쪽)에 맞춤 */
 @media (max-width:860px){.dp-stage video{object-position:82% 50%}}
+
+/* ── Dot Apps 첫 구역 【12/18】 만들고 → 닷 패드로 ─────────────────────────────
+   왜: 첫 구역과 아래 «세 가지 앱»이 같은 짜임(머리표·큰 제목·오른쪽 설명)으로 되풀이되어 지루했다.
+   기준: 제품 첫 화면에 실제 제품을 보여 준다(Figma·Linear·Stripe) · 주 행동 + 보조 행동(Apple·Notion).
+   그림은 코드(SVG) — 닷 캔버스 화면의 세계 지도와 같은 지도를 60×40 핀으로 올린 닷 패드. 핀은 가운데부터 차례로 올라온다. */
+.sv-ah .rail.pt-in.sv-ah-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(32px,5vw,88px)}
+.sv-ah-copy{display:flex;flex-direction:column;align-items:flex-start}
+.sv-ah h1{font-size:clamp(40px,4.6vw,72px);line-height:1.08;text-wrap:balance}
+.sv-ah-lead{margin:24px 0 0;max-width:34em;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.sv-ah-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.sv-ah-cta .btn{margin:0;height:52px;padding:0 22px;border-radius:12px;font-size:16px}
+.sv-ah-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:28px 0 0;font:400 13px/1.4 var(--f-body);color:var(--muted)}
+.sv-ah-meta .sv-k{font:inherit;color:inherit;letter-spacing:0}
+.sv-ah-dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+.sv-ah-stage{position:relative;margin:0;aspect-ratio:1.3}
+.sv-ah-win{position:absolute;left:0;top:3%;width:82%;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(29,29,31,.06),0 40px 80px -40px rgba(29,29,31,.4)}
+.sv-ah-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-bottom:1px solid #efefed}
+.sv-ah-bar i{width:9px;height:9px;border-radius:50%;background:#e3e3e0}
+.sv-ah-bar span{margin-left:10px;font:500 12px/1 var(--f-body);color:var(--dot-text)}
+.sv-ah-app{display:grid;grid-template-columns:34px minmax(0,1fr) 22%;gap:12px;padding:14px}
+.sv-ah-tools{display:flex;flex-direction:column;gap:8px}
+.sv-ah-tools i{width:24px;height:24px;border-radius:7px;background:#f1f1ef}
+.sv-ah-tools i.on{background:#fff1ea;box-shadow:inset 0 0 0 1.5px #f15b2b}
+.sv-ah-board{border-radius:8px;background-color:#fbfbfa;background-image:linear-gradient(#ececea 1px,transparent 1px),linear-gradient(90deg,#ececea 1px,transparent 1px);background-size:calc(100%/30) calc(100%/20);aspect-ratio:3/2}
+.sv-ah-side{display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.sv-ah-side b{height:10px;width:70%;border-radius:3px;background:#dcdcd9}
+.sv-ah-side i{height:7px;border-radius:3px;background:#efefed}
+.sv-ah-side i:last-child{width:60%}
+.sv-ah-pins{display:block;width:100%;height:100%}
+.sv-ah-pins.canvas .on{fill:#1d1d1f}
+.sv-ah-pins.pad .off{fill:#30373b}
+.sv-ah-pins.pad .on{fill:#f3f4f2;animation:svAhPin .55s var(--ease-out) both}
+@keyframes svAhPin{from{fill:#30373b;transform:scale(.4)}to{fill:#f3f4f2;transform:none}}
+.sv-ah-pins.pad .on{transform-box:fill-box;transform-origin:center}
+.sv-ah-pad{position:absolute;right:0;bottom:0;width:50%;aspect-ratio:1.4;padding:5% 5% 13%;display:flex;flex-direction:column;border-radius:20px;background:linear-gradient(160deg,#2b3135,#15191b);box-shadow:0 50px 80px -36px rgba(0,0,0,.55)}
+.sv-ah-scr{flex:1 1 auto;min-height:0;width:100%;padding:3.5%;border-radius:8px;background:#0f1214}
+.sv-ah-cell{position:absolute;left:14%;right:14%;bottom:4.5%;height:4.5%;border-radius:4px;background:#0f1214}
+.sv-ah-flow{position:absolute;left:34%;top:60%;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#fff;box-shadow:0 10px 28px -12px rgba(29,29,31,.35);font:500 13px/1 var(--f-body);color:var(--ink);white-space:nowrap}
+.sv-ah-flow b{width:8px;height:8px;border-radius:50%;background:var(--dot)}
+@media (prefers-reduced-motion:reduce){.sv-ah-pins.pad .on{animation:none}}
+@media (max-width:900px){.sv-ah .rail.pt-in.sv-ah-grid{grid-template-columns:minmax(0,1fr)}.sv-ah-stage{margin-top:8px}}
+@media (max-width:520px){.sv-ah-app{grid-template-columns:26px minmax(0,1fr)}.sv-ah-side{display:none}.sv-ah-tools i{width:18px;height:18px}.sv-ah-flow{left:0;top:auto;bottom:-2%;font-size:12px}.sv-ah-stage{margin-bottom:16px}}
