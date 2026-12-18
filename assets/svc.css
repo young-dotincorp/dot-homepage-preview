@@ -51,7 +51,8 @@
 .sv-card .sv-lead{margin:0;font-weight:500;color:var(--ink);word-break:keep-all;text-wrap:pretty}
 .sv-card ul{margin:0;padding-left:1.1em;color:var(--ink-2);line-height:1.7;word-break:keep-all;text-wrap:pretty}
 .sv-card ul li+li{margin-top:6px}
-.sv-card .obtn{margin-top:auto;padding-top:8px}
+.sv-card ul{margin-bottom:8px}
+.sv-card .obtn{margin-top:auto}
 
 /* 작업 공간 · Dot AI 기술 — 번호 카드 */
 .sv-ws h3,.sv-core h3{margin:0;font:400 clamp(20px,1.6vw,24px)/1.3 var(--f-display);letter-spacing:-.01em;word-break:keep-all;text-wrap:balance}
