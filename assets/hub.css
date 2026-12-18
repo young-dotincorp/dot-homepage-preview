@@ -657,3 +657,7 @@ main > .hub-ql:last-child{padding-bottom:clamp(72px,11vh,128px)}
 .lg-top .seg-pill:has(> a:nth-child(3))::before{width:calc((100% - 8px) / 3)}
 .lg-top .seg-pill:has(> a:nth-child(3)[aria-current="page"])::before{transform:translateX(200%)}
 @media (max-width:560px){.lg-top .seg-pill.seg-pill a{white-space:normal;text-align:center;line-height:1.25;height:auto;min-height:40px;padding:6px 8px;font-size:14px}}
+
+/* 관련 문서 판(.hub-ql) — 법률 쪽 · 닷패드 쪽에서 위 내용과 붙고 양옆이 화면 끝에 닿던 것(12/18): 위 여백 + 양옆 여백 */
+.rail.hub-ql{padding-left:var(--g);padding-right:var(--g)}
+.lib.lg+.hub-ql,.pd-who+.hub-ql{padding-top:clamp(56px,8vh,96px)}
