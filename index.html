@@ -4,14 +4,14 @@
 <title>Dot 홈페이지 리뉴얼 · 시안 A+C (1차 취합)</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1217b">
+<link rel="stylesheet" href="assets/site.css?v=1221a">
 <style>
 
 /* Layout: twelvelabs식 — 둥근 프레임 안 영상 히어로 + 핀 격자 오버레이, 가운데 큰 문장(단어별 리빌), 세로 카드 3장, 어두운 탭 섹션(실제 핀 변환 데모), 큰 수치, 어두운 CTA */
 @font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url(assets/Pretendard-Regular.subset.woff2) format('woff2')}
 @font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url(assets/Pretendard-SemiBold.subset.woff2) format('woff2')}
 :root{
-  --paper:#f6f6f4; --white:#ffffff; --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --faint:#c3c7ca;
+  --paper:#f6f6f4; --white:#ffffff; --ink:#1d1d1f; --ink-2:#424245; --muted:#636368; --faint:#c3c7ca;
   --night:#121618; --night-2:rgba(255,255,255,.05); --night-line:rgba(255,255,255,.12);
   --grad-deep:radial-gradient(120% 90% at 15% 0%,#3b454b 0%,#22292d 42%,#14181a 100%);
   --grad-band:linear-gradient(165deg,#2f383d 0%,#1c2225 48%,#121618 100%); --on-night:#f3f4f2; --on-night-2:#a1a1a6;
@@ -37,7 +37,7 @@ img,video,canvas{max-width:100%;display:block}
 .btn-ghost:hover{background:rgba(255,255,255,.12)}
 .btn-ink{background:var(--ink);color:var(--white)}
 .btn-ink:hover{background:#2a2f32}
-.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{font:500 13px/1 var(--f-mono);letter-spacing:.02em}
 .chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid var(--faint);border-radius:8px;font:500 12px/1 var(--f-body);color:var(--ink-2);background:var(--white)}
 
 /* nav */
@@ -67,7 +67,7 @@ img,video,canvas{max-width:100%;display:block}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
 .hero p{margin:0;font-size:clamp(16px,1.5vw,19px);color:rgba(255,255,255,.88);max-width:560px;word-break:keep-all}
 .hero .actions{display:flex;gap:10px;flex-wrap:wrap}
-.reader{position:absolute;top:clamp(80px,9vw,112px);right:clamp(16px,3vw,40px);width:300px;background:rgba(20,22,24,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.reader{position:absolute;top:clamp(80px,9vw,112px);right:clamp(16px,3vw,40px);width:300px;background:rgba(20,22,24,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .reader .q{display:flex;gap:8px;font-size:14px;line-height:1.45;color:var(--on-night)}
 .reader .tc{font:500 var(--fs-label)/1 var(--f-mono);color:var(--on-night-2);letter-spacing:.04em}
 .reader canvas{width:100%;aspect-ratio:3/2;border-radius:10px;background:#1b1f21}
@@ -87,7 +87,7 @@ img,video,canvas{max-width:100%;display:block}
 .card{position:relative;border-radius:var(--r-card);overflow:hidden;aspect-ratio:3/4;color:#fff;text-decoration:none;background:#222}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
 .card:hover img{transform:scale(1.035)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.55) 100%)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,.3) 26%,rgba(0,0,0,0) 44%,rgba(0,0,0,0) 60%,rgba(0,0,0,.55) 100%)}
 .card .top{position:absolute;z-index:1;top:22px;left:24px;right:24px;font-size:16px;line-height:1.4;word-break:keep-all}
 .card .bottom{position:absolute;z-index:1;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:center;font:400 28px/1 var(--f-display);letter-spacing:-.01em}
 .card .arrow{width:30px;height:30px;border:1.5px solid #fff;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
@@ -100,7 +100,7 @@ img,video,canvas{max-width:100%;display:block}
 .night .lead{text-align:center;margin:18px auto 0;max-width:620px;color:var(--on-night-2);font-size:15px;word-break:keep-all}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:1000px;margin:56px auto 0;padding:6px;border-radius:16px;background:var(--night-2)}
 .tab{border:0;border-radius:12px;background:transparent;color:var(--on-night-2);padding:18px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:400 22px/1 var(--f-display)}
-.tab small{font:400 12px/1 var(--f-body);color:#a3aaae}
+.tab small{font:400 13px/1 var(--f-body);color:#a3aaae}
 .tab[aria-selected="true"]{background:rgba(255,255,255,.1);color:var(--on-night)}
 .tab[aria-selected="true"] small{color:var(--faint)}
 .panel{max-width:1200px;margin:56px auto 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
@@ -547,7 +547,7 @@ html,body{background:#d9dcdf}
 .ncards li:nth-child(3) .nthumb{background:linear-gradient(150deg,#e4e6e7 0%,#cfd3d5 100%);color:var(--ink)}
 .ncards li:nth-child(3) .nthumb::after{background-image:radial-gradient(circle,rgba(14,17,19,.16) 0 1.2px,transparent 1.6px)}
 .nthumb .src{position:relative;z-index:1;font:400 clamp(22px,2.2vw,30px)/1.1 var(--f-display);letter-spacing:-.01em}
-.nthumb .dt{position:relative;z-index:1;font:500 12px var(--f-mono);opacity:.7;letter-spacing:.04em}
+.nthumb .dt{position:relative;z-index:1;font:500 13px var(--f-mono);opacity:.7;letter-spacing:.02em}
 .ncards a:hover .nthumb{transform:scale(.985)}
 .nthumb{transition:transform .35s cubic-bezier(.2,.7,.1,1)}
 .ncards h3{margin:14px 2px 0;font:400 16px/1.45 var(--f-body);word-break:keep-all}
@@ -591,7 +591,7 @@ html,body{background:#d9dcdf}
 .hud-c.on{opacity:1;transform:none;transition-delay:.6s}
 .tour-intro{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;z-index:3;filter:brightness(.78) contrast(1.18) saturate(.9);opacity:0;transform:scale(1.02);transition:opacity .9s ease,transform 1.2s var(--ease)}
 .tour-stage.intro .tour-intro{opacity:1;transform:none}
-.tour-tag{position:absolute;left:20px;bottom:18px;z-index:4;display:grid;font:500 12px/1 var(--f-mono);letter-spacing:.06em;color:#ffd9c7;background:rgba(10,12,13,.55);border:1px solid rgba(251,142,96,.3);border-radius:8px;padding:8px 10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tour-tag{position:absolute;left:20px;bottom:18px;z-index:4;display:grid;font:500 13px/1 var(--f-mono);letter-spacing:.02em;color:#ffd9c7;background:rgba(10,12,13,.55);border:1px solid rgba(251,142,96,.3);border-radius:8px;padding:8px 10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .tour-tag > span{grid-area:1/1;opacity:0;filter:blur(4px);transform:translateY(3px);transition:opacity .45s ease,filter .45s ease,transform .45s var(--ease)}
 .tour-tag > span.on{opacity:1;filter:none;transform:none;transition-delay:.25s}
 .tour-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--night-line)}
@@ -600,7 +600,7 @@ html,body{background:#d9dcdf}
 .tour-step:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px;border-radius:6px}
 .tour-step .tn{font:500 13px var(--f-mono);transition:color .4s ease}
 .tour-step .tt{font:400 clamp(20px,1.8vw,26px)/1.25 var(--f-display);word-break:keep-all}
-.tour-step .tm{font:500 12px var(--f-mono);letter-spacing:.04em;text-align:right}
+.tour-step .tm{font:500 13px var(--f-mono);letter-spacing:.02em;text-align:right}
 .tour-list li.on .tour-step,.tour-step:hover{color:var(--on-night)}
 .tour-list li.on .tn{color:#fb8e60}
 .tour-list .td{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease,cubic-bezier(.22,1,.36,1))}
@@ -866,7 +866,7 @@ html,body{background:#d9dcdf}
 .aw-list svg{color:#d9772f}
 .aw-list b{font:600 16px/1.35 var(--f-body);word-break:keep-all}
 .aw-list small{font-size:13px;color:var(--muted);line-height:1.45;word-break:keep-all}
-.aw-list em{font-style:normal;font:500 12px/1 var(--f-mono);letter-spacing:.06em;color:#9e4418}
+.aw-list em{font-style:normal;font:500 13px/1 var(--f-mono);letter-spacing:.04em;color:#7f3411}
 @media (min-width:861px) and (max-width:1280px){.aw-list li.feat{flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}.aw-list li.feat b{font-size:20px}}
 .aw-list li.feat > div{min-width:0}
 @media (max-width:860px){.aw-list{grid-template-columns:1fr 1fr}.aw-list li.feat{grid-column:1/-1;grid-row:auto}}
@@ -978,7 +978,7 @@ html,body{background:#d9dcdf}
 .th-ln{fill:none;stroke:rgba(255,255,255,.92);stroke-width:1.25;stroke-linejoin:round;stroke-dasharray:var(--ll,600);stroke-dashoffset:var(--ll,600);shape-rendering:geometricPrecision}
 .th-lb{position:absolute;right:5.5%;top:7.5%;padding:12px 16px 12px;border-radius:14px;background:rgba(14,17,19,.62);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 12px 30px -12px rgba(0,0,0,.6);opacity:0;transform:translateY(6px)}
 .th-lb b{display:block;font:600 15px/1.3 var(--f-body);color:#fff;letter-spacing:-.01em}
-.th-lb span{display:block;margin-top:4px;font:500 12px/1.3 var(--f-mono);letter-spacing:.02em;color:#fb8e60}
+.th-lb span{display:block;margin-top:4px;font:500 13px/1.3 var(--f-mono);letter-spacing:.02em;color:#fb8e60}
 .th-call.go .th-dot{animation:thin .35s ease 1.35s forwards}
 .th-call.go .th-ring{animation:thring 2s ease-out 1.45s infinite}
 .th-call.go .th-ln{animation:thdraw .75s cubic-bezier(.65,0,.35,1) 1.5s forwards}
@@ -1055,7 +1055,7 @@ html,body{background:#d9dcdf}
 .th-call.go .th-lb{animation:thlb2 .5s ease 2.05s forwards!important}
 .th-lb{transform:none!important}
 @keyframes thlb2{from{opacity:0}to{opacity:1}}
-.th-lb span{font:500 12.5px/1.35 var(--f-body)!important;letter-spacing:0!important}
+.th-lb span{font:500 13px/1.35 var(--f-body)!important;letter-spacing:0!important}
 .th-ln{stroke-linecap:round;stroke-linejoin:round}
 
 /* 바닥글 — Figure처럼 효과 없는 단색 배경 */
@@ -1314,7 +1314,7 @@ html,body{background:#d9dcdf}
           <img src="assets/padx-front-hd.webp" alt="" class="tour-img tour-dim"><img src="assets/padx-front-hd.webp" alt="" class="tour-img tour-lit"><span class="tour-beam"></span>
           <svg class="tour-hl" viewBox="0 0 2400 1994" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="thsw" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset=".58" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="thm" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="10400" height="10000"><rect x="-4000" y="-4000" width="10400" height="10000" fill="#fff"/><rect class="th-h {{ tsc0 }}" fill="#000" x="417" y="290" width="1549" height="1102" rx="20"/><rect class="th-h {{ tsc1 }}" fill="#000" x="494" y="1474" width="1395" height="128" rx="30"/><rect class="th-h {{ tsc2 }}" fill="#000" x="417" y="1682" width="1549" height="159" rx="18"/><rect class="th-h {{ tsc3 }}" fill="#000" x="2356" y="594" width="44" height="70" rx="10"/></mask><clipPath id="thc0"><rect x="419" y="292" width="1545" height="1098" rx="18"/></clipPath><clipPath id="thc1"><path d="M575.6 1482.2 A19 19 0 0 1 603.8 1498.8 L603.8 1574.3 A19 19 0 0 1 575.7 1591 L511.3 1556 A22 22 0 0 1 511.2 1517.4 Z"/><rect x="693" y="1480" width="171" height="114" rx="57"/><rect x="968" y="1480" width="172" height="114" rx="57"/><rect x="1244" y="1480" width="172" height="114" rx="57"/><rect x="1520" y="1480" width="172" height="114" rx="57"/><path d="M1873.1 1518.2 A21 21 0 0 1 1873.2 1554.9 L1808 1591.4 A19 19 0 0 1 1779.8 1574.8 L1779.8 1498.6 A19 19 0 0 1 1808 1482 Z"/></clipPath><clipPath id="thc2"><rect x="419" y="1684" width="1545" height="155" rx="16"/></clipPath><clipPath id="thc3"><rect x="2358" y="596" width="40" height="66" rx="9"/></clipPath></defs><rect class="th-dim {{ thDim }}" x="-4000" y="-4000" width="10400" height="10000" mask="url(#thm)"/><g class="th {{ tsc0 }}"><g class="th-f"><rect x="419" y="292" width="1545" height="1098" rx="18"/></g><g clip-path="url(#thc0)"><rect class="th-s" x="419" y="292" width="1545" height="1098" fill="url(#thsw)"/></g></g><g class="th {{ tsc1 }}"><g class="th-f"><path d="M575.6 1482.2 A19 19 0 0 1 603.8 1498.8 L603.8 1574.3 A19 19 0 0 1 575.7 1591 L511.3 1556 A22 22 0 0 1 511.2 1517.4 Z"/><rect x="693" y="1480" width="171" height="114" rx="57"/><rect x="968" y="1480" width="172" height="114" rx="57"/><rect x="1244" y="1480" width="172" height="114" rx="57"/><rect x="1520" y="1480" width="172" height="114" rx="57"/><path d="M1873.1 1518.2 A21 21 0 0 1 1873.2 1554.9 L1808 1591.4 A19 19 0 0 1 1779.8 1574.8 L1779.8 1498.6 A19 19 0 0 1 1808 1482 Z"/></g><g clip-path="url(#thc1)"><rect class="th-s" x="498" y="1476" width="1387" height="124" fill="url(#thsw)"/></g></g><g class="th {{ tsc2 }}"><g class="th-f"><rect x="419" y="1684" width="1545" height="155" rx="16"/></g><g clip-path="url(#thc2)"><rect class="th-s" x="419" y="1684" width="1545" height="155" fill="url(#thsw)"/></g></g><g class="th {{ tsc3 }}"><g class="th-f"><rect x="2358" y="596" width="40" height="66" rx="9"/></g><g clip-path="url(#thc3)"><rect class="th-s" x="2358" y="596" width="40" height="66" fill="url(#thsw)"/></g></g></svg><svg class="tour-hud" viewBox="0 0 100 83.625" preserveAspectRatio="none"><rect class="hud-r {{ hr0 }}" x="17.2" y="12.29" width="65.8" height="46.75" rx="1"></rect><rect class="hud-r {{ hr1 }}" x="20.6" y="62.47" width="59.4" height="5.77" rx="1"></rect><rect class="hud-r {{ hr2 }}" x="17.9" y="70.83" width="64.7" height="6.77" rx="1"></rect><rect class="hud-r {{ hr3 }}" x="95.6" y="53.52" width="4.0" height="15.05" rx="1"></rect><path style="--d:.55s" class="hud-c {{ hr0 }}" d="M16.0,13.69 V11.09 H18.60 M81.60,11.09 H84.2 V13.69 M84.2,57.64 V60.24 H81.60 M18.60,60.24 H16.0 V57.64"></path><path style="--d:1.85s" class="hud-c {{ hr1 }}" d="M19.400000000000002,63.87 V61.27 H22.00 M78.60,61.27 H81.2 V63.87 M81.2,66.84 V69.44 H78.60 M22.00,69.44 H19.400000000000002 V66.84"></path><path style="--d:2.15s" class="hud-c {{ hr2 }}" d="M16.7,72.23 V69.63 H19.30 M81.20,69.63 H83.8 V72.23 M83.8,76.20 V78.80 H81.20 M19.30,78.80 H16.7 V76.20"></path><path style="--d:1.75s" class="hud-c {{ hr3 }}" d="M94.39999999999999,54.92 V52.32 H97.00 M98.20,52.32 H100.8 V54.92 M100.8,67.17 V69.77 H98.20 M97.00,69.77 H94.39999999999999 V67.17"></path></svg>
         </div></div>
-        <div class="th-call" ref="{{ thRef }}" aria-hidden="true"><svg class="th-csv"><circle class="th-ring" r="11"></circle><circle class="th-dot" r="4.5"></circle><polyline class="th-ln"></polyline></svg><div class="th-lb"><b>{{ thT }}</b><span>{{ thS }}</span></div></div><span class="tour-tag"><span class="{{ tgx }}">DOT PAD · 60 × 40</span><span class="{{ tg0 }}">01 / 04 · 촉각 그래픽 디스플레이</span><span class="{{ tg1 }}">02 / 04 · 기능 버튼</span><span class="{{ tg2 }}">03 / 04 · 20셀 점자 디스플레이</span><span class="{{ tg3 }}">04 / 04 · 전원 · USB-C 충전</span></span>
+        <div class="th-call" ref="{{ thRef }}" aria-hidden="true"><svg class="th-csv"><circle class="th-ring" r="11"></circle><circle class="th-dot" r="4.5"></circle><polyline class="th-ln"></polyline></svg><div class="th-lb"><b>{{ thT }}</b><span>{{ thS }}</span></div></div><span class="tour-tag"><span class="{{ tgx }}">Dot Pad · 60 × 40</span><span class="{{ tg0 }}">01 / 04 · 촉각 그래픽 디스플레이</span><span class="{{ tg1 }}">02 / 04 · 기능 버튼</span><span class="{{ tg2 }}">03 / 04 · 20셀 점자 디스플레이</span><span class="{{ tg3 }}">04 / 04 · 전원 · USB-C 충전</span></span>
       </div>
       <div class="tour-side">
         <ol class="tour-list">
@@ -1911,7 +1911,7 @@ return {
   yes: true,
   menuOpen: st.menuOpen, menuMount: st.menuMount, menuFx: st.menuFx, menuClosed: !st.menuOpen, menuExp: st.menuOpen ? 'true' : 'false', menuLabel: st.menuOpen ? T('메뉴 닫기') : T('메뉴 열기'), toggleMenu: this.toggleMenu, closeMenu: this.closeMenu,
   vidRef: this.vidRef, liveRef: this.liveRef, toggleVid: this.toggleVid, vidPaused: st.vidPaused, vidPlaying: !st.vidPaused, vidLabel: st.vidPaused ? T('영상 재생') : T('영상 정지'),
-  tcText: '00:00:' + String(st.sec).padStart(2, '0') + ' · 60 × 40 PINS',
+  tcText: '00:00:' + String(st.sec).padStart(2, '0') + ' · 60 × 40 pins',
   l0Ref: this.l0Ref, waveRef: this.waveRef, l1Ref: this.l1Ref, l2Ref: this.l2Ref, w0: words(0), w1: words(1), w2: words(2),
   rbPrev: this.rbPrev, rbNext: this.rbNext, rbT: this.rbItems[st.rb][0], rbD: this.rbItems[st.rb][1], rbN: (st.rb < 4 ? T('로보틱스') : T('햅틱')) + ' · ' + (st.rb % 4 + 1) + ' / 4', rbAnim: 'a' + (st.rb % 2),
   rbIsR: st.rb < 4, rbIsH: st.rb > 3, rbSeg: st.rb > 3 ? 'h' : '', rbR: this.rbR, rbH: this.rbH, rbUp: this.rbUp, rbDn: this.rbDn, rbUpOff: st.rb % 4 === 0 ? "true" : "false", rbDnOff: st.rb % 4 === 3 ? "true" : "false", rbGo0: this.rbGo0, rbc0: st.rb === 0 ? 'on' : '', rbx0: st.rb === 0 ? 'true' : 'false', rbi0: st.rb === 0 ? 'on' : '', rbGo1: this.rbGo1, rbc1: st.rb === 1 ? 'on' : '', rbx1: st.rb === 1 ? 'true' : 'false', rbi1: st.rb === 1 ? 'on' : '', rbGo2: this.rbGo2, rbc2: st.rb === 2 ? 'on' : '', rbx2: st.rb === 2 ? 'true' : 'false', rbi2: st.rb === 2 ? 'on' : '', rbGo3: this.rbGo3, rbc3: st.rb === 3 ? 'on' : '', rbx3: st.rb === 3 ? 'true' : 'false', rbi3: st.rb === 3 ? 'on' : '', rbGo4: this.rbGo4, rbc4: st.rb === 4 ? 'on' : '', rbx4: st.rb === 4 ? 'true' : 'false', rbi4: st.rb === 4 ? 'on' : '', rbGo5: this.rbGo5, rbc5: st.rb === 5 ? 'on' : '', rbx5: st.rb === 5 ? 'true' : 'false', rbi5: st.rb === 5 ? 'on' : '', rbGo6: this.rbGo6, rbc6: st.rb === 6 ? 'on' : '', rbx6: st.rb === 6 ? 'true' : 'false', rbi6: st.rb === 6 ? 'on' : '', rbGo7: this.rbGo7, rbc7: st.rb === 7 ? 'on' : '', rbx7: st.rb === 7 ? 'true' : 'false', rbi7: st.rb === 7 ? 'on' : '',

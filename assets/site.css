@@ -1,7 +1,7 @@
 /* 공용 머리·바닥·맨 위로 — index.html 에서 그대로 뽑음(12/03). 두 페이지가 같은 모양을 쓰도록. React 때 컴포넌트·토큰으로 옮긴다. */
 @font-face { font-family: Pretendard; font-weight: 400; font-display: swap; src: url("Pretendard-Regular.subset.woff2") format("woff2"); }
 @font-face { font-family: Pretendard; font-weight: 600; font-display: swap; src: url("Pretendard-SemiBold.subset.woff2") format("woff2"); }
-:root { --paper: #f6f6f4; --white: #ffffff; --ink: #1d1d1f; --ink-2: #424245; --muted: #636368; --faint: #c3c7ca; --night: #121618; --night-2: rgba(255,255,255,.05); --night-line: rgba(255,255,255,.12); --grad-deep: radial-gradient(120% 90% at 15% 0%,#3b454b 0%,#22292d 42%,#14181a 100%); --grad-band: linear-gradient(165deg,#2f383d 0%,#1c2225 48%,#121618 100%); --on-night: #f3f4f2; --on-night-2: #a1a1a6; --dot: #f15b2b; --dot-text: #b8431a; --f-display: 'Space Grotesk','Pretendard',system-ui,sans-serif; --f-body: 'Inter','Pretendard',system-ui,sans-serif; --f-mono: 'JetBrains Mono','Pretendard',ui-monospace,monospace; --r-frame: 28px; --r-card: 20px; --focus: #1d1d1f; --focus-w: 2px; --focus-off: 3px; --fs-label: 12px; --fs-small: 14px; color-scheme: light; }
+:root { --paper: #f6f6f4; --white: #ffffff; --ink: #1d1d1f; --ink-2: #424245; --muted: #636368; --faint: #c3c7ca; --night: #121618; --night-2: rgba(255,255,255,.05); --night-line: rgba(255,255,255,.12); --grad-deep: radial-gradient(120% 90% at 15% 0%,#3b454b 0%,#22292d 42%,#14181a 100%); --grad-band: linear-gradient(165deg,#2f383d 0%,#1c2225 48%,#121618 100%); --on-night: #f3f4f2; --on-night-2: #a1a1a6; --dot: #f15b2b; --dot-text: #b8431a; --f-display: 'Space Grotesk','Pretendard',system-ui,sans-serif; --f-body: 'Inter','Pretendard',system-ui,sans-serif; --f-mono: 'JetBrains Mono','Pretendard',ui-monospace,monospace; --r-frame: 28px; --r-card: 20px; --focus: #1d1d1f; --focus-w: 2px; --focus-off: 3px; --fs-label: 13px; --fs-small: 14px; color-scheme: light; }
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 @media (min-width:861px){.wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
 @media (min-width:1200px){.wrap{padding-left:max(72px,env(safe-area-inset-left,0px));padding-right:max(72px,env(safe-area-inset-right,0px))}}
@@ -205,7 +205,7 @@
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
 .btn-ink { background: var(--ink); color: var(--white); }
 .btn-ink:hover { background: rgb(42, 47, 50); }
-.eyebrow { font: 500 12px/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.eyebrow { font: 500 13px/1 var(--f-mono); letter-spacing: 0.02em; }
 .pause { position: absolute; z-index: 2; right: clamp(20px, 4vw, 56px); bottom: clamp(24px, 4vw, 52px); width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(0, 0, 0, 0.25); color: rgb(255, 255, 255); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .num .eyebrow { color: var(--muted); }
 .end { max-width: 1408px; margin: 0px auto clamp(16px, 2vw, 24px); border-radius: var(--r-frame); overflow: hidden; background: var(--grad-deep); color: var(--on-night); display: grid; grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr); }
@@ -315,7 +315,7 @@ footer .inner { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content:
 :lang(en) .split > :only-child h2{max-width:26ch}
 .split h1,.split h2{margin:16px 0 0;font:400 clamp(34px,3.8vw,56px)/1.12 var(--f-display);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance;color:var(--ink)}
 .split h1{font-size:clamp(36px,4.4vw,64px)}
-.chip-o{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid currentColor;border-radius:6px;font:500 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.chip-o{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid currentColor;border-radius:6px;font:500 13px/1 var(--f-mono);letter-spacing:.02em}
 /* 테두리 단추(Figure) — 밝은 면·어두운 면 모두 currentColor */
 .obtn{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 20px 0 24px;border:1px solid currentColor;border-radius:14px;text-decoration:none;color:inherit;font:500 16px/1 var(--f-body);transition:background-color .25s ease,color .25s ease}
 .obtn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -485,7 +485,7 @@ html[lang=en] .nums b{font-size:min(clamp(56px,6vw,96px),17cqi)}
 .chips button{height:40px;padding:0 18px;border:1px solid rgba(14,17,19,.14);border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink-2);font:500 14px/1 var(--f-body);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .chips button:hover{border-color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.chips .n{margin-left:6px;font:500 12px/1 var(--f-mono);opacity:.6}
+.chips .n{margin-left:6px;font:500 13px/1 var(--f-mono);opacity:.6}
 .pinart{display:block;width:100%;height:100%;background:radial-gradient(70% 70% at 70% 40%,rgba(247,119,69,.12),rgba(180,98,243,.08) 55%,rgba(255,255,255,0) 80%),#fff}
 .pinart .ln{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .pinart .ar{fill:none;stroke:rgba(14,17,19,.3);stroke-width:1.25;stroke-dasharray:4 6;animation:fmflow 1.6s linear infinite}
@@ -543,7 +543,7 @@ html[lang=en] .nums b{font-size:min(clamp(56px,6vw,96px),17cqi)}
 @keyframes mgIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .mg-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:clamp(32px,4vw,64px);max-width:1264px;margin:0 auto}
 .mg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:clamp(20px,2.4vw,40px)}
-.mg-h{margin:0 0 12px;font:500 12px/1 var(--f-mono,var(--f-body));letter-spacing:.08em;color:var(--muted)}
+.mg-h{margin:0 0 12px;font:500 13px/1 var(--f-mono,var(--f-body));letter-spacing:.08em;color:var(--muted)}
 .fhead.dark .mg-h{color:rgba(243,244,242,.55)}
 .mg-col ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .mg-a{display:flex;flex-direction:column;gap:2px;margin:0 -10px;padding:8px 10px;border-radius:10px;text-decoration:none;color:inherit;transition:background .2s}
