@@ -156,7 +156,7 @@
 .stmt{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .stmt li{display:flex;flex-direction:column;gap:16px;padding:clamp(32px,5vh,56px) var(--g);border-right:1px solid rgba(255,255,255,.12)}
 .stmt li:last-child{border-right:0}
-.stmt .lab{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--on-night-2)}
+.stmt .lab{font:500 13px/1 var(--f-mono);letter-spacing:.02em;color:var(--on-night-2)}
 .stmt q,.stmt b{font:400 clamp(21px,1.8vw,28px)/1.35 var(--f-display);letter-spacing:-.01em;color:var(--on-night);quotes:none;word-break:keep-all}
 
 /* <ValueTabs> 탭 + 카드 격자 */

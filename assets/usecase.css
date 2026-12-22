@@ -11,7 +11,7 @@
 .uc-jump li:nth-child(odd){border-right:1px solid var(--line)}
 .uc-jump a{display:flex;align-items:center;gap:12px;padding:16px 14px;color:var(--ink);text-decoration:none;font:500 16px/1.35 var(--f-body);word-break:keep-all}
 .uc-jump li:nth-child(odd) a{padding-left:0}
-.uc-jump .n{font:500 12px/1 var(--f-mono);color:var(--dot-text)}
+.uc-jump .n{font:500 13px/1 var(--f-mono);color:#7f3411}
 .uc-jump .ti{margin-left:auto;flex:none;color:var(--muted);transition:transform .2s}
 .uc-jump a:hover .ti{transform:translateY(3px);color:var(--ink)}
 .uc-facts-w{padding:0 var(--g) clamp(56px,9vh,104px)}
@@ -26,13 +26,13 @@
 .uc-use figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:#0b0c0d;border-radius:var(--r-card) var(--r-card) 8px 8px}
 .uc-use img{width:100%;height:100%;object-fit:cover}
 .uc-use-b{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;padding:clamp(20px,2.2vw,30px)}
-.uc-use-b .prd-en{flex-basis:100%;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.uc-use-b .prd-en{flex-basis:100%;font:500 13px/1 var(--f-mono);letter-spacing:.02em;color:var(--ink-2)}
 .uc-use-b h3{margin:0;font:400 clamp(24px,2vw,32px)/1.2 var(--f-display);letter-spacing:-.015em;word-break:keep-all;text-wrap:balance}
 .uc-tag{margin:0 0 0 auto;padding:4px 12px;border-radius:999px;background:var(--ink);color:#fff;font:500 14px/1.4 var(--f-body)}
 /* 스크린리더 4종 — 번호 카드(.pdx-ben-list). 이름 아래 만든 곳 · 쓰는 곳(고용/일상) */
 .uc-readers{margin-top:clamp(14px,1.6vw,24px)}
 .uc-readers h3{font:400 clamp(22px,1.8vw,28px)/1.2 var(--f-display);letter-spacing:-.01em}
-.uc-by{font:500 12px/1.4 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.uc-by{font:500 13px/1.4 var(--f-mono);letter-spacing:.02em;color:var(--muted)}
 .uc-readers .uc-lead{margin:0;padding:0;color:var(--ink);font-weight:500;text-wrap:pretty}
 .uc-readers ul{color:var(--ink-2);text-wrap:pretty;word-break:keep-all}
 
