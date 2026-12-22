@@ -428,7 +428,7 @@ a.tile:hover{background:rgba(14,17,19,.07)}
 .fm-core b{font:500 13px/1 var(--f-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .fm-core::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid var(--dot);opacity:0;animation:fmpulse 2.8s ease-out infinite}
 @keyframes fmpulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
-@media (max-width:520px){.flowmap{aspect-ratio:1/1}.fm-chip{font-size:12px;padding:6px 10px 6px 8px;gap:6px}.fm-chip .ti{width:15px;height:15px}.fm-core{padding:10px 14px 8px;gap:6px}.fm-core .ti{width:24px;height:24px}.fm-core b{font-size:var(--fs-label)}}
+@media (max-width:520px){.flowmap{aspect-ratio:1/1}.fm-chip{font-size:13px;padding:6px 10px 6px 8px;gap:6px}.fm-chip .ti{width:15px;height:15px}.fm-core{padding:10px 14px 8px;gap:6px}.fm-core .ti{width:24px;height:24px}.fm-core b{font-size:var(--fs-label)}}
 @media (prefers-reduced-motion:reduce){.fm-lines path,.fm-core::after{animation:none}}
 /* 좁은 틀(칩 셋이 한 줄에 안 들어갈 때 · QA 12/14 라벨 겹침): 틀 너비로 판단(컨테이너 쿼리) — 위 칩 → 가운데 판 → 아래 칩 순서로 두 칸 격자에 쌓는다 */
 :where(*:has(> .flowmap)){container-type:inline-size}

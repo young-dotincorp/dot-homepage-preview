@@ -59,7 +59,7 @@
 .sc-fig img{width:100%;height:100%;object-fit:cover}
 .sc-dots{position:absolute;left:16px;right:16px;bottom:16px;list-style:none;margin:0;padding:8px;display:flex;gap:4px;border-radius:14px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .sc-dots li{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border-radius:10px;font:500 13px/1.2 var(--f-body);color:var(--muted);white-space:nowrap;transition:background .3s,color .3s}
-.sc-dots .n{font:500 11px/1 var(--f-mono);letter-spacing:.04em}
+.sc-dots .n{font:500 13px/1 var(--f-mono);letter-spacing:.02em}
 .sc-dots li.on{background:var(--ink);color:#fff}
 
 /* ── 미국 = 모나크 관계도: 함께 만든 곳(위) → 모나크(가운데) → 넓어지는 곳(아래)이 차례로 그려짐. .on 일 때(무대 · 좁은 화면은 글 행) ── */
@@ -76,9 +76,9 @@
 .mn-b .ti{color:#f15b2b}
 .mn-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 26px;border-radius:22px;background:#fff;box-shadow:0 0 0 1.5px rgba(241,91,43,.55),0 24px 48px -20px rgba(241,91,43,.45)}
 .mn-core b{font:500 14px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
-.mn-core small{font-size:12px;color:var(--muted)}
+.mn-core small{font-size:13px;color:var(--muted)}
 .mn-core::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 0 rgba(241,91,43,.35);pointer-events:none}
-.mn-lab{position:absolute;left:24px;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mn-lab{position:absolute;left:24px;font:500 13px/1 var(--f-mono);letter-spacing:.02em;color:var(--muted)}
 .mn-lab-t{top:22px}.mn-lab-b{top:63%}
 /* 차례: 위 세 곳 → 모이는 선 → 모나크 → 퍼지는 선(북미 → 아시아 → 전 세계) → 흐르는 점선 */
 .sc-js .mn-chip,.sc-js .mn-core,.sc-js .mn-lab{opacity:0}
