@@ -51,8 +51,8 @@ ir_css = """
 .ir a{display:grid;grid-template-columns:56px 96px minmax(0,1fr) auto 20px;gap:clamp(12px,2vw,28px);align-items:center;padding:22px 4px;border-bottom:1px solid rgba(14,17,19,.08);text-decoration:none;color:inherit;transition:background .25s,padding .35s var(--ease-out)}
 .ir a:hover{background:rgba(255,255,255,.7);padding-inline:16px}
 .ir .no{font:500 13px/1 var(--f-mono);color:var(--muted)}
-.ir .no.pin{justify-self:start;padding:5px 8px;border-radius:6px;background:var(--ink);color:#fff;font:600 12px/1 var(--f-body)}
-.ir .ct{justify-self:start;padding:3px 8px;border:1px solid rgba(14,17,19,.4);border-radius:6px;font:500 12px/1.3 var(--f-body);white-space:nowrap}
+.ir .no.pin{justify-self:start;padding:5px 8px;border-radius:6px;background:var(--ink);color:#fff;font:600 13px/1 var(--f-body)}
+.ir .ct{justify-self:start;padding:3px 8px;border:1px solid rgba(14,17,19,.4);border-radius:6px;font:500 13px/1.3 var(--f-body);white-space:nowrap}
 .ir .tt{font:400 clamp(16px,1.25vw,19px)/1.45 var(--f-body);word-break:keep-all}
 .ir time{font:500 13px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
 .ir svg{color:var(--muted);transition:transform .3s var(--ease-out)}

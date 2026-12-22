@@ -38,7 +38,7 @@ CSS = '''
 .prd-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
 .prd-a:hover .prd-media img{transform:scale(1.035)}
 .prd-body{display:flex;flex-direction:column;gap:10px;flex:1;padding:clamp(20px,2.2vw,32px)}
-.prd-en{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prd-en{font:500 13px/1 var(--f-mono);letter-spacing:.02em;color:var(--muted)}
 .prd-body h3{margin:0;font:400 clamp(24px,2vw,32px)/1.15 var(--f-display);letter-spacing:-.015em;word-break:keep-all}
 .prd-d{color:var(--ink-2);word-break:keep-all;line-height:1.6;text-wrap:pretty}
 .prd-d{margin-bottom:14px}

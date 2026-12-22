@@ -166,4 +166,4 @@
 .sv-ah-flow b{width:8px;height:8px;border-radius:50%;background:var(--dot)}
 @media (prefers-reduced-motion:reduce){.sv-ah-pins.pad .on circle{animation:none}}
 @media (max-width:900px){.sv-ah .rail.pt-in.sv-ah-grid{grid-template-columns:minmax(0,1fr)}.sv-ah-stage{margin-top:8px}}
-@media (max-width:520px){.sv-ah-app{grid-template-columns:26px minmax(0,1fr)}.sv-ah-side{display:none}.sv-ah-tools i{width:18px;height:18px}.sv-ah-flow{left:0;top:auto;bottom:-2%;font-size:12px}.sv-ah-stage{margin-bottom:16px}}
+@media (max-width:520px){.sv-ah-app{grid-template-columns:26px minmax(0,1fr)}.sv-ah-side{display:none}.sv-ah-tools i{width:18px;height:18px}.sv-ah-flow{left:0;top:auto;bottom:-2%;font-size:13px}.sv-ah-stage{margin-bottom:16px}}

@@ -80,17 +80,17 @@ svg.ti{flex:none}
 .c-hd .mk{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
 .c-hd .mk svg{width:20px;height:auto;display:block}
 .c-hd b{font-weight:600}.c-hd span{color:var(--muted)}
-.c-hd .on{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:1px solid rgba(14,17,19,.14);border-radius:999px;font-size:12px;color:var(--ink-2)}
+.c-hd .on{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:1px solid rgba(14,17,19,.14);border-radius:999px;font-size:13px;color:var(--ink-2)}
 .c-hd .on::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dot)}
 .c-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:18px;overflow:hidden}
 .c-me{align-self:flex-end;max-width:84%;padding:10px 14px;border-radius:14px;background:#f0efec;font-size:14px;line-height:1.5;word-break:keep-all}
-.c-tool{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.c-tool{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .c-tool svg{width:14px;height:14px;stroke-width:1.75}
 .c-say{margin:0;font-size:14px;line-height:1.55;word-break:keep-all}
 .c-card{border-radius:var(--r-card);background:#f4f3f0;padding:12px}
 .c-card-hd{display:flex;align-items:baseline;gap:8px;padding:2px 4px 10px;font-size:13px}
 .c-card-hd b{font-weight:600}.c-card-hd span{color:var(--muted)}
-.c-card-hd em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:2px}
+.c-card-hd em{margin-left:auto;font-style:normal;font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:2px}
 .c-card-hd em svg{width:12px;height:12px}
 .c-rows{display:grid;gap:6px}
 .c-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:6px;border-radius:12px;transition:background-color var(--dur-color) ease}
@@ -99,13 +99,13 @@ svg.ti{flex:none}
 .c-big:has(.c-steps) canvas{max-width:200px}
 .c-row canvas,.c-big canvas{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
 .c-row b{display:block;font-weight:500;font-size:14px}
-.c-row span{display:block;font-size:12px;color:var(--muted)}
+.c-row span{display:block;font-size:13px;color:var(--muted)}
 .c-big{display:grid;gap:10px}
 .c-steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .c-steps li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 8px;border-radius:8px;font-size:13px;line-height:1.45;word-break:keep-all;color:var(--ink-2);transition:background-color var(--dur-color) ease,color var(--dur-color) ease}
-.c-steps li i{font:500 12px/1.45 var(--f-mono);font-style:normal;color:var(--muted)}
+.c-steps li i{font:500 13px/1.45 var(--f-mono);font-style:normal;color:var(--muted)}
 .c-steps li.is-hi{background:#fff;color:var(--ink)}
-.c-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 0;font-size:12px;color:var(--muted)}
+.c-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 0;font-size:13px;color:var(--muted)}
 .c-foot b{font-weight:500;color:var(--ink)}
 .c-bar{height:3px;border-radius:2px;background:rgba(14,17,19,.08);overflow:hidden}
 .c-bar i{display:block;height:100%;width:0;background:var(--dot);transition:width 1.6s var(--ease-io)}
@@ -250,7 +250,7 @@ svg.ti{flex:none}
 .stg-play{position:absolute;right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 2px 10px rgba(14,17,19,.12);cursor:pointer}
 .stg-play[hidden]{display:none}
 .stg-info{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(20px,3vh,28px) 4px 0}
-.stg-info .k{font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.stg-info .k{font:500 13px/1 var(--f-mono);letter-spacing:.02em;color:var(--muted)}
 .stg-info h3{margin:10px 0 0;font:400 clamp(26px,2.4vw,36px)/1.15 var(--f-display);letter-spacing:-.015em}
 .stg-info p{margin:10px 0 0;max-width:56ch;color:var(--ink-2);word-break:keep-all}
 .stg-info .obtn{flex:none}

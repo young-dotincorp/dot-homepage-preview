@@ -15,7 +15,7 @@
 .sp-grp{margin-top:clamp(40px,6vh,64px)}
 .lib-sec>p+.sp-grp{margin-top:clamp(28px,4vh,40px)}
 .sp-gh{display:flex;align-items:center;gap:10px;margin:0;padding-bottom:14px;border-bottom:2px solid var(--ink);font:500 clamp(19px,1.5vw,22px)/1.3 var(--f-display);letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
-.sp-n{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--ink);color:var(--paper);font:500 12px/1 var(--f-mono);letter-spacing:0}
+.sp-n{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--ink);color:var(--paper);font:500 13px/1 var(--f-mono);letter-spacing:0}
 .sp-grp .faq,.sp-grp .faq .fq:first-child{border-top:0}
 /* 첫 화면 — 고객지원 갈래(문의 쪽)와 같은 .aura 빛. 아래쪽은 바탕색으로 이어져 경계선 없음 */
 .sp-top{border-bottom:0}
@@ -27,7 +27,7 @@
 .sp-req{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin:20px 0 8px;padding:20px 24px;border-radius:var(--r-card,20px);background:rgba(14,17,19,.04)}
 .sp-contact{display:flex;flex-wrap:wrap;gap:10px 32px;margin:0}
 .sp-contact div{display:flex;gap:10px;align-items:baseline}
-.sp-contact dt{font:500 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sp-contact dt{font:500 13px/1 var(--f-mono);letter-spacing:.02em;color:var(--muted)}
 .sp-contact dd{margin:0;font:500 16px/1.4 var(--f-body)}
 .sp-contact a{color:var(--ink);text-decoration:none}
 .sp-contact a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -37,14 +37,14 @@
 .sp-res{margin-top:clamp(28px,4vh,40px);padding-top:20px;border-top:1px solid var(--line)}
 .sp-rh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
 .sp-rh h3{margin:0;font:400 clamp(18px,1.5vw,21px)/1.3 var(--f-display);color:var(--ink)}
-.sp-meta{font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.sp-meta{font:500 13px/1 var(--f-mono);letter-spacing:.02em;color:var(--muted)}
 .sp-files{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .sp-files a{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border-radius:12px;background:rgba(14,17,19,.04);color:var(--ink);text-decoration:none;transition:background .2s}
 .sp-files a:hover{background:rgba(14,17,19,.08)}
 .sp-files .dl{flex:none;color:var(--muted)}
 .sp-files a:hover .dl{color:var(--ink)}
 .sp-files .lg{font-size:15px;line-height:1.3;white-space:nowrap}
-.sp-files .ft{flex:none;margin-left:4px;font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.sp-files .ft{flex:none;margin-left:4px;font:500 13px/1 var(--f-mono);letter-spacing:.02em;color:var(--muted)}
 @media (max-width:560px){.sp-req{padding:18px}.sp-files{gap:6px}.sp-files a{min-height:40px;padding:8px 12px;gap:8px}.sp-files .lg{font-size:14px}}
 /* 12/17 마지막 묶음 ↔ 더 알아보기 판 — 왼쪽 목차 선이 판에 닿지 않게 위 여백 */
 .lib+.hub-ql{padding-top:clamp(56px,8vh,96px)}
