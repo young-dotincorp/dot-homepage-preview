@@ -524,7 +524,7 @@
 .pdx-spec .split,.pdx-ben .split,.pdx-use .split{padding:clamp(72px,11vh,128px) var(--g) clamp(40px,6vh,64px)}
 .pdx-spec-in{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:clamp(24px,4vw,72px);padding:0 var(--g);align-items:start}
 .pdx-cell{position:sticky;top:104px;margin:0;padding:28px;border-radius:var(--r-card,20px);background:rgba(14,17,19,.03);display:flex;flex-direction:column;align-items:center;gap:20px}
-.pdx-cell svg{width:min(150px,60%);height:auto}
+.pdx-cell svg{width:clamp(140px,60%,150px);height:auto}
 .pdx-cell .on{fill:#f15b2b}
 .pdx-cell .off{fill:none;stroke:#b9b7b2;stroke-width:1.5}
 .pdx-cell text{font:500 13px var(--f-mono);fill:var(--muted)}
@@ -560,6 +560,7 @@
   .pdx-spec-in{grid-template-columns:minmax(0,1fr)}
   .pdx-cell{position:static;flex-direction:row;align-items:center}
   .pdx-cell svg{width:96px;flex:none}
+  .pdx-cell text{font-size:19px;transform:translateY(2px)}   /* 그림이 140 → 96px 로 줄어도 점 번호는 화면에서 13px */
   .pdx-tbl th{width:42%}
 }
 @media (max-width:560px){.pdx-ben-list,.pdx-use .ill-list{grid-template-columns:minmax(0,1fr)}.pdx-tbl th,.pdx-tbl td{display:block;width:auto;padding:12px 0 0}.pdx-tbl td{padding:4px 0 12px;border-top:0}.pdx-tbl tr:last-child th{border-bottom:0}}
