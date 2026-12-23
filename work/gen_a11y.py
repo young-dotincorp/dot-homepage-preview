@@ -7,6 +7,7 @@ import os, sys, json, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_legal as L
 import i18n_extract as X
+import genlib as G
 H, e, p, ul = L.H, L.e, L.p, L.ul
 ROOT = L.ROOT
 UP, UP_ISO = '2026. 12. 17.', '2026-12-17'
@@ -138,7 +139,7 @@ if __name__ == '__main__':
     hd = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + P['desc'], hd, count=1)
     hd = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + P['title'] + ' · Dot Inc.', hd, count=1)
     hd = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + P['desc'], hd, count=1)
-    ko = hd + ko[ko.index('<main'):]
+    ko = G.fresh(hd + ko[ko.index('<main'):])
     open(ROOT + 'accessibility.html', 'w', encoding='utf-8').write(ko)
     # 영어 판: 같은 틀에 영어 본문을 넣고(머리 · 바닥 공용 문구는 다른 쪽 영어에서), 열쇠를 맞춰 content/en 에
     mk, me = build('ko'), build('en')

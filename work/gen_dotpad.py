@@ -9,25 +9,18 @@ import html, json, os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 sys.path.insert(0, os.path.join(ROOT, 'work'))
 import i18n_extract as X
+import genlib as G
 import gen_hub as H
 e = html.escape
-TAB = '/tmp/claude-0/s/547966584017/scratchpad/tab/package/icons/outline/'
 
 src = open(os.path.join(ROOT, 'dotpadx.html'), encoding='utf-8').read()
 HEAD0 = src[:src.index('<main')]
-HEAD0 = HEAD0.replace('<link rel="stylesheet" href="assets/product.css?v=1215b">',
-                      '<link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1216a"><link rel="stylesheet" href="assets/svc.css?v=1217e">', 1)
-HEAD0 = HEAD0.replace('<link rel="stylesheet" href="assets/scale.css?v=1216a">\n', '')
-assert 'svc.css' in HEAD0
+HEAD0 = G.add_css(G.keep_css(HEAD0, 'site', 'product'), 'product', 'hub', 'svc')   # 숫자 띠(scale.css) · 닷 패드 X 무대(pd-stage.css)는 쓰지 않음
 TAIL = src[src.index('</main>'):]
 TAIL = TAIL[:TAIL.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1215e" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/icon-sprite.js?v=1216a" defer></script>\n<script src="assets/mega.js?v=1217b" defer></script>\n</body>\n</html>\n'
 
-_IC = {}
 def tb(n, w=24):
-    if n not in _IC:
-        s = open(TAB + n + '.svg', encoding='utf-8').read()
-        _IC[n] = ''.join(f'<path d="{d}"/>' for d in re.findall(r' d="([^"]+)"', s) if d != 'M0 0h24v24H0z')
-    return f'<svg aria-hidden="true" class="ti" width="{w}" height="{w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{_IC[n]}</svg>'
+    return f'<svg aria-hidden="true" class="ti" width="{w}" height="{w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{G.tabler(n)}</svg>'
 ARR = '<svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg>'
 
 P = {
@@ -185,7 +178,7 @@ def page_keys(s):
 
 
 if __name__ == '__main__':
-    ko, en = page('ko'), page('en')
+    ko, en = G.fresh(page('ko')), page('en')
     open(os.path.join(ROOT, 'dotpad.html'), 'w', encoding='utf-8').write(ko)
     kk, ek = page_keys(ko), page_keys(en)
     assert list(kk) == list(ek), [k for k in kk if k not in ek]

@@ -13,17 +13,16 @@ sys.path.insert(0, os.path.join(ROOT, 'work'))
 C = {}
 exec(open(os.path.join(ROOT, 'work', 'usecase-content.py'), encoding='utf-8').read(), C)
 import i18n_extract as X
+import genlib as G
 import gen_hub as H
 import gen_product as GP
 e = html.escape
-V = '1217b'
 
 src = open(os.path.join(ROOT, 'dotpadx.html'), encoding='utf-8').read()
 HEAD0 = src[:src.index('<main')]
 TAIL = src[src.index('</main>'):]
 TAIL = TAIL[:TAIL.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1215e" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v=1217b" defer></script>\n</body>\n</html>\n'
-HEAD0 = HEAD0.replace('<link rel="stylesheet" href="assets/product.css?v=1215b">', f'<link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1216a"><link rel="stylesheet" href="assets/usecase.css?v={V}">', 1)
-assert 'usecase.css' in HEAD0
+HEAD0 = G.add_css(G.keep_css(HEAD0, 'site', 'scale', 'product'), 'product', 'hub', 'usecase')
 
 # Tabler 아이콘(이 쪽에서만) — apple · paw (Dot Vista 시연 두 가지)
 GP.TI.update({
@@ -136,7 +135,7 @@ def page_keys(s):
     return {k: s[a:b] for (a, b, kind, part, anchor), k in zip(segs, keys) if not part}
 
 
-ko, en = page('ko'), page('en')
+ko, en = G.fresh(page('ko')), page('en')
 open(os.path.join(ROOT, 'usecase.html'), 'w', encoding='utf-8').write(ko)
 kk, ek = page_keys(ko), page_keys(en)
 miss = [k for k in kk if k not in ek]

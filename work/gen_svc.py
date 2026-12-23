@@ -11,24 +11,18 @@ sys.path.insert(0, os.path.join(ROOT, 'work'))
 C = {}
 exec(open(os.path.join(ROOT, 'work', 'svc-content.py'), encoding='utf-8').read(), C)
 import i18n_extract as X
+import genlib as G
 import gen_hub as H
 e = html.escape
-V = '1217d'
-TAB = '/tmp/claude-0/s/547966584017/scratchpad/tab/package/icons/outline/'
 
 src = open(os.path.join(ROOT, 'dotpadx.html'), encoding='utf-8').read()
 HEAD0 = src[:src.index('<main')]
 TAIL = src[src.index('</main>'):]
 TAIL = TAIL[:TAIL.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1215e" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/mega.js?v=1217b" defer></script>\n</body>\n</html>\n'
-HEAD0 = HEAD0.replace('<link rel="stylesheet" href="assets/product.css?v=1215b">', f'<link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1216a"><link rel="stylesheet" href="assets/svc.css?v={V}">', 1)
-assert 'svc.css' in HEAD0
+HEAD0 = G.add_css(G.keep_css(HEAD0, 'site', 'scale', 'product'), 'product', 'hub', 'svc')
 
-_IC = {}
 def tb(n, w=24):   # Tabler 바깥선 아이콘(원본 SVG 경로 그대로)
-    if n not in _IC:
-        s = open(TAB + n + '.svg', encoding='utf-8').read()
-        _IC[n] = ''.join(f'<path d="{d}"/>' for d in re.findall(r' d="([^"]+)"', s) if d != 'M0 0h24v24H0z')
-    return f'<svg aria-hidden="true" class="ti" width="{w}" height="{w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{_IC[n]}</svg>'
+    return f'<svg aria-hidden="true" class="ti" width="{w}" height="{w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{G.tabler(n)}</svg>'
 
 ARR = '<svg aria-hidden="true" class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg>'
 EXT = '<svg aria-hidden="true" class="ti" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-up-right"/></svg>'
@@ -210,7 +204,11 @@ def page_keys(s):
 
 
 for name, fn in (('veronica', veronica), ('apps', apps), ('ai', ai)):
-    ko, en = fn('ko'), fn('en')
+    # 12/19 부터 apps.html 은 html 이 원본(첫 구역을 html 에서 새로 짬). 여기서 만들면 그 구역이 사라진다 → --force 없이는 건너뛴다.
+    if name == 'apps' and '--force' not in sys.argv:
+        print('⚠ apps.html 은 건너뜀 — html 이 원본(12/19 새 첫 구역). 고칠 때는 html 을 직접 고친다.')
+        continue
+    ko, en = G.fresh(fn('ko')), fn('en')
     open(os.path.join(ROOT, name + '.html'), 'w', encoding='utf-8').write(ko)
     kk, ek = page_keys(ko), page_keys(en)
     miss = [k for k in kk if k not in ek]

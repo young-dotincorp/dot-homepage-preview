@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(ROOT, 'work'))
 C = {}
 exec(open(os.path.join(ROOT, 'work', 'support-content.py'), encoding='utf-8').read(), C)
 import i18n_extract as X
+import genlib as G
 e = html.escape
 
 src = open(os.path.join(ROOT, 'guides.html'), encoding='utf-8').read()
@@ -120,7 +121,7 @@ def page(lang):
 
 {END}'''
     head = HEAD.replace('<title>가이드와 자료 · Dot Inc. (시안)</title>', f'<title>{e(P["title"])}</title>')
-    head = head.replace('<link rel="stylesheet" href="assets/hub.css?v=1216a">', '<link rel="stylesheet" href="assets/hub.css?v=1216a">\n<link rel="stylesheet" href="assets/support.css?v=1217c">', 1)
+    head = G.add_css(head, 'hub', 'support', sep='\n')
     return head + main + TAIL
 
 
@@ -129,7 +130,7 @@ def page_keys(s):
     return {k: s[a:b] for (a, b, kind, part, anchor), k in zip(segs, keys) if not part}
 
 
-ko, en = page('ko'), page('en')
+ko, en = G.fresh(page('ko')), page('en')
 open(os.path.join(ROOT, 'support.html'), 'w', encoding='utf-8').write(ko)
 kk, ek = page_keys(ko), page_keys(en)
 # data-label 은 한글일 때만 뽑힘(i18n_extract 규칙) → 영어 판에서는 빠지므로 목차 이름으로 채운다
