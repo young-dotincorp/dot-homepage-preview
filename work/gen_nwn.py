@@ -7,6 +7,7 @@ import html, json, os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 sys.path.insert(0, os.path.join(ROOT, 'work'))
 import i18n_extract as X
+import genlib as G
 e = html.escape
 S3 = 'https://dot-nas-us.s3.us-east-1.amazonaws.com/dot-saas-sys/S250122001/C220121001/'
 
@@ -58,7 +59,7 @@ def page(n, lang):
                f'<span class="sr">{e(u["newwin"])}</span> {ICON("i-arrow-up-right")}</a></li>')
     # 목록으로 가는 길은 왼쪽 «회사소식 목록» 버튼과 빵 부스러기에 있으니 여기는 이전 · 다음 두 칸만(제목이 길어 세 칸이면 네 줄로 꺾임)
     head = HEAD.replace('<title>IR · Dot Inc. (시안)</title>', f'<title>{e(u["title"].format(t=t["title"]))}</title>')
-    head = re.sub(r'(<link rel="stylesheet" href="assets/site\.css\?v=[0-9a-z]+">)', r'\1\n<link rel="stylesheet" href="assets/irn.css?v=1217b">', head, count=1)
+    head = G.add_css(head, 'site', 'irn', sep='\n')
     facts = '<ol class="irn-list nwn-facts">' + ''.join(f'<li><b class="k">{e(a)}</b><span class="v">{e(b)}</span></li>' for a, b in t['facts']) + '</ol>'
     y, mo, dd = d['date'].split('-')
     main = f'''<main id="main">
@@ -107,7 +108,7 @@ if __name__ == '__main__':
     back.update({v: nen[k] for k, v in nko.items() if nen.get(k)})   # 미디어 문의 · 머리말 같은 공통 문구는 기존 영어
     for n in N:
         ko, en = page(n, 'ko'), page(n, 'en')
-        open(os.path.join(ROOT, f'news-{n}.html'), 'w', encoding='utf-8').write(ko)
+        open(os.path.join(ROOT, f'news-{n}.html'), 'w', encoding='utf-8').write(G.fresh(ko))
         kk, ek = page_keys(ko), page_keys(en)
         assert list(kk) == list(ek), (n, [k for k in kk if k not in ek])
         out = {k: (back.get(kk[k], ek[k]) if ek[k] == kk[k] else ek[k]) for k in kk}

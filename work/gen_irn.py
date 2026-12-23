@@ -11,6 +11,7 @@ C = {}
 exec(open(os.path.join(ROOT, 'work', 'irn-content.py'), encoding='utf-8').read(), C)
 N, CAT, ORDER, UI = C['N'], C['CAT'], C['ORDER'], C['UI']
 import i18n_extract as X
+import genlib as G
 
 src = open(os.path.join(ROOT, 'ir.html'), encoding='utf-8').read()
 head_end = src.index('</style></head>')
@@ -67,7 +68,7 @@ def page(n, lang):
         if m:
             pn += f'<li><a href="ir-notice-{m}.html"><span class="pn"><small>{e(lab)}</small>{e(N[m][lang]["title"])}</span> {ICON("i-arrow-right")}</a></li>'
     head = HEAD.replace('<title>IR · Dot Inc. (시안)</title>', f'<title>{e(u["title"].format(t=t["title"]))}</title>')
-    head = head.replace('<link rel="stylesheet" href="assets/site.css?v=1217b">', '<link rel="stylesheet" href="assets/site.css?v=1217b">\n<link rel="stylesheet" href="assets/irn.css?v=1216a">', 1)
+    head = G.add_css(head, 'site', 'irn', sep='\n')
     pin = f'<span class="irn-pin">{e(u["pin"])}</span>' if d.get('pin') else ''
     main = f'''<main id="main">
   <section class="sh ih aura irn-h" aria-labelledby="nTitle">
@@ -101,7 +102,7 @@ def page_keys(s):
 
 
 for n in ORDER:
-    ko = page(n, 'ko')
+    ko = G.fresh(page(n, 'ko'))
     with open(os.path.join(ROOT, f'ir-notice-{n}.html'), 'w', encoding='utf-8') as f:
         f.write(ko)
     kk, ek = page_keys(ko), page_keys(page(n, 'en'))

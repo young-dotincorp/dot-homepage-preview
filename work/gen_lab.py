@@ -4,7 +4,7 @@
 #   문장: 첫 화면 연구소 구역 · 제품 목록 카드 · 전체 메뉴 설명에 이미 있던 것만 쓴다. 새 문장은 ※ 표시(대표님 확인).
 #   탐색 상자 마크업: work/parts/lab-box.html(첫 화면 템플릿을 첫 항목 상태로 풀어 둔 정적 HTML) · 동작: assets/lab.js
 #   python3 work/gen_lab.py && python3 work/sync-all.py
-from genlib import put_css, pinart_svg
+from genlib import add_css, fresh, keep_css, put_css, pinart_svg
 import re, os, json
 import gen_hub as H                      # 공용 부품: SectionHead(구역 머리 B)
 import gen_product as GP                  # 제품 상세 부품: Intro(선언 + 오른쪽 번호 목록) · BenefitGrid(번호 카드)
@@ -13,7 +13,7 @@ src = open(ROOT + 'dotpadx.html', encoding='utf-8').read()
 HEAD = src[:src.index('<main')]
 FOOT = src[src.index('</main>'):]
 FOOT = FOOT[:FOOT.index('<script src="assets/site.js')] + '<script src="assets/site.js?v=1215e" defer></script>\n<script src="assets/footer.js?v=1208a" defer></script>\n<script src="assets/lab.js?v=1215a" defer></script>\n<script src="assets/mega.js?v=1217b" defer></script>\n</body></html>\n'
-HEAD = HEAD.replace('<link rel="stylesheet" href="assets/product.css?v=1215b">', '<link rel="stylesheet" href="assets/product.css?v=1215b"><link rel="stylesheet" href="assets/hub.css?v=1216a">', 1)   # 제품 상세 부품(.pdx-*) · .night · .stmt 는 hub.css
+HEAD = add_css(keep_css(HEAD, 'site', 'product'), 'product', 'hub')   # 제품 상세 부품(.pdx-*) · .night · .stmt 는 hub.css. 숫자 띠(scale.css) · 닷 패드 X 무대(pd-stage.css)는 쓰지 않음
 HEAD = re.sub(r'<title>.*?</title>', '<title>로보틱스 · 햅틱스 랩 · Dot Inc. (시안)</title>', HEAD)
 HEAD = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="정밀 액추에이터로 만드는 로봇의 손과 촉각 인터페이스. 닷의 로보틱스 액추에이터 랩과 닷 햅틱스 랩."', HEAD)
 
@@ -205,9 +205,8 @@ MAIN = f'''<main id="main">
     </div>
   </section>
 '''
-# 12/17: 지금 lab.html 과 같게 — 랩은 scale.css(숫자 띠)를 쓰지 않음 · 아이콘 스프라이트(icon-sprite.js)는 문서 안에
-HEAD = re.sub(r'<link rel="stylesheet" href="assets/scale\.css\?v=[^"]*">\n?', '', HEAD)
+# 12/17: 지금 lab.html 과 같게 — 아이콘 스프라이트(icon-sprite.js)는 문서 안에. «함께 보면 좋은 것» 띠는 sync-related.py 가 넣는다
 if 'icon-sprite.js' not in FOOT: FOOT = FOOT.replace('<script src="assets/mega.js', '<script src="assets/icon-sprite.js?v=1216a" defer></script>\n<script src="assets/mega.js', 1)
-out = HEAD + MAIN + FOOT
+out = fresh(HEAD + MAIN + FOOT)
 open(ROOT + 'lab.html', 'w', encoding='utf-8').write(out)
 print('lab ok', len(out))

@@ -30,3 +30,58 @@ def pinart_svg(on, icon_paths, label, C=60, R=40):
             f'<path class="ar" d="M178 190 C205 190 220 190 250 190"/>'
             f'{grid}{dots}</svg>')
 
+
+
+# ── 공용 파일 링크(12/23) ───────────────────────────────────────────────
+# 왜: 생성기가 'product.css?v=1215b' 처럼 캐시 번호까지 글자 그대로 찾아 바꿨다. 번호를 올리면 못 찾아 멈추거나(usecase · dotpad · svc)
+#     링크를 조용히 빠뜨렸다(irn · lab · support). 이제 이름으로만 찾고, 번호는 지금 html 에서 읽는다 → 번호를 올려도 생성기는 고칠 것이 없다.
+import collections, functools, glob, json, os
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_LINK = r'<link rel="stylesheet" href="assets/{}\.css(?:\?v=[0-9A-Za-z]+)?">'
+_ASSET = re.compile(r'assets/([A-Za-z0-9_-]+\.(?:css|js))\?v=([0-9A-Za-z]+)')
+
+
+@functools.lru_cache(None)
+def asset_versions():
+    """지금 html 들이 쓰는 {파일: 캐시 번호}. 쪽마다 다르면 가장 많이 쓰는 번호."""
+    n = collections.defaultdict(collections.Counter)
+    for f in sorted(glob.glob(os.path.join(_ROOT, '*.html'))):
+        if os.path.basename(f) in ('admin.html', 'styleguide.html'):
+            continue
+        for name, v in _ASSET.findall(open(f, encoding='utf-8').read()):
+            n[name][v] += 1
+    return {k: c.most_common(1)[0][0] for k, c in n.items()}
+
+
+def fresh(s):
+    """공용 css · js 의 ?v= 를 지금 쓰는 번호로. 쪽을 파일로 쓰기 직전에 부른다."""
+    v = asset_versions()
+    return _ASSET.sub(lambda m: f'assets/{m[1]}?v={v.get(m[1], m[2])}', s)
+
+
+def keep_css(head, *names):
+    """틀로 빌려 온 머리에서 이 쪽이 쓰는 공용 CSS 만 남긴다(예: 닷 패드 X 전용 pd-stage.css 가 따라오지 않게)."""
+    return re.sub(r'\n?' + _LINK.format(r'([A-Za-z0-9_-]+)'), lambda m: m[0] if m[1] in names else '', head)
+
+
+def add_css(head, after, *names, sep=''):
+    """after.css 링크 바로 뒤에 names 를 차례로 넣는다. 자리를 못 찾으면 조용히 넘어가지 않고 멈춘다."""
+    links = ''.join(f'{sep}<link rel="stylesheet" href="assets/{n}.css?v=0">' for n in names)
+    out, k = re.subn('(' + _LINK.format(re.escape(after)) + ')', lambda m: m[1] + links, head, count=1)
+    if k != 1:
+        raise SystemExit(f'✗ 머리에 {after}.css 링크가 없어 {", ".join(names)}.css 를 넣지 못했습니다.')
+    return out
+
+
+@functools.lru_cache(None)
+def _tabler():
+    return json.load(open(os.path.join(_ROOT, 'work', 'parts', 'tabler.json'), encoding='utf-8'))
+
+
+def tabler(name):
+    """Tabler 바깥선 아이콘의 path 들. 원본: work/parts/tabler.json(@tabler/icons 3.36.0 에서 쓰는 것만).
+    새 아이콘은 https://tabler.io/icons 의 path 를 그 파일에 더한다."""
+    icons = _tabler()
+    if name not in icons:
+        raise SystemExit(f'✗ 아이콘 {name} 이 work/parts/tabler.json 에 없습니다.')
+    return ''.join(f'<path d="{d}"/>' for d in icons[name])

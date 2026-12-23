@@ -9,8 +9,8 @@ import html, json, os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 sys.path.insert(0, os.path.join(ROOT, 'work'))
 import i18n_extract as X
+import genlib as G
 e = html.escape
-TAB = '/tmp/claude-0/s/547966584017/scratchpad/tab/package/icons/outline/'
 
 src = open(os.path.join(ROOT, 'ir.html'), encoding='utf-8').read()
 HEAD = src[:src.index('</style></head>')]
@@ -19,12 +19,8 @@ TAIL = src[src.index('</main>'):]
 TAIL = re.sub(r'<script>\n\(function\(\)\{function T.*?</script>\n', '', TAIL, flags=re.S)
 nw = open(os.path.join(ROOT, 'news.html'), encoding='utf-8').read()
 MEDIA = re.search(r'  <section class="ps" aria-labelledby="ps-media">.*?</section>\n', nw, re.S).group(0)
-_IC = {}
 def tb(n, w=22):
-    if n not in _IC:
-        s = open(TAB + n + '.svg', encoding='utf-8').read()
-        _IC[n] = ''.join(f'<path d="{d}"/>' for d in re.findall(r' d="([^"]+)"', s) if d != 'M0 0h24v24H0z')
-    return f'<svg aria-hidden="true" class="ti" width="{w}" height="{w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{_IC[n]}</svg>'
+    return f'<svg aria-hidden="true" class="ti" width="{w}" height="{w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{G.tabler(n)}</svg>'
 EXT = '<svg aria-hidden="true" class="ti" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-up-right"/></svg>'
 GD = 'https://drive.google.com/drive/folders/'
 LINKS = dict(profile=GD + '19SgmygacYKDf8vR-3SUzxwmGpqQaVeqW', impact=GD + '1iUURiUW3yMReFDEfRzCKdWOp71rwws2P', logo=GD + '1uoko0lb7Nc10dg7CDNfEB8MYhpAwPdS6',
@@ -103,7 +99,7 @@ def page(lang):
                   f'<td><a href="{LINKS[doc]}" target="_blank" rel="noopener">{e(t["b_doc"])}<span class="sr"> · {e(t["b_name"])} {e(lg)} {e(t["nw"])}</span> {EXT}</a></td></tr>'
                   for lg, d, pdf, doc in t['b_rows'])
     head = HEAD.replace('<title>IR · Dot Inc. (시안)</title>', f'<title>{e(t["title"])}</title>')
-    head = re.sub(r'(<link rel="stylesheet" href="assets/site\.css\?v=[0-9a-z]+">)', r'\1\n<link rel="stylesheet" href="assets/irn.css?v=1217c">', head, count=1)
+    head = G.add_css(head, 'site', 'irn', sep='\n')
     ci = ''.join(f'<p>{e(x)}</p>' for x in t['ci'])
     main = f'''<main id="main">
   <section class="sh ih aura irn-h br-h" aria-labelledby="bTitle">
@@ -154,7 +150,7 @@ def page_keys(s):
 
 
 if __name__ == '__main__':
-    ko, en = page('ko'), page('en')
+    ko, en = G.fresh(page('ko')), page('en')
     open(os.path.join(ROOT, 'branding.html'), 'w', encoding='utf-8').write(ko)
     kk, ek = page_keys(ko), page_keys(en)
     assert list(kk) == list(ek), [k for k in kk if k not in ek]
