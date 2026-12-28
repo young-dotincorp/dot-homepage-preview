@@ -390,10 +390,10 @@ def careers():
 # ======================================================================
 GTYPES = [
  ('start', '시작하기', 'Getting started', '처음 연결하고 써 보는 순서를 단계별로 안내합니다.', [
-   ('내 AI로 Tactile Worlds 쓰기', 'Claude, ChatGPT 같은 내 AI에 연결해 말로 찾고 만들고 닷패드로 보냅니다.', TW + '/ai', 'How-to'),
-   ('닷패드 연결하기', '블루투스, USB, Dot Tunes로 닷패드를 연결하고 그림을 받습니다.', TW + '/dotpad', 'How-to'),
-   ('촉각 그래픽 찾아 보내기', '주제와 크기로 찾고, 미리 보기를 확인한 뒤 닷패드로 바로 보냅니다.', TW + '/browse', 'How-to'),
-   ('Tactile Studio로 직접 만들기', '사진과 그림을 불러와 촉각 그래픽으로 바꾸고 펜과 지우개로 다듬습니다.', TW + '/studio', 'How-to')]),
+   ('내 AI로 Tactile Worlds 쓰기', 'Claude, ChatGPT 같은 내 AI에 연결해 말로 찾고 만들고 닷패드로 보냅니다.', 'https://www.youtube.com/watch?v=Qwl0_LwE3wA', 'How-to'),
+   ('닷패드 연결하기', '블루투스, USB, Dot Tunes로 닷패드를 연결하고 그림을 받습니다.', 'https://www.youtube.com/watch?v=wgTJq94hN2I', 'How-to'),
+   ('촉각 그래픽 찾아 보내기', '주제와 크기로 찾고, 미리 보기를 확인한 뒤 닷패드로 바로 보냅니다.', 'https://www.youtube.com/watch?v=Ak5lE0hJpf0', 'How-to'),
+   ('Tactile Studio로 직접 만들기', '사진과 그림을 불러와 촉각 그래픽으로 바꾸고 펜과 지우개로 다듬습니다.', 'https://www.youtube.com/watch?v=TFyiqbMdchE', 'How-to')]),
  ('use', '사용 안내', 'Product guides', '제품별 기능과 함께 쓰는 소프트웨어를 확인합니다.', [
    ('닷 패드 X 알아보기', '300셀 촉각 그래픽과 20셀 점자 디스플레이의 기능과 사양입니다.', 'dotpadx.html', 'Product'),
    ('닷 패드 알아보기', '점자와 촉각 그래픽을 동시에 구현하는 스마트 촉각 디스플레이입니다.', OLD + 'product/pad', 'Product'),
@@ -409,7 +409,7 @@ GTYPES = [
    ('닷 셀 액추에이터 기술 개요', '작고 가벼운 촉각 셀의 구조와 쓰임새를 정리합니다.', '', 'Whitepaper')]),
  ('video', '영상', 'Videos', '제품과 서비스를 영상으로 살펴봅니다.', [
    ('닷 유튜브 채널', '제품 소개와 사용 이야기를 영상으로 봅니다.', 'https://www.youtube.com/@DotIncorporation', 'Video'),
-   ('Tactile Worlds 둘러보기', '촉각 그래픽을 찾고 만들고 닷패드로 보내는 모습을 봅니다.', 'tactileworlds.html', 'Video')]),
+   ('Tactile Worlds 둘러보기', '촉각 그래픽을 찾고 만들고 닷패드로 보내는 모습을 봅니다.', 'https://www.youtube.com/playlist?list=PLMauXi0S2OzI', 'Video')]),
 ]
 CONTENT['guides'] = {'types': GTYPES}
 
