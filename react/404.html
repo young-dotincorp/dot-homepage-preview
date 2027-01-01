@@ -8,13 +8,15 @@
 <style>
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased}
 .nf-head{padding:24px var(--gut)}.nf-head a{display:inline-flex;align-items:center;min-height:44px}.nf-head img{height:24px;width:auto;display:block}
-main{flex:1;display:grid;align-content:center;gap:clamp(32px,5vw,56px);padding:32px var(--gut) 96px}
+main{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:clamp(32px,5vw,56px);padding:32px var(--gut) 96px}
 .nf-pins{display:block;width:min(100%,720px);height:auto}
+section{width:100%}
 section+section{border-top:1px solid var(--line,#d6d7d4);padding-top:32px}
 h1{font-size:clamp(28px,4vw,48px);line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 12px;word-break:keep-all;text-wrap:balance}
-p{margin:0 0 28px;font-size:17px;line-height:1.6;color:var(--muted);word-break:keep-all;text-wrap:pretty}
-nav{display:flex;flex-wrap:wrap;gap:10px}
+p{margin:0 0 28px;font-size:17px;line-height:1.6;color:var(--muted);word-break:keep-all;text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);background:none;text-decoration:none;font-size:16px;font-weight:500}
+@media (max-width:480px){nav{max-width:270px;margin:0 auto}}   /* 좁은 화면: 둘씩 두 줄(하나만 남는 줄 막기) */
 nav a:first-child{background:var(--ink);color:#fff}
 nav a:hover{text-decoration:underline;text-underline-offset:4px}
 :focus-visible{outline:var(--focus-w,3px) solid var(--focus,#ff4f00);outline-offset:3px;border-radius:999px}
