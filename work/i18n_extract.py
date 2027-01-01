@@ -309,12 +309,44 @@ def pages():
     return sorted(f for f in os.listdir(ROOT) if f.endswith('.html') and f not in SKIP)
 
 
+# React 쪽이 원본인 쪽(12/18 apps 첫 구역부터) — 시안 <쪽>.html 은 React 가 그린 결과를 옮겨 둔 것이고,
+# 문구 열쇠(hero.cta1 …)는 사람이 이름 붙여 content/<말>/<쪽>.json 에서 손으로 관리한다. 번호 열쇠로 다시 뽑으면 그 이름이 사라지므로
+# 뽑거나 덮어쓰지 않고, 대신 «파일의 글이 쪽에 있고, 쪽의 한글이 파일에 있는가 · 한·영 열쇠가 같은가»만 본다.
+REACT_FIRST = {'apps.html'}
+
+
+def react_first_problems(f):
+    """React 가 원본인 쪽 검사 — 어긋난 점 목록(없으면 빈 목록)"""
+    import html as H
+    squash = lambda t: re.sub(r'\s+', '', H.unescape(re.sub(r'<[^>]+>', '', t)))
+    load = lambda lang, name: json.load(open(os.path.join(OUT, lang, name + '.json'), encoding='utf-8'))
+    name = f[:-5]
+    src = open(os.path.join(ROOT, f), encoding='utf-8').read()
+    ko, en, cm = load('ko', name), load('en', name), load('ko', 'common')
+    bad = []
+    if set(ko) != set(en):
+        bad.append('한·영 열쇠가 다름: ' + ', '.join(sorted(set(ko) ^ set(en))))
+    bad += [f'영어 빈칸: {k}' for k, v in en.items() if not v.strip()]
+    body = re.sub(r'<(script|style)\b.*?</\1>|<!--.*?-->', ' ', src, flags=re.S)
+    attrs = [H.unescape(v) for v in re.findall(r'(?:alt|aria-label|title|placeholder|content)="([^"]*)"', body)]
+    whole = squash(body) + '\n' + '\n'.join(re.sub(r'\s+', '', v) for v in attrs)
+    bad += [f'쪽에 없는 문구: {k}' for k, v in ko.items() if squash(v) not in whole]
+    have = '\n'.join(squash(v) for v in [*ko.values(), *cm.values()])
+    texts = re.findall(r'>([^<>]+)<', body) + attrs
+    bad += [f'파일에 없는 글: {t.strip()[:40]}' for t in texts if re.search('[가-힣]', t) and squash(t) not in have]
+    return bad
+
+
 def main():
     write = '--check' not in sys.argv
     ok = True
     common, common_src, report = {}, {}, []
     per_page = {}
     for f in pages():
+        if f in REACT_FIRST:
+            for b in react_first_problems(f):
+                print(f'✗ {f}: {b}'); ok = False
+            continue
         src = open(os.path.join(ROOT, f), encoding='utf-8').read()
         tree = Tree(src)
         segs = collect(tree, src)
@@ -372,6 +404,8 @@ def main():
     if os.path.exists(os.path.join(OUT, 'ko', 'common.json')):
         cm = json.load(open(os.path.join(OUT, 'ko', 'common.json'), encoding='utf-8'))
         for f in pages():
+            if f in REACT_FIRST:
+                continue
             src = open(os.path.join(ROOT, f), encoding='utf-8').read()
             tree = Tree(src); segs = collect(tree, src); keys = keys_for(segs)
             pth = os.path.join(OUT, 'ko', f[:-5] + '.json')
