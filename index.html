@@ -716,7 +716,7 @@ html,body{background:#d9dcdf}
 @media (max-width:860px){.fhead{height:60px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.fhead{background:rgba(246,246,244,.96)}.fhead.dark{background:rgba(18,22,24,.96)}}
 
-/* ===== 원본 ↔ 닷패드 비교(Dot Library for Education 변환 응용 · twelvelabs 데모 창 방식) =====
+/* ===== 원본 ↔ 닷 패드 비교(Dot Library for Education 변환 응용 · twelvelabs 데모 창 방식) =====
    막대가 천천히 좌우로 오가며 원본이 핀으로 바뀌는 걸 보여 준다. 손대면(끌기·키보드) 자동 움직임을 멈춘다. */
 
 
@@ -768,7 +768,7 @@ html,body{background:#d9dcdf}
 .hrv.in .hw.gt{animation:hwin .95s cubic-bezier(.22,1,.36,1) calc(var(--i) * 90ms) both,gtflow 6s ease-in-out 1.4s infinite alternate}
 @media (prefers-reduced-motion:reduce){.hrv .hw{clip-path:none;opacity:1;filter:none;transform:none;animation:none!important}}
 
-/* 첫 화면 닷패드 — 사진 렌즈 휨(가장자리 볼록)만 바로잡은 실사 + 스튜디오 조명 연출(사진 위 빛만 얹음, 제품 형태·핀은 그대로) */
+/* 첫 화면 닷 패드 — 사진 렌즈 휨(가장자리 볼록)만 바로잡은 실사 + 스튜디오 조명 연출(사진 위 빛만 얹음, 제품 형태·핀은 그대로) */
 .spec figure{position:relative;z-index:2}
 .padshot{position:relative;display:block;width:min(126%,880px);margin-right:-24%;aspect-ratio:1600/1345;
   animation:padin 1.3s cubic-bezier(.22,1,.36,1) .15s both}
@@ -1099,7 +1099,7 @@ html,body{background:#d9dcdf}
 .tour-sideimg.on{opacity:1;transform:translateY(-50%)}
 .tour-sideimg img{display:block;width:100%;height:auto;filter:brightness(1.55) contrast(1.05) drop-shadow(0 26px 30px rgba(0,0,0,.55))}
 .tour-side-hl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-/* 시작하기 — 실제 제품 사진(촉각 그림이 올라온 닷패드) */
+/* 시작하기 — 실제 제품 사진(촉각 그림이 올라온 닷 패드) */
 
 
 
@@ -1253,7 +1253,7 @@ html,body{background:#d9dcdf}
 <main id="top">
 <section class="spec wrap" aria-labelledby="specTitle">
   <div class="in">
-    <figure><span class="padshot"><img src="assets/pad-front-pro.webp" alt="닷패드 정면. 위쪽에 60×40 핀으로 된 촉각 그래픽 영역, 가운데 버튼 6개, 아래쪽에 20셀 점자 디스플레이가 있다."><span class="lit" aria-hidden="true"></span><span class="sheen" aria-hidden="true"></span></span></figure>
+    <figure><span class="padshot"><img src="assets/pad-front-pro.webp" alt="닷 패드 정면. 위쪽에 60×40 핀으로 된 촉각 그래픽 영역, 가운데 버튼 6개, 아래쪽에 20셀 점자 디스플레이가 있다."><span class="lit" aria-hidden="true"></span><span class="sheen" aria-hidden="true"></span></span></figure>
     <div>
       <h1 id="specTitle" class="hrv hrv-auto"><span class="hw" style="--i:0">Dot</span> <span class="hw" style="--i:1">Pad</span></h1>
       <p class="sub">300셀 멀티라인 점자 그래픽 디스플레이와 20셀 점자 디스플레이를 한 기기에 담았습니다.</p>
@@ -1283,7 +1283,7 @@ html,body{background:#d9dcdf}
         <sc-if value="{{ vidPaused }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-player-play"/></svg></sc-if>
       </button>
       <aside class="reader" aria-label="실시간 촉각 변환 미리보기">
-        <div class="q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-message"/></svg><span>지금 이 장면을 닷패드로 보면</span></div>
+        <div class="q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-message"/></svg><span>지금 이 장면을 닷 패드로 보면</span></div>
         <span class="tc">{{ tcText }}</span>
         <canvas ref="{{ liveRef }}" width="600" height="400" aria-hidden="true"></canvas>
         <p class="a"><b>이렇게 만져집니다.</b> 영상의 윤곽선을 2,400개 핀으로 옮긴 결과입니다.</p>
@@ -1291,7 +1291,7 @@ html,body{background:#d9dcdf}
     </div>
     <div class="hero-copy">
       <h2 id="heroTitle" class="hero-h"><span class="line"><span>기술로</span></span><span class="line"><span>경계를 허물다.</span></span></h2>
-      <p>닷패드는 2,400개의 핀으로 그래프와 지도, 도형을 손끝에 그립니다.</p>
+      <p>닷 패드는 2,400개의 핀으로 그래프와 지도, 도형을 손끝에 그립니다.</p>
       <div class="actions">
         <a class="btn btn-light" href="#products">제품 보기</a>
         <a class="btn btn-ghost" href="contact.html?type=b2b">도입 문의</a>
@@ -1319,7 +1319,7 @@ html,body{background:#d9dcdf}
       <div class="tour-side">
         <ol class="tour-list">
       <li class="{{ tc0 }}"><button type="button" class="tour-step" onClick="{{ tGo0 }}" aria-pressed="{{ tp0 }}"><span class="tn">01</span><span class="tt">촉각 그래픽 디스플레이</span><span class="tm">300셀 · 2,400핀</span></button><p class="td"><span>그래프·지도·도형을 손끝으로 읽는 넓은 핀 화면입니다.</span></p><span class="tbar" aria-hidden="true"><i></i></span></li>
-      <li class="{{ tc1 }}"><button type="button" class="tour-step" onClick="{{ tGo1 }}" aria-pressed="{{ tp1 }}"><span class="tn">02</span><span class="tt">기능 버튼</span><span class="tm">방향 키 2 · 기능 키 4</span></button><p class="td"><span>쪽을 넘기고, 확대하고, 앱 기능을 고릅니다.</span></p><span class="tbar" aria-hidden="true"><i></i></span></li>
+      <li class="{{ tc1 }}"><button type="button" class="tour-step" onClick="{{ tGo1 }}" aria-pressed="{{ tp1 }}"><span class="tn">02</span><span class="tt">기능 버튼</span><span class="tm">방향 키 2 · 기능 키 4</span></button><p class="td"><span>페이지를 넘기고, 확대하고, 앱 기능을 고릅니다.</span></p><span class="tbar" aria-hidden="true"><i></i></span></li>
       <li class="{{ tc2 }}"><button type="button" class="tour-step" onClick="{{ tGo2 }}" aria-pressed="{{ tp2 }}"><span class="tn">03</span><span class="tt">20셀 점자 디스플레이</span><span class="tm">점자 한 줄</span></button><p class="td"><span>그림 아래 글은 점자 한 줄로 함께 읽습니다.</span></p><span class="tbar" aria-hidden="true"><i></i></span></li>
       <li class="{{ tc3 }}"><button type="button" class="tour-step" onClick="{{ tGo3 }}" aria-pressed="{{ tp3 }}"><span class="tn">04</span><span class="tt">전원 · USB-C 충전</span><span class="tm">오른쪽 옆면</span></button><p class="td"><span>한 번 충전으로 8–11시간 씁니다.</span></p><span class="tbar" aria-hidden="true"><i></i></span></li>
         </ol>
@@ -1340,18 +1340,18 @@ html,body{background:#d9dcdf}
       <span class="bottom">교육<span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg></span></span>
     </a>
     <a class="card" href="usecase.html#employment">
-      <img src="assets/nvda-code.webp" alt="노트북 옆 닷패드에서 코드를 점자로 읽는 손">
+      <img src="assets/nvda-code.webp" alt="노트북 옆 닷 패드에서 코드를 점자로 읽는 손">
       <span class="top">멀티라인 점자로 코드 리뷰.</span>
       <span class="bottom">고용<span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg></span></span>
     </a>
     <a class="card" href="usecase.html#daily">
-      <img src="assets/with-ipad.webp" alt="닷패드를 읽으며 iPad를 함께 쓰는 모습">
+      <img src="assets/with-ipad.webp" alt="닷 패드를 읽으며 iPad를 함께 쓰는 모습">
       <span class="top">iPhone, iPad와 함께.</span>
       <span class="bottom">일상<span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg></span></span>
     </a>
     <a class="card" href="solutions.html">
       <!-- 임시 그림(12/10): 실제 재활 현장 사진을 받으면 바꾼다 — AI 사진 아님, 핀 물결을 코드로 그린 그림 -->
-      <img src="assets/use-rehab.webp" alt="닷패드 핀이 가운데에서 물결처럼 퍼져 솟아오르는 그림">
+      <img src="assets/use-rehab.webp" alt="닷 패드 핀이 가운데에서 물결처럼 퍼져 솟아오르는 그림">
       <span class="top">시각 재활 훈련을 손끝으로.</span>
       <span class="bottom">재활<span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg?v=1209a#i-arrow-right"/></svg></span></span>
     </a>
@@ -1375,7 +1375,7 @@ html,body{background:#d9dcdf}
 <section class="night wrap" id="products" aria-labelledby="ecoTitle">
   <div class="inner">
     <h2 class="big-line reveal" id="ecoTitle" ref="{{ l1Ref }}"><sc-for list="{{ w1 }}" as="w" hint-placeholder-count="6"><span class="{{ w.cls }}">{{ w.t }}</span> </sc-for></h2>
-    <p class="lead">닷패드가 그리고, Tactile Worlds가 채우고, Dot Veronica가 설명합니다.</p>
+    <p class="lead">닷 패드가 그리고, Tactile Worlds가 채우고, Dot Veronica가 설명합니다.</p>
     <div class="tabs" role="tablist" aria-label="제품">
       <button class="tab" role="tab" type="button" onClick="{{ tabPad }}" aria-selected="{{ selPad }}" tabIndex="{{ tiPad }}">Dot Pad<small>촉각 그래픽 디스플레이</small></button>
       <button class="tab" role="tab" type="button" onClick="{{ tabTw }}" aria-selected="{{ selTw }}" tabIndex="{{ tiTw }}">Tactile Worlds<small>촉각 콘텐츠 라이브러리</small></button>
@@ -1452,7 +1452,7 @@ html,body{background:#d9dcdf}
       <div class="pcopy">
         <div class="seg2" role="group" aria-label="예시"><button type="button" aria-pressed="true">그래프 설명</button></div>
         <h3>음성으로 대화하고, 손끝으로 읽는 AI</h3>
-        <p>Dot Veronica는 시각장애인을 위한 촉각 AI 에이전트입니다. 말 한마디면 대신 작업하고, 사진과 그림은 닷패드에 촉각 그래픽으로 보여 줍니다.</p>
+        <p>Dot Veronica는 시각장애인을 위한 촉각 AI 에이전트입니다. 말 한마디면 대신 작업하고, 사진과 그림은 닷 패드에 촉각 그래픽으로 보여 줍니다.</p>
         <ul class="flist">
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2m0 3a3 3 0 0 1 3 -3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3z"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21l8 0"/><path d="M12 17l0 4"/></svg><span><b>말로:</b> "베로니카" 하고 부르면 됩니다.</span></li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M21 11v-3a2 2 0 0 0 -2 -2h-6l3 3m0 -6l-3 3"/><path d="M3 13v3a2 2 0 0 0 2 2h6l-3 -3m0 6l3 -3"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg><span><b>바꾸기:</b> 사진·PDF·웹의 도표를 촉각 그래픽으로.</span></li>
@@ -1464,10 +1464,10 @@ html,body{background:#d9dcdf}
       <div class="win">
         <div class="win-h"><span class="wt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/icons.svg?v=1209a#i-message"/></svg>Dot Veronica</span><span class="wm">예시 화면</span></div>
         <div class="win-b chat">
-          <p class="bubble">이 막대 그래프, 닷패드로 보여 줘</p>
+          <p class="bubble">이 막대 그래프, 닷 패드로 보여 줘</p>
           <p class="status"><i aria-hidden="true"></i>그래프를 읽는 중</p>
-          <div class="att"><span class="file">sales_chart.png <em>5 bars</em></span><canvas ref="{{ aiRef }}" width="900" height="600" role="img" aria-label="닷패드 핀으로 그린 막대 그래프. 네 번째 막대가 가장 높다."></canvas></div>
-          <p class="answer">네 번째 막대가 가장 높습니다. 닷패드에서 그 막대 위치를 손끝으로 확인할 수 있게 표시했어요.</p>
+          <div class="att"><span class="file">sales_chart.png <em>5 bars</em></span><canvas ref="{{ aiRef }}" width="900" height="600" role="img" aria-label="닷 패드 핀으로 그린 막대 그래프. 네 번째 막대가 가장 높다."></canvas></div>
+          <p class="answer">네 번째 막대가 가장 높습니다. 닷 패드에서 그 막대 위치를 손끝으로 확인할 수 있게 표시했어요.</p>
         </div>
       </div>
     </div>
@@ -1758,7 +1758,7 @@ this.tabPad = function () { self.setState({ tab: 'pad' }); };
 this.tabTw = function () { self.setState({ tab: 'tw' }); };
 this.tabAi = function () { self.setState({ tab: 'ai' }); };
 this.openFilm = function (e) { if (e && e.preventDefault) e.preventDefault(); self.lastFocus = document.activeElement; self.setState({ filmOpen: true }); try { document.documentElement.style.overflow = 'hidden'; } catch (x) {} setTimeout(function () { var b = document.querySelector('.vm-x'); if (b) b.focus(); }, 80); };this.closeFilm = function () { self.setState({ filmOpen: false }); try { document.documentElement.style.overflow = ''; } catch (x) {} if (self.lastFocus && self.lastFocus.focus) self.lastFocus.focus(); };this.closeFilmBg = function (e) { if (e && e.target === e.currentTarget) self.closeFilm(); };/* 12/17 영상 미리 잇기(lite-youtube · web.dev facade 방식): 카드에 마우스를 올리거나 초점이 오면 그때 한 번만 유튜브 서버와 연결을 미리 열어 둔다 — 누르기 전에는 유튜브 파일을 하나도 받지 않음 */ var ytWarm = false; function warmYT(e) { if (ytWarm || !e.target || !e.target.closest || !e.target.closest('.film-card')) return; ytWarm = true; ['https://www.youtube-nocookie.com', 'https://www.youtube.com', 'https://i.ytimg.com'].forEach(function (h) { var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; document.head.appendChild(l); }); } document.addEventListener('pointerover', warmYT, { passive: true }); document.addEventListener('focusin', warmYT);document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && self.state.filmOpen) self.closeFilm(); /* 12/15 영상 창 안에 초점 가두기(Tab · Shift+Tab 이 창 밖으로 나가지 않게) */ if (e.key === 'Tab' && self.state.filmOpen) { var m = document.querySelector('.vmodal'); if (!m) return; var f = [].slice.call(m.querySelectorAll('button,a[href],iframe')); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });/* 말 바꾸기 링크(a.lang · 12/15 M7): 누를 때 같은 쪽의 다른 말 주소로(메뉴는 열릴 때 생겨 미리 못 바꿈) */ document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a.lang'); if (!a) return; var p = location.pathname, f = p.split('/').pop() || 'index.html'; a.setAttribute('href', (/\/en\/[^\/]*$/.test(p) ? '../' : (/\/dot-homepage-preview\/[^\/]*$/.test(p) ? 'react/en/' : 'en/')) + f); }, true);document.addEventListener('focusin', function (e) { if (!self.state.filmOpen) return; var m = document.querySelector('.vmodal'); if (m && !m.contains(e.target)) { var b = m.querySelector('.vm-x'); if (b) b.focus(); } });
-this.rbSet = function (i) { self.setState({ rb: i }); };this.rbItems = [[T("닷 액추에이터"), T("초박형 점자 액추에이터를 촘촘히 배열해, 물체 표면의 굴곡을 읽고 그 모양 그대로 쥐는 면을 만듭니다."), T("핵심 기술")], [T("로봇 손가락"), T("액추에이터와 엣지 AI를 손가락 끝에 담았습니다. 부드러움과 힘을 함께 갖춘 안정적인 그립을 만듭니다."), T("휴머노이드 손끝")], [T("로봇 셀"), T("닷패드 핀을 움직이는 바로 그 셀입니다. 손끝만 한 크기에 구동부를 모두 담아 어디에나 들어갑니다."), T("손끝만 한 구동부")], [T("무전력 유지"), T("전원을 끊어도 핀이 그 자리를 지킵니다. 쥔 상태를 유지하는 데 전력이 들지 않습니다."), T("전원 없이 유지")], [T("햅틱 장갑"), T("가상 공간의 질감·형태·움직임을 손끝에 전합니다. VR, 원격 로봇 제어, 접근성 기기에 쓰입니다."), T("VR · 원격 제어")], [T("서비스 로봇"), T("보고 듣는 것 너머의 정보를 촉각으로 건넵니다. 집, 공공장소, 교육·의료 현장을 위해 설계했습니다."), T("촉각으로 소통하는 로봇")], [T("두피 케어 헬멧"), T("점자 액추에이터의 섬세한 진동과 LED 광 케어를 하나로 묶었습니다. 눈을 감고도 느껴지는 경험입니다."), T("두피 케어 헬멧")], [T("닷 햅틱 연구소"), T("점자 디스플레이 기술에서 출발해, 손으로 느끼는 정보의 새로운 가능성을 산업과 함께 연구합니다."), T("연구")]];this.rbPrev = function () { self.rbSet((self.state.rb + 7) % 8); }; this.rbNext = function () { self.rbSet((self.state.rb + 1) % 8); };this.rbGo0 = function () { self.rbSet(0); };this.rbGo1 = function () { self.rbSet(1); };this.rbGo2 = function () { self.rbSet(2); };this.rbGo3 = function () { self.rbSet(3); };this.rbGo4 = function () { self.rbSet(4); };this.rbGo5 = function () { self.rbSet(5); };this.rbGo6 = function () { self.rbSet(6); };this.rbGo7 = function () { self.rbSet(7); };this.rbR = function () { if (self.state.rb > 3) self.rbSet(0); }; this.rbH = function () { if (self.state.rb < 4) self.rbSet(4); };this.rbUp = function () { var r = self.state.rb; if (r % 4 > 0) self.rbSet(r - 1); }; this.rbDn = function () { var r = self.state.rb; if (r % 4 < 3) self.rbSet(r + 1); };
+this.rbSet = function (i) { self.setState({ rb: i }); };this.rbItems = [[T("닷 액추에이터"), T("초박형 점자 액추에이터를 촘촘히 배열해, 물체 표면의 굴곡을 읽고 그 모양 그대로 쥐는 면을 만듭니다."), T("핵심 기술")], [T("로봇 손가락"), T("액추에이터와 엣지 AI를 손가락 끝에 담았습니다. 부드러움과 힘을 함께 갖춘 안정적인 그립을 만듭니다."), T("휴머노이드 손끝")], [T("로봇 셀"), T("닷 패드 핀을 움직이는 바로 그 셀입니다. 손끝만 한 크기에 구동부를 모두 담아 어디에나 들어갑니다."), T("손끝만 한 구동부")], [T("무전력 유지"), T("전원을 끊어도 핀이 그 자리를 지킵니다. 쥔 상태를 유지하는 데 전력이 들지 않습니다."), T("전원 없이 유지")], [T("햅틱 장갑"), T("가상 공간의 질감·형태·움직임을 손끝에 전합니다. VR, 원격 로봇 제어, 접근성 기기에 쓰입니다."), T("VR · 원격 제어")], [T("서비스 로봇"), T("보고 듣는 것 너머의 정보를 촉각으로 건넵니다. 집, 공공장소, 교육·의료 현장을 위해 설계했습니다."), T("촉각으로 소통하는 로봇")], [T("두피 케어 헬멧"), T("점자 액추에이터의 섬세한 진동과 LED 광 케어를 하나로 묶었습니다. 눈을 감고도 느껴지는 경험입니다."), T("두피 케어 헬멧")], [T("닷 햅틱 연구소"), T("점자 디스플레이 기술에서 출발해, 손으로 느끼는 정보의 새로운 가능성을 산업과 함께 연구합니다."), T("연구")]];this.rbPrev = function () { self.rbSet((self.state.rb + 7) % 8); }; this.rbNext = function () { self.rbSet((self.state.rb + 1) % 8); };this.rbGo0 = function () { self.rbSet(0); };this.rbGo1 = function () { self.rbSet(1); };this.rbGo2 = function () { self.rbSet(2); };this.rbGo3 = function () { self.rbSet(3); };this.rbGo4 = function () { self.rbSet(4); };this.rbGo5 = function () { self.rbSet(5); };this.rbGo6 = function () { self.rbSet(6); };this.rbGo7 = function () { self.rbSet(7); };this.rbR = function () { if (self.state.rb > 3) self.rbSet(0); }; this.rbH = function () { if (self.state.rb < 4) self.rbSet(4); };this.rbUp = function () { var r = self.state.rb; if (r % 4 > 0) self.rbSet(r - 1); }; this.rbDn = function () { var r = self.state.rb; if (r % 4 < 3) self.rbSet(r + 1); };
 this.pickSine = function () { self.showSample('sine'); };
 this.pickShapes = function () { self.showSample('shapes'); };
 this.pickBars = function () { self.showSample('bars'); };
@@ -1921,7 +1921,7 @@ return {
   showPad: st.tab === 'pad', showTw: st.tab === 'tw', showAi: st.tab === 'ai',
   pickSine: this.pickSine, pickShapes: this.pickShapes, pickBars: this.pickBars,
   prSine: st.sample === 'sine' ? 'true' : 'false', prShapes: st.sample === 'shapes' ? 'true' : 'false', prBars: st.sample === 'bars' ? 'true' : 'false',
-  boardRef: this.boardRef, boardLabel: T('닷패드 60×40 핀 미리보기. {l}', { l: st.boardLabel }), pinText: T('올라온 핀 {n} / 2,400', { n: st.pins.toLocaleString() }), onUpload: this.onUpload,
+  boardRef: this.boardRef, boardLabel: T('닷 패드 60×40 핀 미리보기. {l}', { l: st.boardLabel }), pinText: T('올라온 핀 {n} / 2,400', { n: st.pins.toLocaleString() }), onUpload: this.onUpload,
   q0: this.q0, q1: this.q1, q2: this.q2, prQ0: st.q === 0 ? 'true' : 'false', prQ1: st.q === 1 ? 'true' : 'false', prQ2: st.q === 2 ? 'true' : 'false',
   hasChip: !!Q.chip, qChip: Q.chip, qText: Q.text, qCls: 'q' + st.q, tiles: tiles,
   twCount: T('{n}개 찾음 · 잘 맞는 순서 · {l}', { n: Q.hits.length, l: Q.hits.map(function (h) { return self.lib[h].k; }).join(', ') }),
