@@ -391,6 +391,12 @@
  "방향 키 2 · 기능 키 4": [
   "index.html"
  ],
+ "배경 움직임 멈춤": [
+  "tactileworlds.html"
+ ],
+ "배경 움직임 재생": [
+  "tactileworlds.html"
+ ],
  "배리어프리 키오스크": [
   "assets/mega.js"
  ],
