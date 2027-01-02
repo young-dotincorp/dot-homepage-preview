@@ -1,0 +1,67 @@
+Summary (not a substitute for the full terms): These terms apply to all Dot online services. Your content remains yours. Unused paid credits are refundable. We notify changes 7 days ahead, or 30 days if adverse to you. Korean law governs, but you keep your home country’s mandatory protections.
+# Article 1 (Purpose)
+These Terms govern use of the online services of Dot Inc. (“Dot”), including dotincorp.com, Dot Apps (web, mobile, PC, including Dot Canvas), Dot Book, Dot Library/Tactile Library, Dot Veronica and other AI features, and software, firmware and driver downloads (the “Services”).
+# Article 2 (Definitions)
+“Member”: a person with an account. “Content”: text, braille, tactile graphics and files. “User Content”: Content a Member creates or uploads. “Credits”: prepaid digital units for paid features. “Administrator”: a Dot- or organization-designated person managing accounts or publishing rights.
+# Article 3 (Posting and Amendment)
+- Dot posts these Terms on the Services’ initial screens and in a footer link.
+- Dot may amend these Terms within applicable law, including the Act on the Regulation of Terms and Conditions and the Act on Consumer Protection in Electronic Commerce, with notice at least 7 days before the effective date, or 30 days for changes adverse to Members, which are also notified individually by email or in-app notice.
+- If you disagree, you may stop using the Services and close your account. Continued use after the effective date, following a notice stating this consequence, counts as acceptance.
+# Article 4 (Account)
+- Give accurate information and keep your credentials secure.
+- Users under 14 in Korea, under 13 in the US, or below their EU/UK country’s digital-consent age may register only with verifiable parent/guardian consent or through a school or organization account that obtained it.
+- Dot may refuse or cancel false, duplicate or previously suspended registrations.
+# Article 5 (Services and Changes)
+Services run 24/7 except for maintenance, failures or force majeure; planned maintenance is announced in advance where possible. Dot may modify or end a free Service with notice. For paid Services, Dot gives at least 30 days’ notice and refunds unused paid Credits in full.
+# Article 6 (Notices)
+Dot gives notice by email, in-app message, or the homepage notice and update-notes pages (which may be published automatically from Dot’s admin console). Notices affecting all Members may be posted for 7 or more days instead of sent individually, except notices of adverse changes.
+# Article 7 (Accessibility)
+Dot designs the Services and these Terms for screen readers and braille displays, aiming for WCAG 2.2 AA. Plain-text, BRF or eBraille versions are available from dot@dotincorp.com.
+# Article 8 (User Content and Licence)
+- You keep ownership of your User Content.
+- You grant Dot a non-exclusive, worldwide, royalty-free licence to host, store, reproduce, convert (including into braille/tactile formats) and display it only as needed to operate and improve the Services; for public-folder content, also to make it available to other users.
+- The licence ends on deletion, except copies kept for legal reasons or already lawfully shared.
+- You confirm you have the rights to what you upload. Works converted under accessibility exceptions (e.g., Korean Copyright Act Art. 33, Marrakesh Treaty) may be used only within those limits.
+# Article 9 (Acceptable Use)
+Do not: infringe others’ rights; upload unlawful, hateful, sexually exploitative or harmful content; disclose others’ personal or health data without authority; reverse-engineer, scrape or overload the Services; circumvent credit limits or payment; or present AI output as verified where accuracy matters (e.g., exam materials).
+# Article 10 (AI Features)
+Features such as Veronica and AI-assisted tactile/braille conversion use AI, are labelled as such, and their outputs are identified as AI-generated. Output may be inaccurate; review it before relying on it. Dot does not use your inputs to train third-party models without opt-in consent. No AI feature makes decisions with legal or similarly significant effects on you.
+# Article 11 (Paid Services)
+Credits are governed by Annex B. Statutory consumer rights prevail over these Terms.
+# Article 12 (Suspension)
+Dot may warn, suspend or terminate accounts in proportion to the violation. Except in urgent cases (unlawful content, security threats), Dot notifies reasons in advance and allows objection at dot@dotincorp.com.
+# Article 13 (Termination by Member)
+You may delete your account at any time in Settings or via support. Unused paid Credits are refunded under Annex B; personal data is handled under the Privacy Policy.
+# Article 14 (Liability)
+- Dot is liable for damage caused by its intent or negligence.
+- Dot is not liable for force majeure, your fault, or free third-party content, unless Dot was at fault.
+- Dot does not exclude liability for intent, gross negligence, death or personal injury, or any liability that cannot be excluded by law.
+- The Services are not a medical device and do not replace professional orientation and mobility or educational assessment.
+# Article 15 (Third-Party Services)
+Social logins (Google/Apple), links and integrations (e.g., the JAWS driver with Vispero) are subject to their providers’ terms.
+# Article 16 (Governing Law and Disputes)
+Korean law governs. Disputes go to the competent court under the Korean Civil Procedure Act, including the consumer’s domicile court where the law so provides. Consumers resident in the EU, UK or elsewhere keep the mandatory protections and courts of their country. Korean users may also apply to the Korea Consumer Agency or the Content Dispute Resolution Committee.
+# Article 17 (Language)
+These Terms are published in Korean and English; the Korean version prevails, except where your country’s mandatory law requires otherwise.
+# Article 18 (Business Information)
+Dot Inc. (주식회사 닷), CEO Eric Ju Yoon Kim; Business Registration No. 327-87-00041; #403, 146 Gasan digital 1-ro, Geumcheon-gu, Seoul 08507; +82-2-864-1113; dot@dotincorp.com.
+# Annex A — Dot Apps, Public Folders and User Content
+- Private folders are visible only to you and those you share with; public folders are visible to all users.
+- In Dot Apps 2.0, only users granted publishing rights by an Administrator may publish to public folders; Administrators may revoke these rights.
+- Dot may hide or remove public content that breaches Article 9 or is subject to a rights-holder complaint, notifying the publisher, who may appeal within 14 days. Repeat infringers lose publishing rights.
+- Organization accounts (schools, agencies) must obtain the parental/student consents needed for student accounts they create. A Data Processing Agreement (DPA) is available on request.
+# Annex B — Dot Book and Paid Credits
+- Price and use: The sale price of Credits, the Credits deducted per feature, and the daily usage limit are set by Dot and shown on the purchase and wallet screens. Credits are deducted when you run a conversion or AI feature whose cost is shown beforehand. Before paid purchase is introduced, Administrators may grant Credits; when it is introduced, Dot will announce the payment methods, prices and payment provider in advance.
+- Paid vs free Credits: the deduction order is shown in the wallet. Free Credits (vouchers, trials, promotions) are valid for the period stated when granted and are non-refundable.
+- Withdrawal (Korea): you may withdraw within 7 days of payment if no Credits from that purchase were used. Used Credits cannot be withdrawn under E-Commerce Act Art. 17(2); the unused portion stays refundable under item 4. EU/UK consumers: 14 days to withdraw; if you request immediate use and acknowledge loss of the withdrawal right, it ends only for Credits consumed.
+- Refund of unused paid Credits: on request or account closure, Dot refunds the unused paid balance less the lower of 10% or KRW 1,000; no fee applies where Dot is at fault or discontinues the service. Refunds go to the original payment method within 3 business days of approval.
+- Expiry: paid Credits expire 5 years after purchase, with 30 days’ advance notice.
+- Price changes apply only to future purchases.
+# Annex C — Software, Firmware and Drivers
+- Dot grants a non-exclusive, non-transferable licence to use Dot Apps PC, firmware and drivers (including the JAWS driver for Dot Pad) only with genuine Dot devices; no modification, decompiling or redistribution except where law allows.
+- Firmware updates may need internet access and read the device model, serial number and firmware version. Interrupting an update may impair the device.
+- Open-source components are under their own licences, listed in Settings > Open-source notices.
+# Annex D — Homepage
+Homepage content, including automatically published update notes, is informational; specifications may change. Newsletter and event sign-ups are optional and can be cancelled at any time.
+# Supplementary Provision
+These Terms apply to new Members from 21 December 2026 and to existing Members from 21 January 2027. Previous versions are available via 'View the previous Terms of Service' below.
