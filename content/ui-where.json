@@ -45,7 +45,7 @@
  "Dot Games 시연 영상(영어 화면) — Tactile Play에서 핀으로 올라온 도형을 만져 보고 이름을 고릅니다.": [
   "tactileworlds.html#data"
  ],
- "Dot Library 시연 영상(영어 화면) — Kids 책장에서 그림책을 골라, 핀 그림과 점자로 한 쪽씩 읽습니다.": [
+ "Dot Library 시연 영상(영어 화면) — Kids 책장에서 그림책을 골라, 핀 그림과 점자로 한 페이지씩 읽습니다.": [
   "tactileworlds.html#data"
  ],
  "Dot Maps 시연 영상(영어 화면) — 예시 장소를 열어 촉각 지도를 보고, 버스 정류장이 어느 쪽에 있는지 확인합니다.": [
@@ -54,7 +54,7 @@
  "Dot Mate 시연 영상(영어 화면) — 가게 이름으로 검색해 가게를 열고, 음료 메뉴를 분류별로 읽습니다.": [
   "tactileworlds.html#data"
  ],
- "Dot Prep 시연 영상(영어 화면) — 닷패드에 실제로 나오는 모습을 보고, 문제와 보기를 읽은 뒤 닷패드에 나올 점자를 미리 봅니다.": [
+ "Dot Prep 시연 영상(영어 화면) — 닷 패드에 실제로 나오는 모습을 보고, 문제와 보기를 읽은 뒤 닷 패드에 나올 점자를 미리 봅니다.": [
   "tactileworlds.html#data"
  ],
  "IR 공시 전체 보기": [
@@ -77,7 +77,7 @@
  "VR · 원격 제어": [
   "index.html"
  ],
- "y = x² − 2 그래프를 닷패드에 그려줘": [
+ "y = x² − 2 그래프를 닷 패드에 그려줘": [
   "tactileworlds.html",
   "work/tw-script.js"
  ],
@@ -160,7 +160,7 @@
   "tactileworlds.html",
   "work/tw-script.js"
  ],
- "고양이 그림 3개를 찾았습니다. 모두 60×40 닷패드에 바로 띄울 수 있습니다.": [
+ "고양이 그림 3개를 찾았습니다. 모두 60×40 닷 패드에 바로 띄울 수 있습니다.": [
   "tactileworlds.html",
   "work/tw-script.js"
  ],
@@ -173,7 +173,7 @@
  "공시와 투자 정보": [
   "assets/mega.js"
  ],
- "공인 시험 문항을 점자(UEB·Nemeth)와 촉각 도표로 옮겨 닷패드에서 풀어 보는 연습 서비스입니다.": [
+ "공인 시험 문항을 점자(UEB·Nemeth)와 촉각 도표로 옮겨 닷 패드에서 풀어 보는 연습 서비스입니다.": [
   "tactileworlds.html#data"
  ],
  "교과 · 중학 수학": [
@@ -263,6 +263,33 @@
  "닷 패드": [
   "assets/mega.js"
  ],
+ "닷 패드 60×40 핀 미리보기. {l}": [
+  "index.html"
+ ],
+ "닷 패드 X": [
+  "assets/mega.js"
+ ],
+ "닷 패드 받기 화면으로 보냄": [
+  "tactileworlds.html",
+  "work/tw-script.js"
+ ],
+ "닷 패드 연결됨": [
+  "tactileworlds.html"
+ ],
+ "닷 패드 핀을 움직이는 바로 그 셀입니다. 손끝만 한 크기에 구동부를 모두 담아 어디에나 들어갑니다.": [
+  "index.html"
+ ],
+ "닷 패드로 하는 촉각 게임입니다. 미로, 리듬, 도형, 별자리 게임을 제공합니다.": [
+  "tactileworlds.html#data"
+ ],
+ "닷 패드에 띄웠습니다. 손으로 읽어 보세요.": [
+  "tactileworlds.html",
+  "work/tw-script.js"
+ ],
+ "닷 패드에 표시됨": [
+  "tactileworlds.html",
+  "work/tw-script.js"
+ ],
  "닷 햅틱 연구소": [
   "index.html"
  ],
@@ -277,33 +304,6 @@
  ],
  "닷이 꿈꾸는 미래를 더 견고하게 만들겠습니다.": [
   "assets/mega.js"
- ],
- "닷패드 60×40 핀 미리보기. {l}": [
-  "index.html"
- ],
- "닷패드 X": [
-  "assets/mega.js"
- ],
- "닷패드 받기 화면으로 보냄": [
-  "tactileworlds.html",
-  "work/tw-script.js"
- ],
- "닷패드 연결됨": [
-  "tactileworlds.html"
- ],
- "닷패드 핀을 움직이는 바로 그 셀입니다. 손끝만 한 크기에 구동부를 모두 담아 어디에나 들어갑니다.": [
-  "index.html"
- ],
- "닷패드로 하는 촉각 게임입니다. 미로, 리듬, 도형, 별자리 게임을 제공합니다.": [
-  "tactileworlds.html#data"
- ],
- "닷패드에 띄웠습니다. 손으로 읽어 보세요.": [
-  "tactileworlds.html",
-  "work/tw-script.js"
- ],
- "닷패드에 표시됨": [
-  "tactileworlds.html",
-  "work/tw-script.js"
  ],
  "데이터를 점자로 출력하는 디지털 점자 안내판": [
   "assets/mega.js"
@@ -384,7 +384,7 @@
  "발급 중": [
   "assets/module-ill.js"
  ],
- "방금 그린 그래프를 내 닷패드에 띄워줘": [
+ "방금 그린 그래프를 내 닷 패드에 띄워줘": [
   "tactileworlds.html",
   "work/tw-script.js"
  ],
@@ -626,7 +626,7 @@
  "전체 메뉴 열기": [
   "assets/site.js"
  ],
- "점자 도서와 그림책을 닷패드로 읽을 수 있습니다. 워크북과 교과서 같은 특수교육 교재를 점역해 공유할 수 있습니다.": [
+ "점자 도서와 그림책을 닷 패드로 읽을 수 있습니다. 워크북과 교과서 같은 특수교육 교재를 점역해 공유할 수 있습니다.": [
   "tactileworlds.html#data"
  ],
  "점자 디스플레이 기술에서 출발해, 손으로 느끼는 정보의 새로운 가능성을 산업과 함께 연구합니다.": [
@@ -730,7 +730,7 @@
   "tactileworlds.html#data",
   "work/tw-script.js"
  ],
- "택타일 이미지 뱅크 시연 영상(영어 화면) — 지도를 검색하고, 미국 지도의 핀 미리 보기를 본 뒤 닷패드로 보냅니다.": [
+ "택타일 이미지 뱅크 시연 영상(영어 화면) — 지도를 검색하고, 미국 지도의 핀 미리 보기를 본 뒤 닷 패드로 보냅니다.": [
   "tactileworlds.html#data"
  ],
  "택타일 이미지 뱅크에서 찾음": [
