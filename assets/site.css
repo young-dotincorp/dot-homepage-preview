@@ -666,3 +666,6 @@ body:where(.pb){margin:0;background:var(--paper);color:var(--ink);font-family:va
 :where(h1,h2,h3){text-wrap:balance}
 /* 마무리 띠 제목: 640px 칸에서 «차이를 느껴 / 보고, 직접 / 차이를…» 처럼 세 줄로 꺾이던 것 → 제목만 10.5em(두 줄 balance) */
 .end .copy > h2{max-width:min(100%,10.5em)}
+/* 동작 줄이기(01/02): 로고 띠를 옆으로 미는 대신 여러 줄로 모두 보여 준다 — 키보드로 닿지 않는 가로 스크롤이 생기지 않게(WCAG 2.1.1). 되풀이용 둘째 줄은 감춘다 */
+@media (prefers-reduced-motion:reduce){.marquee{overflow:visible;-webkit-mask-image:none;mask-image:none}.marquee .track{flex:1 1 auto;flex-wrap:wrap;row-gap:24px;animation:none}.marquee .track[aria-hidden=true]{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto!important}}

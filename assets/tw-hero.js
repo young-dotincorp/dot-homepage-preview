@@ -1,7 +1,7 @@
 /* Tactile Worlds 첫 화면 배경 — TwelveLabs Jockey 첫 화면 짜임을 우리 내용으로.
    어두운 아이소메트릭 장면: 긴 트랙 위에 촉각 그래픽 카드(택타일 이미지 뱅크 실제 핀 데이터)가 깔려 있고,
    빛 알갱이로 된 그림(고양이 → 하트 → 나비, 역시 실제 핀 데이터)이 트랙을 따라 달린다.
-   지나간 자리의 카드는 핀처럼 솟고 색이 켜진다. 끝에는 선으로 그린 닷패드.
+   지나간 자리의 카드는 핀처럼 솟고 색이 켜진다. 끝에는 선으로 그린 닷 패드.
    영상 파일이 아니라 three.js 로 그 자리에서 그린다(선명 · 가벼움 · 문구·그림 교체 쉬움).
    화면 밖이면 멈춤 · 멈춤 버튼 · 움직임 줄이기면 한 장면에서 정지. */
 import * as THREE from './three.module.min.js';
@@ -118,7 +118,7 @@ export function mountHero(box, opts = {}) {
   sign.position.set(X0 + 2, 9.6, zA - 9); sign.rotation.y = Math.PI / 2 - 0.0; scene.add(sign);
   sign.rotation.y = 0.0;
 
-  /* ── 선으로 그린 닷패드(트랙 끝) — 핀 화면 + 점자 한 줄 ── */
+  /* ── 선으로 그린 닷 패드(트랙 끝) — 핀 화면 + 점자 한 줄 ── */
   const pad = new THREE.Group(), PW = 26, PD = 18;
   const slab = new THREE.Mesh(new THREE.BoxGeometry(PW, 1.4, PD), new THREE.MeshBasicMaterial({ color: 0x1c1f21 }));
   pad.add(slab, new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry), lineMat));
@@ -209,7 +209,7 @@ export function mountHero(box, opts = {}) {
       tPos[i * 3] += tVel[i * 3] * dt; tPos[i * 3 + 1] = Math.max(.15, tPos[i * 3 + 1] + tVel[i * 3 + 1] * dt); tPos[i * 3 + 2] += tVel[i * 3 + 2] * dt;
       tVel[i * 3] *= .985; tCol[i * 3] *= .982; tCol[i * 3 + 1] *= .982; tCol[i * 3 + 2] *= .982; if (f === 0) { tCol[i * 3] = tCol[i * 3 + 1] = tCol[i * 3 + 2] = 0; } }
     tGeo.attributes.position.needsUpdate = true; tGeo.attributes.color.needsUpdate = true;
-    /* 닷패드 — 그림이 가까워지면 핀이 위에서 한 줄씩 올라 지금 모양을 보여 줌 */
+    /* 닷 패드 — 그림이 가까워지면 핀이 위에서 한 줄씩 올라 지금 모양을 보여 줌 */
     const near = pad.position.x - s, rowsUp = near < 34 ? Math.floor((34 - near) * 2.2) : -1, gk = ORDER[k];
     for (let i = 0; i < padPins.length; i++) { const pp = padPins[i], on = gk[pp.r][pp.c] && pp.r <= rowsUp;
       M.makeTranslation(-PW / 2 + 1.4 + pp.c * .39, on ? .95 : .72, -PD / 2 + 1.3 + pp.r * .32); pinMesh.setMatrixAt(i, M);
