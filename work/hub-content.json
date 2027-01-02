@@ -320,19 +320,19 @@
     [
      [
       "내 AI로 Tactile Worlds 쓰기",
-      "Claude, ChatGPT 같은 내 AI에 연결해 말로 찾고 만들고 닷패드로 보냅니다.",
+      "Claude, ChatGPT 같은 내 AI에 연결해 말로 찾고 만들고 닷 패드로 보냅니다.",
       "https://www.youtube.com/watch?v=Qwl0_LwE3wA",
       "How-to"
      ],
      [
-      "닷패드 연결하기",
-      "블루투스, USB, Dot Tunes로 닷패드를 연결하고 그림을 받습니다.",
+      "닷 패드 연결하기",
+      "블루투스, USB, Dot Tunes로 닷 패드를 연결하고 그림을 받습니다.",
       "https://www.youtube.com/watch?v=4z6ksRg6a9w",
       "How-to"
      ],
      [
       "촉각 그래픽 찾아 보내기",
-      "주제와 크기로 찾고, 미리 보기를 확인한 뒤 닷패드로 바로 보냅니다.",
+      "주제와 크기로 찾고, 미리 보기를 확인한 뒤 닷 패드로 바로 보냅니다.",
       "https://www.youtube.com/watch?v=Ak5lE0hJpf0",
       "How-to"
      ],
@@ -396,7 +396,7 @@
      ],
      [
       "어린이 그림책",
-      "동화와 웹툰을 한 쪽씩 닷패드로 읽습니다.",
+      "동화와 웹툰을 한 페이지씩 닷 패드로 읽습니다.",
       "https://tactileworlds.com/dotlibrary/kids",
       "Books"
      ],
@@ -442,7 +442,7 @@
      ],
      [
       "Tactile Worlds 둘러보기",
-      "촉각 그래픽을 찾고 만들고 닷패드로 보내는 모습을 봅니다.",
+      "촉각 그래픽을 찾고 만들고 닷 패드로 보내는 모습을 봅니다.",
       "https://www.youtube.com/playlist?list=PLMauXi0S2OzI",
       "Video"
      ]
@@ -454,7 +454,7 @@
   "code": {
    "claude": [
     "Terminal",
-    "# 찾기 · 만들기 · 놀이 · 그림책 (로그인 없이)\nclaude mcp add --transport http tactile-worlds https://tactileworlds.com/mcp\n\n# 닷패드로 보내기 · 저장까지 (로그인 연결)\nclaude mcp add --transport http tactile-worlds-me https://tactileworlds.com/mcp/me"
+    "# 찾기 · 만들기 · 놀이 · 그림책 (로그인 없이)\nclaude mcp add --transport http tactile-worlds https://tactileworlds.com/mcp\n\n# 닷 패드로 보내기 · 저장까지 (로그인 연결)\nclaude mcp add --transport http tactile-worlds-me https://tactileworlds.com/mcp/me"
    ],
    "gemini": [
     "~/.gemini/settings.json",
@@ -470,7 +470,7 @@
    ],
    "pins": [
     "pins.js",
-    "// 닷패드 60×40 핀 = 30×10 셀, 셀 하나(2×4 핀) = 1바이트\n// 그래픽 한 장은 600자리 16진수(300바이트)로 오갑니다.\nconst hex = \"…\";  // 600자리\nconst cells = Uint8Array.from(hex.match(/../g), (h) => parseInt(h, 16));\nconsole.log(cells.length);  // 300\n\n// 큰 화면(96×64) = 48×16 셀 = 768바이트"
+    "// 닷 패드 60×40 핀 = 30×10 셀, 셀 하나(2×4 핀) = 1바이트\n// 그래픽 한 장은 600자리 16진수(300바이트)로 오갑니다.\nconst hex = \"…\";  // 600자리\nconst cells = Uint8Array.from(hex.match(/../g), (h) => parseInt(h, 16));\nconsole.log(cells.length);  // 300\n\n// 큰 화면(96×64) = 48×16 셀 = 768바이트"
    ]
   }
  }

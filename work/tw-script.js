@@ -32,13 +32,13 @@ function raise(c,ms){if(reduce){drawPins(c,1);return}var t0=performance.now();dr
 
 var IC={check:'{{s:circle-check}}',ext:'{{s:arrow-up-right}}',plus:'{{s:plus}}',up:'{{s:arrow-up}}'};
 var S={
-  find:{me:T('Tactile Worlds에서 고양이 그림 찾아줘'),tool:T('택타일 이미지 뱅크에서 찾음'),say:T('고양이 그림 3개를 찾았습니다. 모두 60×40 닷패드에 바로 띄울 수 있습니다.'),
+  find:{me:T('Tactile Worlds에서 고양이 그림 찾아줘'),tool:T('택타일 이미지 뱅크에서 찾음'),say:T('고양이 그림 3개를 찾았습니다. 모두 60×40 닷 패드에 바로 띄울 수 있습니다.'),
     card:function(){return card(T('택타일 이미지 뱅크'),T('3개'),[['cat1',T('고양이'),T('60×40 · 생물')],['cat2','Cat',T('60×40 · 생물')],['cat3','Cat',T('60×40 · 생물')]])}},
   read:{me:T('하트 그림 하나 열어서 손으로 어떻게 읽으면 되는지 알려줘'),tool:T('그림 열어 봄 · Heart'),say:T('하트 그림을 열었습니다. 이 순서로 짚어 보세요.'),
     card:function(){return big('heart','Heart','60×40',[['1',T('위쪽 두 개의 둥근 봉우리에서 바깥 선을 따라갑니다.')],['2',T('안쪽에 같은 모양의 선이 한 줄 더 있습니다.')],['3',T('두 선은 아래 뾰족한 끝에서 만납니다.')]])}},
-  make:{me:T('y = x² − 2 그래프를 닷패드에 그려줘'),tool:T('Tactile Studio 초안 만듦'),say:T('그래프를 그렸습니다. 좌표축은 굵게, 곡선은 한 줄로 표현했습니다.'),
+  make:{me:T('y = x² − 2 그래프를 닷 패드에 그려줘'),tool:T('Tactile Studio 초안 만듦'),say:T('그래프를 그렸습니다. 좌표축은 굵게, 곡선은 한 줄로 표현했습니다.'),
     card:function(){return big('graph','y = x² − 2',T('60×40 · 수학'),null,T('내 Tactile Studio 초안'),T('저장됨'))}},
-  send:{me:T('방금 그린 그래프를 내 닷패드에 띄워줘'),tool:T('닷패드 받기 화면으로 보냄'),say:T('닷패드에 띄웠습니다. 손으로 읽어 보세요.'),
+  send:{me:T('방금 그린 그래프를 내 닷 패드에 띄워줘'),tool:T('닷 패드 받기 화면으로 보냄'),say:T('닷 패드에 띄웠습니다. 손으로 읽어 보세요.'),
     card:function(){return big('graph','Dot Pad',T('60×40 · 연결됨'),null,T('핀 올리는 중'),'',true)}}
 };
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
@@ -59,7 +59,7 @@ function fill(chat,key,still){var s=S[key],body=chat.querySelector('.c-body'),in
   var me=el('div','c-me',s.me),tool=el('div','c-tool',IC.check+'<span>'+s.tool+'</span>'),say=el('p','c-say',s.say),cd=s.card();
   [me,tool,say,cd].forEach(function(n){body.appendChild(n)});
   if(still){[me,tool,say,cd].forEach(function(n){n.classList.add('in')});cd.querySelectorAll('.c-row').forEach(function(r){r.classList.add('in')});
-    var hi=cd.querySelector('.c-row,.c-steps li');if(hi)hi.classList.add('is-hi');var bi=cd.querySelector('.c-bar i');if(bi){bi.style.width='100%';cd.querySelector('.c-foot span').textContent=T('닷패드에 표시됨')}
+    var hi=cd.querySelector('.c-row,.c-steps li');if(hi)hi.classList.add('is-hi');var bi=cd.querySelector('.c-bar i');if(bi){bi.style.width='100%';cd.querySelector('.c-foot span').textContent=T('닷 패드에 표시됨')}
     inp.textContent=T('내 AI에게 말하기');inp.className='';return}
   /* 1 입력칸에 한 글자씩 */
   inp.textContent='';inp.className='typing';var i=0,txt=s.me;
@@ -70,7 +70,7 @@ function fill(chat,key,still){var s=S[key],body=chat.querySelector('.c-body'),in
     later(function(){cd.classList.add('in');var rows=cd.querySelectorAll('.c-row');
       if(rows.length){rows.forEach(function(r,k){later(function(){r.classList.add('in');raise(r.querySelector('canvas'),700)},k*170)});cycle(rows,900)}
       else{var cv=cd.querySelector('canvas');var bi=cd.querySelector('.c-bar i');
-        if(bi){drawPins(cv,0);later(function(){bi.style.width='100%';raise(cv,1600)},300);later(function(){cd.querySelector('.c-foot span').textContent=T('닷패드에 표시됨')},2000)}
+        if(bi){drawPins(cv,0);later(function(){bi.style.width='100%';raise(cv,1600)},300);later(function(){cd.querySelector('.c-foot span').textContent=T('닷 패드에 표시됨')},2000)}
         else raise(cv,key==='make'?1400:900);
         var li=cd.querySelectorAll('.c-steps li');if(li.length)cycle(li,1100)}},1500)}
   function cycle(list,start){var n=0;later(function step(){list.forEach(function(x){x.classList.remove('is-hi')});list[n%list.length].classList.add('is-hi');n++;if(n<list.length*3)later(step,1700)},start)}

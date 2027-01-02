@@ -23,7 +23,7 @@ first, last = YEARS[-1][0], YEARS[0][0]
 section = f'''<!-- 07 연혁 (work/gen_history.py 로 만든다 — 직접 고치지 말 것) -->
   <section class="sec" aria-labelledby="hi" style="padding-top:clamp(40px,6vh,80px)">
     <h2 class="big fx-sweep" id="hi" data-words>Our History</h2>
-    <div class="hist-top"><ul class="chips hist-chips" role="group" aria-label="연혁 분류 거르기">{chips}</ul><p class="hist-span" aria-label="{first}년부터 {last}년까지">{first} — {last}</p></div>
+    <div class="hist-top"><ul class="chips hist-chips" aria-label="연혁 분류 거르기">{chips}</ul><p class="hist-span" aria-label="{first}년부터 {last}년까지">{first} — {last}</p></div>
     <div class="hist" id="hist" data-step="3">
       {"".join(yrs)}
     </div>

@@ -120,7 +120,7 @@ arch = f'''  <section class="ps" id="press" aria-labelledby="ps-press">
     <div class="rail ps-in">
       <div class="ps-h"><h2 id="ps-press">언론 보도</h2><p>세상이 전한 닷의 이야기를 모두 모았습니다.</p><span class="cnt">{len(ARCH)}건</span></div>
       <div class="ps-r">
-        <ul class="chips yr-chips" role="group" aria-label="연도 거르기">{ychips}</ul>
+        <ul class="chips yr-chips" aria-label="연도 거르기">{ychips}</ul>
         <ol class="ps-g" id="arch" data-step="6">{''.join(acard(x, i) for i, x in enumerate(ARCH))}</ol>
         <div class="lm"><button type="button" class="obtn lm-btn" aria-controls="arch">더 보기</button><span class="lm-n" aria-hidden="true"></span></div>
         <p class="sr" id="archLive" role="status"></p>
@@ -507,7 +507,7 @@ part_main = f"""  <section class="sh aura p-hero" aria-labelledby="pTitle">
     <div class="rail"><div class="inner">
       <span class="chip-o">Resellers</span><h2 class="big" id="rTitle" data-words>제품 구매처</h2>
       <p class="rs-lead">전세계 믿을 수 있는 유통사에서 닷 패드를 구매하실 수 있습니다. <b>{n_cty}개 나라 · {len(RES)}곳</b></p>
-      <div class="rs-bar"><ul class="chips" role="group" aria-label="지역 거르기" data-filter="#ctys" data-live="rLive">{rchips}</ul>{search}</div>
+      <div class="rs-bar"><ul class="chips" aria-label="지역 거르기" data-filter="#ctys" data-live="rLive">{rchips}</ul>{search}</div>
       <p class="sr" id="rLive" role="status"></p>
       <ul class="ctys" id="ctys">
 {cards}      </ul>
