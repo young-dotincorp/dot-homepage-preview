@@ -83,7 +83,7 @@ ir_main = f"""  <section class="sh ih aura" aria-labelledby="iTitle">
     <div class="rail ps-in">
       <div class="ps-h"><h2 id="ps-notice">공고</h2><p>주주와 이해관계자께 알려 드리는 회사의 공고입니다.</p></div>
       <div class="ir-body">
-        <div class="ir-bar"><ul class="chips" role="group" aria-label="공고 거르기" data-filter="#yrs" data-live="iLive">{chips}</ul><span class="cnt" id="iCnt">{len(IR)}건</span></div>
+        <div class="ir-bar"><ul class="chips" aria-label="공고 거르기" data-filter="#yrs" data-live="iLive">{chips}</ul><span class="cnt" id="iCnt">{len(IR)}건</span></div>
         <p class="sr" id="iLive" role="status"></p>
         <ol class="yrs" id="yrs">{groups}</ol>
         <p class="ir-none" id="iNone" hidden>해당 공고가 없습니다.</p>

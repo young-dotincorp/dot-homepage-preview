@@ -1,7 +1,7 @@
 /* Tactile Worlds 첫 화면 배경 — 촉각으로 연결하는 세상.
-   비스듬히 누운 핀 판(닷패드 핀 격자) 위에 가운데 Tactile Worlds 카드가 솟고,
+   비스듬히 누운 핀 판(닷 패드 핀 격자) 위에 가운데 Tactile Worlds 카드가 솟고,
    점선이 서비스(이미지 뱅크·Studio·Library·Games·Maps·Prep·Mate·내 AI)로 뻗어 나가며,
-   바깥의 사람·닷패드가 서비스와 이어진다. 이어진 뒤엔 빛 알갱이가 선을 따라 오가고
+   바깥의 사람·닷 패드가 서비스와 이어진다. 이어진 뒤엔 빛 알갱이가 선을 따라 오가고
    지나가는 자리의 핀이 잠깐 솟는다. 한 번 짜인 뒤에는 되감지 않고 계속 흐른다(이음매 없음).
    그림은 그 자리에서 Canvas2D 로 그림 — 영상 파일 없음. 아이콘은 Tabler.
    화면 밖·탭 뒤 멈춤, 멈춤 버튼, 움직임 줄이기면 다 짜인 한 장면. */
@@ -172,7 +172,7 @@ export function mountNet(box, opts = {}) {
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, 7); ctx.fill();
     }
 
-    /* 4. 사람·닷패드 — 판 위에 누운 원 + 아래 이름 */
+    /* 4. 사람·닷 패드 — 판 위에 누운 원 + 아래 이름 */
     const nodes = [];
     ppl.forEach(p => nodes.push({ k: 'p', n: p, appear: 5.0 + p.i * .28 }));
     svc.forEach(s => nodes.push({ k: 's', n: s, appear: 2.5 + s.i * .32 }));

@@ -14,7 +14,7 @@ var MENU={
   'products.html':{key:'products',label:'Products',all:{t:T('제품 전체 보기'),h:'products.html'},
     groups:[
       {t:T('촉각 디스플레이'),items:[
-        {t:T('닷패드 X'),d:T('300셀 촉각 그래픽과 20셀 점자 디스플레이'),h:'dotpadx.html'},
+        {t:T('닷 패드 X'),d:T('300셀 촉각 그래픽과 20셀 점자 디스플레이'),h:'dotpadx.html'},
         {t:T('닷 패드'),d:T('점자와 촉각 그래픽을 동시에 구현'),h:'dotpad.html'}]},
       {t:T('촉각 기술'),items:[
         {t:T('닷 셀'),d:T('세계에서 가장 작고 가벼운 액추에이터'),h:'dotcell.html'},

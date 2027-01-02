@@ -1,6 +1,6 @@
-/* Tactile Worlds 첫 화면 배경 — 화면 전체가 하나의 큰 핀 화면(닷패드)이 된다.
+/* Tactile Worlds 첫 화면 배경 — 화면 전체가 하나의 큰 핀 화면(닷 패드)이 된다.
    TwelveLabs /solutions/physical-ai 첫 화면(영상을 점 격자로 보여 주는 방식)을 우리 식으로:
-   실제 촬영본(닷패드를 손끝으로 읽는 장면, assets/kv-clip.mp4)을 칸마다 점 하나로 다시 그린다.
+   실제 촬영본(닷 패드를 손끝으로 읽는 장면, assets/kv-clip.mp4)을 칸마다 점 하나로 다시 그린다.
    밝은 곳일수록 핀이 크게 솟고, 비스듬한 빛 띠(aura-fresh 연두·노랑·분홍·주황)가 천천히 지나며 핀에 색을 입힌다.
    영상 자체는 바꾸지 않는다(점으로 보여 줄 뿐). 화면 밖·탭 뒤면 멈춤, 멈춤 버튼, 움직임 줄이기면 한 장면. */
 export function mountDots(box, opts = {}) {
