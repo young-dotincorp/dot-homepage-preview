@@ -480,6 +480,45 @@
 .lg-tbl td,.lg-log td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .lg-tbl td:last-child{white-space:nowrap}
 .lg-log td:first-child{font-family:var(--f-mono);white-space:nowrap}
+/* 법률 문서 2.0(01/02) — 요약 줄(.rows) · 표(.two 이름·내용 / .wide 여러 칸) · 차례가 긴 문서(.many) · ①②③ 번호(.cir) */
+.lg-glance.rows ul{display:block;border-top:1px solid var(--ink)}
+.lg-glance.rows li a{display:grid;grid-template-columns:minmax(120px,11em) minmax(0,1fr) 20px;gap:8px 24px;align-items:baseline;height:auto;padding:16px 12px;border-radius:0;background:none;box-shadow:none;border-bottom:1px solid var(--line)}
+.lg-glance.rows li a:hover{box-shadow:none;transform:none;background:rgba(14,17,19,.04)}
+.lg-glance.rows .lb{font:500 15px/1.5 var(--f-body);color:var(--ink)}
+.lg-glance.rows b{font:400 16px/1.6 var(--f-body);color:var(--ink-2)}
+.lg-glance.rows .go{position:static;align-self:center;display:inline-flex}
+.lg-glance.rows li a:hover .go{transform:translateY(2px)}
+.lg.many .lib-side button{min-height:36px;padding:7px 14px;font-size:15px}
+.lg.many .lib-side .in{max-height:calc(100vh - 128px);overflow-y:auto}
+@counter-style lg-circled{system:fixed;symbols:"①" "②" "③" "④" "⑤" "⑥" "⑦" "⑧" "⑨" "⑩";suffix:" "}
+.lg-body ol.cir:lang(ko){list-style-type:lg-circled}
+.lg-body ol.cir:lang(ko) > li::marker{font-family:var(--f-body);font-size:1em}
+.lg-body ol.cir:lang(ko){padding-left:1.7em}
+.lg-body h4{margin:20px 0 8px;color:var(--ink);font:500 1em/1.5 var(--f-body)}
+.lg-tbl.two,.lg-tbl.wide{line-height:1.6}
+.lg-tbl.two td:last-child,.lg-tbl.wide td:last-child{white-space:normal}
+.lg-tbl.two tbody th,.lg-tbl.wide tbody th{padding:13px 14px;border-bottom:1px solid var(--line);font:500 15px/1.6 var(--f-body);vertical-align:top}
+.lg-tbl.two tbody th{width:13em}
+.lg-tbl.wide{font-size:14.5px}
+.lg-tbl.wide tbody th{min-width:8em;max-width:15em;overflow-wrap:anywhere}
+.lg-tbl a{overflow-wrap:anywhere}
+.lg-tbl .th{display:none}
+.lg-tbl .src{display:block;margin-top:2px;font-weight:400;font-size:13px;color:var(--ink-2)}
+.lg-tbl.wide:has(td:nth-child(6)) tbody th{width:17em}
+.lg-body .obtn{text-decoration:none;white-space:normal;height:auto;min-height:48px;padding-top:12px;padding-bottom:12px}
+@media (max-width:1180px){
+  .lg-tbl.wide,.lg-tbl.wide :is(tbody,tr,th,td),.lg-tbl.wide:has(td:nth-child(6)) tbody th{display:block;width:auto;max-width:none}
+  .lg-tbl.wide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .lg-tbl.wide tr{margin:0 0 14px;padding:18px 20px;border-radius:var(--r-card,20px);box-shadow:0 0 0 1px var(--line)}
+  .lg-tbl.wide tbody th{padding:0 0 10px;border:0;font-size:16px}
+  .lg-tbl.wide td{display:grid;grid-template-columns:minmax(84px,7em) minmax(0,1fr);gap:12px;padding:7px 0;border:0}
+  .lg-tbl.wide .th{display:block;color:var(--muted);font-size:14px}
+}
+@media (max-width:640px){
+  .lg-glance.rows li a{grid-template-columns:minmax(0,1fr) 20px;padding:14px 4px}
+  .lg-glance.rows .lb{grid-column:1}.lg-glance.rows b{grid-column:1;grid-row:2}.lg-glance.rows .go{grid-column:2;grid-row:1 / span 2}
+  .lg-tbl.two tbody th{width:7.5em;padding-left:0}.lg-tbl.two thead th:first-child{padding-left:0}
+}
 @media (max-width:480px){.lg-tbl,.lg-log{font-size:14px}.lg-tbl th,.lg-log th,.lg-tbl td,.lg-log td{padding:11px 8px}.lg-log td:first-child{white-space:normal}}
 .lg-card{display:grid;grid-template-columns:minmax(0,1fr);margin:8px 0 24px;border-radius:var(--r-card,20px);box-shadow:0 0 0 1px var(--line);overflow:hidden}
 .lg-card div{display:grid;grid-template-columns:minmax(120px,11em) minmax(0,1fr);gap:16px;padding:14px 20px;border-bottom:1px solid var(--line)}

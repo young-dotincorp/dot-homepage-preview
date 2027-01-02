@@ -1,0 +1,65 @@
+# Key Points
+| Topic ¦ Summary
+| We collect ¦ Email, display name, hashed password, country, age-band confirmation; logs and device info; payment records (no card numbers)
+| No longer collected ¦ Mobile/phone number, date of birth, gender, address (Dot Apps 1.0 data deleted by 2027-06-30)
+| Sensitive data ¦ We do not ask for disability or health data
+| Advertising ¦ No behavioural advertising; no sale or “sharing” of personal data
+| Children ¦ Under 14 (KR) / 13 (US): guardian consent or school account
+| International transfer ¦ Service servers are in the USA (AWS us-east-1); see Section 6
+| Contact ¦ Chief Privacy Officer Eric Ju Yoon Kim (CEO) / dot@dotincorp.com
+# 1. Scope
+Dot Inc. (Seoul) is the controller (개인정보처리자) for all Services listed in the Terms of Service. This policy follows the Korean Personal Information Protection Act (PIPA) and, for EU/UK users, the GDPR/UK GDPR. Schools creating student accounts are controllers and Dot is their processor under a DPA; FERPA “school official” terms apply where relevant.
+# 2. Data, Purposes, Legal Bases and Retention
+| Service ¦ Items ¦ Purpose ¦ Basis (PIPA / GDPR) ¦ Retention
+| Account ¦ Required: email, password hash or Google/Apple ID, display name, country, age band. Optional: account type, organization ¦ Sign-up, login, notices, support ¦ Contract (PIPA 15(1)4 / Art. 6(1)(b)); optional items by consent ¦ Until account deletion
+| Child accounts ¦ Guardian name, email, consent record ¦ Guardian consent ¦ Legal obligation (PIPA 22-2; COPPA) ¦ Account life + 1 year
+| Dot Apps / Dot Book ¦ Files, tactile content, public posts, credit usage ¦ Features, moderation ¦ Contract ¦ Until deleted or account closed
+| AI features ¦ Prompts, images, outputs ¦ Generating tactile graphics/braille ¦ Contract ¦ 30 days, unless saved by user
+| Device / PC program ¦ Dot Pad model, serial, firmware, OS/app version ¦ Firmware updates, warranty ¦ Contract / legitimate interest ¦ 3 years
+| Automatic ¦ IP, access and crash logs, cookies ¦ Security, fraud prevention, statistics ¦ Legitimate interest / law ¦ 3 months–1 year
+| Payment ¦ PG transaction ID, amount, date, refunds ¦ Sale, refund, tax ¦ Contract / law ¦ Contracts and withdrawals 5 yrs; payment 5 yrs; complaints 3 yrs (E-Commerce Act); access logs 3 months (Protection of Communications Secrets Act)
+| Support, newsletter ¦ Email, name, inquiry ¦ Inquiries; newsletter (opt-in) ¦ Contract / consent ¦ Inquiries 3 yrs; newsletter until unsubscribed
+# 3. Sensitive Data
+We do not collect disability, health or other sensitive data (PIPA Art. 23; GDPR Art. 9). If you include it in your content, we process it only to provide the feature you request.
+# 4. Third-Party Provision
+We provide personal data to third parties only with your consent, where required by law, or to the school/organization managing your account. We do not sell personal data or share it for cross-context behavioural advertising (CCPA/CPRA).
+# 5. Processors (위탁)
+| Processor ¦ Task
+| Amazon Web Services, Inc. ¦ Server and database hosting (US East, us-east-1)
+| Google LLC ¦ Email delivery, Google sign-in, homepage analytics (GA4, with consent), AI processing (Gemini API: Veronica, AI conversion)
+| Apple Inc. ¦ Sign in with Apple
+| HubSpot, Inc. ¦ Homepage inquiries, CRM and customer support
+| Stibee ¦ Newsletter
+Processors are supervised by contract (PIPA Art. 26). When payments are introduced, we will add the payment provider and give notice of the updated policy.
+# 6. International Transfers (PIPA Art. 28-8)
+The transfers below are necessary to perform our contract with you and are disclosed under PIPA Art. 28-8(1)3. EU/UK data: Korea has an EU adequacy decision (2021) and UK adequacy regulations (2022); onward transfers use Standard Contractual Clauses or equivalent safeguards.
+| Recipient (contact) ¦ Country ¦ Items ¦ When / how ¦ Purpose ¦ Retention
+| Amazon Web Services, Inc. (https://aws.amazon.com/privacy/) ¦ USA (N. Virginia) ¦ Account data, user content, credit history, access and device data ¦ Transmitted and stored over encrypted networks when you use the Services ¦ Server and database operation ¦ Until account deletion or end of contract
+| Google LLC (https://support.google.com/policies) ¦ USA and other countries where Google has facilities ¦ Email, login ID, emails sent, analytics cookie ID (with consent), prompts, images and outputs of AI requests ¦ Encrypted transmission on use ¦ Email, login, analytics, AI processing ¦ Email/login/analytics: until end of contract. AI: not used for training; logged for a limited period under Google’s policies for abuse prevention, then deleted
+| Apple Inc. (https://www.apple.com/legal/privacy/contact/) ¦ USA ¦ Login token, email relay ¦ At login ¦ Login ¦ Until end of contract
+| HubSpot, Inc. (privacy@hubspot.com) ¦ Germany (EU data centre) ¦ Name, email, organization, inquiry content ¦ When you submit a homepage inquiry or sales request ¦ Inquiry handling, CRM ¦ Until end of contract
+How to refuse: you may decline social login, AI features, homepage analytics and the homepage inquiry form by not using them or by contacting the Chief Privacy Officer. Transfer to our service servers (AWS) is essential to provide the Services, so if you refuse it you cannot use the Services.
+# 7. Destruction
+When retention ends or the purpose is achieved, data is deleted without delay (irreversible deletion; paper shredded). Legally retained data is stored separately and used only for that purpose. Accounts inactive for 3 years are deleted after 30 days’ notice (Dot’s own policy).
+# 8. Your Rights
+You, your guardian or an authorised agent may request access, correction, deletion, suspension of processing or withdrawal of consent via Settings or dot@dotincorp.com; we respond within 10 days (Korea) or one month (GDPR). EU/UK users also have portability, restriction and objection rights and may complain to their supervisory authority. California residents may request to know, delete or correct their data without discrimination.
+# 9. Automated Decisions
+We make no fully automated decisions that significantly affect your rights (PIPA Art. 37-2; GDPR Art. 22). AI features only generate content at your request.
+# 10. Children
+We do not knowingly collect data from children under 14 (KR) or 13 (US) without verifiable guardian consent, or under the GDPR Art. 8 age without parental consent. Guardians may review and delete their child’s data. Child data is never used for advertising.
+# 11. Cookies
+Essential cookies (session, security, language) are always on. Analytics cookies (GA4) are used only on the homepage after opt-in, never in Dot Apps, Dot Book or child accounts. We use no advertising cookies. You can block cookies in browser settings (Chrome: Privacy and security; Safari: Privacy; Edge: Cookies); blocking essential cookies may break login.
+# 12. Security
+Administrative: internal management plan, training, confidentiality pledges. Technical: access control, hashed passwords, TLS, encryption at rest, access-log retention and monthly review, patching. Physical: AWS data-centre controls.
+# 13. Chief Privacy Officer
+| Item ¦ Details
+| Chief Privacy Officer ¦ Eric Ju Yoon Kim, CEO
+| Department ¦ Dot SW Team
+| Contact ¦ dot@dotincorp.com, +82-2-864-1113
+You may contact us about any privacy inquiry, complaint or remedy, and we will respond without delay.
+# 14. Remedies (Korea)
+Personal Information Dispute Mediation Committee 1833-6972; KISA Personal Information Infringement Report Center 118; Supreme Prosecutors’ Office 1301; Korean National Police Agency 182.
+# 15. AI Transparency
+AI outputs are labelled as AI-generated; third-party AI providers are listed in Sections 5 and 6.
+# 16. Changes
+We give notice at least 7 days before changes, or 30 days for material changes. Previous versions are available via 'View the previous Privacy Policy' below.
